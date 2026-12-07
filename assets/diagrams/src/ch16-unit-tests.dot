@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_props { label="Properties of a good unit test"; labeljust="l";
+  p1 [label="Protection against\nregressions"]; p2 [class="focal", label="Resistance to\nrefactoring"]; p3 [label="Fast feedback"]; p4 [label="Maintainability"];
+ }
+ subgraph cluster_styles { label="Testing styles"; labeljust="l";
+  s1 [label="Output-based\npure functions"]; s2 [label="State-based\naggregates"]; s3 [label="Communication-based\nonly at boundaries"];
+ }
+ s1->p2 [label="strongest"]; s2->p2; s3->p2 [style=dashed, label="weakest if used\nfor internal calls"];
+ s1->p3; s2->p1;
+}

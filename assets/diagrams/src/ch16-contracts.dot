@@ -1,0 +1,9 @@
+digraph G {
+ rankdir=LR;
+ ct [label="Consumer tests\n(web BFF, Loyalty)\nagainst mock provider"];
+ broker [class="focal", label="Contract broker\ncontracts and results\nper version"];
+ pv [label="Provider verification\nin Ordering's pipeline"];
+ gate [label="Deployment gate\ncompatible with versions\nin target environment?"];
+ deploy [label="Deploy"];
+ ct->broker [label="publish\ncontract"]; broker->pv [label="fetch"]; pv->broker [label="results"]; broker->gate; gate->deploy [label="yes"];
+}
