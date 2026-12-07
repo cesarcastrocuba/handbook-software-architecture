@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ input [label="Untrusted\ninput"];
+ surf [label="Minimal attack surface\nsecure defaults"];
+ bound [label="Boundary validation\nsize, syntax"];
+ core [class="focal", label="Domain core\ndomain primitives,\nprotected invariants"];
+ authz [label="Authorization\ndeny by default"];
+ db [label="Database\nleast-privilege\naccount"];
+ input->surf->bound->core; core->authz [dir=both, style=dashed]; core->db;
+}

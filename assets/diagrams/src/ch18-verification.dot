@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ std [label="Verification standard\nlevel chosen\nand tailored"];
+ req [label="Requirements\nwith identifiers"];
+ des [label="Design and\nthreat model"];
+ tests [class="focal", label="Automated checks\nand tests traced\nto requirements"];
+ manual [label="Manual and\npenetration testing"];
+ ev [label="Evidence\nper build"];
+ std->req; req->des; req->tests; req->manual; des->tests; tests->ev; manual->ev;
+}

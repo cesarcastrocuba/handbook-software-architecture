@@ -18,6 +18,7 @@ chapters:
   - chapters/ch15-distributed-workflows-resilience.qmd
   - chapters/ch16-testable-architecture.qmd
   - chapters/ch17-code-quality.qmd
+  - chapters/ch18-secure-software-design.qmd
 back: []
 appendices: []
 references: []

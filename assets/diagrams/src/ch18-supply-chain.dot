@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ src [label="Source\nprotected branches,\nreviews"];
+ deps [label="Dependencies\ninternal mirror, pinned,\nscanned, updated"];
+ build [class="focal", label="Build\nephemeral, defined\nin code"];
+ art [label="Artifact\nsigned, provenance,\nSBOM"];
+ deploy [label="Deployment\nverify signature\nand policy"];
+ mon [label="Runtime\ncontinuous matching\nof SBOMs to new CVEs"];
+ src->build; deps->build; build->art->deploy->mon;
+}

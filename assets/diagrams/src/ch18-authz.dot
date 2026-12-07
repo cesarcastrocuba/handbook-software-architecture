@@ -1,0 +1,14 @@
+digraph G {
+ rankdir=LR;
+ user [label="Customer"];
+ idp [label="Identity provider\nauthentication"];
+ bff [label="Web BFF\ntoken exchange\nper audience"];
+ subgraph cluster_ord { label="Order service"; labeljust="l";
+  ad [label="Adapter\nvalidate token,\nmap to principal"];
+  app [class="focal", label="Application service\nobject-level check:\nowner or support role"];
+  dom [label="Domain"];
+  ad->app->dom;
+ }
+ audit [label="Audit log"];
+ user->idp [label="sign in"]; idp->bff [label="token"]; bff->ad [label="scoped token"]; app->audit [style=dashed];
+}
