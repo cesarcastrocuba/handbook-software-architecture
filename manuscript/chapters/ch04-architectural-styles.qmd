@@ -425,6 +425,37 @@ inventory, authorize payment and confirm, because the steps must run in order an
 visible. The team considered space-based architecture for flash sales and rejected it: the measured
 peak of 500 orders per second is within the capacity of a partitioned relational database.
 
+### 4.5.3 Events Inside a Single Deployable
+
+**Definition.** In-process event-driven design applies the event-driven style inside one deployable
+unit: modules publish domain events to an in-memory dispatcher or a local outbox, and other modules
+react to them, without a network broker between them.
+
+**Purpose.** It gives modules of a monolith the decoupling benefits of events — a publisher that
+does not know its subscribers, side effects that can be added without changing the publisher — while
+keeping one deployment, one process and, where needed, one transaction. It is also a stepping stone:
+modules that already communicate by events can later be separated with less redesign.
+
+**What it includes.** A clear choice of dispatch timing for each event: *before commit*, inside the
+publisher's transaction, for reactions that must succeed or fail together with the change; or *after
+commit*, for side effects that must not roll back the business change, such as notifications. A
+durable local outbox when after-commit reactions must survive a crash, because an in-memory
+dispatcher loses events when the process stops (Section 15.3). The same naming and contract
+discipline as for integration events, so that the event describes a business fact rather than an
+internal call (Section 9.5). Observability of handlers — which ran, how long they took and which
+failed — because control flow is no longer visible in the call stack. And a rule that handlers in
+other modules depend on the event contract only, never on the publisher's internals.
+
+**Why it is needed.** Many systems adopt a broker to decouple modules that live in the same process,
+and pay for network failure modes, serialization and operations they did not need. Others call every
+reacting module directly from the publisher, which couples the core flow to every side effect.
+In-process events are the middle path, and the choice of timing decides whether they are safe.
+
+**Example.** In the checkout core, `OrderConfirmed` is dispatched after commit to Loyalty and
+Notification handlers inside the modular monolith through a local outbox table, and the same outbox
+rows are relayed to the broker for other quanta. When Notification later moved to its own
+deployment, its handler was replaced by a broker subscription with no change to Ordering.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Using events for request–response. A component publishes an event and waits for a reply event to
 continue the user's request. It gains the complexity of asynchronous messaging and none of its
@@ -603,6 +634,38 @@ because the order flow would span several services. The team chose a hybrid: a m
 Order and Payment deployed together, a separate Catalogue service for read-heavy scaling, event-driven
 integration for Notification and Loyalty, and one serverless function for receipts.
 
+### 4.7.3 Recording and Revisiting the Style Decision
+
+**Definition.** The style decision is the choice of partitioning, deployment topology and dominant
+interaction model for a system or quantum. Recording it means writing down the characteristics that
+drove it, the alternatives rejected and the conditions under which it should be revisited;
+revisiting it means checking those conditions as the system grows.
+
+**Purpose.** The style is the most expensive decision to reverse, and it is often made under
+assumptions about load, team size and rate of change that do not hold for long. A recorded decision
+with explicit triggers turns a future, painful debate about "re-architecting" into a planned review
+against criteria agreed in advance.
+
+**What it includes.** A decision record that lists the ranked characteristics and how each candidate
+style scores against them (Section 4.7.1); the quanta and the reason each exists; the known
+weaknesses of the chosen style and the mitigations in place; revisit triggers stated as observable
+conditions — for example, a team count, a deployment frequency that the single pipeline cannot
+sustain, a component whose scaling profile diverges from the rest, or a recurring class of incident;
+and the expected migration path if a trigger fires, such as extracting a module along its existing
+boundary (Section 6.5.3) or merging services that always change together (Section 11.6.1). The
+record is reviewed at a fixed interval and whenever a trigger is observed.
+
+**Why it is needed.** Without recorded triggers, style changes are driven by fashion or frustration
+rather than evidence, and either happen too late, after the old style has become a bottleneck, or
+too early, adding distribution costs that the system did not need. Stating the migration path in
+advance also keeps the current design compatible with it, for example by avoiding cross-module
+transactions in a monolith that may later be split.
+
+**Example.** The checkout's style record names three triggers: a third team owning part of the core,
+a regulatory requirement to isolate payment data, or core deployments blocked more than twice a
+month by unrelated changes. Eighteen months later the second trigger fired, and Payment was
+extracted along its existing module boundary, as described in Appendix A.5.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Selecting a style by what other companies use. A team adopts microservices because large technology
 companies use them, without having their team count, platform or rate of change. Select from your own
@@ -646,6 +709,15 @@ with a read-optimized store, scaled independently. Notification and Loyalty subs
 the core through a broker. Tax rules use a microkernel inside Order, and receipt generation is a
 serverless function.
 
+**Rejected alternatives on record.** The decision record keeps the reasoning for the two rejected
+candidates. Microservices were rejected because two teams could not operate eight services with their
+pipelines, data stores and on-call duties, and because order placement needed transactional
+consistency across Cart, Order and Payment that would have required sagas from day one. The
+service-based option was rejected because its shared database would have coupled the schemas of all
+five services, giving separate deployment without separate change. The record also states the
+triggers for revisiting the decision (Section 4.7.3), so that the question raised after the first
+year had criteria to be judged against.
+
 **Fitness functions.** Architecture tests fail the build on any cross-module reference to internals or
 cross-schema query. A contract test checks that every event the core publishes matches its schema. A
 nightly load test checks the core at 500 orders per second and Catalogue at its own peak.
@@ -664,6 +736,7 @@ formed to own it.
 - Data ownership is defined for every table or schema, and enforced.
 - The chosen style is compared against at least two alternatives, with the reasons they lost.
 - Fitness functions protect the boundaries and characteristics the style was chosen for.
+- The style decision is recorded with its revisit triggers and the expected migration path.
 :::
 
 ## 4.9 Further Reading

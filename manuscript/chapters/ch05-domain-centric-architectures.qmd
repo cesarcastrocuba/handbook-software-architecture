@@ -339,6 +339,40 @@ identifier and state. The REST adapter maps its JSON request into the command an
 response, translating an `IllegalTransition` domain error into an HTTP conflict. The `Order`
 aggregate never sees the JSON or the table rows.
 
+### 5.3.4 Choosing Among Domain-Centric Structures
+
+**Definition.** Hexagonal, onion and clean architecture, vertical slices and functional core with
+imperative shell are variations on one idea — keep business decisions independent of delivery and
+infrastructure — that differ in their primary axis of organization. Choosing among them means
+deciding which axis the code is organized by and how much ceremony each boundary carries.
+
+**Purpose.** Teams often debate the names rather than the differences. Making the differences
+explicit lets a team pick the structure that fits its rule complexity, its rate of change by feature
+and its team's experience, and combine structures deliberately where different parts of the system
+need different treatment.
+
+**What it includes.** The primary axis of each: ports and adapters organize around the boundary
+between the application and its technologies (Section 5.2); onion and clean architecture add rings
+inside the application, separating entities from use cases (Section 5.3.1); vertical slices organize
+around features or requests (Section 5.4); functional core, imperative shell organizes around the
+separation of decisions from effects (Section 5.5). The questions that discriminate between them:
+how rich and shared are the business rules (rich, shared rules favour a domain core with rings); how
+independent are the features (independent features favour slices); how many external technologies
+must be replaceable or tested in isolation (many favour explicit ports); and how comfortable is the
+team with pure functions and immutable data (comfort favours a functional core). Most real systems
+combine them: slices for the application layer, a shared domain core for the rules that cross
+features, ports at the edge and pure functions for the most complex decisions.
+
+**Why it is needed.** Adopting a structure by name leads to ceremony without benefit: rings and
+interfaces around simple CRUD, or slices that duplicate rules that belong in one place. A deliberate
+choice, recorded with its reasons, gives the team a shared rule for where new code goes.
+
+**Example.** The checkout team uses different structures for different modules. Ordering, with rich
+invariants, has a domain core with rings and ports. Customer profile management, mostly forms and
+lookups, uses vertical slices with a thin shared model. The pricing calculation, the most complex
+decision in the system, is a pure function inside the Ordering core, called from an imperative use
+case that loads prices and saves the quote.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Copying the ring diagram into four projects named after the rings and treating the job as done. The
 use cases still return persistence entities, and a framework annotation sits on every domain class.
@@ -595,6 +629,37 @@ Four architecture tests run in the fast check: `domain` imports only the standar
 from both `application` and `adapters`. When a developer imported the HTTP request type into a use
 case, the build failed with the rule's name and the offending line.
 
+### 5.6.3 Choosing a Package Structure
+
+**Definition.** A package structure is the arrangement of source folders, namespaces and build
+modules of a code base. The main options are packaging by layer, by feature, by component — feature
+with its internal layers hidden behind one public interface — and by ports and adapters.
+
+**Purpose.** The package structure is the first thing a developer sees and the main determinant of
+where new code is put. Choosing it to match the architecture makes the right place for new code the
+obvious place, and lets the compiler or build enforce some boundaries without extra tests.
+
+**What it includes.** Packaging by layer — `controllers`, `services`, `repositories` — which is
+familiar but scatters each feature across the tree and makes every class public to its neighbours.
+Packaging by feature — `ordering`, `cart`, `customer` — which keeps a change in one place and allows
+package-private implementation. Packaging by component, in which each feature exposes one public
+interface and hides its layers, combining locality with encapsulation. Packaging by ports and
+adapters — `domain`, `application`, `adapters/...` — which makes the dependency rule visible but
+spreads a feature across several top-level folders, and is often combined with features inside the
+core. Whatever the choice, the rule is that the top level of the tree expresses the primary
+architectural axis, the language's visibility mechanisms are used to hide what should be internal,
+and the structure is described in the architecture note at the repository root.
+
+**Why it is needed.** Many code bases inherit a package-by-layer structure from framework templates
+even when the architecture is organized by feature or by domain. The mismatch makes every class
+public, invites shortcuts between features and hides the architecture from the people who maintain
+it.
+
+**Example.** The checkout core packages first by module — `cart`, `ordering`, `payment`, `customer`
+— and inside Ordering by ports and adapters. Each module exposes only an `api` package; its
+`domain`, `application` and `adapters` packages are internal and invisible to other modules, which
+the build enforces in addition to the architecture tests of Section 5.6.2.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Introducing architecture tests with no baseline on a legacy code base. The first run reports hundreds
 of violations, the check is disabled "temporarily", and it never returns. Start with a frozen
@@ -630,6 +695,18 @@ followed the same steps over the next iterations.
 The provider change then touched one adapter, its contract fixtures and the configurator. The core
 test suite ran without infrastructure and the change shipped without modifying the order rules.
 
+**Measured effect.** Before the change, the order flow's test suite took eighteen minutes and failed
+intermittently when the provider sandbox was slow; afterwards, the core suite ran in forty seconds
+without infrastructure, and the sandbox contract tests ran separately on a schedule. The team
+tracked one further measure: the number of files changed per pull request touching the order rules
+fell from a median of seven to three, because rules no longer lived in controllers and repositories.
+
+**What was left alone.** Not every part of the service was moved behind ports. The administrative
+screens, which were simple reads and edits of reference data, stayed as framework-centric code in a
+separate slice, because ports would have added interfaces without protecting any rule (Section
+5.3.4). The team recorded the decision so that the difference would be read as deliberate, not as
+unfinished work.
+
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Domain-Centric Architectures"}
 - Every port is named in domain terms and owned by the application, not by a technology.
 - No framework, driver or SDK type crosses a port in either direction.
@@ -638,6 +715,7 @@ test suite ran without infrastructure and the change shipped without modifying t
 - Each driven port has a fake that passes the same contract tests as the real adapter.
 - A build check fails when the core imports an adapter or framework package.
 - Core tests run without a database, broker, network or provider sandbox.
+- The choice of domain-centric structure and package layout is recorded per module, with the reason.
 :::
 
 ## 5.8 Further Reading

@@ -232,6 +232,39 @@ strategy selects the tax calculator by market. Use cases are command objects han
 each, and a pipeline adds validation and audit logging to all of them. The order publishes domain
 events through an in-process dispatcher, an observer at module scale.
 
+### 7.2.5 Patterns in Modern Languages
+
+**Definition.** Many classic object design patterns describe structures that modern languages and
+frameworks now provide directly: first-class functions, closures, modules, generics, pattern
+matching, dependency injection containers and middleware pipelines. Recognizing a pattern in its
+modern form means seeing the force it balances even when no class carries its name.
+
+**Purpose.** It keeps code simple. A strategy can be a function passed as an argument, a command can
+be a record handled by a function, an observer can be a callback registration, and a decorator can
+be a middleware step. Using the language feature removes boilerplate classes while keeping the
+design intent.
+
+**What it includes.** Mapping common patterns to their lighter forms: strategy and template method
+to higher-order functions; command to immutable message records with handlers; observer to event
+emitters or reactive streams; decorator and chain of responsibility to middleware or pipeline
+behaviours; factory to constructor functions and the composition root; singleton to a single
+instance registered in the container rather than a global. Recognizing when the classic form is
+still better: when the variation carries state and several operations, when it must be discoverable
+through a named type, or when the team's language lacks the feature. And naming the pattern in code
+or documentation even in its light form, so that readers recognize the intent (Section 7.1.4).
+
+**Why it is needed.** Applying the textbook class structure in a language that does not need it
+produces ceremony — interfaces with one method, classes with one function, factories that only call
+a constructor — which developers then copy as "the way patterns are done". Conversely, developers
+who know only the light forms may miss that two callbacks are in fact a strategy that deserves a
+name and a test.
+
+**Example.** The Order service's use-case pipeline applies validation, authorization, transaction
+and audit as middleware steps around each command handler — the decorator and
+chain-of-responsibility patterns in the form the framework offers. Market-specific rounding rules,
+by contrast, remain a named `RoundingPolicy` strategy with several operations and its own tests,
+because each rule has state and three methods.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 An in-process mediator for everything. Every call between classes goes through a generic dispatcher,
 so that no code refers to any other directly. The flow can only be followed at run time, navigation
@@ -428,6 +461,37 @@ the domain and implemented in the persistence adapter. Each application service 
 work. The order-history page originally loaded orders and then each order's lines lazily, producing
 one query per order; the team added a query service that returns `OrderSummary` views with a single
 query, leaving the aggregate repository for use cases that change orders.
+
+### 7.4.4 Query Objects and Specifications
+
+**Definition.** A query object represents a database query as an object built from domain criteria
+rather than from SQL strings. A specification encapsulates a business rule that decides whether an
+object satisfies a condition, and can be combined with other specifications and, in some
+implementations, translated into a query.
+
+**Purpose.** Both patterns keep query logic expressed in domain terms and in one place. They prevent
+repositories from growing a method for every combination of filters, and they let the same business
+condition be used both to check an object in memory and to select matching objects from storage.
+
+**What it includes.** Query objects for read paths with many optional filters, such as searches and
+reports, often combined with a read model (Section 10.4) rather than with the aggregate repository.
+Specifications for conditions that the business names — "eligible for free shipping", "overdue for
+payment" — composed with *and*, *or* and *not*. A translation layer only where it pays for itself:
+translating specifications into queries automatically is powerful but couples the domain to the
+query technology, so many teams keep in-memory specifications in the domain and write equivalent
+queries in the adapter, with a test that checks both agree. And a limit on scope: repositories for
+aggregates keep a few intention-revealing methods; flexible querying belongs to read-side
+components.
+
+**Why it is needed.** Repositories with dozens of `findBy…` methods and string-built queries are a
+common source of both duplication and injection risk. Business conditions copied into several
+queries drift apart, so that a customer sees "eligible" on one page and not on another.
+
+**Example.** The Order service defines `CancellableOrder` as a specification — confirmed, not
+shipped and within the cancellation window — used by the `Order` aggregate to accept or reject a
+cancellation. The customer history read model uses an equivalent SQL predicate to show the *Cancel*
+button, and a test runs both against the same fixtures so that the button never appears for an order
+the aggregate would refuse.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Using the aggregate repository for every read. List and report screens load full aggregates with all
@@ -647,6 +711,13 @@ code, and replaced them with direct construction in the composition root and a s
 `CustomerNoteRepository`. It added a short "patterns" page to the module documentation that lists each
 pattern, its location and its force, generated partly from naming conventions.
 
+**Language features.** The review also asked whether each pattern used the simplest form the
+language allowed (Section 7.2.5). Twelve single-method strategy interfaces for formatting and
+sorting were replaced by functions, removing about 300 lines. Two strategies were kept as named
+types because they held configuration and several operations. The repository's eleven `findBy…`
+methods for the support screen were moved to a query object on the support read model, leaving
+`OrderRepository` with three methods that load and save whole aggregates (Section 7.4.4).
+
 **Concurrency review.** The inventory also covered the run-time structure. The web layer's event
 loop was found to call the tax plug-in registry synchronously on first use, which read a file from
 disk; under a cold start this blocked the loop for several hundred milliseconds. The registry was
@@ -665,6 +736,8 @@ question "which force does this pattern still balance?"
 - Variation points use strategy or plug-ins only where variation actually occurs.
 - The concurrency structure is explicit, and no blocking work runs on an event loop.
 - Concurrent updates to shared data are detected through versions or prevented through locks.
+- Patterns use the lightest form the language offers, and their intent is still named.
+- Named business conditions are expressed once, as specifications, and reused by queries.
 :::
 
 ## 7.8 Further Reading
