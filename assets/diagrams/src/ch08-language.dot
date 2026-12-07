@@ -1,0 +1,6 @@
+digraph G {
+ rankdir=LR;
+ lang [class="focal", label="Ubiquitous language\nof one context\nOrder, confirm,\nPaymentAttempt"];
+ experts [label="Domain experts\nconversation"]; docs [label="Glossary and\ndocuments"]; tests [label="Tests\nbusiness scenarios"]; code [label="Code\nclasses, methods,\nevents, modules"];
+ experts->lang [dir=both]; lang->docs [dir=both]; lang->tests [dir=both]; lang->code [dir=both];
+}

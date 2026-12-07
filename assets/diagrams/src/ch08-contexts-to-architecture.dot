@@ -1,0 +1,9 @@
+digraph G {
+ rankdir=LR;
+ ctx [class="focal", label="Bounded context\nmodel and language"];
+ unit [label="Module or service\n(deployable unit)"];
+ data [shape=cylinder, label="Owned data\nstore or schema"];
+ team [label="Owning team"];
+ integ [label="Integration\nrelationship pattern"];
+ ctx->unit [label="implemented as"]; ctx->data [label="owns"]; ctx->team [label="owned by"]; ctx->integ [label="related through"];
+}

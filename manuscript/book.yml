@@ -8,6 +8,7 @@ chapters:
   - chapters/ch05-domain-centric-architectures.qmd
   - chapters/ch06-modularity.qmd
   - chapters/ch07-design-patterns.qmd
+  - chapters/ch08-strategic-ddd.qmd
 back: []
 appendices: []
 references: []

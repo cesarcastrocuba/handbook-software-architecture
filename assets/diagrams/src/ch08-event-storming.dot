@@ -1,0 +1,8 @@
+digraph G {
+ rankdir=LR;
+ big [label="Big picture\nwhole flow, all experts\nevents, hot spots,\ncandidate contexts"];
+ proc [label="Process level\none process\ncommands, policies,\nread models"];
+ design [class="focal", label="Design level\none context\naggregates and\ninvariants"];
+ out [label="Context map, glossary,\ndecision records, code"];
+ big->proc->design->out;
+}
