@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ n [label="Names\ndomain language,\nintent, units"];
+ u [label="Functions and classes\none thing, deep\nmodules"];
+ c [label="Comments\nwhy, interface\ncontracts"];
+ m [label="Module structure\nresponsibility visible\nin packages"];
+ cb [class="focal", label="Codebase conventions\nstyle guide, formatter,\nshared libraries"];
+ r [label="Reader understands\nand changes safely"];
+ n->u->m->cb; c->m; cb->r;
+}

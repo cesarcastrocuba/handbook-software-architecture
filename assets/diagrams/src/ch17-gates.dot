@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ ed [label="Editor\nformatter, linter,\ntype checker"];
+ pr [label="Pull request\nchecks"];
+ subgraph cluster_g { label="Blocking gate on new code"; labeljust="l";
+  g1 [label="Tests and types"]; g2 [class="focal", label="Architecture rules\ndependencies, cycles"]; g3 [label="Vulnerable\ndependencies, secrets"];
+ }
+ rep [label="Reports, non-blocking\ncomplexity, coverage,\nhotspots"];
+ merge [label="Merge"];
+ ed->pr; pr->g1; pr->g2; pr->g3; pr->rep [style=dashed]; g1->merge; g2->merge; g3->merge;
+}

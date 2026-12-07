@@ -1,0 +1,9 @@
+digraph G {
+ rankdir=TB;
+ own [label="Ownership\nbuild it, run it,\nfix broken windows"];
+ neg [label="Negotiating quality\nranges, options,\nrecorded shortcuts"];
+ learn [label="Deliberate learning\npractice, domain,\npost-incident reviews"];
+ pace [label="Sustainable pace\nWIP limits, safety,\ncognitive load"];
+ q [class="focal", label="Sustained\ncode quality"];
+ own->q; neg->q; learn->q; pace->q;
+}

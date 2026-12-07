@@ -1,0 +1,14 @@
+digraph G {
+ rankdir=TB;
+ change [label="Small change with description\nand evidence of testing"];
+ tools [label="Automated checks first\nformat, lint, types, tests, architecture rules"];
+ subgraph cluster_r { label="Human review, most important first"; labeljust="l";
+  d [class="focal", label="Design and boundaries\nright place? fits decisions?"];
+  k [label="Correctness and tests\nedge cases, errors"];
+  rd [label="Readability\nnames, structure"];
+  d->k->rd;
+ }
+ owners [label="Code owners for\nsignificant areas"];
+ merge [label="Merge"];
+ change->tools->d; owners->d [style=dashed]; rd->merge;
+}

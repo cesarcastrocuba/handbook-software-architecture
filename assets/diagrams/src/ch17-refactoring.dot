@@ -1,0 +1,13 @@
+digraph G {
+ rankdir=LR;
+ need [label="Feature or fix\nneeded"];
+ prep [class="focal", label="Preparatory refactoring\nmake the change easy"];
+ step [label="Small step\nautomated where possible"];
+ test [label="Run tests"];
+ commit [label="Commit"];
+ feat [label="Make the\neasy change"];
+ tidy [label="Tidy after\nthe change"];
+ need->prep->step->test->commit; commit->step [style=dashed, label="next step"];
+ commit->feat->tidy;
+ test->step [style=dashed, label="red: undo"];
+}

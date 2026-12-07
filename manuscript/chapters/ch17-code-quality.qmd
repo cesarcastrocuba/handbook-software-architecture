@@ -1,0 +1,642 @@
+---
+title: "17. Code Quality and Craftsmanship"
+profile: standard
+---
+
+# 17. Code Quality and Craftsmanship {#sec-code-quality}
+
+Architecture is realized in code, and it decays in code. Every boundary, port and pattern described in
+earlier chapters survives only if the code that implements it stays readable, is improved continuously
+and is reviewed by people who understand the design. Code quality is therefore not a matter of taste
+or of individual pride: it determines how fast a team can change the system and how often those
+changes break it. This chapter covers readable code in large codebases, refactoring, code review as an
+architectural practice, static analysis and quality gates, and the professional practices that keep
+quality sustainable. Chapter 2 covered the design principles that code quality expresses; Chapter 22
+covers technical debt at the scale of the whole architecture.
+
+::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
+- Changes that should be small take days, because the code is hard to understand.
+- Architectural boundaries erode quietly, and nobody notices until a large refactoring is needed.
+- Code reviews are slow, focus on formatting, or approve changes that violate the design.
+- The team wants automated quality gates that help rather than obstruct.
+:::
+
+::: {.callout-tip appearance="simple" icon=false title="Key Takeaway"}
+Write code for the next reader: name things in the domain's language, keep units small and deep, and
+make the design visible in the structure. Refactor continuously in small, behaviour-preserving steps
+under tests; review changes for design as well as correctness; let tools enforce what can be checked
+mechanically; and treat quality as a shared professional standard rather than an optional extra.
+:::
+
+## 17.1 Readable Code at Scale {#sec-readable-code}
+
+Code is read far more often than it is written, and in a large codebase most readers did not write the
+code they are reading. Readability is the property that lets them understand it quickly and change it
+safely. Readability is not a matter of short lines or clever idioms; it is the degree to which code
+communicates its purpose, its design and its constraints to someone without the author's context. In a
+codebase worked on by many teams over many years, that someone is almost every reader. Figure 17.1 shows
+the levels at which readability is decided, from individual names to the structure of the repository.
+
+![Figure 17.1 — Levels of readability from names to the structure of the codebase](../../assets/diagrams/rendered/ch17-readability.png){#fig-17-1 width="100%"}
+
+### 17.1.1 Naming and the Domain Language
+
+**Definition.** Naming is the choice of identifiers for modules, types, functions and variables so that
+they reveal intent and use the vocabulary of the domain.
+
+**Purpose.** Good names let readers understand what code does without reading how it does it, and keep
+the code aligned with the conversations of the business.
+
+**What it includes.** Names from the ubiquitous language of the bounded context (Section 8.2), such as
+`confirm` and `reserve` rather than `process` and `handle`; names that state intent and units, such as
+`timeoutMillis`; consistent names for the same concept across a context; avoidance of encodings,
+abbreviations and noise words such as `Manager`, `Data` and `Info` (Martin, *Clean Code*); names whose
+length matches their scope; and renaming as a routine refactoring when understanding improves.
+
+**Why it is needed.** Misleading or vague names are the most common cause of misunderstanding in code.
+When code uses different words from the domain experts, every conversation needs a translation, and
+translations introduce defects.
+
+### 17.1.2 Functions, Classes and Deep Modules
+
+**Definition.** The size and shape of code units is the way behaviour is divided into functions, classes
+and modules, and how much each unit hides behind its interface.
+
+**Purpose.** Well-shaped units let a reader understand one piece at a time and trust its interface
+without reading its implementation.
+
+**What it includes.** Functions that do one thing at one level of abstraction, with few parameters and
+no hidden side effects (Martin, *Clean Code*); classes with a single responsibility (Section 2.4); deep
+modules, whose simple interfaces hide substantial implementation, in preference to shallow ones that
+add interfaces without hiding much (Ousterhout, Section 2.3); command–query separation, so that a
+function either changes state or answers a question; and error handling that keeps the main path
+readable, such as exceptions or result types used consistently.
+
+**Why it is needed.** Long functions that mix levels of abstraction force readers to hold too much in
+mind. The opposite extreme, hundreds of tiny shallow classes, scatters behaviour so that understanding
+one feature means opening twenty files. Depth balances both.
+
+### 17.1.3 Comments, Documentation and Self-Explaining Code
+
+**Definition.** Self-explaining code expresses intent through names and structure. Comments and
+documentation explain what the code cannot: why a decision was made, what an interface promises and
+what a reader must know before changing it.
+
+**Purpose.** They give future readers the context that is lost when the author moves on.
+
+**What it includes.** Interface comments that describe behaviour, preconditions and units, written before
+or with the implementation (Ousterhout); comments that explain why, such as a regulatory constraint or a
+workaround for a defect in a dependency, with a reference; avoidance of comments that restate the code
+or that compensate for bad names (Martin, *Clean Code*); architecture decision records for decisions that
+span components (Chapter 21); and module-level documentation that explains a module's responsibility and
+its place in the design.
+
+**Why it is needed.** Code can say what and how; it rarely says why. Without the why, later developers
+"simplify" code that was deliberately complex, and reintroduce the defects it was written to prevent.
+
+### 17.1.4 Consistency and Conventions Across a Codebase
+
+**Definition.** Codebase consistency is the use of the same conventions for structure, naming, error
+handling, logging, testing and formatting across all the code a team or organization owns.
+
+**Purpose.** Consistency lets developers move between parts of a codebase without relearning local
+dialects, and makes deviations stand out as deliberate.
+
+**What it includes.** A written style guide, preferably adopting a community standard for the language;
+automatic formatting so that layout is never discussed; templates or reference implementations for
+common component types; shared conventions for errors, logging and configuration (Chapter 19 and
+Chapter 20); and the principle that a change follows local conventions unless it is changing them
+everywhere (Winters, Manshreck and Wright).
+
+**Why it is needed.** In a large codebase, inconsistency is a tax on every reader and every tool. When
+each module handles errors differently, defects hide in the differences.
+
+**Example.** In the Order service, application services are named after use cases (`PlaceOrder`,
+`CancelOrder`) and domain methods after business actions (`order.confirm()`, `order.addLine()`). The
+`Order` aggregate exposes eight public methods and hides about six hundred lines of rules. A comment on
+the rounding policy explains why line totals are rounded before tax, citing the tax authority's rule;
+nothing else in the class needs a comment. A formatter and a shared logging and error library remove
+style discussions from reviews.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Technical names everywhere. Classes are called `OrderManager`, `OrderHelper` and `OrderProcessor`, and
+methods `handle` and `process`. Nobody can tell where a business rule lives without reading all of
+them. Name units after the domain concepts and use cases they implement.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide how to keep a large codebase readable.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Adopted community style guide with automatic formatting | Most teams and languages | Little debate; may not fit every local need |
+| Custom organization conventions | Specific domain or platform needs | Tailored; must be written, taught and maintained |
+| Team-by-team conventions | Small, independent codebases | Local autonomy; friction when people or code move |
+:::
+
+## 17.2 Refactoring {#sec-refactoring}
+
+Refactoring is how a design stays fit as requirements change. Instead of designing everything in
+advance or rewriting periodically, teams improve the structure of code continuously, in small steps
+that preserve behaviour. The discipline lies in the word "behaviour-preserving": a refactoring that
+changes what the software does is not a refactoring but a change, and should be reviewed and tested as
+one. Figure 17.2 shows refactoring within the development flow.
+
+![Figure 17.2 — Refactoring in small, tested steps within everyday development](../../assets/diagrams/rendered/ch17-refactoring.png){#fig-17-2 width="100%"}
+
+### 17.2.1 What Refactoring Is
+
+**Definition.** Refactoring is a change to the internal structure of software that makes it easier to
+understand and cheaper to modify without changing its observable behaviour (Fowler).
+
+**Purpose.** It keeps the design aligned with current understanding, so that each new feature can be
+added in the place where it belongs.
+
+**What it includes.** Small, named transformations, such as extract function, rename, move function and
+replace conditional with polymorphism, each behaviour-preserving; a suite of tests that verifies behaviour
+after each step (Chapter 16); separation of refactoring from feature changes, often described as wearing
+one hat at a time (Fowler); frequent commits, so that any step can be undone; and automated refactorings
+in development tools, which are safer than manual edits.
+
+**Why it is needed.** Software that is never restructured accumulates the shape of past requirements.
+Each change is then harder than the last, until the team proposes a rewrite. Continuous refactoring
+avoids reaching that point.
+
+### 17.2.2 Code Smells as Triggers
+
+**Definition.** A code smell is a surface indication that usually corresponds to a deeper problem in the
+design (Fowler and Beck, in Fowler).
+
+**Purpose.** Smells give developers a shared vocabulary for noticing where refactoring is needed, without
+requiring a full design review.
+
+**What it includes.** Common smells such as duplicated code, long functions, large classes, long parameter
+lists, divergent change, where one module changes for many reasons, and shotgun surgery, where one change
+touches many modules; feature envy, where a function uses another object's data more than its own;
+primitive obsession, where domain concepts are represented by strings and numbers instead of value
+objects (Section 9.2); and comments used as deodorant for unclear code. Each smell maps to refactorings
+that address it, as Table 17.1 illustrates for the smells most often met in domain code.
+
+| Smell | Typical refactorings |
+| :--- | :--- |
+| Duplicated code | Extract function; pull up method; form a shared policy object |
+| Long function | Extract function; replace temporary variable with query; decompose conditional |
+| Large class | Extract class; extract module along responsibilities |
+| Feature envy | Move function to the data it uses |
+| Primitive obsession | Replace primitive with value object; introduce parameter object |
+| Divergent change | Extract class per reason to change |
+| Shotgun surgery | Move function and fields into one module; inline class |
+
+: Common code smells and the refactorings that address them
+
+**Why it is needed.** Design problems rarely announce themselves. Smells let teams notice them during
+ordinary work and fix them while they are still small.
+
+### 17.2.3 When to Refactor
+
+**Definition.** The rhythm of refactoring is the set of moments in everyday work at which a developer
+restructures code, rather than scheduling restructuring as separate work.
+
+**Purpose.** It makes refactoring a habit tied to the changes that need it, so that improvement happens
+where and when it pays off.
+
+**What it includes.** Refactoring before adding a feature, to make the change easy and then make the easy
+change; refactoring while fixing a defect, when the code was too unclear to show the defect; refactoring
+during review, when a reviewer sees a clearer structure; the rule of three, which tolerates duplication
+once and removes it the third time (Fowler); refactoring to understand, renaming and extracting while
+reading unfamiliar code; and leaving the code a little cleaner than it was found (Martin, *Clean Code*).
+It also includes knowing when not to refactor: code that is about to be deleted, code nobody needs to
+change, and code so broken that replacing it is cheaper (Fowler).
+
+**Why it is needed.** Teams that refactor only when given permission rarely refactor at all, because the
+benefit of any single improvement is too small to justify a project. Tying refactoring to the work that
+needs it removes the need for permission and directs effort to the code that changes most.
+
+### 17.2.4 Tools, Tests and Safe Steps
+
+**Definition.** Safe refactoring is the combination of automated tools, tests and small steps that lets a
+developer restructure code with confidence that behaviour has not changed.
+
+**Purpose.** It lowers the risk and cost of each refactoring, so that developers undertake improvements
+they would otherwise avoid.
+
+**What it includes.** Automated refactorings in development environments, such as rename, extract and
+move, which are correct by construction for statically analysable code; a fast test suite that runs after
+each step, with tests that assert behaviour rather than structure (Section 16.2); commits after each
+green step, so that a failed experiment can be abandoned cheaply; parallel change, in which a new
+interface is added, callers are migrated and the old interface removed in separate steps; and, for code
+without tests, characterization tests and seams introduced first. Working with legacy code and
+refactoring at the scale of many teams are covered in Chapter 22.
+
+**Why it is needed.** Refactoring without safety turns into rewriting with hope. Developers who have been
+burned by a "small cleanup" that broke production stop refactoring. Tools, tests and small steps make
+refactoring routine enough to be continuous.
+
+**Example.** When Ordering added gift orders, the team found that order-status logic was duplicated
+across three application services, a smell of divergent change. They first extracted a status policy
+into the `Order` aggregate in four commits, each passing all tests, and only then added the gift-order
+rules in one place. Later, replacing the money library across the codebase was run as a large-scale
+refactoring planned with the techniques of Chapter 22: a wrapper around the old library, an automated
+rewrite that migrated 340 call sites in batches, and a final change that removed the old library.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Refactoring as a separate project. The team asks for "a refactoring sprint" every few months, which is
+rarely granted, and the code decays in between. Refactor as part of every change, before the feature
+and after it, so that improvement is continuous and needs no permission.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide how to improve the structure of an area of code.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Continuous refactoring within feature work | Most improvements; area under test | Steady improvement; needs discipline and tests |
+| Planned large-scale refactoring | Structural change across many modules | Big improvement; needs coordination and completion |
+| Rewrite of a component | Structure cannot be evolved or technology is obsolete | Clean result; high risk and long period of parallel systems (Chapter 22) |
+:::
+
+## 17.3 Code Review as Architecture Practice {#sec-code-review}
+
+Code review is the most frequent point at which design is discussed in most teams. Used well, it
+spreads knowledge, protects the architecture and improves code; used badly, it delays delivery and
+argues about formatting. For an architect, review is also the main source of evidence about whether
+the intended design is the one actually being built, and the earliest point at which a misunderstanding
+of that design can be corrected. Figure 17.3 shows what a review covers and who takes part.
+
+![Figure 17.3 — Code review: what reviewers check, from design to details](../../assets/diagrams/rendered/ch17-review.png){#fig-17-3 width="100%"}
+
+### 17.3.1 Purposes of Code Review
+
+**Definition.** Code review is the examination of a change by one or more people other than its author
+before it is merged.
+
+**Purpose.** It finds defects, keeps code consistent with the design and conventions, and spreads
+knowledge of the codebase across the team (Winters, Manshreck and Wright).
+
+**What it includes.** Correctness, including edge cases and error handling; design, including fit with
+the architecture, module boundaries and patterns; readability and naming; tests that cover the change;
+security and performance concerns (Chapter 18 and Chapter 19); knowledge sharing, so that more than one
+person understands each part of the code; and the shared ownership that follows from it.
+
+**Why it is needed.** Every author has blind spots. A second reader catches defects and unclear code that
+the author cannot see, and over time a review culture creates a codebase that the whole team, not one
+person, can maintain.
+
+### 17.3.2 Reviewing for Design and Boundaries
+
+**Definition.** Design review within code review is the explicit check that a change respects the
+architecture: its layers, ports, module boundaries, dependencies and recorded decisions.
+
+**Purpose.** It catches architectural erosion at the moment it is introduced, when it is cheapest to fix.
+
+**What it includes.** Questions such as: does this dependency point in the allowed direction (Section
+5.1)? Does this change reach into another module's internals (Section 6.3)? Does it put business rules in
+an adapter or a controller? Does it introduce a new pattern where an existing one applies? Does it
+contradict an architecture decision record? It also includes designated reviewers, such as code owners,
+for architecturally significant areas; and escalation to a design discussion when a change reveals that
+the architecture itself needs to change.
+
+**Why it is needed.** Architecture erodes through many small, individually reasonable shortcuts. Review is
+the one place where each of those shortcuts is seen by someone who might know why it matters.
+
+### 17.3.3 Effective Review Practice
+
+**Definition.** Effective review practice is the set of habits that make reviews fast, useful and
+respectful for authors and reviewers.
+
+**Purpose.** It keeps review from becoming a bottleneck or a source of conflict.
+
+**What it includes.** Small changes, which are reviewed faster and more thoroughly than large ones;
+descriptions that explain intent and how the change was tested; fast turnaround, measured in hours rather
+than days; comments classified by severity, so authors know what blocks the merge and what is a
+suggestion; questions instead of commands; automation of style and mechanical checks so that people
+review what tools cannot; and a single approval from a qualified reviewer for most changes, with more for
+risky areas (Winters, Manshreck and Wright).
+
+A simple, shared labelling scheme for review comments is shown in Table 17.2.
+
+| Label | Meaning | Effect on merge |
+| :--- | :--- | :--- |
+| Blocking | Defect, security issue or violation of an agreed rule or decision | Must be resolved |
+| Should fix | Clear improvement to design or readability | Resolved or recorded as follow-up |
+| Suggestion | Alternative the author may consider | Author decides |
+| Question | Reviewer needs to understand before judging | Answered before approval |
+
+: Labels for code review comments
+
+**Why it is needed.** Slow reviews encourage large changes, and large changes get superficial reviews.
+Teams caught in this cycle get both slow delivery and weak review. Small changes and fast turnaround break
+it.
+
+### 17.3.4 Pairing, Ensemble Programming and Review
+
+**Definition.** Pair programming is two developers working on the same change at the same time. Ensemble
+programming, also called mob programming, extends this to the whole team working on one change together.
+
+**Purpose.** Both provide continuous review during development, rather than review after it.
+
+**What it includes.** Real-time feedback on design and correctness; knowledge transfer, especially for new
+team members and unfamiliar areas; driver and navigator roles that rotate; their use for complex or risky
+changes, onboarding and design spikes; and policies on whether a paired change needs a further review
+before merge. Some teams treat a paired change as already reviewed; others keep a short review for
+traceability.
+
+**Why it is needed.** Review after the fact cannot easily change a design that has already been
+implemented. Pairing moves the discussion to the moment the design is chosen.
+
+**Example.** Ordering's changes average about 150 changed lines and are reviewed within four working
+hours. A code-owners file requires review from the domain lead for changes to the `Order` aggregate and
+from the platform team for changes to the outbox relay. Review comments are labelled as blocking or
+suggestions. A review caught a new controller calling the payment provider's client directly, bypassing
+the payment port; the author moved the call behind the port, and the team added an automated dependency
+rule so the issue cannot recur (Section 17.4).
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Reviewing only what is in the diff. Reviewers comment on variable names while missing that the change
+duplicates logic that already exists elsewhere or puts a business rule in the wrong component. Ask first
+where the change belongs and whether it fits the design, then look at the details.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide how changes are reviewed.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Asynchronous review of small changes | Default for most teams | Scales and leaves a record; risk of delays |
+| Pairing or ensemble with light review | Complex, risky or learning-heavy work | Early design feedback; more people per change |
+| Code owners for significant areas | Architecturally critical modules | Protects key design; owners can become bottlenecks |
+:::
+
+## 17.4 Static Analysis and Quality Gates {#sec-static-analysis}
+
+Many quality rules can be checked by tools on every change, freeing people to review what tools cannot.
+Quality gates turn selected checks into conditions for merging or releasing. The aim is to move every check that can be mechanized out of
+human review and into the editor and the pipeline, where it runs in seconds, never tires and never takes a comment personally.
+Figure 17.4 shows the checks in a typical pipeline.
+
+![Figure 17.4 — Automated quality checks and gates in the delivery pipeline](../../assets/diagrams/rendered/ch17-gates.png){#fig-17-4 width="100%"}
+
+### 17.4.1 Linters, Formatters and Type Checkers
+
+**Definition.** Linters detect suspicious patterns and convention violations in source code, formatters
+rewrite code into a standard layout, and type checkers verify that values are used consistently with
+their declared types.
+
+**Purpose.** They catch whole classes of defects and inconsistencies automatically, in the editor and in
+the pipeline, before a person reads the code.
+
+**What it includes.** A formatter run automatically, so that layout is never a review topic; linters with a
+curated rule set, starting from community defaults; strict type checking where the language supports it,
+including gradual typing in dynamic languages; the same configuration in editors and pipelines; and
+suppressions that require a reason and are reviewed. Tools are labelled examples; the principle is that
+each rule must prevent a real class of defect or confusion (Winters, Manshreck and Wright).
+
+**Why it is needed.** People are inconsistent at checking mechanical rules and resent being asked to.
+Tools are consistent, fast and impersonal, which removes a source of friction from reviews.
+
+### 17.4.2 Architecture Rules as Code
+
+**Definition.** Architecture rules as code are automated checks that verify structural constraints, such
+as allowed dependencies between layers and modules, naming of components and absence of cycles.
+
+**Purpose.** They make architectural decisions enforceable, so that erosion is detected by the build
+rather than discovered months later.
+
+**What it includes.** Dependency rules between layers and modules (Section 6.3), such as "domain must not
+depend on infrastructure"; cycle detection between packages (Section 2.5); rules on which modules may use
+which external libraries; checks that public interfaces of modules are the only entry points; and
+fitness functions that measure architectural characteristics over time (Section 3.7 and Chapter 21). Rules
+are introduced with a baseline of existing violations, which are then reduced rather than ignored.
+
+**Why it is needed.** Architecture diagrams describe intent; code describes reality. Automated rules keep
+the two aligned at the moment a change is made, which no amount of documentation can do.
+
+### 17.4.3 Metrics and Their Misuse
+
+**Definition.** Code quality metrics are measurements of code properties, such as complexity, size,
+duplication, coupling, test coverage and change frequency.
+
+**Purpose.** Used well, they point attention to areas that deserve it and show trends over time.
+
+**What it includes.** Cyclomatic and cognitive complexity per function; duplication; coupling and
+instability between components (Section 2.5); test coverage as a signal of untested code rather than a
+target; hotspots, the combination of high complexity and frequent change, which identify where
+improvement pays most (Chapter 22); trends rather than absolute values; and awareness that any metric used
+as a target will be gamed.
+
+Table 17.3 summarizes how common metrics are best used.
+
+| Metric | Useful as | Misused as |
+| :--- | :--- | :--- |
+| Complexity per function | Prompt to simplify the worst functions | Hard ceiling that forces artificial splitting |
+| Duplication | Pointer to missing abstractions | Reason to merge code that changes for different reasons |
+| Coupling and instability | Trend of dependency structure | Score compared across unlike components |
+| Test coverage | Map of untested code | Target that rewards assertion-free tests |
+| Hotspots | Priority list for refactoring | Judgment of the people who work there |
+
+: Code quality metrics: useful and misused applications
+
+**Why it is needed.** Without metrics, quality discussions rely on impressions; with metrics used as
+targets, teams write tests that assert nothing to reach coverage thresholds. Metrics serve best as prompts
+for conversation, combined with judgment.
+
+### 17.4.4 Designing Quality Gates
+
+**Definition.** A quality gate is a condition that a change or a build must meet to proceed, such as
+merging to the main branch or releasing to production.
+
+**Purpose.** Gates make agreed standards non-negotiable for the issues that matter most, while leaving the
+rest to judgment.
+
+**What it includes.** Gates on new code rather than on the whole codebase, so that legacy problems do not
+block every change; a small set of blocking conditions, such as failing tests, type errors, broken
+architecture rules, known vulnerable dependencies (Chapter 18) and secrets in code; non-blocking reports
+for metrics and minor warnings; fast execution, so that gates do not slow feedback (Chapter 20); and a
+process to change gates when they block legitimate work.
+
+**Why it is needed.** Too few gates and standards erode; too many and teams learn to bypass them. Gates
+focused on new code and on high-value checks raise quality steadily without a confrontation with the
+past.
+
+**Example.** Ordering's pipeline runs the formatter, linter and strict type checker in under a minute,
+then tests, then architecture rules that forbid the domain from depending on adapters and forbid other
+modules from using Ordering's persistence package. The gate blocks on failing checks, new architecture
+violations, vulnerable dependencies and detected secrets; complexity and coverage on changed code are
+reported in the pull request but do not block. The architecture rules started with a baseline of
+seventeen violations, now reduced to two.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Coverage targets as quality. Management sets an 80 % coverage gate, and the team writes tests that call
+code without asserting anything. Coverage rises, protection does not. Use coverage to find untested code,
+and judge tests by what they would catch (Section 16.2).
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide how automated checks influence merging.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Blocking gates on new code | High-value checks with low false-positive rates | Steady improvement; needs a process for exceptions |
+| Reports without blocking | Metrics that need judgment | Informs reviews; easy to ignore |
+| Gates on the whole codebase | Small or new codebases | Uniform standard; blocks change in legacy code |
+:::
+
+## 17.5 Professional Practice {#sec-professional-practice}
+
+Tools and techniques do not sustain quality by themselves. Quality depends on how developers work: how
+they take responsibility, estimate, learn and say no. Craftsmanship in this sense is not
+perfectionism; it is the consistent application of known good practice, with judgment about when a
+trade-off is justified and honesty about its cost. Figure 17.5 shows the practices that support
+sustainable quality.
+
+![Figure 17.5 — Professional practices that sustain code quality over time](../../assets/diagrams/rendered/ch17-practice.png){#fig-17-5 width="100%"}
+
+### 17.5.1 Ownership and Responsibility
+
+**Definition.** Professional ownership is the acceptance by developers of responsibility for the quality,
+behaviour and operability of the code they write, beyond the moment it is merged.
+
+**Purpose.** It aligns individual work with the long-term health of the system and with the experience of
+its users.
+
+**What it includes.** Writing code that the developer is prepared to support in production; testing one's
+own work rather than relying on others to find defects (Martin, *The Clean Coder*); fixing broken windows,
+small signs of neglect that invite more neglect (Thomas and Hunt); taking part in operations for the code
+one writes, in "you build it, you run it" models; and collective ownership of shared code, where anyone may
+improve any part under the team's conventions.
+
+**Why it is needed.** When quality is someone else's job, such as a separate test team or an operations
+team, developers lose the feedback that would improve their work. Ownership closes that loop.
+
+### 17.5.2 Saying No and Negotiating Quality
+
+**Definition.** Negotiating quality is the practice of making the cost and risk of shortcuts visible to
+the people who decide priorities, and refusing commitments that cannot be met without harming the
+system.
+
+**Purpose.** It keeps quality decisions explicit and shared rather than made silently under pressure.
+
+**What it includes.** Estimates given as ranges with assumptions, not as promises (Martin, *The Clean
+Coder*); explaining trade-offs in business terms, such as risk of incidents or slower future delivery;
+offering options, such as reduced scope at full quality instead of full scope at reduced quality;
+recording deliberate shortcuts as technical debt with an owner and a plan (Chapter 22); and refusing to
+skip practices, such as tests or review, that are part of the definition of done.
+
+**Why it is needed.** Pressure to deliver is constant, and shortcuts are invisible to those who request
+them. Without professionals who make the cost visible, quality is traded away one deadline at a time.
+
+### 17.5.3 Deliberate Learning
+
+**Definition.** Deliberate learning is the continuous, intentional improvement of a developer's skills
+and knowledge, as an individual and as a team.
+
+**Purpose.** It keeps a team able to apply current practices and to understand the tools and domains it
+works with.
+
+**What it includes.** Regular investment in learning, such as reading, courses and conferences (Thomas and
+Hunt); practice exercises on small problems to improve technique; learning the business domain, not only
+technology; internal knowledge sharing through talks, design reviews and written guides; blameless
+post-incident reviews that turn failures into lessons; and time for learning that is planned, not taken
+from evenings.
+
+**Why it is needed.** Technology and domains change faster than any single training can cover. Teams that
+do not learn continuously apply yesterday's practices to today's problems and accumulate avoidable debt.
+
+### 17.5.4 Sustainable Pace and Team Health
+
+**Definition.** Sustainable pace is a rate of work that a team can maintain indefinitely without
+degrading the quality of its work or the well-being of its members.
+
+**Purpose.** It keeps the conditions under which careful work is possible.
+
+**What it includes.** Avoidance of prolonged overtime, which increases defects and turnover; planning that
+includes refactoring, review and operational work rather than treating them as overhead; limits on work
+in progress, so that people finish tasks rather than juggle them; psychological safety, so that people
+raise problems and admit mistakes early; and attention to cognitive load, which architecture and team
+design influence (Chapter 23).
+
+**Why it is needed.** Tired, overloaded developers make more mistakes, skip practices and leave. A codebase
+cannot remain healthy if the team that maintains it does not.
+
+**Example.** Ordering's definition of done includes tests, review, updated documentation and dashboards
+for new behaviour. When a sales event deadline put a loyalty feature at risk, the team offered to ship a
+simplified version on time with full tests, and the product owner accepted. A recorded shortcut, a
+hard-coded campaign rule, was entered in the debt register with a removal date and was removed three
+weeks later. The team reserves four hours a week for learning and holds a monthly session on a refactoring
+or design topic.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Silent shortcuts. A developer skips tests to meet a deadline and tells nobody. The debt is invisible,
+unowned and never repaid, and the next developer inherits a trap. Make shortcuts explicit, agreed and
+recorded, or do not take them.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide how a team responds to schedule pressure.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Reduce scope, keep quality | Most deadlines | Sustainable; requires negotiation with stakeholders |
+| Deliberate, recorded shortcut | Short-term business need outweighs cost | Speed now; debt with owner and plan |
+| Move the deadline | Scope and quality are both essential | Predictable result; business cost of delay |
+:::
+
+## 17.6 Worked Example — Raising Code Quality in the Order Service {#sec-code-quality-worked-example}
+
+*In practice:* After the first year of the rebuild, change lead time in Ordering had risen from one day
+to four. A review found three conflicting ways of handling errors, an application service of 1,200
+lines, reviews that took two days, and a domain package that had acquired eleven dependencies on
+adapters despite the hexagonal design (Chapter 5). None of these problems had been introduced in a single
+change. Each had grown through shortcuts that were reasonable at the time, under deadline pressure, and
+unnoticed because no tool checked the boundaries and reviewers focused on the lines in each diff. The
+team agreed to treat quality as a set of explicit, measured practices rather than as good intentions.
+
+**Design.** Table 17.4 records the quality measures the team adopted.
+
+| Concern | Decision |
+| :--- | :--- |
+| Readability | Use-case and domain naming; one error-handling convention; shared logging library |
+| Refactoring | Refactor within each feature change; large-scale plan for the 1,200-line service |
+| Review | Small changes, four-hour turnaround, code owners for aggregate and relay, labelled comments |
+| Static analysis | Formatter, linter and strict types in the editor and pipeline |
+| Architecture rules | Dependency rules for domain and module boundaries, with a shrinking baseline |
+| Gates | Block on tests, types, new architecture violations, vulnerable dependencies and secrets |
+| Metrics | Hotspot report monthly; coverage of changed code reported, not gated |
+| Practice | Definition of done; debt register; weekly learning time |
+
+: Code quality measures for the Order service
+
+**Verification.** The team tracked change lead time, review turnaround, architecture violations and
+defects for two quarters. The architecture baseline fell from eleven violations to none in the domain
+package, and the large application service was split into five use-case services through twenty-three
+small refactoring changes. Each change was released on its own and none required a feature freeze.
+The hotspot report showed that the files changed most often were also the most complex, and the team
+used it to order the refactoring work, starting where every later feature would benefit.
+
+**Result.** Change lead time returned to about one day, review turnaround fell to under four hours, and
+defects found after merge fell by half. New team members made their first production change within their
+first week, against three weeks before.
+
+::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Code Quality and Craftsmanship"}
+- Names follow the domain language, and units are small, deep and consistent across the codebase.
+- Comments explain why and document interfaces; architecture decisions are recorded.
+- Refactoring is continuous, behaviour-preserving and protected by tests.
+- Refactoring happens before and during feature work, in small steps with automated tools.
+- Reviews check design and boundaries first, are fast, and use small changes.
+- Formatting, linting, typing and architecture rules are automated in editor and pipeline.
+- Gates block on high-value checks for new code; metrics inform rather than dictate.
+- Shortcuts are explicit and recorded, and the team works at a sustainable pace.
+:::
+
+## 17.7 Further Reading
+
+- Martin Fowler, *Refactoring: Improving the Design of Existing Code* (1999): the refactoring catalogue
+  and code smells. The second edition (2018) is a recommended acquisition, not yet in the source library.
+- Robert C. Martin, *Clean Code* (2008): naming, functions, comments and formatting.
+- Robert C. Martin, *The Clean Coder* (2011): professional responsibility, estimation and saying no.
+- David Thomas and Andrew Hunt, *The Pragmatic Programmer*, 20th anniversary edition (2019): broken
+  windows, ownership and continuous learning.
+- Titus Winters, Tom Manshreck and Hyrum Wright, *Software Engineering at Google* (2020): style guides,
+  code review and static analysis at scale.
+- John Ousterhout, *A Philosophy of Software Design*: deep modules, interface comments and complexity.
+  Recommended acquisition, not yet in the source library.
