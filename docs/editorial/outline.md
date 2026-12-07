@@ -8,7 +8,7 @@
 | Date | 2026-12-07 |
 | Depends on | [Editorial brief](brief.md) approval (Gate 1) |
 | Profile | `standard` `1.1.0` |
-| Pilot | Section 5.2 Hexagonal Architecture (Ports and Adapters), in `manuscript/chapters/ch05-domain-centric-architectures.qmd` — **written, Gate 3 pending** |
+| Pilot | Section 5.2 Hexagonal Architecture (Ports and Adapters), in `manuscript/chapters/ch05-domain-centric-architectures.qmd` — **approved, Gate 3, 2026-12-07** (merge of PR #2) |
 
 Every chapter opens with *When to Use This Chapter* and *Key Takeaway* and ends with a *Worked
 Example* (with its *Review Checklist*) and *Further Reading*; those elements are not repeated below.
