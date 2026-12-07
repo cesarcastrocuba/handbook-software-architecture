@@ -1,0 +1,8 @@
+digraph G {
+ rankdir=LR;
+ cap [label="Business capability"]; sub [label="Subdomain and\nbounded context"]; vol [label="Volatility"]; chr [label="Characteristics\nand quanta"]; team [label="Team ownership"];
+ cand [class="focal", label="Candidate\nservice boundary"];
+ val [label="Validated by change,\nuse-case and failure\nwalkthroughs"];
+ cap->cand; sub->cand; vol->cand [style=dashed, label="refines"]; chr->cand [style=dashed, label="refines"]; team->cand [style=dashed, label="checks"];
+ cand->val;
+}

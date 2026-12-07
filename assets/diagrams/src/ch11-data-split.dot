@@ -1,0 +1,7 @@
+digraph G {
+ rankdir=LR;
+ s1 [label="1. Assign table\nowners"]; s2 [label="2. Replace cross-boundary\njoins and foreign keys"]; s3 [label="3. Copy tables to\nservice store, sync\n(CDC or dual write)"]; s4 [label="4. Switch reads\nand writes"]; s5 [class="focal", label="5. Old tables\nread-only, then removed"];
+ s1->s2->s3->s4->s5;
+ rep [shape=cylinder, label="Analytical store\nfor reports"];
+ s3->rep [style=dashed, label="events or CDC"];
+}

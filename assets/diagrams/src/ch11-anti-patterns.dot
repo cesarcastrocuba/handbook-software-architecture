@@ -1,0 +1,6 @@
+digraph G {
+ rankdir=LR;
+ a1 [label="Distributed monolith\ncoordinated releases"]; a2 [label="Chatty services\nand nanoservices"]; a3 [label="Hidden coupling\nshared libraries, DB"];
+ r1 [label="Merge services that change\ntogether; split shared data"]; r2 [label="Coarser interfaces;\nlocal read models; merge"]; r3 [class="focal", label="Contracts instead of\nlibraries; explicit SLOs;\ncoupling fitness functions"];
+ a1->r1; a2->r2; a3->r3;
+}

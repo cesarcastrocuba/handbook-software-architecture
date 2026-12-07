@@ -1,0 +1,8 @@
+digraph G {
+ rankdir=TB;
+ subgraph cluster_d { label="Disintegrators (evidence)"; labeljust="l"; d1 [label="Scope and\ncohesion"]; d2 [label="Volatility"]; d3 [label="Scalability"]; d4 [label="Fault\ntolerance"]; d5 [label="Security"]; d6 [label="Extensibility"]; }
+ subgraph cluster_i { label="Integrators (evidence)"; labeljust="l"; i1 [label="Transactions"]; i2 [label="Workflow\ncalls"]; i3 [label="Shared\ncode"]; i4 [label="Data\nrelationships"]; }
+ w [label="Weight by ranked characteristics"];
+ adr [class="focal", label="Decision record: boundary, evidence, reversal triggers"];
+ d1->w; d2->w; d3->w; d4->w; d5->w; d6->w; i1->w; i2->w; i3->w; i4->w; w->adr;
+}

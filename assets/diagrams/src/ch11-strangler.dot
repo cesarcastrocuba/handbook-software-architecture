@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ users [label="Users and clients"];
+ router [class="focal", label="Routing layer\n(interception point)"];
+ legacy [label="Legacy system\nremaining capabilities"];
+ n1 [label="New: Catalogue\nbrowsing"]; n2 [label="New: Pricing"]; n3 [label="New: Ordering"];
+ acl [label="Anti-corruption\nlayer and sync"];
+ users->router; router->legacy [label="not yet moved"]; router->n1; router->n2; router->n3;
+ n3->acl [dir=both, style=dashed]; acl->legacy [dir=both, style=dashed];
+}
