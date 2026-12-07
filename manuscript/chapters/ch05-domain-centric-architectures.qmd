@@ -6,8 +6,9 @@ profile: standard
 # 5. Domain-Centric Architectures {#sec-domain-centric-architectures}
 
 Domain-centric architectures put the business rules at the center of the system and make every
-technology depend on them, never the reverse. This chapter is the pilot for the handbook: only
-Section 5.2 is written; the remaining sections follow after the pilot review.
+technology depend on them, never the reverse. The chapter starts from the dependency rule, presents
+the main styles that apply it (hexagonal, onion and clean, vertical slices, functional core) and ends
+with how to make the chosen style visible and enforced in the code base.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - Business rules are hard to test because every test needs a database, a broker or a web server.
@@ -20,6 +21,79 @@ Section 5.2 is written; the remaining sections follow after the pilot review.
 Decide the direction of dependencies before the folder structure. When every technology depends on
 the application and the application depends on nothing technical, business rules can be tested in
 isolation and technologies can be replaced at the edge.
+:::
+
+## 5.1 The Dependency Rule {#sec-dependency-rule}
+
+The dependency rule says that source-code dependencies point toward the business rules and never
+away from them. Every architecture in this chapter is a different way of applying that one rule.
+
+### 5.1.1 Dependency Direction
+
+**Definition.** The dependency rule states that code containing business policy must not depend on
+code containing technical detail. Detail, such as a web framework, a database driver or a message
+client, may depend on policy; policy may depend only on other policy and on the language runtime.
+
+**Purpose.** The rule protects the part of the system that is most valuable and changes for business
+reasons from the parts that change for technical reasons. It lets the team upgrade, replace or test
+around a technology without touching the rules that the business relies on.
+
+**What it includes.** A classification of every module as policy or detail; a direction for every
+dependency between them; and the technique that reverses a dependency when policy needs to call
+detail. That technique is dependency inversion: the policy module declares an interface in its own
+terms, and the detail module implements it. At run time control still flows from policy to detail,
+but at compile time the arrow points from detail to policy. Levels of policy matter too: a use case
+is closer to the edge than an invariant of an order, so a use case may depend on the domain model
+but not the other way round.
+
+**Why it is needed.** Dependencies are transitive. A business rule that imports a framework class
+inherits every reason that framework has to change, including security patches, major versions and
+deprecations. Without a declared direction, each convenient import is locally reasonable, and after
+a few years the business rules can no longer be compiled, tested or reasoned about without the whole
+technical stack.
+
+### 5.1.2 Stable Abstractions and Volatile Details
+
+**Definition.** Stability is how hard a module is to change because other modules depend on it.
+Volatility is how often a module is likely to change. The dependency rule is safe when dependencies
+point from volatile modules toward stable and abstract ones.
+
+**Purpose.** This view explains why the business core should be abstract and depended upon, and why
+adapters should be concrete and free to change. It gives reviewers a measurable reason to accept or
+reject a new dependency instead of an appeal to style.
+
+**What it includes.** For each module, the number of incoming dependencies, the number of outgoing
+dependencies and the share of abstract types it exposes. A module with many incoming dependencies
+should expose stable, abstract contracts; a module with many outgoing dependencies should be cheap
+to change. A concrete module that many others depend on is the dangerous combination, because every
+change to it ripples outward. A dependency check in the build can report these figures and fail on
+a new edge that points from the core to a detail.
+
+**Why it is needed.** Architectures erode through dependencies that each look harmless. Measuring
+direction and stability turns that erosion into a visible trend that the team can act on before a
+refactoring becomes a rewrite.
+
+**Example.** In the reference checkout, the Order service's order state machine depends on nothing
+outside the language runtime. The `PlaceOrder` use case depends on the state machine and on the
+`PaymentAuthorization` interface it declares. The payment adapter depends on that interface and on
+the provider's SDK. When the SDK publishes a breaking major version, the change compiles against the
+adapter only, and the build's dependency report shows no new edge from the core to the SDK.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Inverting dependencies mechanically: an interface is created for every class, including stable value
+types and pure functions inside the core. The code gains indirection but no protection, and reviewers
+stop noticing which interfaces matter. Invert only the dependencies that cross from policy to a
+volatile detail.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide how strictly the dependency rule is enforced.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Automated check in the build | The system is expected to live for years or has several teams | Erosion is caught at review time; rules must be maintained as modules change |
+| Convention and code review only | A small team with a short-lived system | Cheap to start; violations accumulate silently under delivery pressure |
+| Physical separation into build modules | The core must be reusable or verified independently | Strongest guarantee; more build configuration and slower restructuring |
 :::
 
 ## 5.2 Hexagonal Architecture (Ports and Adapters) {#sec-hexagonal-architecture}
@@ -156,6 +230,286 @@ Choose how strictly to separate the application from its technologies.
 | Framework-centric layering | A thin data-entry service with little business logic and a short expected life | Fastest to build; rules become hard to test and to move if the service grows |
 :::
 
+## 5.3 Onion and Clean Architecture {#sec-onion-clean-architecture}
+
+Onion and Clean Architecture apply the dependency rule as concentric rings, making explicit which
+kind of policy sits closer to the center. They refine the hexagon rather than replace it.
+
+### 5.3.1 Concentric Rings
+
+**Definition.** Onion Architecture and Clean Architecture organize an application as concentric
+rings. The innermost ring holds the domain model; the next holds application services or use cases;
+the outer rings hold interface adapters and frameworks. Every dependency points inward.
+
+**Purpose.** The rings separate two kinds of policy that the hexagon treats as one: enterprise-wide
+business rules, which hold whatever the application does, and application-specific rules, which
+orchestrate one use case. Keeping them apart lets the domain model be reused or tested without the
+use cases that happen to call it today.
+
+**What it includes.** An entities or domain ring with value objects, aggregates and invariants; a
+use-case or application ring with one handler per use case, its input and output models and the
+interfaces it needs; an interface-adapter ring with controllers, presenters, gateways and
+repository implementations; and an outer ring of frameworks and drivers. Data crosses a ring only in
+a form defined by the inner ring, so a database row or an HTTP request never reaches a use case.
+Onion Architecture names the same ideas differently and places repository interfaces in the domain
+ring; Clean Architecture places them with the use cases. Either choice works if it is applied
+consistently.
+
+**Why it is needed.** In a large application, "the core" of a hexagon grows until it mixes rules
+that every use case shares with workflow logic that only one needs. The rings give that core an
+internal structure, so a change to one use case cannot alter an invariant that others rely on.
+
+### 5.3.2 Crossing Boundaries
+
+**Definition.** A boundary crossing is any call or data transfer between rings. Clean Architecture
+requires that crossings use data structures owned by the inner ring and that control flowing outward
+passes through an interface declared by the inner ring.
+
+**Purpose.** Explicit crossings keep each ring independently testable and stop outer-ring types
+from leaking inward. They are where mapping, validation and error translation happen, so they are
+also where review attention pays most.
+
+**What it includes.** Request and response models for each use case, separate from transport and
+persistence models; an output port or presenter interface when the use case must push results
+outward rather than return them; mappers at each adapter that translate between the outer
+representation and the inner one; and a rule that domain exceptions become transport errors only in
+an adapter. Keep the number of models proportional to risk: when a transport model and a use-case
+model would be identical and change together, one shared immutable type is acceptable inside the
+application ring.
+
+**Why it is needed.** Without explicit crossings, the persistence model becomes the domain model and
+the domain model becomes the API contract. A column rename then breaks clients, and a client request
+for a new field becomes a schema migration.
+
+**Example.** In the Order service, the `PlaceOrder` handler receives a `PlaceOrderCommand` with a
+customer identifier, lines and an idempotency key, and returns a `PlaceOrderResult` with the order
+identifier and state. The REST adapter maps its JSON request into the command and the result into a
+response, translating an `IllegalTransition` domain error into an HTTP conflict. The `Order`
+aggregate never sees the JSON or the table rows.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Copying the ring diagram into four projects named after the rings and treating the job as done. The
+use cases still return persistence entities, and a framework annotation sits on every domain class.
+The diagram is satisfied while the dependency rule is not. Review what crosses each boundary, not how
+many projects exist.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide how many separate models to keep across rings.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Separate models per ring | Public APIs, rich domain rules or several clients | Independent evolution; more mapping code to write and test |
+| Shared model between application and transport | Internal service with one client and simple rules | Less code; a change to one side forces a change to the other |
+| Persistence model as domain model | Simple data-centric service with an ORM that supports it cleanly | Fastest; domain rules are shaped by storage concerns |
+:::
+
+## 5.4 Vertical Slice Architecture {#sec-vertical-slice-architecture}
+
+Vertical slice architecture organizes code by feature rather than by technical layer. It keeps the
+dependency rule at the edges of each slice while letting each slice choose how much structure it
+needs.
+
+### 5.4.1 Organizing by Feature
+
+**Definition.** A vertical slice is all the code needed to serve one request or use case, from the
+entry point to the data access, kept together. Vertical slice architecture makes these slices the
+primary unit of organization, instead of horizontal layers shared by every feature.
+
+**Purpose.** Most changes are requested per feature. Grouping code by feature puts everything that
+changes together in one place, so a change touches one folder and the reviewer sees its whole
+effect, instead of a thin edit spread across controller, service, repository and mapper layers.
+
+**What it includes.** One folder or module per use case or small group of use cases, each with its
+request and response types, its handler, its validation and its data access; a small shared kernel
+for genuinely common domain types and cross-cutting concerns such as authentication, logging and
+transactions, usually applied through a request pipeline; and a rule that slices do not call each
+other directly but communicate through the shared domain model or through events. Each slice may be
+as simple or as rich as its logic demands: a read slice can query the store directly, while a slice
+with real invariants delegates them to the domain model.
+
+**Why it is needed.** Layered structures optimize for technical consistency but impose the same
+ceremony on every feature, including trivial ones, and make feature boundaries invisible. As the
+application grows, every layer becomes a shared module that all features touch, and conflicts and
+regressions concentrate there.
+
+### 5.4.2 Combining Slices with a Domain Core
+
+**Definition.** A hybrid structure keeps vertical slices for application logic and a domain core
+for invariants that several slices share, so that the slices stay independent without duplicating
+business rules.
+
+**Purpose.** Pure slices tend to duplicate rules when two features enforce the same invariant.
+A domain core gives those rules one home while slices keep their own workflow, queries and
+presentation.
+
+**What it includes.** Aggregates and value objects in a domain module that slices depend on; slices
+that load an aggregate, call its behavior and persist it through a port or a shared repository; and
+a review rule that any business rule found in two slices moves into the domain core. Read-only
+slices may bypass the domain model entirely and query a read model, which is the natural bridge to
+CQRS (Chapter 10).
+
+**Why it is needed.** Without a domain core, a team gains feature locality and loses rule
+consistency; without slices, it gains consistency and loses locality. The hybrid gives each concern
+the structure it needs and makes the trade-off explicit.
+
+**Example.** The Order service holds slices for `PlaceOrder`, `CancelOrder`, `GetOrderStatus` and
+`ListCustomerOrders`. The two command slices load the `Order` aggregate from the domain core, which
+owns the state machine; the two query slices read a denormalized order view directly. Adding a
+"reorder" feature creates a new slice that reuses the aggregate, without editing the other four.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Letting slices call each other's handlers to reuse logic. Within months the slices form a dependency
+web that is harder to follow than the layers they replaced. Move shared rules into the domain core and
+shared plumbing into the request pipeline instead.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Choose the primary axis of organization.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Vertical slices with a domain core | Many independent features and some shared invariants | Local changes and consistent rules; needs discipline on what enters the core |
+| Pure vertical slices | Mostly CRUD or query features with few shared rules | Minimal ceremony; duplicated rules if the domain grows |
+| Layers or rings only | Few features with rich, shared domain logic | Consistent structure; feature changes spread across layers |
+:::
+
+## 5.5 Functional Core, Imperative Shell {#sec-functional-core-imperative-shell}
+
+Functional core, imperative shell applies the dependency rule to effects rather than to types: the
+decisions are pure, and everything that touches the outside world sits in a thin shell around them.
+
+### 5.5.1 Pure Decisions and Effects at the Edge
+
+**Definition.** A functional core is code that computes decisions from inputs without side effects:
+no I/O, no clock, no randomness and no mutation of shared state. An imperative shell is the code
+around it that gathers inputs, calls the core and carries out the effects the core decided on.
+
+**Purpose.** Pure decisions are the easiest code to test, reason about and reuse: the same inputs
+always give the same outputs. Pushing effects to the shell concentrates the hard-to-test code in a
+small area with little logic, where integration tests are enough.
+
+**What it includes.** Core functions that take the current state and a command and return a new state
+plus a list of intended effects, such as "reserve stock", "request authorization" or "emit
+OrderConfirmed"; a shell that loads state, supplies the current time and identifiers as inputs,
+calls the core and executes the returned effects through ports; and tests that exercise the core
+with plain values and the shell with a few integration cases. The pattern fits inside a hexagon: the
+shell is the application service and its adapters, and the core is the domain.
+
+**Why it is needed.** Business logic that reads the clock, generates identifiers or calls a
+repository halfway through a decision cannot be tested without fakes for each of those, and its
+behavior under retries is hard to predict. Separating decision from effect removes both problems.
+
+### 5.5.2 Decisions as Data
+
+**Definition.** Representing decisions as data means the core returns a description of what should
+happen, such as events or commands, instead of performing it. The shell, or a separate executor,
+interprets that description.
+
+**Purpose.** A decision that is data can be logged, inspected, tested, retried and recorded before
+any effect happens. It connects naturally to domain events, the transactional outbox and event
+sourcing, where the stored record is the decision itself.
+
+**What it includes.** A closed set of decision types per use case; deterministic core functions that
+return them; an executor that applies each decision idempotently through ports; and, where
+reliability matters, persistence of decisions together with the state change in one transaction, so
+that effects can be replayed after a crash (Section 15.3).
+
+**Why it is needed.** When effects happen inside the decision, a failure in the middle leaves the
+system in a state that no test anticipated. Decisions as data make partial failure visible and
+recoverable.
+
+**Example.** The Order service's `decide` function takes an order in state `PAYMENT_PENDING` and an
+authorization outcome. For `AUTHORIZED` it returns the new state `CONFIRMED` and the decision
+`EmitOrderConfirmed`; for `UNKNOWN` it keeps the state and returns `ScheduleAuthorizationQuery` for
+the same `payment_attempt_id`. The shell stores the state and decisions in one transaction and an
+outbox relay executes them. Unit tests cover every state and outcome pair without a database.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Hiding effects inside "pure" functions through injected services, such as a clock or repository
+passed as a parameter. The signature looks functional while the behavior is not deterministic. Pass
+values, such as the current time, not the services that produce them.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide how far to separate decisions from effects.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Decisions returned as data | Complex state transitions, retries or audit needs | Deterministic, replayable logic; more types and an executor to maintain |
+| Pure core with direct shell calls | Moderate logic, simple effects | Most testability benefit at low cost |
+| Effects inside domain methods | Simple logic with one effect per use case | Least code; tests need fakes and retries are harder to reason about |
+:::
+
+## 5.6 Mapping the Architecture to the Code Structure {#sec-architecture-code-mapping}
+
+An architecture that exists only in diagrams decays. This section shows how to make the chosen
+structure visible in the code base and how to keep the two from drifting apart.
+
+### 5.6.1 Making the Architecture Visible in Code
+
+**Definition.** An architecturally evident coding style is one in which the main architectural
+elements, such as modules, ports, adapters, slices and rings, can be recognized directly in the names
+and structure of the code, without consulting a separate document.
+
+**Purpose.** Developers read code far more often than diagrams. When the code shows the architecture,
+each change reinforces it; when the code hides it, each change is a small guess, and the guesses
+diverge.
+
+**What it includes.** A top-level structure that follows the primary axis chosen in this chapter, by
+feature, by ring or by port, and not by framework conventions alone; consistent naming for elements
+of the same kind, such as `…Port`, `…Adapter` or one folder per use case; build modules or packages
+whose visibility rules match the architectural boundaries, so that what should be private is private
+to the compiler; and a short architecture note at the repository root that names the style and
+links to its decision record (Chapter 21).
+
+**Why it is needed.** Framework scaffolding imposes its own structure, usually "controllers, models,
+services". Left alone, that structure becomes the de facto architecture, whatever the design
+documents say. Choosing the structure deliberately is the cheapest moment to enforce a style.
+
+### 5.6.2 Verifying the Mapping Continuously
+
+**Definition.** Continuous verification of the mapping means automated tests that check the code's
+structure against the intended architecture on every build. These tests are a kind of architecture
+fitness function (Section 3.7).
+
+**Purpose.** Automated checks catch a violating dependency in the pull request that introduces it,
+when it is cheapest to fix, instead of in a quarterly review when hundreds of violations already
+exist.
+
+**What it includes.** Rules expressed as tests: the domain imports no framework packages; adapters
+do not import each other; slices do not reference other slices; only the configurator imports both
+the core and adapters. Tooling exists for most ecosystems, for example architecture-test libraries
+and dependency analyzers, and can be as simple as a script over import statements. For an existing
+code base, record current violations as a baseline that may shrink but not grow, so the check can be
+turned on immediately.
+
+**Why it is needed.** Review alone does not scale: reviewers focus on behavior, and a single import
+line rarely draws attention. A failing test is impersonal and consistent.
+
+**Example.** The Order service repository has top-level modules `domain`, `application`,
+`adapters/http`, `adapters/messaging`, `adapters/persistence`, `adapters/payments` and `bootstrap`.
+Four architecture tests run in the fast check: `domain` imports only the standard library;
+`application` imports only `domain`; no adapter imports another adapter; only `bootstrap` imports
+from both `application` and `adapters`. When a developer imported the HTTP request type into a use
+case, the build failed with the rule's name and the offending line.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Introducing architecture tests with no baseline on a legacy code base. The first run reports hundreds
+of violations, the check is disabled "temporarily", and it never returns. Start with a frozen
+baseline and require only that the count goes down.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Choose how boundaries are enforced in the code base.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Separate build modules with visibility rules | Long-lived system, several teams | Compiler enforces boundaries; slower restructuring and more build setup |
+| One module with architecture tests | Most single-team services | Fast feedback at low cost; rules live in tests that must be maintained |
+| Naming conventions only | Prototypes and very small services | No overhead; boundaries erode without notice |
+:::
+
 ## 5.7 Worked Example — Introducing Ports into an Existing Order Service {#sec-domain-centric-worked-example}
 
 *In practice:* The Order service of the reference checkout started as framework-centric code: its
@@ -195,5 +549,9 @@ test suite ran without infrastructure and the change shipped without modifying t
   component principles.
 - Steve Freeman and Nat Pryce, *Growing Object-Oriented Software, Guided by Tests* (2010): using
   ports and test doubles to drive design from the outside in.
+- Jimmy Bogard, "Vertical Slice Architecture" (blog article, <https://jimmybogard.com/vertical-slice-architecture/>):
+  the article that named the approach.
+- Gary Bernhardt, "Boundaries" (RubyConf 2012): the talk that popularized functional core,
+  imperative shell.
 - *Solutions Architecture Handbook*, Section 11.2: internal structure and domain modeling at
   solution level.
