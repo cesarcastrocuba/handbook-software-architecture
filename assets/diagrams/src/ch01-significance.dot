@@ -1,0 +1,13 @@
+digraph G {
+ rankdir=TB;
+ d [label="Candidate decision"];
+ q1 [shape=diamond, label="Affects a ranked\ncharacteristic?"];
+ q2 [shape=diamond, label="Crosses modules, teams\nor published interfaces?"];
+ q3 [shape=diamond, label="Expensive to\nreverse later?"];
+ sig [class="focal", label="Architecturally significant\nrecord, review, trace"];
+ des [label="Design decision\nleft to the team, no record"];
+ d->q1;
+ q1->sig [label="yes"]; q1->q2 [label="no"];
+ q2->sig [label="yes"]; q2->q3 [label="no"];
+ q3->sig [label="yes"]; q3->des [label="no"];
+}

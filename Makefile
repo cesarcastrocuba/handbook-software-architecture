@@ -9,6 +9,7 @@ BUILD_FLAGS ?=
 check:
 	$(TOOLKIT) --root . validate-book --full
 	$(TOOLKIT) --root . validate-references book.yaml
+	python3 scripts/render_diagrams.py --check
 
 # Full check: fast checks plus a real seven-file local build. Requires Quarto 1.11.9 and pdfinfo.
 full: check build

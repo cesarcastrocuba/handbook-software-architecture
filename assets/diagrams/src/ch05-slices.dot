@@ -1,0 +1,14 @@
+digraph G {
+ rankdir=TB;
+ pipe [label="Request pipeline\nauthentication, logging, transactions"];
+ subgraph cluster_slices { label="Vertical slices"; labeljust="l";
+  s1 [label="PlaceOrder\nrequest, handler,\nvalidation, data access"];
+  s2 [label="CancelOrder"];
+  s3 [label="GetOrderStatus\n(query)"];
+  s4 [label="ListCustomerOrders\n(query)"];
+ }
+ core [class="focal", label="Domain core\nOrder aggregate and state machine"];
+ view [label="Read model\norder view"];
+ pipe->s1; pipe->s2; pipe->s3; pipe->s4;
+ s1->core; s2->core; s3->view; s4->view;
+}

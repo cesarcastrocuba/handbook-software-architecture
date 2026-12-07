@@ -27,7 +27,9 @@ cheap to decide.
 ## 1.1 Architecture, Design and Code: Structures and Views {#sec-structures-and-views}
 
 Architecture, design and code are points on one continuum of decisions. What separates them is not
-the level of detail but the cost of changing a decision and its effect on system-wide qualities.
+the level of detail but the cost of changing a decision and its effect on system-wide qualities. Figure 1.1 shows the three families of structure and the questions each one answers.
+
+![Figure 1.1 — The three families of structure and the questions each answers](../../assets/diagrams/rendered/ch01-structures.png){#fig-1-1 width="100%"}
 
 ### 1.1.1 What Software Architecture Is
 
@@ -151,7 +153,9 @@ Decide which structures to document first.
 ## 1.2 Architectural Significance and the Cost of Change {#sec-architectural-significance}
 
 Not every design decision deserves architectural attention. This section gives a test for the ones
-that do and explains why reversibility, not size, is the deciding factor.
+that do and explains why reversibility, not size, is the deciding factor. Figure 1.2 summarizes the test as three questions.
+
+![Figure 1.2 — A test for architectural significance](../../assets/diagrams/rendered/ch01-significance.png){#fig-1-2 width="100%"}
 
 ### 1.2.1 Architecturally Significant Decisions
 
@@ -245,7 +249,9 @@ Decide how much process each class of decision receives.
 ## 1.3 Architecture Characteristics: Identify, Define, Measure {#sec-architecture-characteristics}
 
 Architecture characteristics, also called quality attributes, are the "-ilities" a system must
-exhibit. They drive structural choices far more than functional requirements do.
+exhibit. They drive structural choices far more than functional requirements do. Figure 1.3 shows the path from sources to verified characteristics.
+
+![Figure 1.3 — From sources to ranked, measured and verified characteristics](../../assets/diagrams/rendered/ch01-characteristics.png){#fig-1-3 width="100%"}
 
 ### 1.3.1 Identifying Characteristics
 
@@ -363,7 +369,9 @@ Decide how characteristics are verified.
 ## 1.4 Trade-off Analysis {#sec-trade-off-analysis}
 
 Every architectural choice improves some characteristics and degrades others. Trade-off analysis
-makes that exchange explicit so the team can choose the least bad option for its context.
+makes that exchange explicit so the team can choose the least bad option for its context. Figure 1.4 shows a typical trade-off point from the reference checkout.
+
+![Figure 1.4 — The payment-call timeout as a trade-off point](../../assets/diagrams/rendered/ch01-tradeoff-point.png){#fig-1-4 width="100%"}
 
 ### 1.4.1 Everything Is a Trade-off
 
@@ -477,7 +485,9 @@ Decide how rigorous a trade-off analysis must be.
 ## 1.5 Architecture in Iterative Delivery: Just Enough Up-Front Design {#sec-just-enough-design}
 
 Iterative delivery does not remove the need for architecture; it changes when architecture work
-happens. The goal is to do enough design up front to address the main risks, and no more.
+happens. The goal is to do enough design up front to address the main risks, and no more. Figure 1.5 shows the loop that sizes design effort by risk.
+
+![Figure 1.5 — The risk-driven design loop](../../assets/diagrams/rendered/ch01-risk-driven.png){#fig-1-5 width="100%"}
 
 ### 1.5.1 Risk-Driven Design
 

@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_shell { label="Imperative shell"; labeljust="l";
+  load [label="Load order,\nread clock and ids"];
+  store [label="Store state and decisions\nin one transaction"];
+  exec [label="Outbox relay executes\ndecisions idempotently"];
+ }
+ core [class="focal", label="Functional core\ndecide(state, outcome)\n-> new state + decisions"];
+ load->core [label="values"]; core->store [label="state, decisions"]; store->exec;
+}

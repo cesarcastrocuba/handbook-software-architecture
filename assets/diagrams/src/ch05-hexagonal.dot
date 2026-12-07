@@ -1,0 +1,24 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_driving { label="Driving adapters"; labeljust="l";
+  rest [label="REST controller\n(storefront)"];
+  cons [label="Message consumer\n(partner channel)"];
+  test [label="Acceptance-test\nharness"];
+ }
+ subgraph cluster_app { label="Order service application"; labeljust="l";
+  place [label="Driving port\nPlaceOrder"];
+  core [class="focal", label="Use case and\norder state machine"];
+  driven [label="Driven ports\nOrderRepository\nInventoryReservation\nPaymentAuthorization\nOrderEvents"];
+  place->core->driven;
+ }
+ subgraph cluster_driven { label="Driven adapters"; labeljust="l";
+  sql [label="Relational\nrepository"];
+  http [label="HTTP clients\nInventory, Payments"];
+  pub [label="Broker\npublisher"];
+  fake [label="In-memory fakes\n(same contract tests)"];
+ }
+ conf [label="Configurator\nwires adapters to ports"];
+ rest->place; cons->place; test->place;
+ driven->sql; driven->http; driven->pub; driven->fake;
+ conf->place [style=dashed]; conf->driven [style=dashed];
+}

@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=LR;
+ sys [class="focal", label="One system"];
+ mod [label="Module structures\nunits of code and\ntheir dependencies"];
+ cnc [label="Component-and-connector\nstructures\nruntime elements and\ninteractions"];
+ alloc [label="Allocation structures\nmapping to hardware,\ndeployment units and teams"];
+ q1 [label="Where does a change go?\nWhat may depend on what?"];
+ q2 [label="How fast? How available?\nHow does data flow?"];
+ q3 [label="Where does it run?\nWho owns it? What does it cost?"];
+ sys->mod; sys->cnc; sys->alloc;
+ mod->q1 [label="answers"]; cnc->q2 [label="answers"]; alloc->q3 [label="answers"];
+}
