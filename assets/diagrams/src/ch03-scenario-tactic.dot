@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ src [label="Source and stimulus\nPayments unavailable"];
+ env [label="Environment\npeak load"];
+ resp [label="Response and measure\naccept within p99 2 s"];
+ tac [class="focal", label="Candidate tactics\ntimeout, breaker,\ndegraded acceptance"];
+ se [label="Side effects\non other\ncharacteristics"];
+ adr [label="Recorded decision\nand fitness function"];
+ src->resp; env->resp; resp->tac [label="drives"]; tac->se [label="evaluate"]; se->adr [label="accept or\nreject"];
+}

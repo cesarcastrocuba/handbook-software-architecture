@@ -50,6 +50,41 @@
       "source_sha256": "8d66104bb34ae40200a5d908b4fd841982da6ed37f8eb97621a89774b6555bb4",
       "styled_source_sha256": "ca871056aa650bd47794c4f2cb9dce45e2be22a08ee546ba158ec14bfe8db9c5"
     },
+    "ch03-availability": {
+      "png_sha256": "f47fadda4f441c46915d7e2d6d273ad5355c69348d0e036120f0892ce5afde95",
+      "source_sha256": "58037f5bc783514edd17310bee450e4f82ee50b4c4fc93d730cc3b7ba80e1f6c",
+      "styled_source_sha256": "5d5293a3c4f1d867907bbfdeb75abd19352a0d4bf4d6db7e0635466215a7c220"
+    },
+    "ch03-deployability": {
+      "png_sha256": "d03afa1b77d42617b3db3cd50677476273c4cf8e4c6fd42346d56764bfd65714",
+      "source_sha256": "9fbf6ca0be75166a44303befbe684d5784780a5594da93b4450df8d71ebf3c72",
+      "styled_source_sha256": "82314345ed8b58e2a7bdeabde9df2078921f9cb1482e8f52dd37e84f445a7add"
+    },
+    "ch03-fitness": {
+      "png_sha256": "431a7d405325fba9172984023dd38b6632eaf2ff15364e9b249ab2d7126548fc",
+      "source_sha256": "c808f33191c88b9f0242eded1699b41bd5c0481f2fce02690bf7316b64928264",
+      "styled_source_sha256": "79ed1c71d0732aa61b2056ed9582ac3a452a49f5cee6f0b6410111d86e51a421"
+    },
+    "ch03-modifiability": {
+      "png_sha256": "01ab5811523160153da720331b05932049c6158f3054ac0535a8f0bc16fb2390",
+      "source_sha256": "1ae28d32e411270e8d0257807059f64c209fa618c0a4401ba05be215ccf51c2e",
+      "styled_source_sha256": "0db7352cc3a6ff86a6b11f89dc15252e592d44ad746243085d4f754e8a130370"
+    },
+    "ch03-performance": {
+      "png_sha256": "29144fc00965f8c1f13cddefb21ed1930007567b7a3f4c7b99b8758c37ecdcf6",
+      "source_sha256": "7885d79a65517d5c36de204f0839cf7ef0899911555be7e0b885673bfe3445dc",
+      "styled_source_sha256": "f7326454cafcd546dbddd6f4c44d6d435dde8f1ffeed95b89cc1ea906723d477"
+    },
+    "ch03-scenario-tactic": {
+      "png_sha256": "5105122401fbe77617628dfc5a72f1223b1327b695f18c81c9848828d4cc4ec4",
+      "source_sha256": "bf25abe43e22a1184a92a02523bcabde1533e71368c7ae3952ce510afb4c7620",
+      "styled_source_sha256": "a56dda8593325ecff17fc5cfcda1c1415b2fa5daceca5866126d79ebcfe24279"
+    },
+    "ch03-security": {
+      "png_sha256": "c5fa7ae72e4cf397fe331acc619ed55ca24f54154357e8db45cd5a3b3ecbbb76",
+      "source_sha256": "43315b44cd58a7ff4a770faddb017705ba76352d919e80f83dddccd400da52cf",
+      "styled_source_sha256": "df34e50e164e66ba4f2fc03d3ce524a6050f4d43aee2fcd83d84888f1a041cb5"
+    },
     "ch05-architecture-tests": {
       "png_sha256": "678649c3623d1b094370cc0aed89a96f2e74142c25ed7d5033253c11b0c01036",
       "source_sha256": "738e52bb0d007054122dc26ea55555b73058e3284eb5343f458c79f326c77ad7",

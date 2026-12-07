@@ -1,0 +1,14 @@
+digraph G {
+ rankdir=LR;
+ att [label="Attack or misuse"];
+ subgraph cluster_resist { label="Resist"; labeljust="l";
+  authn [label="Authenticate actors"]; authz [class="focal", label="Authorize in the\nowning component"]; val [label="Validate input"]; data [label="Minimize data,\nmanage secrets"];
+ }
+ subgraph cluster_detect { label="Detect and react"; labeljust="l";
+  anom [label="Detect anomalies"]; rev [label="Revoke, lock,\nthrottle"];
+ }
+ subgraph cluster_recover { label="Recover"; labeljust="l";
+  audit [label="Tamper-evident\naudit trail"]; restore [label="Restore and\nrotate secrets"];
+ }
+ att->authn->authz->val; val->data; att->anom [style=dashed]; anom->rev; rev->audit; audit->restore;
+}

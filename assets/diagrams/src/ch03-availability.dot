@@ -1,0 +1,16 @@
+digraph G {
+ rankdir=LR;
+ fault [label="Fault\ncrash, timeout, error"];
+ subgraph cluster_detect { label="Detect"; labeljust="l";
+  hb [label="Health checks\nand heartbeats"]; mon [label="Timeouts and\nmonitoring"];
+ }
+ subgraph cluster_recover { label="Recover"; labeljust="l";
+  red [label="Redundancy\nand failover"]; retry [label="Retry idempotent\noperations"]; deg [class="focal", label="Degrade gracefully\nbreaker, fallback"];
+ }
+ subgraph cluster_prevent { label="Prevent"; labeljust="l";
+  iso [label="Bulkheads\nand isolation"]; prog [label="Progressive\ndelivery"];
+ }
+ masked [label="Fault masked or\nservice degraded,\nnot failed"];
+ fault->hb; fault->mon; hb->red; mon->retry; mon->deg; red->masked; retry->masked; deg->masked;
+ iso->fault [style=dashed, label="limits"]; prog->fault [style=dashed, label="limits"];
+}

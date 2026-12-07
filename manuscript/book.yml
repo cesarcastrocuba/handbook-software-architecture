@@ -3,6 +3,7 @@ front: []
 chapters:
   - chapters/ch01-software-architecture-foundations.qmd
   - chapters/ch02-design-principles.qmd
+  - chapters/ch03-quality-attribute-tactics.qmd
   - chapters/ch05-domain-centric-architectures.qmd
 back: []
 appendices: []

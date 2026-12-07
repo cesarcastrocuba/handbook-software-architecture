@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=LR;
+ commit [label="Commit"];
+ build [label="Build one\nartifact"];
+ test [label="Automated tests\nand contracts"];
+ mig [label="Expand and contract\nmigrations"];
+ canary [class="focal", label="Progressive rollout\nwith automated\nrollback"];
+ prod [label="Production"];
+ ops [label="Operability\nlogs, metrics, traces,\nhealth, admin operations"];
+ commit->build->test->mig->canary->prod;
+ prod->ops [label="observed\nthrough"]; ops->canary [style=dashed, label="health\nsignals"];
+}
