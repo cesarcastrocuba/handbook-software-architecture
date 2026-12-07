@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=TB;
+ subgraph cluster_mono { label="Monorepo"; labeljust="l";
+  m [label="One repository"]; m1 [label="/ordering\nowner: Ordering"]; m2 [label="/payment\nowner: Payment"]; m3 [label="/platform\nowner: Platform"];
+  m->m1; m->m2; m->m3;
+ }
+ subgraph cluster_multi { label="Repository per bounded context"; labeljust="l";
+  r1 [label="ordering repo\nowner: Ordering"]; r2 [label="payment repo\nowner: Payment"]; r3 [label="platform repo\nowner: Platform"];
+ }
+ own [class="focal", label="Machine-readable ownership\ncode owners, portal, alerts"];
+ own->m1 [style=dashed]; own->r1 [style=dashed];
+}

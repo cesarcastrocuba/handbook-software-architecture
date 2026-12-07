@@ -1,0 +1,13 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_in { label="Capabilities"; labeljust="l";
+  arch [class="focal", label="Loosely coupled\narchitecture\nindependent test\nand deploy"];
+  prac [label="Practices\ntrunk-based, CD,\ntest automation"];
+  plat [label="Platform and\ndeveloper experience"];
+ }
+ subgraph cluster_perf { label="Delivery performance"; labeljust="l";
+  thr [label="Throughput\ndeployment frequency,\nlead time"]; stab [label="Stability\nchange failure rate,\ntime to restore"];
+ }
+ out [label="Organizational\noutcomes"];
+ arch->thr; arch->stab; prac->thr; prac->stab; plat->thr; thr->out; stab->out;
+}

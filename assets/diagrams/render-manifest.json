@@ -649,6 +649,31 @@
       "png_sha256": "5a2e50c858171b74ff9bda866bfa43bf2c0e7e78cd67f6788c161e88a30d9a2a",
       "source_sha256": "c04ce7be2e6cdb1a2662ef22002f6c9ce8dc9c7d8a375d16b2d1e3d3943d7b8b",
       "styled_source_sha256": "a84f39d575717eaf23da94822c5dd90ee4b19c0e5cec4a061748a1abbbcd2b3d"
+    },
+    "ch23-conway": {
+      "png_sha256": "d5d13afbe85297f4580323566a83aa1e69372f54b38459907f2164ebcd341817",
+      "source_sha256": "59d3a07ed6180187a3856be81479dc5ed5c5b90a7a076e53ee06979cd6185cfe",
+      "styled_source_sha256": "b278ec958e2146e0dd103dfd4cb5f5bfa7f7e2f2b5399a838529bef7dec5a928"
+    },
+    "ch23-decisions": {
+      "png_sha256": "221f55917171ab65b594d97021a53e5d02b9f2e81aa9512a2e6999fde4600f4d",
+      "source_sha256": "1fa03a87a79c4b9bc993a8820f4ad97b9666f75c754323de8793c9a395326fc4",
+      "styled_source_sha256": "4089a12291d2a9b940d0f256bec1a63cb7402fb1d85f7be856480f10bfc98e62"
+    },
+    "ch23-delivery": {
+      "png_sha256": "14645b86ce1edb9dcf76ae06722325168912b9ef54f5381ac82277bd946d71db",
+      "source_sha256": "51a74cb929e2840bad75f9b891a2cc29124d0f68991fe2af680fe6ebeb72a215",
+      "styled_source_sha256": "029577102e33bda567b3f2b5be63de103b1fd375551b77eb7f69c26b3be1719a"
+    },
+    "ch23-ownership": {
+      "png_sha256": "5c67878cd02a9296b9f381dc6afd566b562145ffc4e9929552e63548ffbbec80",
+      "source_sha256": "491c679086c0b3b287a83bab8b69b6382fbad54225d02aa89ed2066e34a368cc",
+      "styled_source_sha256": "03f1b3373716b38ed4ddc8420563b989875e44fce9e6e5d714e4768b4f08ae29"
+    },
+    "ch23-topologies": {
+      "png_sha256": "4b64f907181d587c3e0a57610895c1829f23393cf241f472e0614de0ab1e34b5",
+      "source_sha256": "3993d7d194916fc3c952d463b3a3217e93a600c17bd28d6fd938353dff2f2410",
+      "styled_source_sha256": "a04464c29965757f901c9ac00cf82d72c94b9a322cf157371105687b96701e21"
     }
   },
   "style": {
