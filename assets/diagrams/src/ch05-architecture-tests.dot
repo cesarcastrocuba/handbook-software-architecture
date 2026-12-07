@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=BT;
+ boot [label="bootstrap\n(configurator)"];
+ http [label="adapters/http"];
+ msg [label="adapters/messaging"];
+ per [label="adapters/persistence"];
+ pay [label="adapters/payments"];
+ app [label="application"];
+ dom [class="focal", label="domain\nstandard library only"];
+ boot->app; boot->http; boot->msg; boot->per; boot->pay;
+ http->app; msg->app; per->app; pay->app; app->dom;
+}

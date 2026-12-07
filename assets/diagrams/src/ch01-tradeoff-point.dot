@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=LR;
+ t [class="focal", label="Payment-call timeout\n(trade-off point)"];
+ shorter [label="Shorter timeout"];
+ longer [label="Longer timeout"];
+ a1 [label="Availability of checkout\nimproves"];
+ i1 [label="More UNKNOWN outcomes\nto reconcile (integrity cost)"];
+ a2 [label="Threads held longer\navailability at peak suffers"];
+ i2 [label="Fewer UNKNOWN outcomes\nintegrity simpler"];
+ t->shorter; t->longer;
+ shorter->a1; shorter->i1; longer->a2; longer->i2;
+}

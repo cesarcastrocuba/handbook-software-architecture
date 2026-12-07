@@ -1,0 +1,13 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_src { label="Sources"; labeljust="l";
+  req [label="Explicit requirements\nand service objectives"];
+  dom [label="Domain concerns\n\"never charge twice\""];
+  imp [label="Implicit expectations\nsecurity, maintainability"];
+ }
+ cand [label="Candidate\ncharacteristics"];
+ rank [class="focal", label="Ranked list\n3 to 7 drivers"];
+ meas [label="Measures\nstimulus, response,\nthreshold"];
+ ver [label="Verification\nfitness function, metric\nor review"];
+ req->cand; dom->cand; imp->cand; cand->rank; rank->meas; meas->ver;
+}

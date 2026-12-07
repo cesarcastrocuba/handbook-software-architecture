@@ -1,0 +1,9 @@
+digraph G {
+ rankdir=LR;
+ r [label="Risk list\ncharacteristic and\nconsequence"];
+ tech [label="Proportionate technique\nmodel, spike, prototype,\nload test, decision record"];
+ ev [class="focal", label="Evidence"];
+ dec [label="Decide, mitigate\nor accept"];
+ rev [label="Revisit as\ndelivery progresses"];
+ r->tech->ev->dec->rev; rev->r [label="update"];
+}

@@ -1,0 +1,16 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_fw { label="Frameworks and drivers"; labeljust="l";
+  subgraph cluster_ad { label="Interface adapters"; labeljust="l";
+   subgraph cluster_uc { label="Use cases"; labeljust="l";
+    subgraph cluster_ent { label="Domain"; labeljust="l";
+     order [class="focal", label="Order aggregate\nvalue objects, invariants"];
+    }
+    handler [label="PlaceOrder handler\ncommand and result models"];
+   }
+   ctrl [label="Controllers, presenters,\nrepository implementations"];
+  }
+  fw [label="Web framework, ORM,\nbroker client"];
+ }
+ fw->ctrl; ctrl->handler; handler->order;
+}

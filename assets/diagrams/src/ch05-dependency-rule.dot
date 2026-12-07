@@ -1,0 +1,15 @@
+digraph G {
+ rankdir=BT;
+ subgraph cluster_detail { label="Detail (volatile)"; labeljust="l";
+  web [label="Web framework\nadapter"];
+  db [label="Database\nadapter"];
+  sdk [label="Provider SDK\nadapter"];
+ }
+ subgraph cluster_policy { label="Policy (stable)"; labeljust="l";
+  uc [label="Use cases"];
+  port [label="Interfaces declared\nby policy"];
+  domain [class="focal", label="Domain model\nand invariants"];
+ }
+ web->uc; db->port [label="implements"]; sdk->port [label="implements"];
+ uc->domain; uc->port; port->domain;
+}
