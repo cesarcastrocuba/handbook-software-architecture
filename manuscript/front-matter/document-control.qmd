@@ -5,7 +5,7 @@
 | Title | Software Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 0.1.0-rc.1 |
+| Version | 0.2.0-rc.1 |
 | Status | Draft |
 | Date | December 2026 |
 | Language | English |
@@ -20,6 +20,7 @@
 
 | Version | Date | Summary of changes |
 | :--- | :--- | :--- |
+| 0.2.0-rc.1 | December 2026 | Restructure to 25 chapters, published as a pre-release for review: performance testing and the complete test portfolio in Chapter 16 (16.7, 16.8); Chapter 19 refocused on performance and concurrency; new Chapter 20 on observability and operability; environments and promotion (21.2.6); new Chapter 25 on AI in software architecture, including spec-driven development; internal cross-references and references to the *Solutions Architecture Handbook* published as links |
 | 0.1.0-rc.1 | December 2026 | First complete draft, published as a pre-release for review: front matter, Chapters 1–24 in six parts, Conclusions, Appendices A–G and References, written to the standard handbook profile with the checkout reference scenario shared with the *Solutions Architecture Handbook* |
 
 : Version history
