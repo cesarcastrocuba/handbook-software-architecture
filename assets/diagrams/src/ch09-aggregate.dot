@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_agg { label="Order aggregate (one transaction)"; labeljust="l";
+  root [class="focal", label="Order\n(root)\nstate, version"];
+  lines [label="OrderLines\n(values)"]; atts [label="PaymentAttempts\n(entities)"]; addr [label="DeliveryAddress\n(value)"];
+  root->lines; root->atts; root->addr;
+ }
+ cust [label="Customer\naggregate"]; prod [label="Product\n(Catalogue context)"];
+ caller [label="Application\nservice"];
+ caller->root [label="all changes\nthrough root"];
+ root->cust [style=dashed, label="CustomerId"]; lines->prod [style=dashed, label="ProductId"];
+}

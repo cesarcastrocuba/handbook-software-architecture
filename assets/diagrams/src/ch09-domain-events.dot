@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ agg [class="focal", label="Order aggregate\nconfirm()"];
+ ev [shape=note, label="OrderConfirmed\n(domain event)"];
+ outbox [shape=cylinder, label="Outbox\nsame transaction"];
+ h1 [label="Handler: release\nhold timer"];
+ tr [label="Translator at\ncontext boundary"];
+ ie [shape=note, label="order.confirmed.v1\n(integration event)"];
+ c1 [label="Fulfilment"]; c2 [label="Notification"]; c3 [label="Loyalty"];
+ agg->ev->outbox; outbox->h1 [label="after commit"]; outbox->tr [label="after commit"]; tr->ie; ie->c1; ie->c2; ie->c3;
+}

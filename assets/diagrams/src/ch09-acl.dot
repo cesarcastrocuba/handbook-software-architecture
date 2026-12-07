@@ -1,0 +1,16 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_ctx { label="Fulfilment context"; labeljust="l";
+  model [label="Shipment model"]; port [label="Port\nShipmentRequests"];
+  model->port;
+ }
+ subgraph cluster_acl { label="Anti-corruption layer"; labeljust="l";
+  adapter [class="focal", label="Adapter\nfacade, translators,\nerror mapping"];
+  map [shape=note, label="Status code and\nidentifier mappings"];
+  adapter->map [style=dashed];
+ }
+ legacy [label="Legacy warehouse\nORDERS table,\n12 status codes"];
+ port->adapter [dir=back, label="implements"];
+ adapter->legacy [label="records, polling"];
+ adapter->model [style=dashed, label="ShipmentDispatched\nevents"];
+}

@@ -9,6 +9,7 @@ chapters:
   - chapters/ch06-modularity.qmd
   - chapters/ch07-design-patterns.qmd
   - chapters/ch08-strategic-ddd.qmd
+  - chapters/ch09-tactical-domain-modeling.qmd
 back: []
 appendices: []
 references: []
