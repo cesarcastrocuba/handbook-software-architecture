@@ -300,7 +300,9 @@ duplicated" becomes integrity and idempotency, and "campaign traffic" becomes el
 implicit expectations such as security and maintainability that nobody states but everyone
 assumes. Keep the driving list short, typically three to seven, and rank it: a characteristic that
 is not ranked will lose silently to one that is. Characteristics come in operational, structural and
-cross-cutting kinds; all three can be architectural.
+cross-cutting kinds; all three can be architectural. A standard quality model, such as ISO/IEC 25010,
+serves as a checklist of candidates, so that implicit characteristics are considered before they
+are discarded (Appendix H).
 
 **Why it is needed.** Every characteristic has a cost, and supporting all of them yields a complex
 system that is mediocre at each. A short, ranked list lets the team say no to complexity that does

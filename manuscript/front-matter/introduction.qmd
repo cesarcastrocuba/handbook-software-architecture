@@ -117,6 +117,7 @@ Rows are ordered by the handbook's reading sequence.
 | Align teams with the architecture | Chapter 24 |
 | Design a model-backed feature or work with coding agents | Chapter 25 |
 | Review a design before building or changing it | Appendix E |
+| Choose or check the standards and guidelines a team follows | Appendix H |
 
 : Reading routes by need
 

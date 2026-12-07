@@ -39,5 +39,6 @@ appendices:
   - appendices/appendix-e-design-review-checklist.qmd
   - appendices/appendix-f-templates.qmd
   - appendices/appendix-g-glossary.qmd
+  - appendices/appendix-h-standards-guidelines.qmd
 references:
   - back-matter/references.qmd
