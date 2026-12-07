@@ -22,6 +22,7 @@ chapters:
   - chapters/ch19-performance-observability.qmd
   - chapters/ch20-designing-for-deployment.qmd
   - chapters/ch21-architecture-as-code.qmd
+  - chapters/ch22-evolving-architecture.qmd
 back: []
 appendices: []
 references: []

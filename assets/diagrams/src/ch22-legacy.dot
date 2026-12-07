@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ cp [label="1 Identify\nchange points"];
+ tp [label="2 Find\ntest points"];
+ bd [label="3 Break\ndependencies\n(safe edits)"];
+ wt [class="focal", label="4 Write\ncharacterization\ntests"];
+ ch [label="5 Change\nand refactor"];
+ sp [label="Sprout or wrap\nnew behaviour"];
+ cp->tp->bd->wt->ch; wt->sp [style=dashed];
+}

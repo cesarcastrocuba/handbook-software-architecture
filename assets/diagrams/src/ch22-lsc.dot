@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=LR;
+ own [label="Central owner\nreplacement ready"];
+ ann [label="Announce\nreasons, guide,\ndates"];
+ gen [class="focal", label="Automated changes\nsplit per owner"];
+ subgraph cluster_teams { label="Owning teams review and merge"; labeljust="l";
+  t1 [label="Service A"]; t2 [label="Service B"]; t3 [label="Service C"];
+ }
+ tel [label="Usage telemetry\nremaining users"];
+ rm [label="Remove old\nlibrary or version"];
+ own->ann->gen; gen->t1; gen->t2; gen->t3; t1->tel; t2->tel; t3->tel; tel->rm;
+}
