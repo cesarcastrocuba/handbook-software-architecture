@@ -1,0 +1,6 @@
+digraph G {
+ rankdir=LR;
+ a1 [label="Structured data,\nrelationships, ad hoc queries"]; a2 [label="Aggregates read\nand written whole"]; a3 [label="High-volume\nlookups by key"]; a4 [label="Many-hop\nrelationships"]; a5 [label="Text and\nfaceted search"]; a6 [label="Append-heavy\nmeasurements"];
+ m1 [class="focal", label="Relational"]; m2 [label="Document"]; m3 [label="Key–value or\nwide-column"]; m4 [label="Graph"]; m5 [label="Search index"]; m6 [label="Time series"];
+ a1->m1; a2->m2; a3->m3; a4->m4; a5->m5; a6->m6;
+}

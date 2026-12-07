@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ cmd [label="Command"];
+ agg [class="focal", label="Payment aggregate\nrehydrated from events"];
+ es [shape=cylinder, label="Event store\none stream per payment\nappend with expected version"];
+ snap [shape=note, label="Snapshot\n(optional cache)"];
+ p1 [label="Finance\nreconciliation view"]; p2 [label="Customer-service\ntimeline"];
+ cmd->agg [label="decide"]; agg->es [label="append\nnew events"]; es->agg [style=dashed, label="replay"]; snap->agg [style=dashed];
+ es->p1 [label="project"]; es->p2 [label="project"];
+}

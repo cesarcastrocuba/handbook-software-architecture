@@ -264,6 +264,41 @@
       "png_sha256": "309f3bb66a7975a63a9f40aed2f5c8c9c7f1452e876042e6c391ef8048ed1899",
       "source_sha256": "8f290a17386a140f39413cedeaf58e39167aec5a029e959aee20e117cbc1d19d",
       "styled_source_sha256": "4afecba0678a7cf803e429c458b67233cddf0248e9252ac0ac407b12dc498e1c"
+    },
+    "ch10-caching": {
+      "png_sha256": "ba1bb65dcebbdba6b0a09ffe4f8464639f33a8185f3cf2d523330c294d6ad2e0",
+      "source_sha256": "66d253d104a39a274bc832f3c0114dceaa96c59556a3002859690777f1c60c07",
+      "styled_source_sha256": "d8a6821ea8c8d528d93506d793dff9e1ebefeb34eb7d0add2518b555f70d0ff7"
+    },
+    "ch10-cqrs": {
+      "png_sha256": "896abe8552afcd4bc4b998a03e58934bbafa9efe1bdf6d8396c0ef2338b49822",
+      "source_sha256": "9140ace48998dc42c7af5c936cd8e61ae59b2a259edf63cc7f460156e3e51769",
+      "styled_source_sha256": "bcc0419a52daa380c04fd2524db02b5a7350917258514a2af7aa7671b3371098"
+    },
+    "ch10-data-models": {
+      "png_sha256": "ecafd3c9b3e5a62d721650d7f78aaa47dac7ccbab94d71fcfbc546f7752b602c",
+      "source_sha256": "78d322470eee2ca38d9468de5c42f72134a9586ea1c6b02b5362f9399437d255",
+      "styled_source_sha256": "293cb1835b336ae7cf761c5ec9371b7df1740770fbcab18612d6e106c3eef127"
+    },
+    "ch10-event-sourcing": {
+      "png_sha256": "5414daecb469997b5c4a6b304283ef39aa16e214af50450ce4afb13f621994a9",
+      "source_sha256": "e243c79fb56c7c1909ed70879193a49c7a108848cdd6dcaba3a89faa5a996ece",
+      "styled_source_sha256": "6ebea11a7a83af328057261292aa0504c49f28951330ec3cefd16927e30ec62b"
+    },
+    "ch10-expand-contract": {
+      "png_sha256": "1c53e5e2988647c9132f7c45b5eb60f226c61d4ccb8c9109731dc84f6e1e460f",
+      "source_sha256": "a39a1fa900a19bba78f3cf93b9300529f121bdaa68f56ea360aaaf01e168e3d6",
+      "styled_source_sha256": "33adef315787632312179428f0dfcded68830a41655c507c9fafc0aa71775bb9"
+    },
+    "ch10-isolation": {
+      "png_sha256": "6bde8e2ed4e951f0364a0a45f526436a999ae94b610ea2808f80930e850354fe",
+      "source_sha256": "ba0375b8a6db12ee0190ca6e458976e821db33fefcd94b835bee0422ef860198",
+      "styled_source_sha256": "a80179677d591fad3b76d2b26fdfca741b3fe1418f4cf059317cf77fc470490a"
+    },
+    "ch10-orm-mapping": {
+      "png_sha256": "884fac872e95e50078b99263811acf379bfbd09928c13a6165a700e0a21e147a",
+      "source_sha256": "bdfc23b4527e0112cf0360d4b3de5dd12141abed5015ee97083482277c1da277",
+      "styled_source_sha256": "7572824f41cb2a0bca348d5b060e6fa06062c1190d0b39bea9e9048f5cf8a6d1"
     }
   },
   "style": {

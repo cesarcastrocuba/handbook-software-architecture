@@ -1,0 +1,9 @@
+digraph G {
+ rankdir=LR;
+ rc [label="Read committed\nprevents dirty reads"];
+ si [label="Snapshot isolation\nalso non-repeatable reads,\noften lost updates"];
+ sr [class="focal", label="Serializable\nalso write skew\nand phantoms"];
+ rc->si->sr [label="stronger,\ncostlier"];
+ rem [shape=note, label="Remedies at lower levels:\nversion checks, conditional updates,\nconstraints, row locks"];
+ rem->rc [style=dashed];
+}
