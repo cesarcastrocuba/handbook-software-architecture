@@ -46,14 +46,14 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 ## Domain-Driven Design and Data
 
 - Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O’Reilly, 2018.
-- Ambler, S. W. and Sadalage, P. J. *Refactoring Databases: Evolutionary Database Design*. Addison-Wesley, 2006.
-- Brandolini, A. *Introducing EventStorming*. Leanpub.
+- Ambler, S. W. and Sadalage, P. J. *Refactoring Databases: Evolutionary Database Design*. Addison-Wesley, 2006. Recommended acquisition.
+- Brandolini, A. *Introducing EventStorming*. Leanpub. Recommended acquisition.
 - Evans, E. *Domain-Driven Design: Tackling Complexity in the Heart of Software*. Addison-Wesley, 2003.
 - Khononov, V. *Learning Domain-Driven Design*. O’Reilly, 2022.
 - Kleppmann, M. *Designing Data-Intensive Applications*. O’Reilly, 2017.
 - Vernon, V. *Implementing Domain-Driven Design*. Addison-Wesley, 2013.
-- Wlaschin, S. *Domain Modeling Made Functional*. Pragmatic Bookshelf, 2018.
-- Young, G. *Versioning in an Event Sourced System*. Leanpub.
+- Wlaschin, S. *Domain Modeling Made Functional*. Pragmatic Bookshelf, 2018. Recommended acquisition.
+- Young, G. *Versioning in an Event Sourced System*. Leanpub. Recommended acquisition.
 
 ## Distribution, APIs and Messaging
 
