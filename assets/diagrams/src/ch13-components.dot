@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=TB;
+ tokens [label="Design tokens\ncolor, spacing, type"];
+ comps [class="focal", label="Design-system components\naccessible, versioned"];
+ subgraph cluster_features { label="Feature folders (domain-partitioned)"; labeljust="l";
+  f1 [label="catalogue"]; f2 [label="cart"]; f3 [label="checkout"]; f4 [label="account"];
+ }
+ pages [label="Routes and pages"];
+ tokens->comps; comps->f1; comps->f2; comps->f3; comps->f4; f1->pages; f2->pages; f3->pages; f4->pages;
+}

@@ -1,0 +1,9 @@
+digraph G {
+ rankdir=LR;
+ shell [class="focal", label="Application shell\nrouting, layout,\nsign-on, design system"];
+ subgraph cluster_teams { label="Independently deployed micro-frontends"; labeljust="l";
+  m1 [label="Warehouse\n(team A)"]; m2 [label="Finance\n(team B)"]; m3 [label="Customer service\n(team C)"]; m4 [label="Marketing\n(team D)"];
+ }
+ b1 [label="BFF A"]; b2 [label="BFF B"]; b3 [label="BFF C"]; b4 [label="BFF D"];
+ shell->m1; shell->m2; shell->m3; shell->m4; m1->b1; m2->b2; m3->b3; m4->b4;
+}

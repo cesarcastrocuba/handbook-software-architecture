@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=LR;
+ server [shape=cylinder, label="Server\n(owner of data)"];
+ subgraph cluster_client { label="Client"; labeljust="l";
+  qc [class="focal", label="Server state\nquery cache, may be stale"];
+  ui [label="Interface state\nlocal to components"];
+  form [label="Form state\nedited values"];
+  url [label="URL state\nroute, filters"];
+  sess [label="Session state\nuser, preferences"];
+ }
+ server->qc [label="fetch, revalidate"]; form->server [label="submit"]; server->qc [style=dashed, label="invalidate\nafter mutation"];
+}

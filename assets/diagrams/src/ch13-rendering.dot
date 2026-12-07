@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_build { label="At build time"; labeljust="l"; st [label="Static rendering\ncontent pages"]; }
+ subgraph cluster_req { label="Per request on the server or edge"; labeljust="l"; ssr [class="focal", label="Server-side rendering\nproduct pages"]; }
+ subgraph cluster_dev { label="In the browser"; labeljust="l"; csr [label="Client-side rendering\ncart and checkout"]; }
+ cdn [label="Edge cache"]; user [label="User"];
+ st->cdn; ssr->cdn [style=dashed, label="cacheable parts"]; cdn->user; ssr->user; csr->user [label="after script loads"];
+ hyb [shape=note, label="Hybrid: chosen per route,\nhydration or islands"];
+ hyb->ssr [style=dashed];
+}
