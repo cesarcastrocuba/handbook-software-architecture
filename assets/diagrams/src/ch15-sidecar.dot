@@ -1,0 +1,16 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_i1 { label="Instance 1 (leader)"; labeljust="l";
+  a1 [label="Order service"]; s1 [class="focal", label="Sidecar / ambassador\nmTLS, telemetry,\ntimeouts, retries"];
+  a1->s1;
+ }
+ subgraph cluster_i2 { label="Instance 2"; labeljust="l";
+  a2 [label="Order service"]; s2 [label="Sidecar / ambassador"];
+  a2->s2;
+ }
+ lease [label="Lease store\nleader + fencing token"];
+ deps [label="Remote dependencies"];
+ cp [label="Mesh control plane\npolicies per route"];
+ s1->deps; s2->deps; a1->lease [label="holds lease"]; a2->lease [style=dashed, label="waits"];
+ cp->s1 [style=dashed]; cp->s2 [style=dashed];
+}

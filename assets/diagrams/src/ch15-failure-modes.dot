@@ -1,0 +1,14 @@
+digraph G {
+ rankdir=LR;
+ caller [label="Ordering\n(caller)"];
+ call [class="focal", label="Remote call\nAuthorizePayment"];
+ callee [label="Payment\n(callee)"];
+ f1 [label="Request lost\nnothing happened"];
+ f2 [label="Processed,\nreply lost\neffect happened"];
+ f3 [label="Slow\nstill processing"];
+ f4 [label="Callee down\nfails fast or hangs"];
+ caller->call->callee;
+ call->f1 [style=dashed]; call->f2 [style=dashed]; call->f3 [style=dashed]; call->f4 [style=dashed];
+ amb [label="Caller sees a timeout:\noutcome unknown"];
+ f1->amb; f2->amb; f3->amb;
+}

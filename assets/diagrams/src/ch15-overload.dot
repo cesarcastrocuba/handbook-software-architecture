@@ -1,0 +1,13 @@
+digraph G {
+ rankdir=LR;
+ clients [label="Clients"];
+ gw [label="Gateway\nrate limit per client"];
+ adm [class="focal", label="Admission control\nshed low priority first"];
+ subgraph cluster_b { label="Bulkheads inside the Order service"; labeljust="l";
+  p1 [label="Checkout pool"]; p2 [label="Order history pool"];
+ }
+ q [label="Bounded queue\nevent consumers"];
+ db [label="Database"];
+ clients->gw->adm; adm->p1; adm->p2; p1->db; p2->db; q->db;
+ adm->clients [style=dashed, label="try again later"];
+}
