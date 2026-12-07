@@ -1,0 +1,9 @@
+digraph G {
+ rankdir=LR;
+ m [label="Module under\nreview"];
+ dis [label="Disintegrators\ndifferent change, owners,\nsize, quality needs"];
+ integ [label="Integrators\nshared changes, transactions,\nchatty calls"];
+ diff [label="Different scaling,\ndeployment or\nfault isolation"];
+ split [label="Split into\nmodules"]; merge [label="Merge with\nneighbor"]; ext [class="focal", label="Prepare and\nextract as service"];
+ m->dis->split; m->integ->merge; m->diff->ext;
+}
