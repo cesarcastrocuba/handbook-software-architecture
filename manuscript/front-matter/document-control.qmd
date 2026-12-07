@@ -10,7 +10,7 @@
 | Date | December 2026 |
 | Language | English |
 | License | Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) |
-| Scope | The Software Architect Role, Chapters 1–24, Conclusions, Appendices A–G and References |
+| Scope | The Software Architect Role, Chapters 1–25, Conclusions, Appendices A–G and References |
 | Companion work | *Solutions Architecture Handbook*, which covers architecture across systems and is cross-referenced rather than repeated |
 | Review cycle | At least annually, and whenever a referenced standard or major source publishes a new edition |
 

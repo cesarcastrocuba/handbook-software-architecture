@@ -28,6 +28,7 @@ chapters:
   - chapters/ch22-architecture-as-code.qmd
   - chapters/ch23-evolving-architecture.qmd
   - chapters/ch24-socio-technical-architecture.qmd
+  - chapters/ch25-ai-in-software-architecture.qmd
 back:
   - back-matter/conclusions.qmd
 appendices:

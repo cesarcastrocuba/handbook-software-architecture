@@ -165,10 +165,12 @@ Each chapter's closing example describes one decision or change on this system, 
 | 16.9 Test architecture | A three-hour, flaky nightly suite | Test strategy |
 | 18.8 Saved payment methods | An access-control flaw in the earlier design | Threat model, security requirements |
 | 19.6 The annual sale | Latency and errors at last year's peak | Performance plan, capacity model, readiness review |
+| 20.6 Observable order placement | Three-hour diagnoses and forty alerts a week | Observability design, objectives, runbooks |
 | 21.6 Daily deployment | Monthly releases with frequent rollbacks | Delivery design, release policy |
 | 22.6 Living documentation | A stale ninety-page document | Documentation plan, decision log |
 | 23.6 Two years of evolution | Rising lead time and a legacy module | Evolution plan, debt register |
 | 24.6 Reorganizing the teams | Layer-based teams and a six-week lead time | Team design, ownership map |
+| 25.6 Order-support assistant | A fifth of contact volume about orders in progress | Specification, plan, evaluation set, decision records |
 | A.3 Gift cards | A new payment method across contexts | Change proposal, impact analysis |
 | A.4 Duplicate notifications | An incident after broker maintenance | Postmortem |
 | A.5 Extracting Payment | An audit requiring separate controls | Decision record, migration plan |

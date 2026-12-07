@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ gen [label="Generated change"];
+ l1 [label="Context\ninstructions and examples"];
+ l2 [label="Specification\nand tests first"];
+ l3 [class="focal", label="Automated rules\nboundaries, dependencies,\ncontracts, quality gates"];
+ l4 [label="Human review\nrisk-based"];
+ l5 [label="Production signals\nchange failure rate,\nobjectives"];
+ gen->l1->l2->l3->l4->l5;
+}

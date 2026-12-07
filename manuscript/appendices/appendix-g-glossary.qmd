@@ -1,6 +1,6 @@
 # Appendix G — Glossary of Terms and Acronyms
 
-The glossary is **Table G.1**. Terms are listed alphabetically; the last column links to the section that defines or discusses each term. Terms that belong to the solution level — governance, enterprise frameworks, cloud infrastructure, platform engineering and AI — are defined in the glossary of the Solutions Architecture Handbook.
+The glossary is **Table G.1**. Terms are listed alphabetically; the last column links to the section that defines or discusses each term. Terms that belong to the solution level — governance, enterprise frameworks, cloud infrastructure, platform engineering and AI solution architecture — are defined in the glossary of the Solutions Architecture Handbook.
 
 | Term | Meaning | Defined in |
 | :--- | :--- | :--- |
@@ -12,7 +12,9 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Adapter | A component that translates between an external technology or interface and a port of the application. | 5.2.1, 7.2.1 |
 | ADR | Architecture decision record: a short record of one significant decision with its context, alternatives, consequences and revisit trigger. | 22.3.1 |
 | Advice process | A decentralized decision practice in which anyone may decide after seeking advice from those affected and those with expertise. | 24.5.2 |
+| Agent instruction file | A file in the repository that gives AI coding assistants the system's structure, rules, commands and conventions before they act. | 25.3.2 |
 | Aggregate | A cluster of domain objects treated as one consistency boundary, changed only through its root. | 9.3.1 |
+| AI agent | A loop in which a model chooses tools, observes their results and continues until a goal or a limit is reached. | 25.1.4 |
 | Ambassador | A helper process that handles outbound connectivity concerns, such as retries and routing, on behalf of an application. | 15.6.2 |
 | Anti-corruption layer | A translation layer that protects a model from the concepts of a foreign or legacy model. | 9.6.1 |
 | Anti-pattern | A commonly used structure that looks like a solution but produces more problems than it solves in its context. | 7.1.3 |
@@ -96,6 +98,7 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Ephemeral environment | A short-lived, complete environment created on demand, for example per pull request, and destroyed after use. | 21.2.6 |
 | Error budget | The amount of unreliability that a service-level objective allows over its window, used to balance change against stability. | 20.3.2 |
 | Essential complexity | Complexity inherent in the problem being solved. | 2.1.1 |
+| Evaluation set | Representative inputs with known expectations used to measure the output quality of a model-backed component repeatably. | 25.2.1 |
 | Event | A message announcing that something has happened, published without knowledge of who will react. | 14.1.1 |
 | Event notification | An event form that signals a change and carries little data, so subscribers fetch details if needed. | 14.3.1 |
 | Event sourcing | Storing the state of an entity as the sequence of events that changed it and rebuilding state by replay. | 10.5 |
@@ -147,6 +150,7 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Microkernel | A style with a minimal core extended by plug-ins. | 4.3.2 |
 | Microservices | A style of small, independently deployable services, each owning its data. | 4.6.1 |
 | Mock | A test double that verifies the interactions made with it. | 16.2.4 |
+| Model-backed component | A component whose behaviour depends on a learned model, usually reached through a remote inference service. | 25.1 |
 | Modular monolith | A single deployment unit internally divided into enforced, domain-aligned modules. | 4.4.1 |
 | Module | A unit of code with an interface that hides its implementation. | 6.1.1 |
 | Monorepo | A single repository holding the code of many components or teams. | 24.3.3 |
@@ -176,6 +180,8 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Progressive delivery | Releasing a change gradually to growing audiences, with automated checks and rollback. | 21.5.3 |
 | Projection | A process that builds a read model from a stream of events. | 10.5.2 |
 | Promotion | Moving the same immutable build artifact from one environment to the next as its evidence accumulates. | 21.2.6 |
+| Prompt contract | The versioned definition of what a component sends to a model and of the structured output it accepts back. | 25.1.2 |
+| Prompt injection | An attack in which text that reaches a model contains instructions that override the component's intended behaviour. | 25.2.3 |
 | Property-based testing | Testing that a stated property holds for many generated inputs, shrinking failures to minimal counterexamples. | 16.2.5 |
 | Proxy | A pattern that provides a placeholder controlling access to another object. | 7.2.1 |
 | Quality attribute scenario | A structured statement of a quality requirement: source, stimulus, environment, artifact, response and measure. | 3.1.1 |
@@ -187,6 +193,7 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Refactoring | Changing the structure of code without changing its observable behaviour. | 17.2.1 |
 | Replay | Re-delivery of past events from a retained log, used to rebuild state or feed a new consumer. | 14.4.4 |
 | Repository | A collection-like interface for loading and saving whole aggregates. | 9.4.3 |
+| Retrieval-augmented generation | Supplying a model with information retrieved at request time so that its answers are grounded in the system's own data. | 25.1.3 |
 | Retry budget | A limit on the share of requests that may be retried, to avoid amplifying an outage. | 15.4.2 |
 | Rule of three | The heuristic to tolerate a second copy of similar code and abstract on the third, when the variation is known. | 2.1.4 |
 | Runbook | A documented procedure for diagnosing and responding to a specific alert or operational situation. | 20.2.3 |
@@ -208,6 +215,7 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Smoke test | A small, fast set of checks run after a deployment to confirm that the main paths work. | 16.8.5 |
 | SOLID | Five class-level design principles: single responsibility, open–closed, Liskov substitution, interface segregation and dependency inversion. | 2.4 |
 | Space-based architecture | A style that removes the central database bottleneck with replicated in-memory data grids. | 4.5.2 |
+| Spec-driven development | A method in which a reviewed specification, refined into a plan and small tasks, is the primary artifact from which coding agents implement code. | 25.4.1 |
 | Specification (pattern) | An object that encapsulates a named business condition and can be combined with others or translated into a query. | 7.4.4 |
 | Strangler fig | Replacing a system incrementally by routing functionality to a new implementation piece by piece. | 11.5.1 |
 | Stream processing | Continuous computation over unbounded streams of events. | 14.4.2 |
@@ -234,6 +242,7 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Value object | An immutable domain object defined only by its attributes. | 9.2.2 |
 | Versioning | The policy for introducing breaking changes to a contract under a new identifier. | 12.4.2, 14.5.2 |
 | Vertical slice architecture | Organizing code by feature, each slice containing everything needed for one request. | 5.4 |
+| Vibe coding | Iterating with an AI tool from conversational requests without a specification, suited to prototypes and throwaway code. | 25.4.3 |
 | Vulnerability disclosure | Informing affected customers or the public of a confirmed vulnerability, its severity, affected versions and fix. | 18.7.5 |
 | Walking skeleton | A minimal end-to-end implementation that exercises the main architectural elements. | 1.5.3 |
 | WCAG | Web Content Accessibility Guidelines: the W3C standard for accessible web content. | 13.7.2 |

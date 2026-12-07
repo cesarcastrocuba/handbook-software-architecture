@@ -1,0 +1,13 @@
+digraph G {
+ rankdir=LR;
+ caller [label="Driving adapter\nAPI or message handler"];
+ app [class="focal", label="Application service\nprompt contract, validation,\nfallback, budgets"];
+ mport [label="Model port\ntask-named, typed"];
+ rport [label="Retrieval port\ncaller's permissions"];
+ tools [label="Tools\nread-only use cases"];
+ madapter [label="Model adapter\nprovider, version, deadline"];
+ radapter [label="Search adapter\nindex, sources"];
+ fake [label="Fake model\nfor tests"];
+ caller->app; app->mport; app->rport; app->tools;
+ mport->madapter; mport->fake [style=dashed]; rport->radapter;
+}

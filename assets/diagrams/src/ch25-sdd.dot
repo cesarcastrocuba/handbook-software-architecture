@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ principles [label="Project principles\narchitecture rules"];
+ spec [class="focal", label="Specification\nbehaviour and\nacceptance criteria"];
+ plan [label="Plan\nmodules, contracts,\ndata, decisions"];
+ tasks [label="Tasks\nsmall, each with tests"];
+ impl [label="Implementation\nby agent, one task at a time"];
+ review [label="Review\nagainst specification"];
+ principles->spec->plan->tasks->impl->review;
+ review->spec [style=dashed, label="correct the\nspecification first"];
+}
