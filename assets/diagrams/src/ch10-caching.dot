@@ -1,0 +1,7 @@
+digraph G {
+ rankdir=LR;
+ client [label="Client cache"]; edgec [label="Edge cache\npublic responses"]; proc [label="In-process cache\nper instance"]; shared [class="focal", label="Shared cache\ncache-aside"]; sor [shape=cylinder, label="System of record"];
+ ev [shape=note, label="Change events"];
+ client->edgec->proc->shared->sor [label="miss"];
+ ev->shared [style=dashed, label="invalidate"]; ev->proc [style=dashed, label="invalidate"];
+}

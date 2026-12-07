@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ cmd [label="Commands\nplace, cancel"];
+ wm [class="focal", label="Write model\nOrder aggregate"];
+ db [shape=cylinder, label="System of record\nwith outbox"];
+ ev [shape=note, label="Order events"];
+ p1 [label="Projection"]; p2 [label="Projection"];
+ r1 [shape=cylinder, label="History read table"]; r2 [shape=cylinder, label="Support read model\n(document store)"];
+ q [label="Queries"];
+ cmd->wm->db->ev; ev->p1->r1; ev->p2->r2; q->r1 [dir=back]; q->r2 [dir=back];
+}

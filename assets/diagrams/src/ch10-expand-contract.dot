@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ r1 [label="1. Expand\nadd new column"];
+ r2 [label="2. Dual write\nwrite both, read new\nwith fallback"];
+ r3 [label="3. Backfill\nbatches, verify"];
+ r4 [label="4. Switch\nwrite new only"];
+ r5 [class="focal", label="5. Contract\ndrop old column"];
+ r1->r2->r3->r4->r5;
+ note [shape=note, label="Each step a separate release,\neach reversible until step 5"];
+ note->r3 [style=dashed];
+}

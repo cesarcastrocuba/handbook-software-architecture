@@ -1,0 +1,13 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_obj { label="Domain model"; labeljust="l";
+  o [class="focal", label="Order\n(root, version)"]; ol [label="OrderLine\n(value)"]; pa [label="PaymentAttempt\n(entity)"]; m [label="Money, DeliveryAddress\n(values)"];
+  o->ol; o->pa; o->m;
+ }
+ subgraph cluster_db { label="Relational schema"; labeljust="l";
+  t1 [shape=cylinder, label="orders\nid, state, version,\ntotal_amount, currency,\naddress columns"];
+  t2 [shape=cylinder, label="order_lines\norder_id, product_id,\nquantity, price"];
+  t3 [shape=cylinder, label="payment_attempts\nid, order_id,\namount, outcome"];
+ }
+ o->t1 [style=dashed, label="root row"]; m->t1 [style=dashed, label="embedded\ncolumns"]; ol->t2 [style=dashed, label="child table"]; pa->t3 [style=dashed, label="child table"];
+}

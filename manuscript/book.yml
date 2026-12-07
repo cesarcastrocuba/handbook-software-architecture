@@ -10,6 +10,7 @@ chapters:
   - chapters/ch07-design-patterns.qmd
   - chapters/ch08-strategic-ddd.qmd
   - chapters/ch09-tactical-domain-modeling.qmd
+  - chapters/ch10-data-design.qmd
 back: []
 appendices: []
 references: []
