@@ -1,5 +1,10 @@
 {
   "diagrams": {
+    "appa-order-service": {
+      "png_sha256": "4194a4a5c812ba9a2710b6092abe22d7a74f9c02143b65fdb02ab6377af2e3c9",
+      "source_sha256": "dba7352d09cc59fccb861634da5cd035c80b9a1856a3da7b811001023128c842",
+      "styled_source_sha256": "f9d014805324233eebf579f10ad750e7c19eb06f2bd23aac83b5cea6349de33e"
+    },
     "ch01-characteristics": {
       "png_sha256": "062fa8130b8398913695125560a54b4ad7fed04ecb2dee72b0cd1c51beebade6",
       "source_sha256": "0f289730a0bea24e7c1ba4b40d975a3d5bcc3a2ba4b5c9b43912e2c9a66eb3d6",
