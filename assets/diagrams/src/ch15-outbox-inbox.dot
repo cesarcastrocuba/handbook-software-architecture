@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_p { label="Ordering: one local transaction"; labeljust="l";
+  ord [label="orders table\nstatus = confirmed"]; ob [class="focal", label="outbox table\nOrderConfirmed"];
+ }
+ relay [label="Relay\npolling or change\ndata capture"];
+ broker [label="Broker\norder events log"];
+ subgraph cluster_c { label="Loyalty: one local transaction"; labeljust="l";
+  ib [label="inbox table\nmessage id"]; pts [label="points table\n+ points"];
+ }
+ ob->relay [label="committed rows\nin order"]; relay->broker; broker->ib [label="at least once"]; ib->pts [style=dashed, label="skip if\nalready seen"];
+}
