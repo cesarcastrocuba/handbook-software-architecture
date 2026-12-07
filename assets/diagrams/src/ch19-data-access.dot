@@ -1,0 +1,9 @@
+digraph G {
+ rankdir=LR;
+ client [label="Client\nor caller"];
+ bff [label="Backend for frontend\nround trips,\nparallel calls"];
+ api [label="Component API\npayload size,\nserialization"];
+ uc [class="focal", label="Use case\nquery shape,\nN+1 risk"];
+ db [shape=cylinder, label="Database\nindexes,\nread models"];
+ client->bff [label="network\nlatency"]; bff->api [label="calls per\nuse case"]; api->uc; uc->db [label="queries per\nuse case"];
+}

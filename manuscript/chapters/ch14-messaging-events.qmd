@@ -12,7 +12,7 @@ it arrives, how many times, and how its format changes over years. This chapter 
 commands and events, the core messaging patterns, the forms of event-driven communication, event
 streams and stream processing, schemas and their evolution, and delivery semantics with idempotent
 consumers. Section 4.5 introduced the event-driven style; the *Solutions Architecture Handbook* covers
-integration across systems in its Chapter 10. This chapter covers the design of messages and their
+integration across systems in its [Chapter 10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html). This chapter covers the design of messages and their
 producers and consumers inside and between a system's components.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
@@ -87,7 +87,7 @@ lets operators follow a business flow across asynchronous hops.
 and the time it was published; the source component; type and schema version; a correlation identifier
 shared by all messages in one business flow; a causation identifier naming the message that caused
 this one; tracing context propagated in a standard format so that distributed traces continue across
-the broker (Chapter 19); and, where needed, a partition key. Metadata conventions are part of the
+the broker (Chapter 20); and, where needed, a partition key. Metadata conventions are part of the
 organization's messaging style guide, like the API style guide of Section 12.2.
 
 **Why it is needed.** Without consistent metadata, duplicate detection is impossible, and an incident that
@@ -375,8 +375,8 @@ Decide how much state an event carries.
 ## 14.4 Event Streams and Stream Processing {#sec-event-streams}
 
 Some messaging systems are queues that delete messages once consumed; others are logs that retain events
-for replay. Logs enable stream processing: continuous computation over events as they arrive. Figure
-14.4 shows a stream with consumers at different positions.
+for replay. Logs enable stream processing: continuous computation over events as they arrive.
+Figure 14.4 shows a stream with consumers at different positions.
 
 ![Figure 14.4 — A partitioned event log with consumers at independent positions](../../assets/diagrams/rendered/ch14-streams.png){#fig-14-4 width="100%"}
 
@@ -439,8 +439,8 @@ operable.
 **Example.** Order events are published to a log partitioned by order identifier, retained for thirty
 days, so that a new analytics consumer could build its history and a defective Loyalty consumer could
 replay a week of events after a fix. A stream processor counts orders per account in five-minute
-event-time windows and emits an alert above a threshold, which feeds the throttling described in Section
-3.5. Payment commands use a simple queue.
+event-time windows and emits an alert above a threshold, which feeds the throttling described in
+Section 3.5. Payment commands use a simple queue.
 
 ### 14.4.4 Replay, Reprocessing and Backfills
 
@@ -732,7 +732,7 @@ identifiers. The body holds the customer reference, never the email address (Sec
 customer-facing order number; each line's product identifier, quantity, unit price and line total;
 the order total, tax and currency; the delivery address; and the confirmation time. Payment details
 are deliberately absent: consumers that need payment status ask Payment. Every field is documented
-in the generated event catalogue (Section 21.6), with the consumers that use it.
+in the generated event catalogue (Section 22.6), with the consumers that use it.
 
 **Alternatives considered.** Two other designs were discussed. Thin notification events carrying
 only the order identifier, with consumers calling back the Order API for details, would have kept
@@ -779,5 +779,5 @@ backlog in twelve minutes after recovery.
   watermarks and exactly-once processing.
 - Neha Narkhede, Gwen Shapira and Todd Palino, *Kafka: The Definitive Guide* (2017): a log-based
   platform as a labelled example of partitions, consumer groups and retention.
-- *Solutions Architecture Handbook*, Chapter 10: integration architecture, reliable delivery and
+- *Solutions Architecture Handbook*, [Chapter 10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html): integration architecture, reliable delivery and
   ordering across systems.

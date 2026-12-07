@@ -1,10 +1,11 @@
 digraph G {
  rankdir=LR;
- subgraph cluster_src { label="Sources"; labeljust="l";
-  s1 [label="Hand-written\nMarkdown"]; s2 [label="Architecture model"]; s3 [label="Code, annotations,\nspecs, schemas, config"];
- }
- gen [label="Generate\nviews, references,\nglossary"];
- chk [class="focal", label="Check\nlinks, samples run,\nmodel vs code,\ncoverage of endpoints"];
- pub [label="Publish\nportal with owner\nand commit"];
- s1->chk; s2->gen; s3->gen; gen->chk->pub;
+ br [label="Short-lived branch\nhours, reviewed"];
+ trunk [class="focal", label="Trunk\nalways releasable"];
+ cs [label="Commit stage\nbuild, unit tests,\nstatic checks"];
+ acc [label="Acceptance stages\ncomponent, contract,\nsecurity, performance"];
+ stg [label="Deploy to test\nand staging"];
+ prod [label="Production\ncanary, automatic\nrollback"];
+ br->trunk [label="merge daily"]; trunk->cs->acc->stg->prod;
+ cs->trunk [style=dashed, label="broken: fix\nor revert"];
 }

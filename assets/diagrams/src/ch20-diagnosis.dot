@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ sym [label="Symptom\nobjective burning"];
+ wide [class="focal", label="Wide events\ncompare slow\nand healthy"];
+ trace [label="Exemplar traces\nwhere time goes"];
+ prof [label="Profiles\nwhich code"];
+ ctl [label="Runtime controls\nscoped, time-limited"];
+ cause [label="Cause\nand fix"];
+ sym->wide->trace->prof->cause; ctl->wide [style=dashed, label="more detail"];
+}

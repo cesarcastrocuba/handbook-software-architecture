@@ -1,8 +1,8 @@
 # Appendix C — Code and Architecture Smell Catalog
 
-A smell is a surface symptom that usually indicates a deeper design problem. It is not proof of a defect: it is a reason to look closer. This catalog collects the smells and anti-patterns described in the chapters, from individual functions up to the relationship between teams and the system. Each entry states how the smell shows itself, the usual remedy and the section that discusses it. Section 17.2 explains how smells trigger refactoring, and Chapter 22 explains how to prioritize the debt they reveal.
+A smell is a surface symptom that usually indicates a deeper design problem. It is not proof of a defect: it is a reason to look closer. This catalog collects the smells and anti-patterns described in the chapters, from individual functions up to the relationship between teams and the system. Each entry states how the smell shows itself, the usual remedy and the section that discusses it. Section 17.2 explains how smells trigger refactoring, and Chapter 23 explains how to prioritize the debt they reveal.
 
-**Using the catalog.** Treat each entry as a question for review, not as a rule to enforce blindly. A smell in code that never changes may cost nothing; the same smell in a hotspot that changes every week is worth fixing first (22.2). Where a smell can be detected by a tool — a cycle, a forbidden dependency, a duplicated block — prefer a fitness function or quality gate over a manual check (3.7, 17.4).
+**Using the catalog.** Treat each entry as a question for review, not as a rule to enforce blindly. A smell in code that never changes may cost nothing; the same smell in a hotspot that changes every week is worth fixing first (23.2). Where a smell can be detected by a tool — a cycle, a forbidden dependency, a duplicated block — prefer a fitness function or quality gate over a manual check (3.7, 17.4).
 
 ## C.1 Code-Level Smells
 
@@ -45,8 +45,8 @@ A smell is a surface symptom that usually indicates a deeper design problem. It 
 | Sinkhole layers | Most requests pass through layers that add nothing | Open layers selectively or organize by feature | 4.2.3 |
 | Big ball of mud | No recognizable structure; any code calls any code | Introduce modules and boundaries incrementally | 6.3.4 |
 | Characteristics nobody measures | "Scalable" and "maintainable" without numbers | Define each characteristic with a measure and a test | 1.3.2 |
-| Architecture drift | The code no longer matches the documented structure | Check the mapping continuously; generate views from code | 5.6.2, 21.2.4 |
-| Undocumented decisions | Nobody knows why the structure is as it is | Record significant decisions with alternatives and triggers | 21.3.1 |
+| Architecture drift | The code no longer matches the documented structure | Check the mapping continuously; generate views from code | 5.6.2, 22.2.4 |
+| Undocumented decisions | Nobody knows why the structure is as it is | Record significant decisions with alternatives and triggers | 22.3.1 |
 | Big up-front design | Months of design before any feedback from working code | Risk-driven, just-enough design; walking skeletons | 1.5.1 |
 | No up-front design | Significant decisions made implicitly in the first sprint | Identify the decisions that are expensive to reverse | 1.2.2 |
 
@@ -129,13 +129,13 @@ A smell is a surface symptom that usually indicates a deeper design problem. It 
 
 | Smell | Symptom | Usual remedy | Section |
 | :--- | :--- | :--- | :--- |
-| Long-lived branches | Painful merges; integration happens late | Trunk-based development with flags | 20.4.1 |
-| Configuration in code | A rebuild is needed to change an environment setting | Externalize configuration; keep one artifact | 20.2.1 |
-| Flag debt | Flags that nobody removes accumulate | Owner and expiry for each flag | 20.5.4 |
-| Architecture against the organization | System boundaries cut across team boundaries | Align teams and boundaries; inverse Conway maneuver | 23.1.2 |
-| Unowned components | Nobody is accountable for a component or its debt | Explicit ownership recorded with the code | 23.3.2 |
-| Cognitive overload | A team owns more domains and technologies than it can hold | Reduce scope; platform and enabling support | 23.2.3 |
-| Decision by seniority | Decisions follow the loudest or most senior voice | Advice process and decision records | 23.5.2 |
+| Long-lived branches | Painful merges; integration happens late | Trunk-based development with flags | 21.4.1 |
+| Configuration in code | A rebuild is needed to change an environment setting | Externalize configuration; keep one artifact | 21.2.1 |
+| Flag debt | Flags that nobody removes accumulate | Owner and expiry for each flag | 21.5.4 |
+| Architecture against the organization | System boundaries cut across team boundaries | Align teams and boundaries; inverse Conway maneuver | 24.1.2 |
+| Unowned components | Nobody is accountable for a component or its debt | Explicit ownership recorded with the code | 24.3.2 |
+| Cognitive overload | A team owns more domains and technologies than it can hold | Reduce scope; platform and enabling support | 24.2.3 |
+| Decision by seniority | Decisions follow the loudest or most senior voice | Advice process and decision records | 24.5.2 |
 | Metrics as targets | Coverage or velocity gamed to meet a number | Use metrics as signals; review them with context | 17.4.3 |
 
 : Delivery and organizational smells

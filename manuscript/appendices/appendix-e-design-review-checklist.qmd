@@ -8,7 +8,7 @@ This checklist consolidates the review checklists at the end of each chapter int
 
 ☐  The three to five characteristics that drive the design are named, defined and measurable (1.3).
 
-☐  Each significant decision has a record with alternatives, consequences and a revisit trigger (1.2, 21.3).
+☐  Each significant decision has a record with alternatives, consequences and a revisit trigger (1.2, 22.3).
 
 ☐  Trade-offs are explicit: the reviewer can see what was given up and why (1.4).
 
@@ -90,26 +90,26 @@ This checklist consolidates the review checklists at the end of each chapter int
 
 ☐  Performance objectives and budgets are stated, and resources are bounded (19.1, 19.3).
 
-☐  Logs, metrics and traces are designed with the code, with context propagated across calls and messages (19.4).
+☐  Logs, metrics and traces are designed with the code, with context propagated across calls and messages (20.1).
 
-☐  Health, readiness and diagnostic signals exist, and alerts link to runbooks (19.5).
+☐  Health, readiness and diagnostic signals exist, and alerts link to runbooks (20.2).
 
-☐  The component is stateless or externalizes its state, starts fast and shuts down gracefully (20.1).
+☐  The component is stateless or externalizes its state, starts fast and shuts down gracefully (21.1).
 
-☐  Configuration is separate from the artifact; one artifact is promoted through environments (20.2, 20.3).
+☐  Configuration is separate from the artifact; one artifact is promoted through environments (21.2, 21.3).
 
-☐  Risky changes are released behind flags or progressively, with automated rollback (20.5).
+☐  Risky changes are released behind flags or progressively, with automated rollback (21.5).
 
 **Evolution and ownership**
 
-☐  Documentation lives with the code; diagrams and reference documentation are generated or checked in the build (21.1, 21.2, 21.4).
+☐  Documentation lives with the code; diagrams and reference documentation are generated or checked in the build (22.1, 22.2, 22.4).
 
-☐  Fitness functions protect the characteristics that matter and run where their feedback is useful (3.7, 22.1).
+☐  Fitness functions protect the characteristics that matter and run where their feedback is useful (3.7, 23.1).
 
-☐  Technical debt introduced by the change is recorded, classified and owned (22.2).
+☐  Technical debt introduced by the change is recorded, classified and owned (23.2).
 
-☐  Deprecated interfaces have consumers identified, a migration path and a removal date (22.5).
+☐  Deprecated interfaces have consumers identified, a migration path and a removal date (23.5).
 
-☐  Each component has an explicit owning team, and the change fits that team's cognitive load (23.2, 23.3).
+☐  Each component has an explicit owning team, and the change fits that team's cognitive load (24.2, 24.3).
 
-☐  The decision followed the team's decision process, and the people affected were consulted (23.5).
+☐  The decision followed the team's decision process, and the people affected were consulted (24.5).

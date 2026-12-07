@@ -11,9 +11,9 @@ side effects it performs, long before anyone writes a test. A testable architect
 feedback on most behaviour, confidence that components work together, and evidence that each change is
 safe to release. This chapter covers designing for testability through seams and boundaries, the
 principles of good unit tests, test-driven and outside-in development, integration and component tests,
-consumer-driven contract testing and executable specifications. Section 3.2 introduced testability
+consumer-driven contract testing, executable specifications, performance testing and the complete portfolio of test types, from fault injection and security tests to synthetic and exploratory testing. Section 3.2 introduced testability
 tactics; the *Solutions Architecture Handbook* covers test strategy, environments and quality attribute
-testing across systems in its Chapter 16. This chapter covers how the internal design of one system
+testing across systems in its [Chapter 16](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch16-testing-and-quality-verification.html). This chapter covers how the internal design of one system
 makes its behaviour verifiable.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
@@ -392,7 +392,7 @@ behaviour, serialization and configuration.
 
 **What it includes.** Real instances of databases and brokers started for the test, commonly in
 containers, with the same engine and version as production; schema migrations applied as in
-deployment (Section 10.7 and Chapter 20); a small number of tests per adapter, covering the
+deployment (Section 10.7 and Chapter 21); a small number of tests per adapter, covering the
 port's contract; test data created by each test and isolated by transaction rollback, unique identifiers
 or per-test schemas; and the shared port contract suite run against the adapter (Section 16.1).
 
@@ -429,9 +429,9 @@ broad tests for confidence in the assembled system.
 **What it includes.** Many unit tests, fewer integration and component tests, and few end-to-end tests,
 the shape known as the test pyramid; alternative shapes, such as a larger integration layer for
 components with little logic; end-to-end tests limited to critical journeys, such as placing an order;
-production checks such as synthetic monitoring as a complement (Chapter 19); and measures of the
+production checks such as synthetic monitoring as a complement (Chapter 20); and measures of the
 portfolio, such as run time, flakiness and escaped defects, reviewed regularly. The *Solutions
-Architecture Handbook* covers environments and test strategy across systems in Sections 16.1 and 16.2.
+Architecture Handbook* covers environments and test strategy across systems in Sections [16.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch16-testing-and-quality-verification.html#sec_16_1) and [16.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch16-testing-and-quality-verification.html#sec_16_2).
 
 **Why it is needed.** Large end-to-end suites are slow, flaky and expensive to diagnose, and they couple
 every team's release to every other's. Keeping them small forces most verification into tests each team
@@ -448,8 +448,8 @@ them to run in parallel.
 **What it includes.** Test data builders and object mothers that create valid objects with defaults and
 let tests state only what matters; data created by the test rather than shared fixtures; synthetic or
 anonymized data instead of copies of production personal data (Chapter 18); ephemeral environments
-created per pipeline run or per branch from code (Chapter 21); and the same configuration mechanisms as
-production, so that environment differences are explicit (Chapter 20).
+created per pipeline run or per branch from code (Chapter 22); and the same configuration mechanisms as
+production, so that environment differences are explicit (Chapter 21).
 
 **Why it is needed.** Shared, long-lived test data is the main source of interference between tests and
 of "works on my machine" failures. Tests that own their data and run in reproducible environments fail
@@ -569,7 +569,7 @@ version to be deployed is compatible with the versions already in the target env
 notifications when a consumer publishes a contract that the current provider does not satisfy.
 
 **Why it is needed.** Contract tests that run but do not gate deployment are advice. Connected to the
-deployment pipeline, they make independent release of components safe (Chapter 20).
+deployment pipeline, they make independent release of components safe (Chapter 21).
 
 ### 16.5.4 Limits of Contract Testing
 
@@ -711,14 +711,268 @@ Decide how business rules are specified and verified.
 | Separate requirements and tests | Rules are stable and rarely discussed | Familiar; documents and tests drift apart |
 :::
 
-## 16.7 Worked Example — A Test Architecture for the Order Service {#sec-testing-worked-example}
+## 16.7 Performance Testing {#sec-performance-testing}
+
+Performance claims need evidence, and evidence comes from tests with realistic load, data and
+environments, run often enough to catch regressions. Figure 16.7 shows the kinds of performance test and
+where they run.
+
+![Figure 16.7 — Kinds of performance test and where each runs](../../assets/diagrams/rendered/ch16-perf-testing.png){#fig-16-7 width="100%"}
+
+### 16.7.1 Kinds of Performance Test
+
+**Definition.** Performance tests measure a system's responsiveness, throughput and resource use under
+defined load. Their kinds differ in the load profile and the question they answer (Molyneaux).
+
+**Purpose.** Choosing the right kind of test answers the right question, such as "do we meet the
+objective at peak?" or "what breaks first?".
+
+**What it includes.** Load tests at expected peak to verify objectives; stress tests beyond peak to find the
+breaking point and observe failure behaviour; soak tests at sustained load over hours to reveal leaks and
+degradation; spike tests with sudden bursts to check elasticity and load shedding (Section 15.5);
+scalability tests that add capacity to confirm that throughput grows; and micro-benchmarks for hot code
+paths, interpreted with care because they omit the rest of the system.
+
+**Why it is needed.** A system that passes a load test may still leak memory over a weekend or collapse
+under a flash sale. Each kind of test reveals a different failure.
+
+### 16.7.2 Workload Modeling and Test Data
+
+**Definition.** Workload modeling defines the mix, rate and pattern of operations a test generates, based on
+how real users and systems use the component.
+
+**Purpose.** It makes test results representative of production behaviour.
+
+**What it includes.** Operation mixes derived from production telemetry, such as eighty percent browsing,
+fifteen percent basket changes and five percent checkouts; arrival patterns, including bursts and daily
+cycles; open workload models, where requests arrive at a set rate regardless of response times, which
+reveal queueing that closed models hide; realistic data volumes and distributions, including large
+customers and hot products; think times and session behaviour for user-facing flows; and synthetic data
+in place of production personal data (Section 18.5).
+
+**Why it is needed.** Tests that hammer one endpoint with identical requests measure the cache, not the
+system. Realistic workloads find the contention and data-dependent slowdowns that users will hit.
+
+### 16.7.3 Continuous Performance Testing
+
+**Definition.** Continuous performance testing runs performance checks automatically as part of the
+delivery pipeline and compares results with baselines.
+
+**Purpose.** It catches regressions at the change that introduced them, rather than weeks later in a
+pre-release test.
+
+**What it includes.** Short performance tests on each merge for critical operations, with thresholds on
+latency percentiles and resource use; longer load and soak tests nightly or before release in a
+production-like environment; baselines and trend charts, with alerts on significant changes; budgets from
+Section 19.1 as test thresholds; stable test environments with controlled noise; and analysis with the
+same telemetry used in production (Section 20.1).
+
+**Why it is needed.** A ten percent regression per release is hard to notice and impossible to attribute
+after five releases. Measured per change, it is obvious and cheap to fix.
+
+### 16.7.4 Testing in Production
+
+**Definition.** Testing in production uses carefully controlled techniques to verify performance with real
+infrastructure and traffic.
+
+**Purpose.** It verifies behaviour that no test environment can reproduce, such as real traffic patterns,
+data distributions and dependency behaviour.
+
+**What it includes.** Progressive delivery with performance comparisons between old and new versions
+(Chapter 21); shadow traffic, where copies of real requests are sent to a new version without affecting
+users; synthetic transactions that exercise key journeys continuously; load tests in production at quiet
+times with test data that is clearly marked and isolated; and safeguards such as kill switches and limits.
+
+**Why it is needed.** Test environments differ from production in size, data and neighbours. Some
+performance risks can only be retired with production evidence, and controlled techniques obtain it
+safely.
+
+**Example.** Ordering's pipeline runs a five-minute load test of order placement on every merge, failing if
+the p99 exceeds its budget by more than ten percent of the baseline. A nightly test runs the workload
+mix observed on the last peak day, at one and a half times its rate, for two hours. Before the annual sale,
+a stress test at three times peak confirmed that load shedding protected order placement and showed that
+the next bottleneck would be the stock database.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+One performance test before launch. The team runs a load test a week before release, finds a major
+problem, and has no time to fix it properly. Test performance continuously from the walking skeleton
+onwards, and keep the results as baselines.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide when performance is verified.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Per-change automated checks | Critical operations with stable environments | Catches regressions early; needs low-noise environments |
+| Scheduled load and soak tests | Peak readiness and long-running behaviour | Realistic; feedback delayed by hours or days |
+| Production comparison and shadow traffic | Risks test environments cannot reproduce | Real evidence; needs safeguards and mature delivery |
+:::
+
+## 16.8 The Complete Test Portfolio {#sec-test-portfolio}
+
+The previous sections covered the tests that most shape a component's design. A complete test
+architecture also includes tests aimed at specific risks: failure, attack, visual regression, broken
+deployments and behaviour nobody thought to specify. Choosing among them is a matter of risk, not of
+completeness for its own sake. Figure 16.8 places each kind of test by the scope it covers and the
+stage at which it runs.
+
+![Figure 16.8 — The test portfolio by scope and stage: from the editor to production](../../assets/diagrams/rendered/ch16-portfolio.png){#fig-16-8 width="100%"}
+
+### 16.8.1 A Catalogue of Test Types
+
+**Definition.** A test catalogue is the list of test types a team uses, each with the risk it
+addresses, the scope it covers, where it runs and who owns it.
+
+**Purpose.** It makes the test architecture explicit, so that gaps and duplications are visible and
+each kind of test is chosen for a reason.
+
+**What it includes.** Table 16.1 lists the test types used across this handbook, with the risk each
+addresses and the section that covers it. A team selects from it by risk: a payment component needs
+fault-injection and security tests; a public web client needs accessibility and visual tests; a
+library with many consumers needs compatibility tests more than end-to-end ones.
+
+| Test type | Risk it addresses | Covered in |
+| :--- | :--- | :--- |
+| Unit, property-based and mutation tests | Wrong business rules; weak tests | 16.2 |
+| Acceptance and executable specifications | Building the wrong behaviour | 16.3, 16.6 |
+| Adapter integration tests | Wrong use of databases, brokers and libraries | 16.4 |
+| Component tests | A component failing as a whole | 16.4 |
+| Consumer-driven contract tests | Breaking a consumer | 16.5, 14.5.4 |
+| End-to-end journeys | Broken critical paths across components | 16.4 |
+| Load, stress, soak and spike tests | Missed performance objectives | 16.7 |
+| Fault-injection and resilience tests | Unsafe behaviour when dependencies fail | 16.8.2, 15.7 |
+| Security tests (static, composition, dynamic, fuzzing, penetration) | Exploitable weaknesses | 16.8.3, 18.7 |
+| Approval, snapshot and visual tests | Unintended changes to output or appearance | 16.8.4 |
+| Accessibility tests | Exclusion of users with disabilities | 13.7 |
+| Architecture fitness functions | Erosion of structure and characteristics | 3.7, 17.4 |
+| Migration and compatibility tests | Failed schema or version upgrades | 10.7, 21.2.4 |
+| Telemetry contract tests | Broken dashboards and alerts; leaked data | 20.5.2 |
+| Smoke and synthetic tests | A broken deployment or a failing journey in production | 16.8.5 |
+| Exploratory testing | Problems nobody specified | 16.8.5 |
+
+: Test types, the risks they address and where they are covered
+
+**Why it is needed.** Teams tend to accumulate tests of the kinds they already know and to miss
+whole categories, such as resilience or accessibility, until an incident exposes them. A catalogue
+turns "do we have enough tests?" into a set of specific questions about risks.
+
+### 16.8.2 Fault-Injection and Resilience Tests
+
+**Definition.** Fault-injection tests deliberately introduce failures, such as latency, errors,
+crashes or lost messages, into a component's dependencies or its own processes and check that it
+behaves as designed.
+
+**Purpose.** They verify the timeouts, retries, circuit breakers, compensations and idempotency that
+resilience depends on (Chapter 15), which ordinary tests never exercise because dependencies in
+tests always answer.
+
+**What it includes.** Component tests with stub servers that return errors, delay responses or drop
+connections; tests that kill the process between two steps of a saga or between writing an outbox
+row and publishing it; duplicate and reordered message deliveries (Section 14.1.5); assertions on
+invariants rather than on logs, such as "no payment attempt produced two charges"; experiments in
+pre-production with the real platform, and in production only with a limited blast radius and an
+abort condition; and each experiment linked to the failure scenario it verifies.
+
+**Why it is needed.** Resilience mechanisms that are never exercised are often misconfigured: a
+timeout longer than the caller's deadline, a retry that creates a new idempotency key, a
+compensation that was never run. These defects surface during real incidents, when they do the most
+harm.
+
+### 16.8.3 Security Tests in the Test Architecture
+
+**Definition.** Security tests are the automated and manual checks that look for exploitable
+weaknesses in code, dependencies and running components.
+
+**Purpose.** Placing them in the test architecture makes security evidence a by-product of every
+change, as Section 18.7 recommends, rather than an annual event.
+
+**What it includes.** Static analysis of the code on every change (Section 17.4); software
+composition analysis of dependencies against vulnerability databases (Section 18.6); generated
+negative access-control tests for every operation (Section 18.4.3); fuzz testing of parsers and
+input-handling code with generated malformed input, run on a schedule because it is open-ended;
+authenticated dynamic scans of running components in a test environment; and penetration tests
+before major releases and periodically, whose findings become regression tests.
+
+**Why it is needed.** Security defects are rarely found by functional tests, which use valid input
+and authorized users. A test architecture without negative and adversarial tests checks only that
+the system works for people who use it as intended.
+
+### 16.8.4 Approval, Snapshot and Visual Tests
+
+**Definition.** Approval tests, also called snapshot tests, compare a complex output, such as a
+document, a report or a rendered component, with a previously approved version. Visual regression
+tests do the same for screenshots of a user interface.
+
+**Purpose.** They protect outputs that are tedious to assert field by field and make every change to
+them a visible, reviewed decision.
+
+**What it includes.** Approved outputs stored with the code and reviewed in pull requests when they
+change; outputs normalized before comparison, removing timestamps, identifiers and other values that
+change on every run; small, focused snapshots rather than whole pages; visual tests of design-system
+components in a fixed browser and viewport; and a rule that a snapshot is updated only after a
+person has looked at the difference.
+
+**Why it is needed.** Without such tests, changes to invoices, emails, exports or screens are found
+by customers. Used carelessly, snapshots become a rubber stamp: large snapshots that are updated
+automatically whenever they differ test nothing.
+
+### 16.8.5 Smoke, Synthetic and Exploratory Testing
+
+**Definition.** Smoke tests check, right after a deployment, that a component starts and its
+critical paths respond. Synthetic tests run scripted user journeys against production continuously.
+Exploratory testing is skilled, time-boxed manual investigation of a feature to find problems that
+nobody specified.
+
+**Purpose.** Smoke and synthetic tests catch failures that only exist in the deployed system, such
+as wrong configuration or an expired certificate; exploratory testing finds the surprises that
+scripted tests, by definition, cannot.
+
+**What it includes.** A small smoke suite run by the pipeline after each deployment and before
+traffic is shifted, as a gate for progressive delivery (Section 21.5.3); synthetic journeys, such as
+placing a test order with a test payment method, every few minutes from outside the system, with
+their own objectives and alerts (Chapter 20); test data and accounts that are clearly marked and
+excluded from business reporting; and exploratory sessions with a charter, a time box and notes, run
+for each significant feature by people who did not build it, whose findings become automated tests
+where they reveal a rule.
+
+**Why it is needed.** A component can pass every test in the pipeline and still fail in production
+because of something outside the code. And automated tests only check what someone thought to check;
+the rest is found by exploring or by users.
+
+**Example.** The Order service's test catalogue lists all sixteen types of Table 16.1 with an owner
+and a stage. Fault-injection tests run nightly in pre-production and cover each failure scenario of
+Section 15.7. Fuzz tests of the request parser run weekly and found two crashes on deeply nested
+input in their first month, fixed by the shared parsing limits of Section 18.3.4. Approval tests
+protect the order confirmation email and the finance export. After each canary step, a smoke suite
+places and cancels a test order; in production, a synthetic journey does the same every five
+minutes. A two-hour exploratory session on the gift-card feature found that a card could be redeemed
+twice by submitting two tabs at once, which became a property-based test of the balance rules.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Every test type everywhere. A team adds each new kind of test it reads about to every component, and
+the pipeline grows to two hours. Choose test types by the risks each component carries, record the
+choice in the catalogue, and remove tests whose risk is covered elsewhere.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide where risk-specific tests run.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| In every change's pipeline | Fast, deterministic tests such as static analysis and approval tests | Immediate feedback; adds to pipeline time |
+| Nightly or weekly in pre-production | Slow or open-ended tests such as fault injection, fuzzing and soak tests | Broad coverage; feedback a day later |
+| Continuously in production | Smoke and synthetic tests; controlled experiments | Real conditions; needs safeguards and test-data hygiene |
+:::
+
+## 16.9 Worked Example — A Test Architecture for the Order Service {#sec-testing-worked-example}
 
 *In practice:* Before the rebuild, the order logic had 300 unit tests that mocked every class, and most
 confidence came from a nightly suite of 400 browser tests against a shared environment. The nightly run
 took three hours, failed on most nights for reasons unrelated to the change, and was rerun until green.
 Each monthly release waited for a shared test week in which all teams tested together.
 
-**Design.** Table 16.1 records the test architecture of the rebuilt Order service.
+**Design.** Table 16.2 records the test architecture of the rebuilt Order service.
 
 | Concern | Decision |
 | :--- | :--- |
@@ -786,10 +1040,16 @@ shared test week was retired.
 - Key business rules are agreed as examples and executed at the level of the rule.
 - Rules with large input spaces have property-based tests, and mutation testing checks the strength of core tests.
 - The suite has a feedback-time budget and a flaky-test policy with owners and time limits.
+- Performance objectives are verified by load, stress, soak and spike tests with realistic workloads and data.
+- The team keeps a catalogue of test types chosen by risk, including fault-injection, security, approval and synthetic tests.
 :::
 
-## 16.8 Further Reading
+## 16.10 Further Reading
 
+- Ian Molyneaux, *The Art of Application Performance Testing* (2009): kinds of performance test and
+  workload modeling.
+- Dinesh Rajput, *Hands-On Microservices — Monitoring and Testing* (2018): performance and continuous
+  testing of services.
 - Vladimir Khorikov, *Unit Testing: Principles, Practices, and Patterns* (2020): properties of good
   tests, testing styles, schools of unit testing and test doubles.
 - Steve Freeman and Nat Pryce, *Growing Object-Oriented Software, Guided by Tests* (2010): outside-in
@@ -799,5 +1059,5 @@ shared test week was retired.
   characterization tests.
 - John Ferguson Smart, *BDD in Action* (2015): behaviour-driven development and living documentation.
 - Kamil Nicieja, *Writing Great Specifications* (2018): specification by example and Gherkin style.
-- *Solutions Architecture Handbook*, Chapter 16: test strategy, environments and quality attribute
+- *Solutions Architecture Handbook*, [Chapter 16](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch16-testing-and-quality-verification.html): test strategy, environments and quality attribute
   testing across systems.

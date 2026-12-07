@@ -124,7 +124,7 @@ Decide how strictly the dependency rule is enforced.
 
 Hexagonal architecture separates an application from the technologies around it through explicit
 ports, so that the application can be driven and tested without any of them. The *Solutions
-Architecture Handbook* introduces the dependency rule at solution level (its Section 11.2.1); this
+Architecture Handbook* introduces the dependency rule at solution level (its [Section 11.2.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_2_1)); this
 section shows how to apply it inside one service. Figure 5.2 shows the ports and adapters of the reference Order service.
 
 ![Figure 5.2 — Ports and adapters in the reference Order service](../../assets/diagrams/rendered/ch05-hexagonal.png){#fig-5-2 width="100%"}
@@ -596,7 +596,7 @@ feature, by ring or by port, and not by framework conventions alone; consistent 
 of the same kind, such as `…Port`, `…Adapter` or one folder per use case; build modules or packages
 whose visibility rules match the architectural boundaries, so that what should be private is private
 to the compiler; and a short architecture note at the repository root that names the style and
-links to its decision record (Chapter 21).
+links to its decision record (Chapter 22).
 
 **Why it is needed.** Framework scaffolding imposes its own structure, usually "controllers, models,
 services". Left alone, that structure becomes the de facto architecture, whatever the design
@@ -703,8 +703,8 @@ fell from a median of seven to three, because rules no longer lived in controlle
 
 **What was left alone.** Not every part of the service was moved behind ports. The administrative
 screens, which were simple reads and edits of reference data, stayed as framework-centric code in a
-separate slice, because ports would have added interfaces without protecting any rule (Section
-5.3.4). The team recorded the decision so that the difference would be read as deliberate, not as
+separate slice, because ports would have added interfaces without protecting any rule
+(Section 5.3.4). The team recorded the decision so that the difference would be read as deliberate, not as
 unfinished work.
 
 **Plan and duration.** The work was planned as four iterations of two weeks, alongside normal
@@ -758,5 +758,5 @@ recorded in a decision record with the provider change as its motivating driver.
   the article that named the approach.
 - Gary Bernhardt, "Boundaries" (RubyConf 2012): the talk that popularized functional core,
   imperative shell.
-- *Solutions Architecture Handbook*, Section 11.2: internal structure and domain modeling at
+- *Solutions Architecture Handbook*, [Section 11.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_2): internal structure and domain modeling at
   solution level.

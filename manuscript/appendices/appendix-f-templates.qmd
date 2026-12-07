@@ -2,11 +2,11 @@
 
 The templates in this appendix describe what each document should contain, what to write in each section and the quality check a reviewer applies. They are outlines, not forms to be filled completely: match the depth to the risk of the change, mark a section not applicable with the reason, and delete sections that no reader will use. Each template ends with a short example from the reference checkout.
 
-**Where the documents live.** All four documents are kept in the repository next to the code they describe, written in a plain-text format and reviewed in the same pull requests as the code (21.1). Identifiers stay stable so that other documents, tests and diagrams can link to them. The Solutions Architecture Handbook provides the solution-level counterparts — high-level design, interface control document and architecture review record — which these templates refine for one component.
+**Where the documents live.** All four documents are kept in the repository next to the code they describe, written in a plain-text format and reviewed in the same pull requests as the code (22.1). Identifiers stay stable so that other documents, tests and diagrams can link to them. The Solutions Architecture Handbook provides the solution-level counterparts — high-level design, interface control document and architecture review record — which these templates refine for one component.
 
 ## F.1 Component Design
 
-A component design document describes the internal structure of one deployable component or service: what it is responsible for, how it is organized and how its qualities are achieved. It is the arc42-style overview of Section 21.5 reduced to one component.
+A component design document describes the internal structure of one deployable component or service: what it is responsible for, how it is organized and how its qualities are achieved. It is the arc42-style overview of Section 22.5 reduced to one component.
 
 | Section | What to write | Quality check |
 | :--- | :--- | :--- |
@@ -71,7 +71,7 @@ An API specification describes a network interface from the consumer's side. The
 
 ## F.4 Architecture Decision Record
 
-An architecture decision record captures one significant decision with its context, alternatives and consequences (21.3). It is short, immutable once accepted and superseded rather than edited when the decision changes.
+An architecture decision record captures one significant decision with its context, alternatives and consequences (22.3). It is short, immutable once accepted and superseded rather than edited when the decision changes.
 
 | Section | What to write | Quality check |
 | :--- | :--- | :--- |

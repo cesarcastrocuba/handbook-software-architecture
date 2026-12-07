@@ -13,11 +13,11 @@ The chapters develop the checkout of the Solutions Architecture Handbook one con
 | Characteristic | Measure | Main mechanism | Sections |
 | :--- | :--- | :--- | :--- |
 | Correctness of orders | No invariant violation reaches production | `Order` aggregate with five invariants, optimistic versions | 9.3, 9.7 |
-| Performance at peak | 500 placements per second; p99 acknowledgment under 2 s | Short transactions, read models, asynchronous confirmation | 10.8, 19.7 |
+| Performance at peak | 500 placements per second; p99 acknowledgment under 2 s | Short transactions, read models, asynchronous confirmation | 10.8, 19.6 |
 | Resilience to dependencies | Checkout available when Loyalty or the provider degrades | Saga with pending states, timeouts, breakers, bulkheads | 15.7 |
 | Modifiability | A new payment provider touches one adapter | Ports owned by the core, contract tests per port | 5.7, 6.6 |
-| Testability | Core suite without infrastructure, under one minute | Functional core, fakes verified against contracts | 16.7 |
-| Deployability | Daily deployment with rollback under ten minutes | Trunk-based delivery, flags, expand-and-contract | 20.6 |
+| Testability | Core suite without infrastructure, under one minute | Functional core, fakes verified against contracts | 16.9 |
+| Deployability | Daily deployment with rollback under ten minutes | Trunk-based delivery, flags, expand-and-contract | 21.6 |
 
 : Characteristics, measures and mechanisms of the Order service
 
@@ -29,7 +29,7 @@ The chapters develop the checkout of the Solutions Architecture Handbook one con
 
 **Failure scenarios.** Each scenario has a test and an expected result (Section 15.7). The provider times out after charging the card: the order stays in `PAYMENT_PENDING`, a status query by `payment_attempt_id` finds the authorization within five minutes and the order is confirmed without a second charge. The outbox relay crashes between publishing a row and marking it: the row is published again and every consumer's inbox discards the duplicate. Inventory cannot reserve stock after payment has been authorized: the saga voids the authorization, rejects the order and tells the customer why. The broker is unavailable for an hour: orders are still accepted and acknowledged, because the order and its event commit together, and the relay drains the outbox when the broker returns. A message cannot be processed: it reaches the dead-letter channel after five attempts and the on-call engineer replays it with the runbook.
 
-**Decisions on record.** The decision records in the repository (Section 21.6) include the style choice (modular monolith first, Section 4.8), the aggregate boundary, the outbox, the orchestrated saga, the API versioning policy and the later extraction of Payment (A.5). Each record states the alternatives, consequences and the trigger that would reopen it.
+**Decisions on record.** The decision records in the repository (Section 22.6) include the style choice (modular monolith first, Section 4.8), the aggregate boundary, the outbox, the orchestrated saga, the API versioning policy and the later extraction of Payment (A.5). Each record states the alternatives, consequences and the trigger that would reopen it.
 
 **Verification.** Architecture tests enforce the dependency rule and the module matrix in every build; contract tests verify each port and each consumer of the API; fault-injection tests exercise every saga step; and a load test at three times peak runs before each sales season. The review checklist of Appendix E has been applied to every significant change since the rebuild.
 
@@ -53,7 +53,7 @@ This case follows one order through the layers of the design and names the decis
 
 : One order through the layers of the design
 
-Each boundary crossed in this path has a test that pins its behaviour: unit tests for steps 4 and 9 in the aggregate, contract tests for steps 2, 3 and 7, an integration test for step 5 against a real database, and three end-to-end journeys that cover the whole path (Section 16.7). Tracing carries one correlation identifier from step 2 to step 11 (Section 19.4), so the same path can be followed in production.
+Each boundary crossed in this path has a test that pins its behaviour: unit tests for steps 4 and 9 in the aggregate, contract tests for steps 2, 3 and 7, an integration test for step 5 against a real database, and three end-to-end journeys that cover the whole path (Section 16.9). Tracing carries one correlation identifier from step 2 to step 11 (Section 20.1), so the same path can be followed in production.
 
 ## A.3 Adding a Feature: Gift Cards
 
@@ -69,7 +69,7 @@ Each boundary crossed in this path has a test that pins its behaviour: unit test
 | Ordering | Saga sends one `AuthorizePayment` per payment method; compensation reverses redemptions | No change to invariants; new saga step covered by tests |
 | Order API | Optional `payments` array in the request; the old single-method field still accepted | Additive, within version 1 (Section 12.4) |
 | `OrderConfirmed` event | Optional `paymentMethods` field | Full compatibility checked by the registry (Section 14.5) |
-| Storefront | Gift-card field in the checkout feature; design-system input reused | Behind a feature flag per market (Section 20.5) |
+| Storefront | Gift-card field in the checkout feature; design-system input reused | Behind a feature flag per market (Section 21.5) |
 
 : Change impact of gift cards
 
@@ -135,14 +135,14 @@ The chapters use one set of figures for the checkout so that a number in one cha
 | Design peak | 500 order submissions per second; about 100 on an ordinary day | 1.6, 3.8, 4.8, 10.8 |
 | Acknowledgment objective | p99 within 2 seconds at the design peak; 99.9% of valid requests over 28 days | 1.3.4, 3.1.3, 12.7 |
 | Request deadline and payment timeout | 3 seconds per order request; 1.5 seconds per authorization call | 3.8, 15.7, A.2 |
-| Annual sale target | Three times last year's peak of 500, about 1,500 placements per second; p99 of 800 ms | 19.1.5, 19.7 |
+| Annual sale target | Three times last year's peak of 500, about 1,500 placements per second; p99 of 800 ms | 19.1.5, 19.6 |
 | Unresolved payment | Order held in `PAYMENT_PENDING`; status query every five minutes; nightly settlement comparison | 3.8, 15.7, A.1 |
 | Order states | `ACCEPTED`, `PAYMENT_PENDING`, `CONFIRMED`, `REJECTED`, `CANCELLED` | 9.7, A.2 |
 | Read model freshness | Order history within 1 second; read-your-writes for 30 seconds | 10.8, A.1 |
 | Ordering database recovery | Recovery point 5 minutes; recovery time 1 hour; restore rehearsed quarterly | 10.8 |
 | Event retention and partitions | 30 days; order topic keyed by order identifier, 24 partitions | 14.7 |
 | Consumers | Web and mobile backends for frontend, three logistics partners, Notification, Loyalty, Fulfilment, analytics | 12.7, 14.7 |
-| Teams | Before: three layer-based teams. Rebuild: ordering and catalogue teams of four. After eighteen months: five stream-aligned teams, a pricing team and a platform team | 4.8, 23.6 |
+| Teams | Before: three layer-based teams. Rebuild: ordering and catalogue teams of four. After eighteen months: five stream-aligned teams, a pricing team and a platform team | 4.8, 24.6 |
 
 : Reference figures used across the chapters
 
@@ -162,13 +162,13 @@ Each chapter's closing example describes one decision or change on this system, 
 | 13.8 The storefront client | Slow first visits, inconsistent prices, queued releases | Front-end architecture decisions, budgets |
 | 14.7 Order confirmation events | A synchronous chain that delayed confirmation | Event contract, messaging design |
 | 15.7 Resilient order placement | A provider slowdown that took the storefront down | Resilience design, failure scenarios, runbooks |
-| 16.7 Test architecture | A three-hour, flaky nightly suite | Test strategy |
+| 16.9 Test architecture | A three-hour, flaky nightly suite | Test strategy |
 | 18.8 Saved payment methods | An access-control flaw in the earlier design | Threat model, security requirements |
-| 19.7 The annual sale | Latency and errors at last year's peak | Performance plan, capacity model, readiness review |
-| 20.6 Daily deployment | Monthly releases with frequent rollbacks | Delivery design, release policy |
-| 21.6 Living documentation | A stale ninety-page document | Documentation plan, decision log |
-| 22.6 Two years of evolution | Rising lead time and a legacy module | Evolution plan, debt register |
-| 23.6 Reorganizing the teams | Layer-based teams and a six-week lead time | Team design, ownership map |
+| 19.6 The annual sale | Latency and errors at last year's peak | Performance plan, capacity model, readiness review |
+| 21.6 Daily deployment | Monthly releases with frequent rollbacks | Delivery design, release policy |
+| 22.6 Living documentation | A stale ninety-page document | Documentation plan, decision log |
+| 23.6 Two years of evolution | Rising lead time and a legacy module | Evolution plan, debt register |
+| 24.6 Reorganizing the teams | Layer-based teams and a six-week lead time | Team design, ownership map |
 | A.3 Gift cards | A new payment method across contexts | Change proposal, impact analysis |
 | A.4 Duplicate notifications | An incident after broker maintenance | Postmortem |
 | A.5 Extracting Payment | An audit requiring separate controls | Decision record, migration plan |

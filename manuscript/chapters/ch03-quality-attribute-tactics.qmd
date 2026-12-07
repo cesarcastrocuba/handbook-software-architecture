@@ -46,7 +46,7 @@ be judged by whether it changes the response measure.
 system is most stressed: peak load for performance, a failed dependency for availability, a new
 provider for modifiability, a hostile request for security. Each scenario names the artifact, such as
 "the Order service's order-acceptance path", rather than "the system". The *Solutions Architecture
-Handbook* covers scenario elicitation and budgets in its Sections 1.2 and 1.3; here, scenarios are
+Handbook* covers scenario elicitation and budgets in its Sections [1.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch01-architecture-requirements.html#sec_1_2) and [1.3](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch01-architecture-requirements.html#sec_1_3); here, scenarios are
 used as given inputs to design.
 
 **Why it is needed.** Without a scenario, a tactic is chosen because it is familiar. With one, the
@@ -111,7 +111,7 @@ prevents a well-meant clean-up from removing the mechanism that keeps a characte
 objective.
 
 **What it includes.** A decision record for each tactic chosen for a priority scenario, naming the
-scenario, the alternatives and the side effects accepted (Section 21.3); tactic parameters, such as
+scenario, the alternatives and the side effects accepted (Section 22.3); tactic parameters, such as
 timeouts, pool sizes and cache lifetimes, kept in named configuration with a comment that links to
 the record rather than as literal values in code; a naming convention or annotation that marks code
 implementing a tactic, for example `@Idempotent` on an operation or a policy object named after its
@@ -349,7 +349,7 @@ readiness ("it can serve requests now"); timeouts on every remote call, so that 
 treated as failed after a bounded wait; monitoring of error rates and latency percentiles; sanity
 checks on inputs and outputs, such as rejecting a negative order total; and voting or comparison where
 several components compute the same result. Detection belongs in the design, not only in operations,
-because components must expose the signals that monitoring uses (Section 19.5).
+because components must expose the signals that monitoring uses (Section 20.2).
 
 **Why it is needed.** Undetected faults spread: a dependency that responds slowly holds threads,
 which exhausts pools, which makes the caller slow, and so on. Detection with timeouts stops the chain
@@ -385,7 +385,7 @@ memory growth, certificate expiry or capacity exhaustion.
 state consistent when a step fails; predictive models, such as alerting on disk growth before it is
 full; isolation of risky work in separate processes or pools; and increasing the competence set, the
 range of conditions a component handles correctly, for example by validating unusual inputs instead
-of crashing. Prevention also includes reducing change risk through progressive delivery (Section 20.5),
+of crashing. Prevention also includes reducing change risk through progressive delivery (Section 21.5),
 because many failures are caused by deployments.
 
 **Why it is needed.** Some failure classes are entirely predictable. Preventing them is cheaper than
@@ -528,7 +528,7 @@ subset of instances or users first, with automated rollback when health indicato
 deployment commands so that no step is manual. Managing service interactions: deploying versions that
 tolerate their neighbors' old and new versions, so that services deploy independently. Packaging
 dependencies with the artifact, such as containers, so that environments do not drift. Feature
-toggles separate deploying code from releasing behavior (Section 20.5).
+toggles separate deploying code from releasing behavior (Section 21.5).
 
 **Why it is needed.** When deployment is slow or risky, teams batch changes, which makes each
 deployment larger and riskier still. Deployability tactics break that cycle.
@@ -545,7 +545,7 @@ the reliance on the original developers for every incident.
 signals of latency, traffic, errors and saturation; distributed traces across components; health and
 readiness endpoints; administrative operations, such as draining a queue or replaying a message, that
 are designed, authorized and audited rather than improvised; configuration that can be inspected;
-and runbooks linked from alerts. Chapter 19 covers instrumentation in depth.
+and runbooks linked from alerts. Chapter 20 covers instrumentation in depth.
 
 **Why it is needed.** A system that cannot be observed is operated by guesswork. Incidents last
 longer, fixes are riskier, and knowledge stays with the few people who remember how it works.
@@ -597,7 +597,7 @@ Decide how a new version reaches users.
 
 A fitness function is an automated check that measures how well the system meets an architecture
 characteristic. It is how tactics are protected over time. The *Solutions Architecture Handbook*
-covers fitness functions as a governance mechanism in its Section 4.7; this section covers how to
+covers fitness functions as a governance mechanism in its [Section 4.7](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch04-architecture-governance.html#sec_4_7); this section covers how to
 write them in the code base. Figure 3.7 shows where they run.
 
 ![Figure 3.7 — Fitness functions at build, deploy and run time](../../assets/diagrams/rendered/ch03-fitness.png){#fig-3-7 width="100%"}
@@ -610,8 +610,8 @@ every change or continuously; and by what they measure, structure, behavior or o
 **Purpose.** The classification helps a team decide which checks to write and where to run them, so
 that fast checks gate every change and slow or holistic checks run where they are affordable.
 
-**What it includes.** Atomic structural checks, such as dependency rules and cycle checks (Section
-5.6.2), run in the fast build. Atomic behavioral checks, such as an idempotency test or a contract
+**What it includes.** Atomic structural checks, such as dependency rules and cycle checks
+(Section 5.6.2), run in the fast build. Atomic behavioral checks, such as an idempotency test or a contract
 test, run in the test suite. Holistic checks, such as a load test or a fault-injection experiment,
 run in a pipeline stage or on a schedule. Continuous operational checks, such as service-level
 indicators against objectives, run in production. Each fitness function names the characteristic and
@@ -659,7 +659,7 @@ low cost and establishes the habit of adding a check whenever a tactic is chosen
 cycles (Section 6.3.2). For testability, a check that the core test suite runs without
 infrastructure and within a time limit. For integrity, a behavioural test of the most important
 invariant, such as one charge per payment attempt. For performance, a latency assertion on the
-critical path in a component test, with a full load test on a schedule (Section 19.6). For
+critical path in a component test, with a full load test on a schedule (Section 16.7). For
 availability, a fault-injection test that removes the most critical dependency and asserts the
 degraded behaviour. For security, a dependency vulnerability scan and a check that every operation
 declares its authorization rule (Section 18.7.3). For deployability, a check that the artifact
@@ -787,5 +787,5 @@ the backlog for the performance work in Chapter 19.
   (2020): availability, risk management and scalability practices.
 - Neal Ford, Rebecca Parsons, Patrick Kua and Pramod Sadalage, *Building Evolutionary Architectures*,
   2nd edition: fitness functions in depth; recommended acquisition, not yet in the source library.
-- *Solutions Architecture Handbook*, Sections 1.2–1.3 and 4.7: quality-attribute scenarios, budgets
+- *Solutions Architecture Handbook*, Sections [1.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch01-architecture-requirements.html#sec_1_2)–[1.3](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch01-architecture-requirements.html#sec_1_3) and [4.7](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch04-architecture-governance.html#sec_4_7): quality-attribute scenarios, budgets
   and fitness functions as governance.
