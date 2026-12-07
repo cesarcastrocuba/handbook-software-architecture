@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ src [label="Untrusted source\nuser, message,\nfile, partner"];
+ canon [label="Canonicalize"];
+ val [class="focal", label="Validate\norigin, size, lexical,\nsyntax, semantics"];
+ dom [label="Domain\nprimitives"];
+ subgraph cluster_sinks { label="Interpreters"; labeljust="l";
+  sql [label="Database\nparameterized queries"]; html [label="Browser\ncontext-aware encoding"]; shell [label="Shell and parsers\nno shell, safe parsers"]; net [label="Outbound requests\ndestination allow-list"];
+ }
+ src->canon->val->dom; dom->sql; dom->html; dom->shell; dom->net;
+}

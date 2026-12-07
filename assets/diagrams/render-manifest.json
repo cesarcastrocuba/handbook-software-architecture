@@ -509,6 +509,41 @@
       "png_sha256": "743da20345bd70898ba7966b727841db7e8dbe713a4c9dd7a50f64a587aff23e",
       "source_sha256": "078ed359de64dc7adb82d20116e40014ffdbea496dcb19317c388b596efdd9ce",
       "styled_source_sha256": "de472a03d2183999c5624c840897611befdf8f3ac24f8f67b86e6a4890cb3282"
+    },
+    "ch18-authz": {
+      "png_sha256": "878c720e990824fdc0d078312082b12e3a13cbacfe6b8faf929fbb1f6e4262cb",
+      "source_sha256": "eccb39a3aaaa7aaa9e1c302883da0f79d4dbf02f26d2786746c184ce5cb3d536",
+      "styled_source_sha256": "2d097def1b6cae799cac2f622193e4a25c214761b4fae9f195ea52c7f18f31cc"
+    },
+    "ch18-input": {
+      "png_sha256": "679bf598e8ce76a36c833737b173641b829ea50825e81003af178a225845190a",
+      "source_sha256": "755f32fdfe7987c19920d8926873320c72b1691c7b1ff201f9f30b908b29e723",
+      "styled_source_sha256": "204df9bc6264fb63bba9541d3a621ebc5e71976143916a056b9752aa0f9bfb4f"
+    },
+    "ch18-principles": {
+      "png_sha256": "c289e4640e5ff0de3d460432b900b4196f570245a17d91cd1949c2d01a64d5c1",
+      "source_sha256": "05a8382c81a12569ff1c04ac19037d5647472106cfae5f49e7f2a2c619b94804",
+      "styled_source_sha256": "85bef428551c507c926c9efc9df8aabf0a8681b5b2b7f2a54a9af49f2db41de7"
+    },
+    "ch18-secrets": {
+      "png_sha256": "0e819986a8dd1f6a68aa13fc86b0761f12be46006d046922a19b14bb0dd94263",
+      "source_sha256": "6f837e68913e05a126085219ed4c8b12327602493604b1b0337560fcb3151c68",
+      "styled_source_sha256": "7923939e84977503359a0eeddce1b8257b4665f4cf20f1d8b11349ea909b19a3"
+    },
+    "ch18-supply-chain": {
+      "png_sha256": "cbc248efc8d9b8ff283c8e9291a16888bb643fbaa6485e4c7b5867d575b16525",
+      "source_sha256": "173a0c8b59df64b8fa01b61e766e680e5bf3ae7656c6fd3f3f6ec209fe2766ef",
+      "styled_source_sha256": "367a2b02ad0d449c0e0b072d0bead2ae912ac0435a3b46f074259ab289eef623"
+    },
+    "ch18-threat-modeling": {
+      "png_sha256": "a3900ee85572176cd24a361e88561c690ae4e7ec6b4c3bbbe5f5695f597e7925",
+      "source_sha256": "21e7745d95ae32ae667157c91c443b3c20af0f200ad1e827b9d2cb81aacf2c1f",
+      "styled_source_sha256": "0e6585deb5fcd2dad7e70ea7ee3e3d6d668b44f57369d2c20a0b75735490849f"
+    },
+    "ch18-verification": {
+      "png_sha256": "f2cc0065c15972e1ca103ea3256c6f5b55bef0b7ddcaccad3eb463ce916fa024",
+      "source_sha256": "da0f8d571878be9227ad77ac1235808327734851aaea8c720d572861eef5b9b0",
+      "styled_source_sha256": "5c24d81c9698c0e72e461a6a9da18e097036fc99138f43bea8c16f6eaade387c"
     }
   },
   "style": {

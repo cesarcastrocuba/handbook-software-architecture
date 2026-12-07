@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ trig [label="Trigger\nnew flow, dependency,\ntrust boundary or data"];
+ model [label="What are we\nworking on?\ndata-flow diagram"];
+ find [class="focal", label="What can go wrong?\nSTRIDE, abuse cases,\nattack trees"];
+ act [label="What will we do?\nmitigations as\nacceptance criteria"];
+ check [label="Did we do a\ngood job?\ntests, review"];
+ repo [label="Model stored\nin the repository"];
+ trig->model->find->act->check; check->repo; repo->trig [style=dashed, label="next change"];
+}
