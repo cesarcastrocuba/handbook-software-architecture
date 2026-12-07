@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ commit [label="Commit"];
+ build [label="Build once"];
+ art [class="focal", label="Immutable artifact\nversion + digest"];
+ t [label="Test\nconfig T"]; st [label="Staging\nconfig S"]; pr [label="Production\nconfig P"];
+ cfg [label="Configuration\nrepository"]; sec [label="Secret store"];
+ commit->build->art; art->t->st->pr [label=" promote"];
+ cfg->t [style=dashed]; cfg->st [style=dashed]; cfg->pr [style=dashed]; sec->pr [style=dashed];
+}

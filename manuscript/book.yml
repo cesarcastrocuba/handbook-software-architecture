@@ -20,6 +20,7 @@ chapters:
   - chapters/ch17-code-quality.qmd
   - chapters/ch18-secure-software-design.qmd
   - chapters/ch19-performance-observability.qmd
+  - chapters/ch20-designing-for-deployment.qmd
 back: []
 appendices: []
 references: []

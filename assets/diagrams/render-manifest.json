@@ -574,6 +574,31 @@
       "png_sha256": "a385c8510c5bf5e9273899d31b4a2dbfb39036fead9bad5f9b205d99fe4dd6d3",
       "source_sha256": "c2ad0254c93a3c030be765098241f9de1171ec0be689254b3ab2ee60ef46959b",
       "styled_source_sha256": "aba5f5dc9230d2e52c8281705b5b7c04c12a76071ad4c2d58608681d29af1ffe"
+    },
+    "ch20-cloud-native": {
+      "png_sha256": "e6151c4574c8998dd3fba1a1ac3cf48be9bcc9524bb1eb2d480fc8e9e5919644",
+      "source_sha256": "01fecc79aee3a28059f4f14f5637ca4af693994b0ce6895a943d73a063269da6",
+      "styled_source_sha256": "878b56149bf008e11b0726054dc3c20b78a71331c0df4a14ba468f9e83695033"
+    },
+    "ch20-config": {
+      "png_sha256": "2bfed517e1f80a24bf7be800467c160fd3ab70cf8e7dfe06c0373ba4e69c9141",
+      "source_sha256": "87a33329633ff0fcededf41f7e3bff0ff7c24b8ce642c92dcda811bbf0c73b8d",
+      "styled_source_sha256": "229d3c847a14a50ea249f9b719ea110bbcca1d4171c5031ce80305bc1356c652"
+    },
+    "ch20-containers": {
+      "png_sha256": "78fac4cb7729b8d207e697393f4bbcd22d8233f0a56589bccacad812ce6ae904",
+      "source_sha256": "2d392bf8724977068fd4a5f11e9eeb4e0c896aab31512e542d773fd48c0eb057",
+      "styled_source_sha256": "f08949e74962335b5ce8851f23d3a288ec730329b24df4d2096416127513b1d7"
+    },
+    "ch20-pipeline": {
+      "png_sha256": "deb03039b6b149137fdb65458883d9915fa6fc7df835d3d777db573aa0d77380",
+      "source_sha256": "25fefa9840d002f7a6a97c61cd8a709ab10c7fc5ff3be823f1be6c84465577de",
+      "styled_source_sha256": "a0aa0ae1d407453323796fd63e549304c88c8b9d9001240268e044f4bdf43005"
+    },
+    "ch20-progressive": {
+      "png_sha256": "65202309bc96c194a03a67aa88e02f547bed8c1f19bd871949e972563177b26d",
+      "source_sha256": "4717f4f5fce81874c367b2740049f0ba6f88b8c08b5bb492c76fae5d8e28a141",
+      "styled_source_sha256": "eed6b3e7415622e96decd9cf857ed7d322fa7358194e2576927138002b0348dc"
     }
   },
   "style": {
