@@ -46,10 +46,11 @@ The work of a software architect follows the life of a system rather than a sing
 | Shape | Which style, dependency direction and modules fit those characteristics? | 2, 4–7 | Style decision record, module map, dependency rules (Appendix F) |
 | Model | Where are the domain boundaries, invariants and data owners? | 8–10 | Context map, aggregate designs, data ownership and migration plan |
 | Connect | Where do process boundaries fall, and what crosses them? | 11–15 | Decomposition decision, API specifications and event schemas (Appendix F), saga and failure design |
-| Build in quality | How are testability, security, performance and deployability achieved and proved? | 16–20 | Test architecture, threat model, performance budgets, delivery pipeline |
-| Keep visible | Does the documentation agree with the code, and is each decision recorded? | 21 | Diagrams as code, decision records in the repository, generated reference documentation |
-| Evolve | Which debt matters, and how does the structure change safely? | 22 | Debt register, migration and deprecation plans, fitness-function dashboard |
-| Align | Do team boundaries, ownership and decision process fit the architecture? | 23 | Team and ownership map, decision process, delivery metrics |
+| Build in quality | How are testability, security, performance, observability and deployability achieved and proved? | 16–21 | Test architecture, threat model, performance budgets, service-level objectives, delivery pipeline |
+| Keep visible | Does the documentation agree with the code, and is each decision recorded? | 22 | Diagrams as code, decision records in the repository, generated reference documentation |
+| Evolve | Which debt matters, and how does the structure change safely? | 23 | Debt register, migration and deprecation plans, fitness-function dashboard |
+| Align | Do team boundaries, ownership and decision process fit the architecture? | 24 | Team and ownership map, decision process, delivery metrics |
+| Assist | Where do models sit in the system, and how is AI-assisted change kept within the architecture? | 25 | Model ports and prompt contracts, evaluation sets, specifications and plans, agent instruction files |
 
 : Stages of software architecture work, questions and outputs
 
