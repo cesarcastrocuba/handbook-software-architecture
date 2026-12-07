@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ br [label="Short-lived branch\nhours, reviewed"];
+ trunk [class="focal", label="Trunk\nalways releasable"];
+ cs [label="Commit stage\nbuild, unit tests,\nstatic checks"];
+ acc [label="Acceptance stages\ncomponent, contract,\nsecurity, performance"];
+ stg [label="Deploy to test\nand staging"];
+ prod [label="Production\ncanary, automatic\nrollback"];
+ br->trunk [label="merge daily"]; trunk->cs->acc->stg->prod;
+ cs->trunk [style=dashed, label="broken: fix\nor revert"];
+}

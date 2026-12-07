@@ -1,0 +1,13 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_b { label="Build stage"; labeljust="l";
+  src [label="Source and\npinned dependencies"]; comp [label="Compile\nand test"]; src->comp;
+ }
+ subgraph cluster_r { label="Runtime image"; labeljust="l";
+  base [label="Minimal base image\npinned, updated"]; rt [label="Runtime"]; app [class="focal", label="Application\nnon-root,\nread-only FS"];
+  base->rt->app;
+ }
+ reg [label="Registry\nsigned, provenance,\nSBOM"];
+ desc [label="Deployment descriptor\nresources, probes,\nupdate strategy"];
+ comp->app [label="copy\nartifacts only"]; app->reg; reg->desc [style=dashed];
+}

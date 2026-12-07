@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ dep [label="Deployed dark\nflag off"];
+ emp [label="Employees"];
+ one [class="focal", label="5 % of one market\nautomated comparison"];
+ mkt [label="Whole market"];
+ all [label="All users"];
+ rm [label="Remove release flag\nand old path"];
+ dep->emp->one->mkt->all->rm;
+ one->dep [style=dashed, label="regression:\nhalt and roll back"];
+}

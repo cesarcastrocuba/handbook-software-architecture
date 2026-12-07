@@ -1,0 +1,653 @@
+---
+title: "20. Designing for Deployment"
+profile: standard
+---
+
+# 20. Designing for Deployment {#sec-designing-for-deployment}
+
+A system that cannot be deployed safely and often cannot be improved quickly. Every week that a finished
+change waits for a release window is a week without feedback, and every release that bundles many changes
+is harder to test, diagnose and reverse. How easily a change
+reaches production depends less on the pipeline than on decisions made inside the application: how it
+reads configuration, what state it keeps, how it starts and stops, how it is packaged, how changes are
+integrated, and whether new behaviour can be released separately from new code. This chapter covers
+cloud-native application principles, configuration and environment parity, packaging and containers,
+trunk-based development and continuous delivery, and feature flags with progressive delivery. Section
+3.6 introduced deployability tactics; the *Solutions Architecture Handbook* covers infrastructure and
+cloud architecture in its Chapter 12 and delivery pipelines, release strategies and operations in its
+Chapter 15. This chapter covers how the design and code of one system make it deployable.
+
+::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
+- Deployments are rare, manual or risky, and releases are batched to reduce the pain.
+- The same build behaves differently in each environment, and the causes are hard to find.
+- Long-lived branches produce painful merges and late integration defects.
+- The team wants to release features to some users before all, or to turn them off without a deployment.
+:::
+
+::: {.callout-tip appearance="simple" icon=false title="Key Takeaway"}
+Design applications to be disposable, stateless where possible and configured by their environment.
+Build one immutable artifact and promote it unchanged through environments that differ only in
+configuration. Integrate small changes into the main branch continuously, keep it releasable at all
+times, and separate deployment from release with feature flags and progressive delivery that limit the
+impact of every change.
+:::
+
+## 20.1 Cloud-Native Application Principles {#sec-cloud-native-principles}
+
+Cloud platforms move, restart and scale application instances at will. Applications that assume a fixed
+host, a long life or local state fight the platform; applications designed for it gain elasticity and
+resilience for free. The principles are not specific to any one cloud or platform; they describe how an
+application should behave so that any modern runtime, from a container orchestrator to a managed
+application service, can operate it without special handling. Figure 20.1 shows the principles and what
+they enable.
+
+![Figure 20.1 — Cloud-native application principles and the platform behaviours they enable](../../assets/diagrams/rendered/ch20-cloud-native.png){#fig-20-1 width="100%"}
+
+### 20.1.1 Statelessness and Externalized State
+
+**Definition.** A stateless application instance keeps no data between requests that another instance
+would need. Externalized state is kept in backing services, such as databases, caches and object stores.
+
+**Purpose.** Statelessness lets the platform add, remove and replace instances without losing data or
+sessions (Davis).
+
+**What it includes.** Session data in a shared store or in signed client tokens rather than in instance
+memory; files written to object storage rather than to local disks; caches that tolerate the loss of an
+instance; work in progress recorded in durable queues or databases (Chapter 14 and Chapter 15); and
+explicit treatment of components that must be stateful, such as databases or stream processors, which
+are run as platform services or with dedicated patterns for stateful workloads (Ibryam and Huß).
+
+**Why it is needed.** Instances that hold state turn every restart, scale-in and deployment into a
+potential loss of data. Sticky sessions and local files are the most common reasons that "cloud" systems
+cannot scale or deploy without downtime.
+
+### 20.1.2 Disposability: Fast Start and Graceful Shutdown
+
+**Definition.** Disposability is the property of instances that can be started quickly and stopped at any
+moment without harm.
+
+**Purpose.** It lets the platform scale rapidly, replace unhealthy instances and roll out new versions
+continuously.
+
+**What it includes.** Fast startup, measured in seconds, with heavy initialization deferred or done
+asynchronously and reported through readiness (Section 19.5); graceful shutdown on termination signals,
+stopping acceptance of new work, finishing or returning in-flight work and closing connections;
+idempotent processing, so that work interrupted by shutdown can be redone safely (Section 14.6); and
+robustness against sudden termination without a signal, since hardware and processes can fail.
+
+**Why it is needed.** Slow-starting instances make autoscaling useless during spikes and deployments slow.
+Instances that cannot stop cleanly lose requests and messages on every deployment.
+
+### 20.1.3 Backing Services and Explicit Dependencies
+
+**Definition.** Backing services are the resources an application uses over the network, such as
+databases, brokers and other services, treated as attached resources identified by configuration.
+Explicit dependencies are declared libraries and tools packaged with the application.
+
+**Purpose.** It makes an application portable between environments and lets a backing service be replaced
+by changing configuration, not code.
+
+**What it includes.** Connection details for every backing service supplied by configuration (Section
+20.2); no assumption that a service runs on the same host; declared and pinned library dependencies
+(Section 18.6); no reliance on tools installed on the host; and the principles summarized by the
+Twelve-Factor App methodology, a widely cited labelled example of these ideas (Davis).
+
+**Why it is needed.** Implicit dependencies on hosts and locally installed tools make deployments fragile
+and environments inconsistent. Explicit, attached dependencies make each instance self-contained.
+
+### 20.1.4 Elasticity and Platform Contracts
+
+**Definition.** Elasticity is the ability to change capacity by adding or removing instances in response to
+load. The platform contract is the set of behaviours an application provides so that the platform can
+manage it.
+
+**Purpose.** It lets capacity follow demand and lets the platform operate many applications uniformly.
+
+**What it includes.** Horizontal scaling by instance count rather than larger machines; metrics suitable
+for scaling decisions, such as concurrency or queue depth rather than CPU alone; declared resource
+requests and limits; health, readiness and shutdown behaviour (Section 15.5 and Section 19.5); telemetry
+in standard formats (Section 19.4); and avoidance of designs that require a fixed number of instances,
+except where leader election handles single-instance tasks (Section 15.6). Platform architecture is
+covered in the *Solutions Architecture Handbook*, Chapter 17.
+
+**Why it is needed.** A platform can only manage what it can observe and control. Applications that keep
+the contract are deployed, scaled and healed automatically; those that break it need manual care.
+
+**Example.** The Order service keeps no session state: the BFF holds a signed session token and all order
+state lives in Ordering's database. Invoice PDFs are written to object storage. Instances start in four
+seconds and report readiness after connection pools are warm. On termination, an instance stops
+accepting requests, finishes in-flight requests within fifteen seconds and stops its message consumers,
+whose unacknowledged messages are redelivered to other instances. The platform scales instances on
+in-flight request count.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Sticky sessions as a scaling strategy. The load balancer pins each user to an instance that holds their
+basket in memory. Every deployment and scale-in empties baskets, so deployments are scheduled at night.
+Externalize session state, and deploy whenever a change is ready.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide where a component keeps request-spanning state.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Shared backing store | Most session and work state | Instances disposable; extra dependency and latency |
+| Signed client-side tokens | Small, non-sensitive session data | No server storage; size limits and revocation issues |
+| Instance memory with stateful patterns | Stateful workloads such as stream processing | Fast local access; complex rebalancing and recovery |
+:::
+
+## 20.2 Configuration and Environment Parity {#sec-configuration}
+
+The same artifact should run in every environment, with differences confined to configuration. Achieving
+that requires discipline about what is configuration, where it comes from and how environments are kept
+alike. The goal is that a test result in one environment is evidence about the next, and that the
+differences between environments are few, intended and written down rather than discovered during an
+incident. Figure 20.2 shows one artifact promoted through environments with configuration injected at
+each.
+
+![Figure 20.2 — One immutable artifact promoted through environments with injected configuration](../../assets/diagrams/rendered/ch20-config.png){#fig-20-2 width="100%"}
+
+### 20.2.1 Separating Configuration from Code
+
+**Definition.** Configuration is everything that varies between deployments of the same code, such as
+connection details, credentials, resource sizes and environment-specific settings.
+
+**Purpose.** Separating it from code allows one build to run anywhere and keeps environment differences
+visible and reviewable.
+
+**What it includes.** Configuration supplied at deployment or runtime through environment variables,
+mounted files or a configuration service; no environment names in code paths, such as "if production";
+secrets kept in a secret store rather than ordinary configuration (Section 18.5); typed, validated
+configuration loaded at startup so that invalid settings fail fast; defaults that are safe; and
+configuration stored as code in version control, reviewed like any other change (Chapter 21).
+
+**Why it is needed.** Configuration compiled into builds forces a rebuild per environment, so the artifact
+tested is not the artifact deployed. Settings scattered across code are easy to get wrong and hard to
+audit.
+
+### 20.2.2 Environment Parity
+
+**Definition.** Environment parity is the degree to which development, test, staging and production
+environments use the same kinds and versions of backing services, platform and configuration mechanisms.
+
+**Purpose.** It makes tests in earlier environments predictive of behaviour in production.
+
+**What it includes.** The same database engine and version in all environments, run in containers for
+development and tests where needed (Section 16.4); the same platform and deployment mechanism; the same
+configuration mechanism with different values; infrastructure defined as code so that environments are
+created from the same definitions; small and explicit differences, such as scale and data, which are
+documented; and short gaps in time between writing code and deploying it, which is also a form of parity
+(Humble and Farley).
+
+**Why it is needed.** "It worked in staging" usually means staging differed in a way nobody recorded.
+Parity removes the differences that matter and makes the remaining ones known.
+
+### 20.2.3 Dynamic Configuration
+
+**Definition.** Dynamic configuration is configuration that can change while the application runs, without
+a restart or redeployment.
+
+**Purpose.** It allows operators to adjust behaviour, such as limits, timeouts or log levels, quickly in
+response to conditions.
+
+**What it includes.** A configuration service or watched files from which applications reload selected
+settings; a clear separation between static settings, read at startup, and dynamic ones; validation of
+new values before they take effect; audit of who changed what and when; propagation delays and
+consistency across instances; and treating changes to dynamic configuration with the same care as code
+changes, since configuration errors are a frequent cause of outages (the *Solutions Architecture
+Handbook*, Section 15.2).
+
+**Why it is needed.** Some decisions must be changed in seconds, during an incident, without waiting for a
+pipeline. Without controls, however, dynamic configuration becomes an unreviewed path to production
+outages.
+
+### 20.2.4 Database and Schema Changes in Deployment
+
+**Definition.** Deploying schema changes is the coordination of database structure changes with
+application versions so that deployments need no downtime and can be rolled back.
+
+**Purpose.** It removes the database as the reason that deployments must be large, rare and scheduled.
+
+**What it includes.** Versioned migration scripts kept with the code and applied automatically by the
+deployment (Section 10.7); expand-and-contract changes, in which new structures are added, both old and
+new application versions work during the transition, and old structures are removed only later;
+backward-compatible changes in each deployment, so that the previous application version still works if a
+rollback is needed; separate accounts for migrations and for the application (Section 18.2); and data
+migrations run as background jobs where volumes are large. Section 15.6 of the *Solutions Architecture Handbook* walks through a
+breaking schema change without downtime.
+
+Table 20.1 shows the typical sequence for renaming a column without downtime.
+
+| Step | Database | Application |
+| :--- | :--- | :--- |
+| 1. Expand | Add the new column, nullable | Old version unchanged |
+| 2. Dual write | Both columns present | New version writes both, reads old |
+| 3. Backfill | Copy existing values in batches | Unchanged |
+| 4. Switch reads | Both columns present | Next version reads new, still writes both |
+| 5. Contract | Drop the old column | Version that no longer references it |
+
+: Expand-and-contract sequence for renaming a column
+
+**Why it is needed.** A schema change that requires the old and new application to be swapped at the same
+moment forces downtime and makes rollback impossible. Expand-and-contract turns it into a sequence of safe
+deployments.
+
+**Example.** Ordering's container image is built once per commit and promoted unchanged from the test
+environment to staging and production. Each environment supplies its configuration through mounted files
+generated from a version-controlled repository, and credentials through the secret store. Configuration is
+loaded into typed objects at startup and invalid values stop the instance before it reports readiness.
+When order numbers changed format, a column was added, written by the new version and backfilled in the
+background, read by the following version, and the old column was dropped three releases later.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+One build per environment. The pipeline builds separately for test, staging and production, with
+environment-specific settings compiled in. A defect appears only in the production build, which was never
+tested. Build once, configure at deployment, and promote the same artifact.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide how configuration reaches an application.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Environment variables or mounted files at deployment | Most static settings | Simple and reviewable; changes need a redeployment |
+| Configuration service with dynamic reload | Settings that must change quickly | Fast change; needs validation, audit and care |
+| Compiled into the build | Values identical in every environment | Simplest; any difference forces separate builds |
+:::
+
+## 20.3 Packaging and Containers {#sec-packaging-containers}
+
+The artifact a team builds is the unit that is tested, deployed and rolled back. How it is packaged
+decides what it contains, how reproducible it is and how much it exposes. Packaging is often left to
+whoever writes the first build script, but its consequences for startup time, security and rollback make
+it a design decision that deserves the same review as code. Figure 20.3 shows the layers of a container
+image and the practices that keep it lean and safe.
+
+![Figure 20.3 — A container image built in stages, with its layers and practices](../../assets/diagrams/rendered/ch20-containers.png){#fig-20-3 width="100%"}
+
+### 20.3.1 Immutable Artifacts
+
+**Definition.** An immutable artifact is a versioned build output that is never changed after it is
+created; any change produces a new artifact with a new version.
+
+**Purpose.** It guarantees that what was tested is exactly what is deployed, and that any previous version
+can be redeployed exactly.
+
+**What it includes.** One artifact per commit, identified by version and content digest; storage in an
+artifact registry with retention rules; promotion between environments by reference rather than by
+rebuilding (Humble and Farley); no patching of running instances, which are replaced instead; signatures,
+provenance and a bill of materials attached to each artifact (Section 18.6); and rollback implemented as
+deploying the previous artifact.
+
+**Why it is needed.** Mutable deployments, where files are copied onto servers and patched in place, drift
+over time until no two servers are alike and nobody can say what is running. Immutable artifacts make the
+running system knowable.
+
+### 20.3.2 Container Images
+
+**Definition.** A container image packages an application with its runtime and dependencies into layers
+that run identically on any compatible host, isolated from other processes.
+
+**Purpose.** It provides a standard, portable unit of deployment that platforms can schedule, scale and
+replace uniformly.
+
+**What it includes.** One main process per container, with helpers as sidecars where needed (Section
+15.6); multi-stage builds that compile in one stage and copy only the results into a minimal runtime image;
+small, maintained base images; ordering of layers so that rarely changing layers are cached; no secrets in
+images; running as a non-root user with a read-only file system where possible; and pinned base images
+updated regularly (Nickoloff). Docker and other container tools are labelled examples.
+
+**Why it is needed.** Large images with build tools, shells and unused packages are slow to distribute and
+offer attackers more to use. Lean images start faster, scan cleaner and change less.
+
+### 20.3.3 Deployment Descriptors and Workload Shape
+
+**Definition.** Deployment descriptors declare how a packaged application is run: its replicas, resources,
+health checks, configuration, network exposure and update strategy.
+
+**Purpose.** They make the runtime shape of a component explicit, versioned and reviewable alongside its
+code.
+
+**What it includes.** Declared resource requests and limits; health, readiness and startup probes (Section
+15.5); rolling update parameters, such as how many instances may be unavailable during a deployment;
+disruption budgets that limit voluntary evictions; placement rules for spreading instances across failure
+zones; configuration and secret references (Section 20.2); and patterns for jobs, scheduled tasks and
+stateful workloads (Ibryam and Huß). Container orchestration platforms, such as Kubernetes, are labelled
+examples.
+
+**Why it is needed.** The same image can be run safely or dangerously depending on these settings. Declared
+in version control and reviewed by the team that owns the component, they become part of its design.
+
+### 20.3.4 Choosing a Packaging Model
+
+**Definition.** The packaging model is the form in which a component is delivered to its runtime, such as a
+container image, a function package, a platform-specific bundle or a virtual machine image.
+
+**Purpose.** Matching the model to the workload balances control, operational effort and cost.
+
+**What it includes.** Container images for long-running services on an orchestration platform; function
+packages for event-driven, intermittent workloads on serverless platforms, with constraints on execution
+time, startup latency and local state; platform-as-a-service bundles where a managed runtime is enough;
+virtual machine images for software that needs full operating-system control; and consistency across a
+portfolio, so that teams share tooling. Infrastructure choices across systems are covered in the
+*Solutions Architecture Handbook*, Chapter 12.
+
+**Why it is needed.** No packaging model fits every workload. Choosing per workload, within a small set the
+organization supports, avoids both forcing intermittent jobs onto always-on services and scattering teams
+across many incompatible platforms.
+
+**Example.** Ordering is built in a multi-stage container build: a build stage compiles and tests, and the
+runtime stage copies the application onto a minimal base image, running as a non-root user with a
+read-only file system. The image is 90 megabytes, against 700 for the previous image built on a full
+operating system. Its deployment descriptor declares resources, probes, a rolling update that keeps all
+capacity available, and spreading across three zones. The nightly payment reconciliation runs as a
+scheduled job from the same image.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Treating containers as small virtual machines. A team runs the application, a cron daemon, a log shipper
+and an SSH server in one container, and patches it by logging in. The image is unique, unreproducible and
+exposed. Run one process per container, rebuild to change, and use the platform for scheduling and logs.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide how a component is packaged and run.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Container on an orchestration platform | Long-running services with steady load | Control and portability; platform to operate |
+| Serverless function | Intermittent, event-driven work | Little operations and pay per use; limits on runtime and startup |
+| Managed application platform | Standard web workloads with modest needs | Simple; less control and some lock-in |
+:::
+
+## 20.4 Trunk-Based Development and Continuous Delivery {#sec-trunk-based-cd}
+
+Deployment becomes routine when every change is small, integrated immediately and verified automatically.
+The practices are old and well documented; what makes them work is an architecture and a codebase that
+let small changes be made, tested and released on their own.
+Trunk-based development and continuous delivery make that the normal way of working. Figure 20.4 shows
+the flow from commit to a releasable artifact.
+
+![Figure 20.4 — Trunk-based development feeding a deployment pipeline](../../assets/diagrams/rendered/ch20-pipeline.png){#fig-20-4 width="100%"}
+
+### 20.4.1 Trunk-Based Development
+
+**Definition.** Trunk-based development is a branching model in which developers integrate small changes
+into a single main branch, the trunk, at least daily, using short-lived branches if any.
+
+**Purpose.** It keeps integration continuous, so that conflicts and integration defects are found within
+hours rather than at the end of a feature.
+
+**What it includes.** Branches that live for hours or a day or two, merged after review (Section 17.3); no
+long-lived feature or release branches for development; incomplete features hidden behind flags or
+abstractions rather than kept on branches (Section 20.5); a trunk that builds and passes tests at all
+times, with broken builds fixed or reverted immediately; and release branches, where needed, cut from the
+trunk for stabilization only, with fixes made on the trunk first. Research on delivery performance links
+trunk-based development to higher throughput and stability (Forsgren, Humble and Kim).
+
+**Why it is needed.** Long-lived branches defer integration, and deferred integration grows in cost faster
+than the branch grows in size. Teams with weeks-old branches spend days merging and testing what should
+have been integrated in minutes.
+
+### 20.4.2 The Deployment Pipeline
+
+**Definition.** A deployment pipeline is the automated sequence of stages that takes every change from
+commit to a releasable artifact, providing feedback at each stage (Humble and Farley).
+
+**Purpose.** It makes every change verifiable in the same way, quickly, and makes release a business
+decision rather than a technical event.
+
+**What it includes.** A commit stage that compiles, runs unit tests and static checks in minutes (Section
+17.4); acceptance stages with component, contract and integration tests (Chapter 16); security and
+performance checks (Section 18.7 and Section 19.6); automatic deployment to test environments; one-click
+or automatic deployment to production; the same deployment process for every environment; and visibility
+of each artifact's progress and evidence. Pipeline architecture across systems is covered in the
+*Solutions Architecture Handbook*, Section 15.1.
+
+**Why it is needed.** Manual steps between commit and production are slow, error-prone and skipped under
+pressure. An automated pipeline makes the safe path the easy path.
+
+### 20.4.3 Continuous Delivery and Continuous Deployment
+
+**Definition.** Continuous delivery keeps software releasable at any time, with deployment to production
+requiring only a decision. Continuous deployment goes further, deploying every change that passes the
+pipeline automatically.
+
+**Purpose.** Both reduce the batch size of releases, which lowers risk per release and shortens the time
+from idea to feedback.
+
+**What it includes.** Small, frequent releases; automated verification sufficient to trust a green
+pipeline; deployment strategies such as rolling, blue–green and canary deployments (the *Solutions
+Architecture Handbook*, Section 15.1); automatic rollback on failed health or objective checks; change
+approval integrated into the pipeline as evidence rather than meetings, where regulation allows (the
+*Solutions Architecture Handbook*, Section 15.4); and measures such as deployment frequency, lead time for
+changes, change failure rate and time to restore service (Forsgren, Humble and Kim).
+
+The deployment strategies compared in Table 20.2 differ in how they expose a new version and how quickly
+they can reverse it.
+
+| Strategy | How it works | Rollback |
+| :--- | :--- | :--- |
+| Rolling | Instances replaced in small batches | Roll forward or redeploy previous version, in minutes |
+| Blue–green | New version deployed beside the old; traffic switched at once | Switch traffic back, in seconds |
+| Canary | Small share of traffic sent to the new version and compared | Stop the canary, affecting few users |
+
+: Deployment strategies and their rollback characteristics
+
+**Why it is needed.** Large, infrequent releases combine many changes, so failures are frequent and hard to
+diagnose. Small, frequent releases fail less often and are easier to fix when they do.
+
+### 20.4.4 Architecture for Independent Deployment
+
+**Definition.** Independent deployability is the property of components that can be deployed without
+coordinating with the deployment of others.
+
+**Purpose.** It lets each team deliver at its own pace and keeps a failure in one component's release from
+blocking all others.
+
+**What it includes.** Backward-compatible interfaces and evolution rules for APIs and events (Section 12.4
+and Section 14.5); consumer-driven contracts that gate deployment (Section 16.5); expand-and-contract for
+schema changes (Section 20.2); avoidance of shared libraries that force lockstep upgrades (Section 6.4);
+tolerance of mixed versions during rolling deployments; and a separate pipeline per component. A modular
+monolith can achieve much of the benefit with one pipeline if modules can be changed and tested
+independently (Chapter 6).
+
+**Why it is needed.** Services that must be deployed together are a distributed monolith: they have the
+costs of distribution without the benefit of independent change. Architecture, not tooling, decides
+whether deployments can be independent.
+
+**Example.** Ordering's developers merge to the trunk several times a day after review. The pipeline runs
+the commit stage in four minutes and the full set of stages in nineteen, then deploys automatically to
+production through a canary that receives five percent of traffic for ten minutes; if error rates or p99
+latency exceed the stable version's, the canary is rolled back automatically. The team deploys about
+fifteen times a week, and its change failure rate is under five percent. A change to the pricing module
+that was still in progress was merged daily behind an abstraction for two weeks, invisible to customers,
+until the new implementation was complete and the old one was removed in a final small change.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Continuous integration without integration. A team runs a build server but keeps feature branches for
+weeks, so the server builds branches that nobody has merged. Integrate into the trunk at least daily and
+hide unfinished work behind flags.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide how changes reach production.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Continuous deployment | Strong automated verification and progressive delivery | Fastest feedback; requires mature tests and monitoring |
+| Continuous delivery with a release decision | Business timing or regulation controls releases | Always releasable; small manual step |
+| Scheduled releases from release branches | Coordinated releases or limited automation | Predictable dates; larger batches and more risk |
+:::
+
+## 20.5 Feature Flags and Progressive Delivery {#sec-feature-flags}
+
+Deploying code and releasing behaviour to users are different events. Separating them lets teams deploy
+continuously while controlling who sees what, and limit the impact of a change that goes wrong. It also
+moves the decision about when users see a feature from the engineering calendar to the people who own the
+product, who can time a release to a campaign or a market without asking for a deployment. Figure 20.5
+shows a change moving from deployment to full release.
+
+![Figure 20.5 — Separating deployment from release with flags and progressive exposure](../../assets/diagrams/rendered/ch20-progressive.png){#fig-20-5 width="100%"}
+
+### 20.5.1 Feature Flags
+
+**Definition.** A feature flag is a runtime switch that enables or disables a code path, for all users or
+for selected ones, without deploying new code.
+
+**Purpose.** It lets incomplete or risky features be deployed dark and released when ready, to whom the
+team chooses.
+
+**What it includes.** Kinds of flag with different lifetimes: release flags for unfinished features,
+removed after release; experiment flags for comparing variants; operational flags and kill switches for
+disabling expensive or failing features (Section 19.5); and permission flags for features sold to some
+customers. It also includes evaluation through a flag service or library with targeting rules, defaults
+that are safe if the flag service is unavailable, and audit of flag changes.
+
+Table 20.3 summarizes the kinds of flag and how long each should live.
+
+| Kind | Purpose | Expected lifetime | Owner |
+| :--- | :--- | :--- | :--- |
+| Release | Hide unfinished or unreleased features | Days to weeks | Developing team |
+| Experiment | Compare variants and measure outcomes | Duration of the experiment | Product team |
+| Operational | Disable expensive or failing features | Long-lived | Operating team |
+| Permission | Enable features for some customers | Long-lived | Product team |
+
+: Kinds of feature flag and their expected lifetimes
+
+**Why it is needed.** Without flags, unfinished work stays on long-lived branches and releases are tied to
+deployments. Flags let the trunk stay integrated and let product decisions about release be made
+independently of engineering decisions about deployment.
+
+### 20.5.2 Designing Code for Flags
+
+**Definition.** Designing for flags is the structuring of code so that flagged paths are isolated, testable
+and easy to remove.
+
+**Purpose.** It keeps flags from spreading conditional logic throughout the codebase and turning into
+permanent debt.
+
+**What it includes.** Evaluating each flag at one decision point, as close to the entry of the feature as
+possible, and passing the decision rather than re-evaluating it; implementing alternatives behind a common
+interface or strategy (Section 7.2) rather than scattered conditionals; testing both states of each flag;
+naming flags clearly, with an owner and an expiry date; and removing release flags promptly after full
+release, tracked like any other debt (Section 17.5).
+
+**Why it is needed.** Flags left in code accumulate combinations nobody tests, and old flags are sometimes
+reused by mistake, enabling dead code in production. Disciplined design and removal keep the benefit
+without the hazard.
+
+### 20.5.3 Progressive Delivery
+
+**Definition.** Progressive delivery exposes a change to an increasing share of users or traffic, watching
+its effects at each step and stopping or reversing if it causes harm.
+
+**Purpose.** It limits the number of users affected by a defective change and provides production evidence
+before full release.
+
+**What it includes.** Canary deployments that send a small share of traffic to a new version; percentage
+rollouts of flagged features; rings of exposure, such as internal users, then a single market, then all
+users; automated analysis comparing the new and old versions on error rates, latency and business metrics
+(Section 19.4); automatic halt and rollback on regression; and coordination with schema and contract
+compatibility, since old and new versions run side by side (Section 20.4).
+
+**Why it is needed.** Tests cannot reproduce every production condition. Progressive exposure turns the
+first production users into a small, monitored sample rather than everyone at once.
+
+### 20.5.4 Experimentation and Flag Governance
+
+**Definition.** Experimentation uses flags to compare variants of a feature on real users to measure their
+effect. Flag governance is the set of rules for creating, owning, changing and removing flags.
+
+**Purpose.** Experimentation links features to measured outcomes; governance keeps the flag system safe as
+it grows.
+
+**What it includes.** Controlled experiments with a hypothesis, metrics decided in advance, randomized
+assignment and sufficient sample sizes; separation of experiment analysis from operational monitoring; an
+inventory of flags with owners, types and expiry; access controls and audit for changing flags in
+production, since a flag change is a production change; limits on the number of active flags per
+component; and reports on stale flags.
+
+**Why it is needed.** Unmanaged flags become a second, invisible configuration system with the power to
+change production behaviour without review. Governance gives flags the same discipline as code.
+
+**Example.** Saved payment methods were developed on the trunk behind a release flag, deployed to production
+for three weeks before release. The flag was enabled for employees, then for five percent of customers in
+one market, then for all customers in that market, then everywhere, over ten days; automated analysis
+compared error rates and checkout conversion at each step. The flag had an owner and an expiry date, and
+was removed with its old code path two weeks after full release. A kill switch for the feature remains as
+an operational flag.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Flags that never die. Two years after release, the code still checks forty release flags, some always on,
+some always off, and nobody knows which combinations are tested. Give every release flag an owner and
+expiry date, and remove it as part of finishing the feature.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide how a risky change is exposed to users.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Canary deployment of the new version | Infrastructure or broad code changes | Limits blast radius; needs version comparison |
+| Flagged feature with percentage rollout | User-visible features | Fine-grained control; flag code to maintain and remove |
+| Full release with fast rollback | Low-risk changes | Simple; all users exposed to any defect |
+:::
+
+## 20.6 Worked Example — From Monthly Releases to Daily Deployment {#sec-deployment-worked-example}
+
+*In practice:* Before the rebuild, the checkout was released once a month in a four-hour window, after a
+week of manual regression testing in a shared staging environment and a change advisory meeting. Each
+release combined about two hundred changes from six teams, was built separately for each environment and
+required a manual schema update with downtime. One release in three was partly rolled back, and rollback
+itself took hours. Because releases were painful, teams pushed more changes into each one, which made the
+next release more painful still. Developers waited an average of three weeks to see their work in
+production, and product managers had stopped asking for small experiments.
+
+**Design.** Table 20.4 records the deployment design of the rebuilt Order service.
+
+| Concern | Decision |
+| :--- | :--- |
+| Application principles | Stateless instances, four-second startup, graceful shutdown, scaling on concurrency |
+| Configuration | One image per commit; configuration as version-controlled files; secrets from the store |
+| Schema changes | Versioned migrations; expand-and-contract; previous version always compatible |
+| Packaging | Multi-stage, minimal, non-root image with provenance and SBOM; declared workload shape |
+| Integration | Trunk-based development with short-lived branches and review |
+| Pipeline | Commit stage under five minutes; contract, component, security and performance stages |
+| Release | Automatic canary with comparison and rollback; flags for user-visible features |
+| Governance | Flag inventory with owners and expiry; delivery metrics reviewed monthly |
+
+: Deployment design for the Order service
+
+**Verification.** Over the first quarter, the team tracked delivery measures. Deployment frequency rose to
+about fifteen per week, lead time from commit to production fell to under an hour, and four canaries were
+rolled back automatically before affecting more than five percent of traffic.
+
+**Result.** Releases are no longer events. The monthly release window was retired, the change failure rate
+fell from about one in three to under one in twenty, and the median time to restore service after a failed
+change fell from hours to minutes, because rollback is redeployment of the previous image.
+
+::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Designing for Deployment"}
+- Instances are stateless and disposable, with fast startup and graceful shutdown.
+- Backing services and dependencies are explicit; the platform contract is honoured.
+- One immutable artifact is built per commit and promoted unchanged; configuration is injected.
+- Environments use the same kinds of service and mechanisms; differences are documented.
+- Schema changes follow expand-and-contract and keep the previous version working.
+- Images are minimal, non-root and declared with resources, probes and update strategy.
+- Changes are integrated into the trunk daily and verified by an automated pipeline.
+- Deployment is separated from release with governed flags and progressive delivery.
+:::
+
+## 20.7 Further Reading
+
+- Jez Humble and David Farley, *Continuous Delivery* (2010): deployment pipelines, configuration
+  management and release strategies.
+- Cornelia Davis, *Cloud Native Patterns* (2019): statelessness, configuration, application lifecycle and
+  cloud-native design.
+- Nicole Forsgren, Jez Humble and Gene Kim, *Accelerate* (2018): delivery performance measures and the
+  practices associated with them.
+- Bilgin Ibryam and Roland Huß, *Kubernetes Patterns* (2019): workload, configuration and stateful
+  patterns on a container platform as a labelled example.
+- Jeff Nickoloff, *Docker in Action* (2016): container images and runtime isolation as a labelled example.
+- *Solutions Architecture Handbook*, Chapter 12: infrastructure and cloud architecture.
+- *Solutions Architecture Handbook*, Chapter 15: delivery pipelines, release strategies, safe change and
+  production readiness across systems.

@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_p { label="Application principles"; labeljust="l";
+  s [label="Stateless,\nexternalized state"]; d [class="focal", label="Disposable\nfast start,\ngraceful shutdown"]; b [label="Explicit backing\nservices and\ndependencies"]; c [label="Platform contract\nprobes, resources,\ntelemetry"];
+ }
+ subgraph cluster_e { label="Platform behaviours enabled"; labeljust="l";
+  e1 [label="Elastic scaling"]; e2 [label="Self-healing"]; e3 [label="Zero-downtime\ndeployment"]; e4 [label="Portability\nbetween environments"];
+ }
+ s->e1; s->e3; d->e2; d->e3; b->e4; c->e1; c->e2;
+}
