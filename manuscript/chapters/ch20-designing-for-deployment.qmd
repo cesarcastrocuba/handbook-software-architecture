@@ -692,7 +692,7 @@ Decide how a risky change is exposed to users.
 
 *In practice:* Before the rebuild, the checkout was released once a month in a four-hour window, after a
 week of manual regression testing in a shared staging environment and a change advisory meeting. Each
-release combined about two hundred changes from six teams, was built separately for each environment and
+release combined about two hundred changes from three teams, was built separately for each environment and
 required a manual schema update with downtime. One release in three was partly rolled back, and rollback
 itself took hours. Because releases were painful, teams pushed more changes into each one, which made the
 next release more painful still. Developers waited an average of three weeks to see their work in

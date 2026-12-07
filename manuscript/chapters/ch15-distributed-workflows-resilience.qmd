@@ -121,7 +121,7 @@ window that closes too early. Designing them out is cheaper than debugging them.
 
 **Example.** A review of the checkout applied the fallacies to the call from Ordering to Payment. It found
 that a timeout was treated as a failure, so a slow provider caused orders to be cancelled after the card
-had been charged. The redesign introduced a `payment_unknown` state, a status query to the provider using
+had been charged. The redesign introduced a `PAYMENT_PENDING` state, a status query to the provider using
 the idempotency key, and a nightly reconciliation between Payment's records and the provider's
 settlement report. The review also found that the order expiry job compared wall-clock times written by
 different hosts; it now uses times recorded by the database.
@@ -259,7 +259,7 @@ strand them.
 
 **Example.** The order-placement saga has a five-second timeout on stock reservation, after which it
 retries once and then rejects the order with a customer message; and a payment step that, on
-timeout, moves the order to `payment_unknown` and queries the provider by idempotency key. A
+timeout, moves the order to `PAYMENT_PENDING` and queries the provider by idempotency key. A
 dashboard shows sagas by state and age, and an alert fires when any instance has been in a
 non-terminal state for more than fifteen minutes.
 
@@ -735,7 +735,7 @@ unavailable for forty minutes; afterwards, 212 orders had been charged but not r
 | Concern | Decision |
 | :--- | :--- |
 | Workflow | Orchestrated saga in Ordering: reserve stock, authorize payment, confirm (pivot), capture, fulfil |
-| Ambiguity | `payment_unknown` state, status query by idempotency key, nightly reconciliation |
+| Ambiguity | `PAYMENT_PENDING` state; status query by idempotency key every five minutes; nightly settlement comparison |
 | Messaging | Outbox with change data capture in Ordering; inbox in every consumer |
 | Timeouts | Deadline of 3 seconds per order request, propagated; per-call timeouts above dependency p99 |
 | Retries | One layer only, in the ambassador, for idempotent calls; jittered backoff and retry budget |
@@ -758,7 +758,7 @@ state, no payment was captured twice, and checkout p99 stayed under its objectiv
 and Loyalty were unavailable. A load test at three times peak traffic shed order history requests and
 kept order placement within objective.
 
-**Result.** During the next provider slowdown, orders moved to `payment_unknown` and were resolved by
+**Result.** During the next provider slowdown, orders moved to `PAYMENT_PENDING` and were resolved by
 status queries within minutes; the storefront remained available. Reconciliation has reported no
 unrecorded charges since the rebuild.
 

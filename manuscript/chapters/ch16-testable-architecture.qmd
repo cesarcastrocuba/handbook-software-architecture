@@ -716,7 +716,7 @@ Decide how business rules are specified and verified.
 *In practice:* Before the rebuild, the order logic had 300 unit tests that mocked every class, and most
 confidence came from a nightly suite of 400 browser tests against a shared environment. The nightly run
 took three hours, failed on most nights for reasons unrelated to the change, and was rerun until green.
-Releases waited for a weekly window in which all teams tested together.
+Each monthly release waited for a shared test week in which all teams tested together.
 
 **Design.** Table 16.1 records the test architecture of the rebuilt Order service.
 
@@ -745,7 +745,7 @@ and mutation testing ran weekly on the domain package (Section 16.2.5).
 
 **Result.** Ordering releases several times a day, independently of other teams. In the first quarter after
 the rebuild, two defects reached production, against an average of eleven per quarter before, and the
-weekly shared test window was retired.
+shared test week was retired.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Testable Architecture"}
 - Domain logic is free of side effects and can be tested without infrastructure.

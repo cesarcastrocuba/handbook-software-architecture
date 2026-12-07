@@ -112,8 +112,8 @@ ignore the cost of communication look elegant on paper and stall in delivery.
 
 **Example.** The original checkout had a front-end team, a back-end team and a database team. Every feature,
 such as gift orders, needed work from all three, and the system had grown into three layers with a shared
-schema. The rebuild organized five stream-aligned teams around Ordering, Payment, Fulfilment, Customer and
-the storefront, each owning its bounded contexts end to end. Within a year, ninety percent of changes
+schema. The rebuild started with an ordering team and a catalogue team (Section 8.6.4) and grew, within eighteen
+months, into five stream-aligned teams for the storefront, Catalogue, Ordering, Payment and Fulfilment, each owning its bounded contexts end to end. Within a year, ninety percent of changes
 touched only one team's repositories, against fifteen percent before.
 
 ### 23.1.5 Architecture Across Organizational Boundaries

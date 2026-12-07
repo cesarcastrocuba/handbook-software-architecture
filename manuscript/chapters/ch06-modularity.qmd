@@ -673,8 +673,10 @@ events.
 
 : Module interfaces, events and data in the checkout core
 
-**Collaboration.** Ordering calls Pricing synchronously for a final quote and calls Payment through an
-orchestrator inside Ordering, because the payment steps must be ordered and visible (Section 4.5).
+**Collaboration.** Ordering calls Pricing synchronously for a final quote and drives Payment through an
+orchestrator inside Ordering, which sends `AuthorizePayment` and `CapturePayment` as commands on the
+broker's queues even though both modules run in one unit, because the payment steps must be ordered,
+visible and able to survive a restart (Section 4.5).
 The orchestrator stores `payment_attempt_id` with the order so that retries are idempotent. Payment
 and Ordering run in separate transactions even though they share a database, so that Payment could be
 extracted without redesigning the flow.
@@ -702,8 +704,33 @@ iteration reducing it. Shared tables were assigned owners on paper in the first 
 and `payments` tables were moved into separate schemas in the third month, after the last
 cross-module join had been replaced by a query through Ordering's interface.
 
+**Alternatives considered.** The decision record for the core's structure kept two rejected options.
+Organizing the core by technical layers, with one controller, service and repository package each,
+was the existing structure and was rejected because change history showed that features cut across
+all three layers and most packages. Making each of the four modules a separate service from the
+start was rejected for the reasons of Section 4.8 and because the change-history analysis showed
+that Cart and Pricing were not yet stable enough as separate boundaries. A shared schema with
+database views per module was tried for two weeks as a shortcut; it was abandoned because the views
+hid joins that the architecture tests could not see, and the team moved to separate schemas with
+their own database users instead.
+
+**Figures behind the boundaries.** The change-history analysis that shaped the modules used twelve
+months of commits. Cart and Pricing changed together in seventy-one percent of commits that touched
+either, which is why they were merged. Ordering and Payment changed together in eighteen percent,
+low enough to separate them, with the orchestrator as the planned point of contact. Customer was
+touched by only four percent of commits and was kept small. The team recorded these figures in the
+module map, so that the next review of the boundaries could compare new history with the original
+evidence rather than with memory.
+
+**Ownership.** The two teams of Section 4.8 divided the modules by context: the ordering team owns
+Ordering, Payment and Customer, and the catalogue team owns Cart and Pricing together with the
+Catalogue service. Each module's contract names its owning team, and the code-owner file routes
+changes to a module's `api` project to that team for review. Changes inside a module's
+implementation need only the owning team's review, which kept most reviews within one team and made
+a cross-team review a signal that a boundary might be in the wrong place.
+
 **Result after six months.** The share of commits touching a single module was eighty-three percent.
-Two new payment providers were added inside Payment without changes elsewhere. One violation was
+Two new payment methods were added inside Payment without changes elsewhere. One violation was
 attempted, a support screen querying the `ordering` schema directly; the database permission
 rejected it in the test environment, and the team built a support read model instead. The team's main lesson was that data separation took
 longer than code separation and should be planned from the start, not left for the end.

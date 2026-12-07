@@ -707,6 +707,32 @@ separate slice, because ports would have added interfaces without protecting any
 5.3.4). The team recorded the decision so that the difference would be read as deliberate, not as
 unfinished work.
 
+**Plan and duration.** The work was planned as four iterations of two weeks, alongside normal
+feature delivery. The first iteration extracted `PlaceOrder` and its driving port; the second
+introduced `PaymentAuthorization` with its adapter, fake and contract suite; the third did the same
+for the repository; and the fourth moved the inventory client and added the dependency check to the
+build. The team measured progress by the share of order-rule code that lived behind ports, which
+rose from none to about ninety percent, and by the core suite's run time. Feature work continued
+throughout, because each step left the service releasable; two features that touched the order rules
+were written directly in the new structure during the second iteration.
+
+**The timeout contract.** The most important line of the payment adapter's contract suite was not a
+successful authorization but a timeout. The suite states that when the provider does not answer
+within the configured time, the adapter returns "unknown outcome" and never "declined", and that a
+later status query with the same `payment_attempt_id` returns the provider's real answer. The fake
+implements the same behaviour and can be told to time out. Before the change, a timeout surfaced as
+a generic exception that a controller translated into a failed order, which had cancelled orders
+whose payment had in fact succeeded. Writing the contract made that defect visible and testable
+before the provider change, rather than after it.
+
+**Alternatives considered.** The team weighed two other paths. A rewrite of the order flow in the
+new structure was estimated at three months with a freeze on order features, and it would have had
+to rediscover the behaviour of the existing code without tests to describe it. Adopting the full set
+of rings and layers of a clean-architecture template was rejected as heavier than the service
+needed: ports at the boundaries that changed, a use-case layer and a domain package met the goal,
+and further layers would have added mapping code without protecting a rule. The incremental path was
+recorded in a decision record with the provider change as its motivating driver.
+
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Domain-Centric Architectures"}
 - Every port is named in domain terms and owned by the application, not by a technology.
 - No framework, driver or SDK type crosses a port in either direction.
