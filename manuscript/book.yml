@@ -29,6 +29,10 @@ chapters:
   - chapters/ch23-socio-technical-architecture.qmd
 back:
   - back-matter/conclusions.qmd
-appendices: []
+appendices:
+  - appendices/appendix-a-worked-cases.qmd
+  - appendices/appendix-b-pattern-catalog.qmd
+  - appendices/appendix-c-smell-catalog.qmd
+  - appendices/appendix-d-tactics-catalog.qmd
 references:
   - back-matter/references.qmd

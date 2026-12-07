@@ -1,0 +1,119 @@
+# Appendix A — Worked Cases on the Reference Scenario
+
+The chapters develop the checkout of the Solutions Architecture Handbook one concern at a time, in the worked example at the end of each chapter. This appendix assembles those steps into cases that cross chapters. A.1 is the reference design of the Order service as it stands at the end of the book; A.2 follows one order through every layer; A.3 to A.6 show the structure under change, failure, extraction and review. Figures, measures and dates are illustrative: they come from the narrative of the chapters and are not benchmarks.
+
+## A.1 Reference Design: The Order Service
+
+**Context and scope.** The Order service owns the life of an order from checkout to fulfilment hand-off. Its consumers are the web storefront and mobile backends for frontends, three logistics partners and the event subscribers (Notification, Loyalty, Fulfilment and analytics). It depends on Inventory for reservations and on Payments for authorization and capture; the external payment provider is reached only through Payments. Figure A.1 shows the internal structure that results from Chapters 5, 6, 9 and 15.
+
+![Figure A.1 — Internal structure of the Order service: ports, adapters, aggregate and outbox](../../assets/diagrams/rendered/appa-order-service.png){#fig-a-1 width="100%"}
+
+**Characteristics and measures.** The top characteristics, identified in Section 1.6 and met with the tactics of Section 3.8, are listed in Table A.1 with the measure and the mechanism that delivers each.
+
+| Characteristic | Measure | Main mechanism | Sections |
+| :--- | :--- | :--- | :--- |
+| Correctness of orders | No invariant violation reaches production | `Order` aggregate with five invariants, optimistic versions | 9.3, 9.7 |
+| Performance at peak | 500 placements per second; p99 acknowledgment under 2 s | Short transactions, read models, asynchronous confirmation | 10.8, 19.7 |
+| Resilience to dependencies | Checkout available when Loyalty or the provider degrades | Saga with pending states, timeouts, breakers, bulkheads | 15.7 |
+| Modifiability | A new payment provider touches one adapter | Ports owned by the core, contract tests per port | 5.7, 6.6 |
+| Testability | Core suite without infrastructure, under one minute | Functional core, fakes verified against contracts | 16.7 |
+| Deployability | Daily deployment with rollback under ten minutes | Trunk-based delivery, flags, expand-and-contract | 20.6 |
+
+: Characteristics, measures and mechanisms of the Order service
+
+**Structure.** The service follows ports and adapters (Section 5.2). Driving adapters — the HTTP adapter of the Order API, the event consumers with their inbox and the reconciliation job — call use cases such as `PlaceOrder`, `CancelOrder` and `ConfirmPayment`. The use cases load one `Order` aggregate, invoke its behaviour and save it. Driven ports for the repository, payment authorization and inventory reservation are declared in domain terms and implemented by adapters. A configurator wires real adapters in production and fakes in tests.
+
+**Data.** Ordering owns one relational schema as system of record, with the outbox table in the same schema so that the order and its events commit together (Sections 10.8 and 15.3). Customer order history is a read model built from events; it is eventually consistent within one second and supports read-your-writes for thirty seconds. No other module or service reads the `ordering` schema; the database grants enforce it.
+
+**Contracts.** The Order API is resource-oriented, design-first and versioned by major version in the path, with problem details for errors, cursor pagination and a required `Idempotency-Key` on every `POST` (Section 12.7). `OrderAccepted`, `OrderConfirmed`, `OrderRejected` and `OrderCancelled` are published as integration events with event-carried state, registered schemas and full compatibility (Section 14.7).
+
+**Decisions on record.** The decision records in the repository (Section 21.6) include the style choice (modular monolith first, Section 4.8), the aggregate boundary, the outbox, the orchestrated saga, the API versioning policy and the later extraction of Payment (A.5). Each record states the alternatives, consequences and the trigger that would reopen it.
+
+**Verification.** Architecture tests enforce the dependency rule and the module matrix in every build; contract tests verify each port and each consumer of the API; fault-injection tests exercise every saga step; and a load test at three times peak runs before each sales season. The review checklist of Appendix E has been applied to every significant change since the rebuild.
+
+## A.2 Placing an Order End to End
+
+This case follows one order through the layers of the design and names the decision that governs each step. It is a useful reading path for a new team member, because every row points to the section that explains it. Table A.2 lists the steps in order.
+
+| Step | What happens | Decision that governs it | Sections |
+| :--- | :--- | :--- | :--- |
+| 1 | The customer presses *Place order* in the client-rendered checkout; a state machine moves to `submitting` and disables the button | Explicit client states for pending outcomes | 13.2 |
+| 2 | The web backend for frontend adds the customer's token server-side and calls `POST /v1/orders` with a fresh `Idempotency-Key` | Tokens kept out of the browser; idempotent creation | 13.3, 12.3 |
+| 3 | The HTTP adapter validates the request shape and the token, maps it to a `PlaceOrder` command and sets a 3-second deadline | Adapters translate, use cases decide; propagated deadlines | 5.2, 15.4 |
+| 4 | `PlaceOrder` checks object-level authorization, asks Pricing for a final quote and creates an `Order` in `ACCEPTED` through `Cart.checkout()` | Authorization in the owning component; factory creates valid aggregates | 18.4, 9.4 |
+| 5 | The repository saves the order and an `OrderAccepted` row in the outbox in one transaction | One transaction per aggregate; transactional outbox | 10.3, 15.3 |
+| 6 | The API returns `202 Accepted` with the order resource and its status; the client shows "We are confirming your payment" | Asynchronous confirmation exposed as a resource state | 12.1, 13.2 |
+| 7 | The outbox relay publishes `OrderAccepted`; the saga orchestrator in Ordering sends `ReserveStock` and then `AuthorizePayment` with the `payment_attempt_id` | Orchestrated saga; commands on queues | 15.2, 14.1 |
+| 8 | Payments calls the provider through an ambassador with one retry layer; on timeout the order moves to `payment_unknown` and a status query resolves it | Ambiguous outcomes modelled, not guessed | 15.1, 15.4 |
+| 9 | On `PaymentAuthorized`, the inbox discards duplicates and `ConfirmPayment` moves the order to `CONFIRMED` — the pivot of the saga | Idempotent consumers; pivot step | 14.6, 15.2 |
+| 10 | `OrderConfirmed` is published; Notification, Loyalty and Fulfilment react independently; the history read model updates | Event-carried state transfer; read models | 14.3, 10.4 |
+| 11 | The client polls the order resource with backoff, or receives a push, and shows the confirmation | Freshness handled by the query cache | 13.2 |
+
+: One order through the layers of the design
+
+Each boundary crossed in this path has a test that pins its behaviour: unit tests for steps 4 and 9 in the aggregate, contract tests for steps 2, 3 and 7, an integration test for step 5 against a real database, and three end-to-end journeys that cover the whole path (Section 16.7). Tracing carries one correlation identifier from step 2 to step 11 (Section 19.4), so the same path can be followed in production.
+
+## A.3 Adding a Feature: Gift Cards
+
+**Request.** Marketing asks for gift cards: customers buy them as products and redeem them at checkout, alone or together with a card payment.
+
+**Where the change lands.** The team first asks which bounded context owns the new language (Section 8.3). Buying a gift card is ordinary ordering of a digital product. Redeeming one is a payment method, so the balance and its rules belong to Payment, not to Ordering. The analysis shows one new concept in Ordering — an order can now be paid by more than one payment attempt — which the aggregate already allows, because the invariant is that successful authorizations sum to the order total (Section 9.7).
+
+**Change impact.** Table A.3 shows where each part of the change was made and why it stayed compatible.
+
+| Element | Change | Compatibility |
+| :--- | :--- | :--- |
+| Payment module | New `GiftCardBalance` aggregate, `redeem` and `reverse` operations, a ledger stream | Internal; new adapter behind the existing payment port |
+| Ordering | Saga sends one `AuthorizePayment` per payment method; compensation reverses redemptions | No change to invariants; new saga step covered by tests |
+| Order API | Optional `payments` array in the request; the old single-method field still accepted | Additive, within version 1 (Section 12.4) |
+| `OrderConfirmed` event | Optional `paymentMethods` field | Full compatibility checked by the registry (Section 14.5) |
+| Storefront | Gift-card field in the checkout feature; design-system input reused | Behind a feature flag per market (Section 20.5) |
+
+: Change impact of gift cards
+
+**Verification.** New unit tests cover the balance rules and the reversal path; a consumer-driven contract from the storefront covers the new request shape; the saga's fault-injection suite gains a case where card authorization fails after a gift card has been redeemed. The flag was enabled in one market for two weeks before the rest.
+
+**Result.** The feature shipped in four weeks without a change to another team's code and without a new API version. The case shows the main benefit of boundaries drawn around the domain: a business change lands where the business language says it belongs.
+
+## A.4 Responding to an Incident: Duplicate Notifications
+
+**Symptom.** After a broker maintenance window, about two thousand customers received two or three order-confirmation emails. No order or payment was affected.
+
+**Diagnosis.** Traces showed the same `OrderConfirmed` message delivered several times after consumer rebalancing, which at-least-once delivery permits (Section 14.6). Loyalty was unaffected because it kept an inbox; Notification had been written before the inbox convention and sent an email for every delivery.
+
+**Fix.** The team applied the idempotent consumer pattern: Notification records the message identifier with the notification in one transaction and ignores a repeated identifier. Because an email cannot be unsent, the record is written before the send and marked complete after it; a crash between the two can at worst lose one email, which the team judged preferable to duplicates and recorded as a decision.
+
+**Preventing recurrence.** A fitness function now runs in every consumer's build: a shared test fixture delivers each message twice and asserts a single effect (Section 3.7). The blameless review also added "every consumer is idempotent" to the review checklist in Appendix E and to the service template.
+
+**Lesson.** The defect was not in the broker but in an assumption that a design convention had already ruled out. Conventions that are not checked by a machine are eventually broken (Section 6.3).
+
+## A.5 Extracting Payment into a Separate Service
+
+**Driver.** Eighteen months after the modular core was built, a new regulatory audit required that the component handling payment data run with its own access controls, deployment approvals and audit trail. Payment also had a different release cadence from Ordering. These were the measured disintegrators that Section 11.3 asks for; team size alone would not have justified the move.
+
+**Preparation already in place.** Payment had its own schema, its own transaction boundary and an interface called only through the orchestrator in Ordering (Section 6.6). There were no joins across the boundary. The extraction therefore changed the deployment topology, not the design.
+
+**Steps.** The team followed the incremental pattern of Section 11.5: it deployed Payment as a separate service reading and writing its existing schema; replaced the in-process call with an asynchronous command and reply on the existing message channels, behind the same port; moved the schema to a separate database with change data capture during a short dual-run; and removed the in-process adapter once all traffic had moved. Each step was reversible by configuration until the last.
+
+**Verification.** Contract tests for the payment port ran against both adapters during the transition. A shadow period compared authorizations from both paths for a week, and reconciliation with the provider showed no difference.
+
+**Result.** The extraction took six weeks, with no customer-visible incident. The cost was real: one more deployment pipeline, a network hop with its own timeouts, and on-call ownership for a second service, all recorded in the decision record together with the condition that would justify merging the services back.
+
+## A.6 Reviewing a Design Proposal: Saved Carts Across Devices
+
+**Proposal.** A team proposes that saved carts follow the customer across web and mobile. Its draft design stores the cart in the browser, synchronizes it to a new `cart_sync` table in the `ordering` schema and lets the mobile backend read that table directly.
+
+**Review.** The architect reviewed the proposal with the checklist of Appendix E. Table A.4 records the findings and how each was resolved.
+
+| Finding | Classification | Resolution |
+| :--- | :--- | :--- |
+| Cart data placed in the `ordering` schema, owned by another module | Major — breaks data ownership (Section 6.4) | Cart state stays in the Cart and Pricing module's schema |
+| Mobile backend reads the table directly | Major — bypasses the module interface | Mobile backend calls the cart interface through its own backend for frontend |
+| No conflict rule when two devices edit the cart offline | Major — undefined behaviour | Last-writer-wins per line with a merge of added lines, stated in the design (Section 13.6) |
+| No measure for synchronization delay | Minor — untestable claim | Target: a change visible on another device within five seconds at p95 |
+| Prices stored in the synchronized cart | Minor — stale prices at checkout | Store product and quantity only; price at checkout through Pricing |
+| No decision record | Minor | Decision record added with the rejected browser-only option |
+
+: Review findings for the saved-cart proposal
+
+**Outcome.** The revised design reused the existing module and interfaces, added one event, `CartChanged`, for the mobile client, and needed no change in Ordering. The review took one hour; the findings it prevented would each have been a cross-team change after release. The case illustrates that a review is most valuable when it checks a proposal against explicit rules — ownership, interfaces, conflict behaviour and measures — rather than against preference.

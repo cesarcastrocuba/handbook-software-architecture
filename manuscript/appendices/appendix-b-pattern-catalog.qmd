@@ -1,0 +1,168 @@
+# Appendix B — Design and Architecture Pattern Catalog
+
+This catalog lists the patterns used in the handbook in one place, grouped by the level at which they act: from the shape of a whole system down to object design, then by concern. Each entry states the problem the pattern addresses, the main trade-off it introduces and the section that explains it. The catalog is a lookup aid, not a menu; Section 7.1 explains why a pattern is chosen for a problem and a context, and why the same structure applied without that problem is an anti-pattern. Patterns that act across systems — integration platforms, cloud deployment, platform engineering — are catalogued in the Solutions Architecture Handbook.
+
+**Reading an entry.** The *problem* column names the force that makes the pattern useful; when that force is absent, the pattern is usually unnecessary. The *trade-off* column names what the pattern costs, which is the first thing a reviewer should check has been accepted deliberately. Section numbers point to the unit where the pattern is defined and its pitfalls are discussed.
+
+## B.1 Architectural Styles
+
+| Pattern | Problem it addresses | Main trade-off | Section |
+| :--- | :--- | :--- | :--- |
+| Layered architecture | Separate presentation, application, domain and persistence concerns | Changes to one feature cut across every layer; layers become pass-through | 4.2.1 |
+| Pipes and filters | Process data in independent, composable steps | Poor fit for interactive, stateful workflows; overhead per step | 4.3.1 |
+| Microkernel (plug-in) | Extend a stable core with independently developed features | Plug-in contract must stay stable; core becomes a bottleneck if it grows | 4.3.2 |
+| Modular monolith | Domain-aligned boundaries with one deployment and one transaction space | Boundaries erode unless enforced; one deployment unit for all | 4.4.1 |
+| Service-based architecture | A few coarse-grained services, often over a shared database | Shared data limits independent change; moderate operational cost | 4.4.2 |
+| Event-driven (broker or mediator) | Decouple producers from consumers; react to change asynchronously | Harder to follow flows and to guarantee ordering and consistency | 4.5.1 |
+| Space-based architecture | Remove the database as a bottleneck for extreme, variable load | In-memory data grids, complex consistency and high cost | 4.5.2 |
+| Microservices | Independent deployment, scaling and ownership of fine-grained services | Distribution costs: network failure, data consistency, operations | 4.6.1 |
+| Serverless functions | Event-triggered code with no server management and fine-grained scaling | Cold starts, execution limits, vendor coupling, distributed debugging | 4.6.2 |
+
+: Architectural style patterns
+
+## B.2 Domain-Centric Structures
+
+| Pattern | Problem it addresses | Main trade-off | Section |
+| :--- | :--- | :--- | :--- |
+| Dependency rule | Keep business policy independent of frameworks, databases and delivery | Mapping code and interfaces at each boundary | 5.1.1 |
+| Ports and adapters (hexagonal) | Isolate the application from every external technology, on both sides | More interfaces and wiring; over-engineered for simple CRUD | 5.2.1 |
+| Onion and clean architecture | Concentric rings with use cases as the unit of application logic | Ceremony when every request crosses every ring | 5.3.1 |
+| Vertical slice architecture | Organize code by feature so that a change stays in one place | Duplication across slices; shared rules need a domain core | 5.4.1 |
+| Functional core, imperative shell | Make decisions pure and testable; push effects to the edge | Requires decisions to be expressed as data; unfamiliar to some teams | 5.5.1 |
+| Composition root | Wire the whole object graph in one place at start-up | One place that knows every concrete type | 2.6.2 |
+
+: Domain-centric structure patterns
+
+## B.3 Object Design Patterns
+
+| Pattern | Problem it addresses | Main trade-off | Section |
+| :--- | :--- | :--- | :--- |
+| Adapter | Make an existing interface fit the one a client expects | One more indirection per foreign interface | 7.2.1 |
+| Facade | Give a subsystem a simple entry point | Facade can become a dumping ground for unrelated operations | 7.2.1 |
+| Proxy | Control access to an object (remote, lazy, protected, cached) | Hidden latency or behaviour behind a familiar interface | 7.2.1 |
+| Strategy | Vary an algorithm independently of its users | A family of small classes to name and select | 7.2.2 |
+| Template method | Fix the steps of an algorithm and vary some of them | Inheritance coupling between base and subclasses | 7.2.2 |
+| Decorator | Add responsibilities to an object without changing it | Many wrappers obscure the effective behaviour and order | 7.2.2 |
+| Observer | Notify dependents of a change without knowing them | Hidden control flow and ordering assumptions | 7.2.3 |
+| Command | Represent a request as an object to queue, log or undo | More types; indirection for simple calls | 7.2.3 |
+| Mediator | Centralize interaction among many objects | The mediator concentrates complexity | 7.2.3 |
+| Factory and builder | Create complex or valid objects without exposing construction | Extra types; creation logic separated from the object | 7.2.4 |
+
+: Object design patterns
+
+## B.4 Domain Logic and Domain Modeling
+
+| Pattern | Problem it addresses | Main trade-off | Section |
+| :--- | :--- | :--- | :--- |
+| Transaction script | Organize simple business logic as one procedure per request | Duplication grows with rule complexity | 7.3.1 |
+| Domain model | Express complex, interacting rules in objects of the domain | Higher design skill and mapping cost | 7.3.2 |
+| Table module and service layer | One class per table; a layer that defines application operations | Weak fit for rich rules; service layer can absorb domain logic | 7.3.3 |
+| Entity | An object defined by identity and life cycle | Identity and equality must be designed explicitly | 9.2.1 |
+| Value object | An immutable object defined by its attributes, with its own validity | Many small types; mapping effort | 9.2.2 |
+| Aggregate | A consistency boundary around true invariants, changed through its root | Too large: contention; too small: invariants spread across transactions | 9.3.1 |
+| Domain service | Domain logic that belongs to no single entity | Risk of an anaemic model if overused | 9.4.1 |
+| Factory | Create aggregates in a valid state | Separate place for creation rules | 9.4.2 |
+| Repository | Collection-like access to whole aggregates, hiding persistence | Generic repositories leak query concerns | 9.4.3 |
+| Domain event | Record a business fact so that other rules can react | Dispatch must be reliable and ordered where it matters | 9.5.1 |
+| Anti-corruption layer | Protect a model from a foreign or legacy model by translation | Translation code to maintain at every boundary | 9.6.1 |
+
+: Domain logic and domain modeling patterns
+
+## B.5 Data Source and Data Design
+
+| Pattern | Problem it addresses | Main trade-off | Section |
+| :--- | :--- | :--- | :--- |
+| Table and row data gateway | Isolate SQL access behind one object per table or row | Domain logic tends to scatter around gateways | 7.4.1 |
+| Active record | An object that carries both data and its persistence | Domain and database schema become coupled | 7.4.1 |
+| Data mapper | Keep domain objects independent of the database schema | Mapping layer complexity | 7.4.2 |
+| Unit of work | Track changes and commit them together | Implicit flushes and hidden queries | 7.4.3 |
+| Identity map | Load each object once per transaction | Memory and stale-state concerns in long sessions | 7.4.3 |
+| Lazy load | Defer loading of related data until used | N+1 queries and surprises outside a transaction | 7.4.3 |
+| Optimistic concurrency | Detect conflicting updates with a version check | Retries on conflict; user-visible conflicts | 9.3.4, 12.3.4 |
+| CQRS and read models | Optimize writes and reads separately | Eventual consistency and projection maintenance | 10.4.1 |
+| Event sourcing | Store state as a sequence of events; rebuild by replay | Event evolution, snapshots and query complexity | 10.5.1 |
+| Cache-aside and read-through | Serve frequent reads from memory | Invalidation and stale data | 10.6.1 |
+| Expand and contract | Change a schema without breaking running versions | Several deployments per change; temporary duplication | 10.7.1 |
+
+: Data source and data design patterns
+
+## B.6 Distribution, Decomposition and Migration
+
+| Pattern | Problem it addresses | Main trade-off | Section |
+| :--- | :--- | :--- | :--- |
+| Remote facade and data transfer object | Coarse-grained calls across a process boundary | Mapping between internal and transfer models | 7.5.1 |
+| Gateway and service stub | Isolate a remote service behind a local interface; replace it in tests | Stub must stay true to the real service | 7.5.2 |
+| Database per service | Give each service exclusive ownership of its data | Cross-service queries and consistency need new mechanisms | 11.4.1 |
+| Strangler fig | Replace a legacy system incrementally behind a routing layer | Coexistence period with two implementations | 11.5.1 |
+| Branch by abstraction | Replace an internal component behind an abstraction on trunk | Temporary abstraction and dual paths | 11.5.2 |
+| Parallel run | Compare old and new implementations on real traffic | Double cost and a comparison mechanism | 11.5.2 |
+| Backend for frontend | One server-side composition layer per client type | More components; risk of domain logic leaking into it | 13.3.1 |
+| API composition | Assemble a response from several services | Latency and partial failure in the composer | 13.3.2 |
+| Micro-frontends | Independent delivery of parts of a user interface by several teams | Consistency, performance and integration cost | 13.5.1 |
+
+: Distribution, decomposition and migration patterns
+
+## B.7 Messaging and Events
+
+| Pattern | Problem it addresses | Main trade-off | Section |
+| :--- | :--- | :--- | :--- |
+| Point-to-point channel | Deliver each command or work item to one consumer | Producer knows the intent and the receiver | 14.2.1 |
+| Publish–subscribe channel | Deliver each event to every interested subscriber | Producers lose sight of consumers and their needs | 14.2.1 |
+| Content-based router, translator, aggregator | Route, transform and combine messages | Logic in the pipes becomes hard to test and own | 14.2.2 |
+| Request–reply over messaging | Get a response asynchronously with correlation | Correlation, timeouts and reply-channel management | 14.2.4 |
+| Event notification | Tell subscribers that something happened | Subscribers call back for details, re-coupling them | 14.3.1 |
+| Event-carried state transfer | Give subscribers the state they need in the event | Larger events; the contract exposes more data | 14.3.2 |
+| Partitioned log | Ordered, replayable streams with scalable consumption | Ordering only within a partition; retention planning | 14.4.1 |
+| Schema registry | Govern event schemas and their compatibility | A shared component to run and to govern | 14.5.3 |
+| Idempotent consumer and inbox | Make at-least-once delivery safe | Deduplication storage and its retention | 14.6.3, 15.3.4 |
+| Dead-letter channel | Isolate messages that cannot be processed | Requires alerting, triage and replay procedures | 14.6.4 |
+
+: Messaging and event patterns
+
+## B.8 Distributed Workflows and Resilience
+
+| Pattern | Problem it addresses | Main trade-off | Section |
+| :--- | :--- | :--- | :--- |
+| Orchestrated saga | Coordinate a multi-step business transaction from one place | The orchestrator concentrates workflow knowledge | 15.2.2 |
+| Choreographed saga | Coordinate steps through events without a central coordinator | The overall flow is implicit and hard to observe | 15.2.3 |
+| Compensating action and pivot step | Undo or complete a saga after partial failure | Compensations are business actions, not rollbacks | 15.2.4 |
+| Transactional outbox | Publish a message if and only if the state change commits | Relay process and at-least-once delivery | 15.3.2 |
+| Change data capture relay | Publish committed changes from the database log | Coupling to the database log format | 15.3.3 |
+| Timeout and deadline | Bound the wait for a remote call; propagate the budget | Choosing values from measured latency | 15.4.1 |
+| Retry with backoff and jitter | Recover from transient failure without amplifying load | Duplicate effects without idempotency; retry storms | 15.4.2 |
+| Circuit breaker | Stop calling a failing dependency and fail fast | Tuning thresholds; a fallback is required | 15.4.3 |
+| Fallback and graceful degradation | Keep the core function when an optional dependency fails | Reduced or stale functionality to design and test | 15.4.4 |
+| Bulkhead | Isolate resources so that one failure cannot exhaust all | Lower overall utilization | 15.5.1 |
+| Backpressure, load shedding and rate limiting | Protect a component from more work than it can do | Rejected or delayed requests, chosen by priority | 15.5.2, 15.5.3 |
+| Sidecar and ambassador | Move cross-cutting connectivity concerns out of the application | Another process per instance; hidden behaviour | 15.6.1, 15.6.2 |
+| Leader election with fencing | Ensure a single active instance for a task | Lease management; split-brain risk without fencing | 15.6.3 |
+
+: Distributed workflow and resilience patterns
+
+## B.9 Concurrency and Performance
+
+| Pattern | Problem it addresses | Main trade-off | Section |
+| :--- | :--- | :--- | :--- |
+| Reactor and proactor | Handle many concurrent I/O events with few threads | Callback-driven code; blocking calls stall the loop | 7.6.1 |
+| Half-sync/half-async and active object | Combine asynchronous I/O with synchronous processing | Queues between layers add latency and complexity | 7.6.2 |
+| Actor model | Concurrency through isolated state and message passing | Debugging and ordering across actors | 19.2.3 |
+| Resource pool | Reuse expensive resources with a bound | Pool sizing; queueing when exhausted | 19.3.1 |
+| Batching and streaming | Amortize overhead; bound memory for large data | Added latency per item; partial-failure handling | 19.3.3 |
+
+: Concurrency and performance patterns
+
+## B.10 Testing, Security and Delivery
+
+| Pattern | Problem it addresses | Main trade-off | Section |
+| :--- | :--- | :--- | :--- |
+| Seam | Change behaviour for a test without editing the code | Seams must be designed in; legacy code lacks them | 16.1.1 |
+| Test double (fake, stub, mock, spy) | Replace a collaborator in a test | Doubles drift from real behaviour without contract tests | 16.2.4 |
+| Walking skeleton | Prove the end-to-end architecture with a thin slice first | Early infrastructure effort before features | 1.5.3, 16.3.2 |
+| Consumer-driven contract | Let consumers state and verify what they need from a provider | Contract management and broker tooling | 16.5.1 |
+| Characterization test | Pin the current behaviour of legacy code before changing it | Pins bugs as well as features | 22.3.2 |
+| Policy enforcement point | Check access where the resource is owned | Authorization logic in each owning component | 18.4.2 |
+| Feature flag | Separate deployment from release | Flag debt and combinatorial testing | 20.5.1 |
+| Canary and progressive delivery | Expose a change to a growing share of traffic | Requires good telemetry and automated rollback | 20.5.3 |
+| Immutable artifact | Build once and promote the same artifact through environments | Configuration must be fully externalized | 20.3.1 |
+
+: Testing, security and delivery patterns
