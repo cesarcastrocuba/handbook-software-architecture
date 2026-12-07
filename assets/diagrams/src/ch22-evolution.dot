@@ -1,0 +1,9 @@
+digraph G {
+ rankdir=LR;
+ change [label="New requirement\nor learning"];
+ step [label="Small step\nbehind abstraction\nor flag"];
+ ff [class="focal", label="Fitness functions\ndependencies, budgets,\ncompatibility"];
+ prod [label="Production\nfeedback"];
+ dec [label="Decision records\nrevisit conditions"];
+ change->step->ff->prod; prod->change [style=dashed, label="next step\nor reverse"]; dec->step [style=dashed];
+}

@@ -1,0 +1,9 @@
+digraph G {
+ rankdir=LR;
+ id [label="Identify\nregister, hotspots,\nsurveys, metrics"];
+ cl [label="Classify\nkind, cause,\nscale"];
+ pr [class="focal", label="Prioritize\ninterest x change\nfrequency, risk"];
+ pay [label="Pay down\nwithin features,\nreserved capacity,\ninitiatives"];
+ prev [label="Prevent\ngates, recorded\nshortcuts"];
+ id->cl->pr->pay->prev; prev->id [style=dashed];
+}
