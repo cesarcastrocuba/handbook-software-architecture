@@ -1,0 +1,15 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_pain { label="Zone of pain: concrete and stable"; labeljust="l";
+  common [label="common\nused by 8, all concrete"];
+ }
+ subgraph cluster_seq { label="Near the main sequence"; labeljust="l";
+  money [class="focal", label="money, identifiers\nstable and abstract"];
+  adapters [label="adapters\nunstable and concrete"];
+ }
+ subgraph cluster_useless { label="Zone of uselessness: abstract and unstable"; labeljust="l";
+  unused [label="unused interfaces\nnothing depends on them"];
+ }
+ adapters->money [label="depends on"];
+ common->money [label="split into", style=dashed];
+}

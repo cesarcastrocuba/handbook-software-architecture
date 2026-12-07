@@ -1,0 +1,13 @@
+digraph G {
+ rankdir=TB;
+ subgraph cluster_steps { label="By processing steps: one decision spread across modules"; labeljust="l";
+  r [label="Read input"]; v [label="Validate"]; c [label="Compute"]; w [label="Write output"];
+  fmt [shape=note, label="Input format\nknown by all four"];
+  r->v->c->w; fmt->r [style=dashed]; fmt->v [style=dashed]; fmt->c [style=dashed]; fmt->w [style=dashed];
+ }
+ subgraph cluster_hidden { label="By hidden decisions: one module per decision"; labeljust="l";
+  f [class="focal", label="Order format\nmodule"]; p [label="Pricing policy\nmodule"]; s [label="Storage\nmodule"];
+  u [label="Use case\nuses interfaces only"];
+  u->f; u->p; u->s;
+ }
+}

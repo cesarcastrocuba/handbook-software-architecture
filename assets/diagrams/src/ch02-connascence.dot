@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_static { label="Static (visible in code)"; labeljust="l";
+  n [label="Name"]; ty [label="Type"]; me [label="Meaning"]; po [label="Position"]; al [label="Algorithm"];
+  n->ty->me->po->al;
+ }
+ subgraph cluster_dynamic { label="Dynamic (visible at run time)"; labeljust="l";
+  ex [label="Execution\norder"]; ti [label="Timing"]; va [label="Value"]; id [class="focal", label="Identity"];
+  ex->ti->va->id;
+ }
+ al->ex [label="stronger"];
+}
