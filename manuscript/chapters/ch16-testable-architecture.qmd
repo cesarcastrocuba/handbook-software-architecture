@@ -225,6 +225,38 @@ repository and fake stock client, and verifies with a mock only that an `OrderCo
 written to the outbox port, because that message is observable behaviour. When the team later split the
 pricing logic into three classes, none of these tests changed.
 
+### 16.2.5 Property-Based and Mutation Testing
+
+**Definition.** Property-based testing checks that a stated property holds for many generated
+inputs, rather than for a few hand-picked examples; when it fails, the tool shrinks the input to a
+minimal counterexample. Mutation testing measures the strength of a test suite by introducing small
+faults into the code — changing an operator, removing a call — and checking whether some test fails.
+
+**Purpose.** Example-based tests cover the cases their authors thought of. Property-based tests
+explore cases the authors did not think of, and mutation testing shows which parts of the code would
+let a defect through undetected. Both raise confidence in the code that matters most without
+multiplying hand-written examples.
+
+**What it includes.** Properties stated in domain terms: invariants that must always hold (the sum
+of order lines equals the total), round trips (serializing and deserializing returns the original),
+equivalence with a simpler model (an optimized calculation agrees with a straightforward one) and
+idempotency (applying a command twice equals applying it once). Generators for domain types that
+respect their validity rules, built once and reused (Section 9.2.4). Mutation testing applied
+selectively to the core domain and to security-relevant code, where the cost of running it is
+justified, with the surviving mutants reviewed rather than chased to zero. And a policy that a
+counterexample found by a property becomes a permanent example-based regression test.
+
+**Why it is needed.** Rules such as pricing, rounding and state transitions have large input spaces
+in which defects hide at boundaries nobody listed. Coverage figures do not reveal whether tests
+would detect a fault; mutation testing does, and it often shows that a heavily covered module is
+weakly tested.
+
+**Example.** The Order service has a property that, for any generated cart and any sequence of
+applicable promotions, the quoted total is non-negative and equal to the sum of its lines after
+rounding. In its first run it found a rounding defect for three-decimal currencies combined with a
+percentage discount, which had passed every example test. Mutation testing of the pricing rules is
+run weekly.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Testing private methods. A team exposes internal methods or uses reflection to test them directly. The
 tests now pin the implementation, and a refactoring that preserves behaviour breaks them. Test private
@@ -428,6 +460,37 @@ against a containerized database and broker, and 45 component tests that start t
 servers for Inventory and Payment and assert on API responses, stored orders and outbox messages. Component
 tests include Inventory timeouts and Payment rejections. Three end-to-end tests cover placing, cancelling and
 returning an order in a pre-production environment.
+
+### 16.4.5 Keeping the Suite Fast and Reliable
+
+**Definition.** Suite health is the speed and reliability of the test suite as a whole: how long a
+developer waits for feedback, and how often a test fails for a reason unrelated to the change being
+tested. A flaky test is one that passes and fails on the same code.
+
+**Purpose.** A test suite only shapes behaviour if developers run it and trust its result. Slow
+suites are skipped locally and batched in CI; flaky suites teach teams to rerun until green, at
+which point a real failure is indistinguishable from noise.
+
+**What it includes.** A target for feedback time at each level — for example, the unit and component
+suites under five minutes on a developer machine, the whole pipeline under fifteen — and a regular
+check against it. Parallel execution with isolated test data, so that tests do not depend on order
+or shared state (Section 16.4.4). Removal of the usual causes of flakiness: fixed sleeps replaced by
+bounded waits on conditions, real clocks replaced by controlled ones (Section 16.1.3), shared
+environments replaced by containers started per run. A flaky-test policy: a test that fails
+intermittently is fixed or removed within a set time, with an owner, and quarantine is temporary and
+visible rather than a place where tests go to be forgotten. Test impact analysis or build caching,
+so that a change runs the tests it can affect first. And metrics — suite duration, flaky-failure
+rate and the share of failures that found real defects — reviewed with the same attention as
+production metrics.
+
+**Why it is needed.** Suites decay like code. Each slow or flaky test seems tolerable on its own,
+but together they push feedback from minutes to hours and erode trust until failures are ignored.
+The cost appears as escaped defects and as releases batched to amortize the slow pipeline.
+
+**Example.** The Order service team set a ten-minute budget for its pipeline. When it rose to
+fourteen minutes, a review found that two component tests started their own broker containers;
+sharing one container per test run and isolating topics by test restored the budget. The team's
+flaky-test policy allows a quarantined test to stay in quarantine for at most five working days.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 The ice-cream cone. Most verification is done by slow end-to-end user-interface tests, with few unit
@@ -674,6 +737,12 @@ Releases waited for a weekly window in which all teams tested together.
 full pipeline for the service runs in nine minutes, with no test quarantined for flakiness. Mutation
 testing of the pricing rules showed that the specifications detected 94 % of injected faults.
 
+**Suite health and properties.** Two practices kept the architecture effective after its
+introduction. The team set a ten-minute budget for the service pipeline and a five-day limit on
+quarantined tests, and reviewed suite duration and flaky-failure rate every month (Section 16.4.5).
+The pricing and state-transition rules were covered by property-based tests in addition to examples,
+and mutation testing ran weekly on the domain package (Section 16.2.5).
+
 **Result.** Ordering releases several times a day, independently of other teams. In the first quarter after
 the rebuild, two defects reached production, against an average of eleven per quarter before, and the
 weekly shared test window was retired.
@@ -687,6 +756,8 @@ weekly shared test window was retired.
 - End-to-end tests cover only critical journeys, and the portfolio is measured and reviewed.
 - Consumer-driven contracts gate deployment between independently released components.
 - Key business rules are agreed as examples and executed at the level of the rule.
+- Rules with large input spaces have property-based tests, and mutation testing checks the strength of core tests.
+- The suite has a feedback-time budget and a flaky-test policy with owners and time limits.
 :::
 
 ## 16.8 Further Reading

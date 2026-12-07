@@ -121,6 +121,39 @@ waiting for database connections during bursts. The fix was not faster code but 
 bounded pool for checkout writes and the removal of a global sequence used for order numbers, a
 contention point under peak load.
 
+### 19.1.5 Capacity Models
+
+**Definition.** A capacity model is a simple quantitative description of how much work a component
+can do with given resources, derived from measured service times and the relationship between
+arrival rate, concurrency and latency. Little's law — the average number of requests in a system
+equals the arrival rate times the average time each spends in it — is its basic tool.
+
+**Purpose.** A capacity model turns performance objectives into resource decisions: how many
+instances, threads, connections and partitions are needed for a target load, and where the first
+bottleneck will appear. It replaces guesses and default settings with numbers that can be checked
+against load tests.
+
+**What it includes.** Measured service time per operation and per resource on the critical path,
+such as CPU time per request and database time per query. The target arrival rate at peak, with
+headroom. Concurrency at each stage derived from Little's law — for example, 500 requests per second
+with 40 milliseconds of database time each need about 20 connections busy on average — and pool
+sizes set above that average to absorb variation, but below the limit of the shared resource
+(Section 19.3.1). Utilization targets that keep queues short, since latency grows sharply as a
+resource approaches saturation (Section 19.1.2). The scaling unit and its limits: what one instance
+can handle, and which shared resource stops horizontal scaling. And validation of the model against
+a load test, adjusting it where measurements differ.
+
+**Why it is needed.** Pool sizes, instance counts and partition numbers are often left at defaults
+or copied from another service. The system then fails at peak because of a pool sized for last
+year's load, or wastes resources in every quiet hour. A model with explicit assumptions makes these
+settings reviewable and shows which measurement would change them.
+
+**Example.** The Order service's model showed that order placement needs about 25 milliseconds of
+database time per request. At the sale target of 1,500 placements per second, that is about 38 busy
+connections on average across the service; with twelve instances, the team set each pool to six
+connections, keeping the database's connection limit of 150 well clear of other users, and the load
+test confirmed the model within ten percent.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Optimizing without measuring. A developer spends a week rewriting a serialization routine that takes
 two percent of request time, while requests spend sixty percent waiting for a lock. Profile and trace
@@ -426,6 +459,38 @@ and the outcome of each step. A collector samples all failed and slow traces and
 During an incident, a query over wide events showed that failures were limited to one payment method in
 one market within minutes.
 
+### 19.4.5 Telemetry Cost and Cardinality
+
+**Definition.** Telemetry cost is the computing, network and storage cost of producing and keeping
+logs, metrics and traces. Cardinality is the number of distinct label combinations a metric has;
+each combination becomes a separate time series.
+
+**Purpose.** Observability that is too expensive gets cut, usually during the incident when it is
+needed most or at budget time without regard to its value. Designing telemetry with its cost in mind
+keeps the signals that matter affordable at peak load.
+
+**What it includes.** Metric labels limited to bounded sets — operation, status class, region — and
+never unbounded values such as user, order or session identifiers, which belong in logs and traces.
+Sampling of traces: head-based sampling at a fixed rate for routine traffic, and tail-based or
+rule-based sampling that keeps all slow and failed requests. Log levels and volumes reviewed against
+use: debug logging off by default and switchable at run time (Section 19.5.2), high-volume success
+logs replaced by metrics. Retention set per signal: high-resolution metrics for days, aggregated
+metrics for months, detailed traces for days. Budgets for telemetry volume per service, with alerts
+on sudden growth, which often reveals a logging loop or a new high-cardinality label. And
+instrumentation overhead measured in performance tests, since synchronous logging and exporting can
+themselves become a bottleneck.
+
+**Why it is needed.** Telemetry volume grows with traffic, so its cost grows fastest exactly at
+peak. A single label added with a customer identifier can multiply a metric's series by millions and
+overload the monitoring system; unbounded debug logging can fill disks during an incident. These
+problems appear suddenly and at the worst time.
+
+**Example.** Before the sale, a review found that a metric for order placement carried a
+`promotion_code` label with thousands of values. The label was removed from the metric and kept as a
+trace attribute. Traces were sampled at five percent, with every request slower than one second or
+ending in an error kept in full, which reduced trace volume by ninety percent without losing any
+trace needed during the sale.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Logging everything, understanding nothing. Components write thousands of unstructured lines per request,
 storage costs soar, and nobody can find the line that matters. Emit structured, attribute-rich events at
@@ -654,6 +719,13 @@ were unstructured, traces stopped at the message broker and nobody could see poo
 
 : Performance and observability decisions for the annual sale
 
+**Capacity and telemetry budget.** The pool sizes and instance counts in the design came from a
+capacity model built from measured service times and Little's law, which predicted the database
+connection need within ten percent of what the stress test later measured (Section 19.1.5). The
+telemetry design was reviewed for cost at three times peak: a high-cardinality promotion label was
+removed from metrics, and traces were sampled at five percent while keeping every slow or failed
+request (Section 19.4.5).
+
 **Verification.** The stress test reached three times last year's peak with a p99 of 640 milliseconds for
 order placement. Shedding of order history started at the designed threshold, and soak tests ran for
 eight hours without memory growth.
@@ -671,6 +743,8 @@ a trace identified it within four minutes, and the runbook's procedure resolved 
 - Code emits structured events, metrics and traces with shared context through a vendor-neutral standard.
 - Components expose health, diagnostics and runtime controls, secured and audited.
 - Alerts are on symptoms, with runbooks; performance is tested continuously against baselines.
+- Pool sizes and instance counts come from a capacity model validated by load tests.
+- Metric labels are bounded, traces are sampled to keep slow and failed requests, and telemetry volume has a budget.
 :::
 
 ## 19.8 Further Reading

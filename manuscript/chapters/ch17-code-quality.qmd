@@ -118,6 +118,41 @@ the rounding policy explains why line totals are rounded before tax, citing the 
 nothing else in the class needs a comment. A formatter and a shared logging and error library remove
 style discussions from reviews.
 
+### 17.1.5 Error Handling as a Design Decision
+
+**Definition.** An error-handling strategy is the codebase-wide set of decisions about how failures
+are represented, propagated, translated and reported: which failures are expected outcomes of the
+domain, which are technical faults, and where each is turned into a response, a retry, a log entry
+or an alert.
+
+**Purpose.** Error handling touches almost every function, so inconsistency in it spreads quickly
+and makes code hard to read and failures hard to diagnose. A shared strategy makes errors
+predictable for callers, keeps business outcomes distinct from faults and ensures each failure is
+handled exactly once at the right level.
+
+**What it includes.** A distinction between domain outcomes — an order that cannot be cancelled, a
+payment declined — represented as explicit results or domain-specific errors that callers are
+expected to handle, and technical faults — a timeout, a broken connection — that propagate to a
+boundary. Translation at each architectural boundary: adapters convert technology exceptions into
+the port's terms (Section 5.2.3), and the outermost adapter converts outcomes into the protocol's
+representation, such as problem details (Section 12.3.1). A rule that each failure is logged once,
+where it is handled, with context and a correlation identifier, rather than logged and re-thrown at
+every layer (Section 19.4.1). No swallowed errors: a catch block either handles the failure,
+translates it or lets it propagate. And a documented pattern, with examples in the codebase, so that
+reviewers can point to it.
+
+**Why it is needed.** Without a strategy, each developer chooses a style: exceptions in one module,
+error codes in another, null returns in a third. Domain decisions become hidden in exception
+handlers, the same failure is logged five times or not at all, and clients receive internal
+messages. Inconsistent error handling is one of the most common findings in code reviews and
+incident reviews alike.
+
+**Example.** The Order service returns a result type from use cases, with named domain outcomes such
+as `OrderAlreadyShipped` and `PaymentDeclined`; the HTTP adapter maps each to a stable problem type.
+Technical faults are exceptions translated by adapters into `DependencyUnavailable` or
+`DependencyTimeout`, handled by the resilience policy and logged once by the adapter that catches
+them.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Technical names everywhere. Classes are called `OrderManager`, `OrderHelper` and `OrderProcessor`, and
 methods `handle` and `process`. Nobody can tell where a business rule lives without reading all of
@@ -465,6 +500,36 @@ violations, vulnerable dependencies and detected secrets; complexity and coverag
 reported in the pull request but do not block. The architecture rules started with a baseline of
 seventeen violations, now reduced to two.
 
+### 17.4.5 Ratcheting Quality on an Existing Codebase
+
+**Definition.** A quality ratchet is a gate that records the current level of a measure —
+violations, warnings, complexity hotspots, coverage of critical code — and fails the build if a
+change makes it worse, while allowing it to improve. The recorded baseline is lowered whenever
+improvement is made, so that the level can only move in one direction.
+
+**Purpose.** Strict gates cannot be switched on for a large existing codebase without blocking all
+work, and gates that only apply to "new code" leave the most changed and most problematic files
+untouched. A ratchet stops further decline immediately and turns improvement into a steady
+by-product of normal work.
+
+**What it includes.** A baseline per measure and, where useful, per module, stored in the repository
+and updated by the build when a change improves it. Measures chosen for their link to change cost
+and risk: architecture violations (Section 17.4.2), new warnings from linters and type checkers,
+complexity of the most frequently changed files and missing tests for critical paths. Reporting of
+the trend, so that the team sees progress. A "boy-scout" convention that changes to a file leave it
+slightly better, focused on the hotspots that the team will touch again (Section 22.2.2). And a
+time-boxed exception procedure for urgent fixes that must temporarily worsen a measure, with a
+follow-up task.
+
+**Why it is needed.** Teams faced with thousands of warnings either ignore them all or schedule a
+clean-up that never happens. A ratchet makes the clean-up continuous and proportional to activity:
+the parts of the code that change most improve fastest, which is where improvement pays.
+
+**Example.** When the Order service enabled stricter type checking, the first run reported 2,140
+errors. The team stored the count per module as a baseline; the build fails if a module's count
+rises and lowers the baseline when it falls. The count reached zero in the domain and application
+packages in four months and in the adapters in seven.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Coverage targets as quality. Management sets an 80 % coverage gate, and the team writes tests that call
 code without asserting anything. Coverage rises, protection does not. Use coverage to find untested code,
@@ -606,6 +671,12 @@ team agreed to treat quality as a set of explicit, measured practices rather tha
 
 : Code quality measures for the Order service
 
+**Errors and ratchets.** The three error-handling styles were replaced by one strategy, documented
+with examples in the repository: result types for domain outcomes, exceptions translated at adapters
+for technical faults, and logging once where a failure is handled (Section 17.1.5). Stricter type
+checking and the architecture rules were introduced as ratchets, so that no module could get worse
+while the backlog of existing findings was reduced in the course of normal changes (Section 17.4.5).
+
 **Verification.** The team tracked change lead time, review turnaround, architecture violations and
 defects for two quarters. The architecture baseline fell from eleven violations to none in the domain
 package, and the large application service was split into five use-case services through twenty-three
@@ -626,6 +697,8 @@ first week, against three weeks before.
 - Formatting, linting, typing and architecture rules are automated in editor and pipeline.
 - Gates block on high-value checks for new code; metrics inform rather than dictate.
 - Shortcuts are explicit and recorded, and the team works at a sustainable pace.
+- One error-handling strategy separates domain outcomes from technical faults and logs each failure once.
+- Quality gates on existing code are ratchets that block decline and lower the baseline as code improves.
 :::
 
 ## 17.7 Further Reading
