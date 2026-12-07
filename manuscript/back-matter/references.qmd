@@ -12,6 +12,8 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Ford, N., Richards, M., Sadalage, P. and Dehghani, Z. *Software Architecture: The Hard Parts*. O’Reilly, 2022.
 - Gandhi, R., Richards, M. and Ford, N. *Head First Software Architecture*. O’Reilly, 2023.
 - Hohpe, G. *The Software Architect Elevator*. O’Reilly, 2020.
+- ISO/IEC 25010:2023. *Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model*.
+- ISO/IEC/IEEE 42010:2022. *Software, systems and enterprise — Architecture description*.
 - Poltorak, D. *Architectural Metapatterns: The Pattern Language of Software Architecture*. Self-published, 2025.
 - Richards, M. and Ford, N. *Fundamentals of Software Architecture*. O’Reilly, 2020.
 
@@ -61,6 +63,8 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Bellemare, A. *Building Event-Driven Microservices*. O’Reilly, 2020.
 - Burns, B. *Designing Distributed Systems*. O’Reilly, 2018.
 - Hohpe, G. and Woolf, B. *Enterprise Integration Patterns*. Addison-Wesley, 2003.
+- AsyncAPI Initiative. *AsyncAPI Specification*. asyncapi.com.
+- OpenAPI Initiative. *OpenAPI Specification*. spec.openapis.org.
 - IETF. RFC 9457, *Problem Details for HTTP APIs*, 2023.
 - Jacobson, D., Brail, G. and Woods, D. *APIs: A Strategy Guide*. O’Reilly, 2012.
 - Kreps, J. *I Heart Logs: Event Data, Stream Processing, and Data Integration*. O’Reilly, 2015.
@@ -93,10 +97,13 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Janca, T. *Alice and Bob Learn Application Security*. Wiley, 2020.
 - Johnsson, D. B., Deogun, D. and Sawano, D. *Secure by Design*. Manning, 2019.
 - Madden, N. *API Security in Action*. Manning, 2020.
+- FIRST. *Common Vulnerability Scoring System (CVSS)*. first.org.
+- OpenSSF. *Supply-chain Levels for Software Artifacts (SLSA)*. slsa.dev.
 - OWASP. *API Security Top 10*, 2023 edition.
 - OWASP. *Application Security Verification Standard (ASVS)*, version 5.0.0, 2025.
 - OWASP. *Web Security Testing Guide (WSTG)*, version 4.2, 2020.
 - Siriwardena, P. and Dias, N. *Microservices Security in Action*. Manning, 2020.
+- Software Engineering Institute. *SEI CERT Coding Standards*. Carnegie Mellon University.
 - Stallings, W. *Cryptography and Network Security: Principles and Practice*, 8th ed. Pearson, 2023.
 - Tarandach, I. and Coles, M. J. *Threat Modeling: A Practical Guide for Development Teams*. O’Reilly, 2020.
 
@@ -113,6 +120,7 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Majors, C., Fong-Jones, L. and Miranda, G. *Observability Engineering*. O’Reilly, 2022.
 - Molyneaux, I. *The Art of Application Performance Testing*. O’Reilly, 2009.
 - Nickoloff, J. *Docker in Action*. Manning, 2016.
+- OpenTelemetry project. *OpenTelemetry Specification and Semantic Conventions*. opentelemetry.io.
 - Riedesel, J. *Software Telemetry*. Manning, 2021.
 
 ## Documentation, Evolution and Teams
