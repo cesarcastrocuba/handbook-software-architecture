@@ -239,6 +239,38 @@ loaded into typed objects at startup and invalid values stop the instance before
 When order numbers changed format, a column was added, written by the new version and backfilled in the
 background, read by the following version, and the old column was dropped three releases later.
 
+### 20.2.5 Local Development Environments
+
+**Definition.** A local development environment is the set of tools, services and data a developer
+uses to run, debug and test a component on their own machine or in a personal remote workspace
+before pushing a change.
+
+**Purpose.** Most feedback a developer receives comes from the local environment. When it is fast
+and close to production, defects are found minutes after they are written; when it is slow, fragile
+or very different from production, developers push untested changes and rely on shared environments
+that become bottlenecks.
+
+**What it includes.** A single documented command that starts the component with its backing
+services — database, broker, cache — in containers at the versions used in production (Section
+20.2.2). Fakes or recorded responses for external providers that cannot run locally, verified by the
+same contract tests as the real adapters (Section 16.5). Seed data that is realistic in shape but
+contains no production personal data. The same configuration mechanism as other environments, with
+local values in a file that is not committed. Hot reload or fast restart, so that a change can be
+seen in seconds. A health check that confirms the environment is working, and a troubleshooting page
+for the common failures. And, for large systems, the ability to run one component locally against
+shared dependencies in a development environment, rather than the whole system on one laptop.
+
+**Why it is needed.** "It works on my machine" is the symptom of an environment that differs from
+production in versions, configuration or data. Teams without a reproducible local environment spend
+new developers' first days on setup, queue for shared test environments and discover integration
+problems late. The local environment is part of the architecture's developer experience (Section
+23.4.4).
+
+**Example.** A new developer on the Order service runs one command that starts the service with a
+containerized database at the production major version, a broker, and a fake payment provider
+generated from the provider's contract fixtures. The setup takes under ten minutes from a fresh
+clone, and the same containers are used by the integration tests in the pipeline.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 One build per environment. The pipeline builds separately for test, staging and production, with
 environment-specific settings compiled in. A defect appears only in the production build, which was never
@@ -463,6 +495,38 @@ fifteen times a week, and its change failure rate is under five percent. A chang
 that was still in progress was merged daily behind an abstraction for two weeks, invisible to customers,
 until the new implementation was complete and the old one was removed in a final small change.
 
+### 20.4.5 Versioning Releases and Change Logs
+
+**Definition.** Release versioning is the scheme by which each deployable artifact and each
+published contract is identified, and the change log is the record of what changed between versions,
+written for the people who consume or operate the component.
+
+**Purpose.** When deployments happen many times a day, people still need to know what is running,
+what changed and which change introduced a problem. Versions and change logs connect a running
+instance to the exact source, the decisions behind it and the consumers it may affect.
+
+**What it includes.** An immutable identifier for every artifact built by the pipeline, derived from
+the commit, recorded in the artifact's metadata and exposed by the running instance on its
+diagnostic endpoint (Section 19.5.2). Semantic versions for things that others depend on —
+libraries, API specifications, event schemas — where a major version signals a breaking change
+(Section 12.4). Release notes or change logs generated from commit messages or pull-request labels,
+grouped by consumer-relevant categories such as new features, fixes, deprecations and breaking
+changes. Deployment records that link each production deployment to its version, change log,
+pipeline run and approver, for audit and incident investigation. And a distinction between deploying
+a version and releasing a feature: with flags, the change log of a deployment may list code that is
+not yet active (Section 20.5.1).
+
+**Why it is needed.** Without version identifiers on running instances, the first minutes of every
+incident are spent establishing what is deployed. Without change logs, consumers of an API or
+library discover changes when their code breaks, and operators cannot tell which of the day's twenty
+deployments to roll back.
+
+**Example.** Each Order service image is tagged with its commit hash and build number; the `/info`
+endpoint returns them with the list of active flags. The pipeline generates a change log from
+pull-request labels for each deployment and publishes the API specification's change log separately
+to consumers. During an incident, the on-call engineer identified the deployment that introduced a
+latency regression within two minutes from the deployment records.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Continuous integration without integration. A team runs a build server but keeps feature branches for
 weeks, so the server builds branches that nobody has merged. Integrate into the trunk at least daily and
@@ -577,6 +641,37 @@ compared error rates and checkout conversion at each step. The flag had an owner
 was removed with its old code path two weeks after full release. A kill switch for the feature remains as
 an operational flag.
 
+### 20.5.5 Rollback, Roll Forward and Kill Switches
+
+**Definition.** Rollback returns a component to its previous version; rolling forward fixes a
+problem by deploying a new version; a kill switch is a flag that disables a feature or a dependency
+at run time without any deployment.
+
+**Purpose.** Every change can fail in production. Having all three options ready, and knowing which
+applies to which kind of change, keeps the time to restore service short and avoids improvising
+under pressure.
+
+**What it includes.** Rollback by redeploying the previous immutable artifact, which is only safe if
+the previous version is compatible with the current data and contracts; expand-and-contract
+migrations keep that true for schema changes (Section 20.2.4). A clear statement, in the change's
+review, of changes that cannot be rolled back — a destructive migration, an event already published
+to partners, an email already sent — and the roll-forward or compensation plan for each. Kill
+switches for risky features and for optional dependencies, owned by the team, tested regularly and
+operable by on-call engineers without a code change (Section 15.4.4). Automated rollback triggered
+by health signals during progressive delivery (Section 20.5.3). And practice: rollback and kill
+switches exercised in non-production environments and occasionally in production, so that they are
+known to work when needed.
+
+**Why it is needed.** Teams that assume they can always roll back discover during an incident that
+the previous version cannot read the new data, or that the rollback procedure has not been run in a
+year. Teams that can only roll forward spend the incident writing and testing a fix under pressure.
+Explicit options, matched to the kind of change, turn recovery into a routine.
+
+**Example.** The Order service's review template asks whether a change can be rolled back and, if
+not, what the roll-forward plan is. The saved-payment-methods feature shipped behind a kill switch;
+when the provider's tokenization endpoint degraded during a campaign, on-call disabled the feature
+in seconds and checkout continued with one-time card entry.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Flags that never die. Two years after release, the code still checks forty release flags, some always on,
 some always off, and nobody knows which combinations are tested. Give every release flag an owner and
@@ -618,6 +713,13 @@ production, and product managers had stopped asking for small experiments.
 
 : Deployment design for the Order service
 
+**Developer loop and recovery.** Two further changes completed the transition. A one-command local
+environment with production-version containers and a contract-verified fake provider replaced the
+shared staging environment for day-to-day work (Section 20.2.5). Every deployment is identified by
+its commit, exposed on the service's diagnostic endpoint and recorded with a generated change log,
+and each change states whether it can be rolled back; changes that cannot ship behind a kill switch
+with a roll-forward plan (Sections 20.4.5 and 20.5.5).
+
 **Verification.** Over the first quarter, the team tracked delivery measures. Deployment frequency rose to
 about fifteen per week, lead time from commit to production fell to under an hour, and four canaries were
 rolled back automatically before affecting more than five percent of traffic.
@@ -635,6 +737,8 @@ change fell from hours to minutes, because rollback is redeployment of the previ
 - Images are minimal, non-root and declared with resources, probes and update strategy.
 - Changes are integrated into the trunk daily and verified by an automated pipeline.
 - Deployment is separated from release with governed flags and progressive delivery.
+- A new developer can run the component locally with one command against production-version dependencies.
+- Running instances expose their version, and each deployment has a change log and a recorded rollback or roll-forward plan.
 :::
 
 ## 20.7 Further Reading

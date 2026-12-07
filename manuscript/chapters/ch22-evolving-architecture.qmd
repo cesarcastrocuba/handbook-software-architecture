@@ -134,6 +134,36 @@ record classified it as costly to reverse; the team first moved all broker acces
 publisher and consumer ports, ran a two-week spike with the candidate broker behind the same ports, and
 only then decided, keeping the option to return.
 
+### 22.1.5 Measuring Evolvability
+
+**Definition.** Evolvability is the ease with which a system absorbs the changes its business needs.
+Measuring it means tracking indicators of how expensive change has become — in time, in scope and in
+risk — so that a decline is noticed before it becomes a crisis.
+
+**Purpose.** Architecture rarely fails suddenly; it becomes gradually harder to change. Measures of
+evolvability make that trend visible, connect it to specific parts of the system and give evidence
+for investing in structural work before delivery slows to a crawl.
+
+**What it includes.** Delivery measures that reflect the cost of change: lead time for changes,
+deployment frequency and change failure rate, tracked per component where possible (Section 23.4.1).
+Change-scope measures: the number of files, modules or teams touched by a typical change, and the
+share of changes confined to one module (Section 6.6). Coupling and hotspot measures from version
+history: files that change together across boundaries, and files that are both complex and
+frequently changed (Section 22.2.2). Architectural measures from fitness functions: dependency
+violations, cycles and contract breaks over time. And a short review, quarterly or after each
+significant change, that reads the trends together and decides whether structural work should enter
+the plan. No single number is enough; the combination shows where and why change is getting harder.
+
+**Why it is needed.** Without measures, declining evolvability is noticed as a vague sense that
+"everything takes longer", which is easy to dismiss and hard to act on. With measures, the team can
+show that lead time in one component has tripled while the rest is stable, and point to the coupling
+that explains it.
+
+**Example.** The Order service team reviews four measures each quarter: lead time per component, the
+share of single-module changes, the top ten hotspots and fitness-function violations. A rise in lead
+time for returns, together with a hotspot report dominated by legacy returns code, justified the
+returns work in the evolution programme of Section 22.6.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Designing for every future. The team builds plug-in mechanisms, generic workflow engines and configurable
 everything to be ready for change. Most of the flexibility is never used, and it makes the changes that do
@@ -245,6 +275,37 @@ most of the lead time. Those two items were paid down first, as part of features
 A deprecated date library, used in one stable module that has not changed in a year, was classified as low
 interest and left for the next platform upgrade.
 
+### 22.2.5 Communicating Debt to the Business
+
+**Definition.** Communicating technical debt means explaining its cost and the value of reducing it
+in terms that people who decide priorities can weigh against features: time to market, risk, cost
+and customer impact.
+
+**Purpose.** Debt is paid down only when time is allocated to it, and that time competes with
+visible business work. Framing debt in business terms turns a technical complaint into an investment
+decision that product and business leaders can make knowingly.
+
+**What it includes.** Linking each significant debt item to the business outcomes it affects:
+features it slows, incidents it causes, risks it carries, costs it adds (Section 22.2.4).
+Quantifying where possible, with ranges rather than false precision: "changes to returns take three
+times longer than comparable changes elsewhere", "this component caused four of the last ten
+incidents". Proposing specific, bounded investments with expected effects, rather than open-ended
+clean-up. Using the business's planning cycle and language, for example presenting debt work as part
+of the roadmap alongside the features it enables. Reporting results after the work, so that the next
+request is backed by evidence that earlier investments paid off. And honesty about uncertainty: some
+debt is cheap to carry, and saying so builds credibility for the items that are not.
+
+**Why it is needed.** Teams that describe debt in technical terms — "the code is messy", "we need to
+refactor" — are usually told to do it later. The debt then accumulates until a crisis forces an
+expensive and disruptive response. Communication in business terms allows steady, planned investment
+instead.
+
+**Example.** The Order service team presented the returns work as an enabler for the marketplace
+sellers feature: without it, sellers' returns would require changes in the legacy module, estimated
+at three months; with it, at three weeks after the replacement. The product lead approved a quarter
+of the team's capacity for returns, and the team reported the actual effect on the marketplace
+delivery afterwards.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Paying down the most visible debt. The team rewrites the ugliest module, which nobody has changed in two
 years, while the moderately messy module that changes weekly keeps slowing every feature. Prioritize by
@@ -342,6 +403,41 @@ team identified two change points, broke the dependency on a static database hel
 instance method, and wrote forty characterization tests using anonymized returns from production. Two
 tests revealed surprising behaviour; one was a rule the finance team confirmed, the other a defect logged
 for later. The new rule was added as a sprouted, tested class, called from one line in the old code.
+
+### 22.3.5 Rewrite or Refactor
+
+**Definition.** The rewrite-or-refactor decision is the choice between replacing a component with
+new code built separately and improving the existing code incrementally while it keeps running.
+Between the two lies incremental replacement, in which parts are rewritten one at a time behind
+stable interfaces.
+
+**Purpose.** Rewrites promise a clean result but carry high risk; incremental refactoring is safer
+but can seem endless. Making the decision explicitly, with criteria, prevents both the big-bang
+rewrite that never finishes and the endless patching of code that should have been replaced.
+
+**What it includes.** Criteria that favour incremental refactoring: the code's behaviour is valuable
+and only partly understood, the component must keep evolving during the work, and tests or
+characterization tests can be added (Section 22.3.2). Criteria that favour replacing a part: the
+technology is unsupported or cannot meet a requirement, the design is fundamentally misaligned with
+the domain, or the cost of understanding the code exceeds the cost of re-specifying its behaviour. A
+strong preference for incremental replacement over full rewrites: a new implementation behind the
+same interface, routed gradually with a strangler or branch by abstraction, compared with the old
+one through parallel runs (Section 11.5). A rule that any rewrite delivers value in production
+within weeks, not after a long separate build. And an explicit plan for the behaviour nobody
+documented, because the old code's edge cases are usually the reason it is valuable.
+
+**Why it is needed.** Full rewrites routinely take longer than planned, freeze or duplicate feature
+work during the rewrite and lose undocumented behaviour that customers depended on. Refusing ever to
+replace code, on the other hand, keeps teams fighting a design that cannot meet the business's
+needs. A principled decision avoids both failures.
+
+**Example.** The legacy returns module is being
+replaced incrementally rather than rewritten.
+Characterization tests captured its behaviour; a new `Returns` context was built behind the same
+interface; return types were routed one at a time, starting with the simplest; and a parallel run
+compared refund amounts for a month before each switch. Two undocumented rules — partial refunds for
+bundles and restocking fees for one category — were found by the
+comparison and carried over to the new context.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Fixing behaviour while refactoring. While getting legacy code under test, a developer "fixes" an odd
@@ -595,6 +691,15 @@ version were overdue for retirement.
 
 : Evolution programme for the Order service
 
+**Measures and the case for investment.** The programme was triggered and steered by evidence.
+Quarterly evolvability measures showed lead time for returns at three times the service average and
+the legacy returns code at the top of the hotspot report (Section 22.1.5). The team presented the
+work to product leadership as the enabler for marketplace returns, with an estimate of the time
+saved, and secured a quarter of its capacity (Section 22.2.5). Returns are being
+replaced incrementally
+behind the existing interface, with characterization tests and a parallel run, rather than rewritten
+(Section 22.3.5).
+
 **Verification.** The team tracked lead time, change failure rate, fitness-function results and the size of
 the debt register each month. Fitness functions caught six regressions at the change that caused them.
 
@@ -611,6 +716,9 @@ were delivered without a rewrite.
 - Legacy code is brought under characterization tests before it is changed.
 - Large refactorings have a business case, incremental milestones, automation and a definition of done that includes deletion.
 - Cross-team changes are made centrally where mechanical, and deprecations have owners, replacements and dates.
+- Evolvability is measured per component and reviewed regularly, combining delivery, change-scope and hotspot data.
+- Debt work is proposed in business terms with expected effects, and results are reported afterwards.
+- Replacement is incremental behind stable interfaces, with characterization tests and parallel runs, rather than a big-bang rewrite.
 :::
 
 ## 22.7 Further Reading
