@@ -1,0 +1,15 @@
+digraph G {
+ rankdir=LR;
+ ev [label="Arriving events\n500 orders/s peak"];
+ subgraph cluster_demand { label="Control resource demand"; labeljust="l";
+  eff [label="Increase efficiency"]; red [label="Reduce overhead"]; lim [label="Bound queues\nand rates"]; pri [label="Prioritize events"];
+ }
+ subgraph cluster_res { label="Manage resources"; labeljust="l";
+  conc [label="Introduce concurrency"]; cache [label="Cache and replicate"]; pool [label="Bound pools"];
+ }
+ subgraph cluster_scale { label="Scale"; labeljust="l";
+  stateless [class="focal", label="Stateless instances\nscale out"]; part [label="Partition data"];
+ }
+ resp [label="Response within\ntiming requirement"];
+ ev->eff; ev->lim; ev->pri; eff->conc; red->cache; lim->pool; pri->pool; conc->stateless; cache->part; pool->stateless; stateless->resp; part->resp;
+}

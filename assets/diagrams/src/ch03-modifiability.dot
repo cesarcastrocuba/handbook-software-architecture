@@ -1,0 +1,14 @@
+digraph G {
+ rankdir=LR;
+ goal [class="focal", label="Change is local,\ncheap and verifiable"];
+ subgraph cluster_mod { label="Modifiability"; labeljust="l";
+  size [label="Reduce size"]; coh [label="Increase cohesion"]; cpl [label="Reduce coupling"]; bind [label="Defer binding"];
+ }
+ subgraph cluster_test { label="Testability"; labeljust="l";
+  ctl [label="Control inputs\nand state"]; obs [label="Observe outputs\nand state"]; lim [label="Limit complexity\nand non-determinism"];
+ }
+ subgraph cluster_int { label="Integrability"; labeljust="l";
+  dep [label="Limit dependencies"]; inter [label="Use intermediaries"]; con [label="Contracts and\nstandards"];
+ }
+ size->goal; coh->goal; cpl->goal; bind->goal; ctl->goal; obs->goal; lim->goal; dep->goal; inter->goal; con->goal;
+}

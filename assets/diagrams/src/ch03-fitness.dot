@@ -1,0 +1,15 @@
+digraph G {
+ rankdir=LR;
+ char [label="Ranked architecture\ncharacteristics"];
+ subgraph cluster_build { label="Build time"; labeljust="l";
+  arch [label="Architecture tests\ndependency rules"]; idem [label="Idempotency and\ncontract tests"];
+ }
+ subgraph cluster_deploy { label="Deploy time"; labeljust="l";
+  load [label="Load and\nfault-injection tests"]; gate [label="Rollout health gate"];
+ }
+ subgraph cluster_run { label="Run time"; labeljust="l";
+  slo [class="focal", label="SLO and\nbudget monitors"];
+ }
+ char->arch; char->idem; char->load; char->gate; char->slo;
+ slo->char [style=dashed, label="evidence\nfor review"];
+}
