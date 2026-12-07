@@ -1,0 +1,15 @@
+digraph G {
+ rankdir=LR;
+ newrank=true;
+ subgraph cluster_how { label="Concepts, decisions and risks"; labeljust="l";
+  a8 [label="8 Crosscutting\nconcepts"]; a9 [label="9 Decisions"]; a11 [label="11 Risks and\ntechnical debt"]; a12 [label="12 Glossary"];
+ }
+ subgraph cluster_what { label="Structure and behaviour"; labeljust="l";
+  a3 [label="3 Context\nand scope"]; a5 [class="focal", label="5 Building\nblock view"]; a6 [label="6 Runtime view"]; a7 [label="7 Deployment view"];
+ }
+ subgraph cluster_why { label="Why"; labeljust="l";
+  a1 [label="1 Introduction\nand goals"]; a2 [label="2 Constraints"]; a4 [label="4 Solution strategy"]; a10 [label="10 Quality\nrequirements"];
+ }
+ a1->a2->a4->a10 [style=invis]; a3->a5->a6->a7 [style=invis]; a8->a9->a11->a12 [style=invis];
+ {rank=same; a1; a3; a8} {rank=same; a2; a5; a9} {rank=same; a4; a6; a11} {rank=same; a10; a7; a12}
+}

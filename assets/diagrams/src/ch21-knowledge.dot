@@ -1,0 +1,13 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_code { label="In the code"; labeljust="l";
+  c1 [label="Structure and\ndomain names"]; c2 [label="Annotations\nroles, links"];
+ }
+ subgraph cluster_repo { label="Beside the code, in the repository"; labeljust="l";
+  r1 [class="focal", label="Decision records,\ndiagrams as code,\noverview, runbooks"]; r2 [label="Generated reference\nAPI, events, config,\nglossary"];
+ }
+ subgraph cluster_shared { label="Shared spaces"; labeljust="l";
+  s1 [label="Landscape and\ncross-team decisions"]; s2 [label="Developer portal"];
+ }
+ c1->r2; c2->r2; r1->s2; r2->s2; s1->s2;
+}
