@@ -1,0 +1,125 @@
+# Appendix I — Software Architecture Artifact Catalog
+
+Software architecture work leaves artifacts: documents, models, specifications, rules and records that carry decisions from the people who make them to the code, the tests and the people who change the system later. The chapters introduce each artifact where it is used. This appendix brings them together. It lists every artifact the handbook recommends, shows how they link to each other, and says how much of each a system needs. It also maps them to the solution-level artifacts of the *Solutions Architecture Handbook*.
+
+**What counts as an artifact here.** An artifact is anything kept in the repository or the delivery system that records an architectural decision or makes one checkable. Many of them are executable: a dependency rule, a contract test, a fitness function or a pipeline definition records a decision as firmly as a document, and it cannot drift from the code. Prefer the executable form wherever one exists, and write prose only for what code cannot say, such as purpose, rationale and trade-offs (22.1).
+
+**Reading the catalog.** *Form* says whether the artifact is a document, a model or diagram, a specification, or executable. *Owner* is the role accountable for keeping it current (see The Software Architect Role). *Where covered* links to the section that explains the artifact, and *Template (Appendix F)* to its outline in Appendix F where one exists.
+
+## I.1 Catalog by Stage of Work
+
+The stages follow the table of stages in the Conclusions. An artifact usually starts in one stage and is updated in later ones.
+
+| Artifact | Purpose | Form | Owner | Where covered | Template (Appendix F) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Characteristic list with measures | Name the three to seven driving characteristics and how each is measured | Document | Software architect | 1.3 | F.1 |
+| Quality attribute scenarios | State each characteristic as a testable stimulus and response | Document | Software architect with product owner | 3.1 | F.5 |
+| Trade-off and evaluation notes | Record a lightweight evaluation and the risks it found | Document | Software architect | 1.4, 1.5 | — |
+| Architecture decision records | Record each significant decision with alternatives, consequences and a revisit trigger | Document | Decision owner | 22.3 | F.4 |
+| Component design | Describe one component's purpose, structure, data, contracts and qualities | Document | Tech lead | 22.5 | F.1 |
+| Architecture diagrams (C4 levels) | Show context, containers, components and key dynamics | Model, generated or checked | Software architect | 22.2 | — |
+
+: Artifacts for framing and deciding
+
+| Artifact | Purpose | Form | Owner | Where covered | Template (Appendix F) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Module map and dependency rules | Define modules and the allowed dependencies between them | Executable rules with a diagram | Software architect | 6.1, 6.3 | — |
+| Module contracts | State what each module offers and promises | Document and contract tests | Module owner | 6.2 | F.2 |
+| Context map and glossary | Show bounded contexts, their relationships and the language of each | Model and document | Software architect with domain experts | 8.2, 8.4 | — |
+| Aggregate designs | Record aggregates, invariants and domain events | Model and unit tests | Developers | 9.3, 9.5 | — |
+| Data design and ownership | Record stores, owners, read models, caches and migration plans | Document | Tech lead | 10.1, 10.7 | — |
+
+: Artifacts for structure, domain and data
+
+| Artifact | Purpose | Form | Owner | Where covered | Template (Appendix F) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Decomposition decision | Record whether and where to split the system, and the migration path | Document | Software architect | 11.1, 11.5 | F.4 |
+| API specifications | Describe each network interface from the consumer's side | Specification | Producing team | 12.5 | F.3 |
+| Event and message schemas | Describe published events with compatibility rules | Specification | Producing team | 14.5 | — |
+| Workflow and failure design | Describe sagas, compensations, timeouts and degraded modes | Document and model | Tech lead | 15.2, 15.4 | — |
+| Front-end architecture decisions and budgets | Record rendering, state and composition choices and performance and accessibility budgets | Document and executable budgets | Front-end lead | 13.1, 13.7 | F.4 |
+
+: Artifacts for distributed and client design
+
+| Artifact | Purpose | Form | Owner | Where covered | Template (Appendix F) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Test strategy | Plan how behaviour and qualities are verified, at which seams and stages | Document | Tech lead | 16.8 | F.7 |
+| Contract tests | Verify that providers keep the contracts consumers rely on | Executable | Producing and consuming teams | 16.5 | — |
+| Quality gates and static-analysis rules | Block changes that break thresholds or rules | Executable | Tech lead | 17.4 | — |
+| Component threat model | Record threats, mitigations and their verification | Document and model | Tech lead with security | 18.1 | F.6 |
+| Security requirements and verification level | Select and trace verification requirements to tests | Document and tests | Tech lead with security | 18.7 | — |
+| Software bill of materials | Inventory components for vulnerability response | Generated | Pipeline | 18.6.3 | — |
+| Performance objectives and budgets | State latency and throughput objectives and their per-step budgets | Document and tests | Tech lead | 19.1 | F.5 |
+| Service-level objectives and alerts | Define indicators, objectives, error budgets and burn-rate alerts | Executable configuration | Owning team | 20.3 | — |
+| Runbooks | Describe how to diagnose and respond to each alert | Document | Owning team | 20.2.3 | — |
+| Delivery pipeline definition | Encode build, test, promotion and release steps | Executable | Tech lead | 21.4 | — |
+| Environment and configuration catalogue | State each environment's purpose, configuration and tests | Document and configuration | Tech lead | 21.2 | — |
+
+: Artifacts for building quality in
+
+| Artifact | Purpose | Form | Owner | Where covered | Template (Appendix F) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Fitness functions | Protect characteristics and rules automatically over time | Executable | Software architect | 3.7, 23.1 | — |
+| Technical debt register | Record debt with its interest, principal and priority | Document | Owning team | 23.2 | F.8 |
+| Deprecation and migration plans | Retire interfaces and move consumers safely | Document | Producing team | 23.5 | — |
+| Team and ownership map | Assign every component an owning team | Document and code-owner files | Engineering manager with architect | 24.3 | — |
+| Decision process and records of consultation | Show how decisions are made and who was consulted | Document | Software architect | 24.5 | — |
+| Agent instruction files | Give coding assistants the architecture, rules and commands | Document | Software architect | 25.3.2 | — |
+| Feature specifications, plans and task lists | Agree intent before code and guide coding agents | Document | Feature owner | 25.4.1 | F.9 |
+| Evaluation sets and release manifests for model-backed features | Measure model quality and pin versions | Data and configuration | Owning team | 25.2.1, 25.2.4 | — |
+
+: Artifacts for evolution, teams and AI-assisted work
+
+## I.2 Traceability Between Artifacts
+
+Artifacts are useful when they link. A characteristic with no scenario cannot be tested; a decision with no fitness function can be undone by the next change; a test with no scenario may test the wrong thing. Table I.6 lists the links that matter most and what goes wrong when one is missing.
+
+| From | To | What the link carries | Fails when missing |
+| :--- | :--- | :--- | :--- |
+| Characteristic | Quality attribute scenario | A measurable target | The characteristic is argued about but never tested |
+| Scenario | Decision record | The driver that justifies the choice | Decisions answer unstated needs |
+| Decision record | Fitness function or rule | The decision made checkable | Later changes undo the decision silently |
+| Scenario | Test, objective or alert | Evidence that the target is met | The scenario is met in design and missed in production |
+| Context map | Module map and contracts | Boundaries that follow the domain | Modules follow technical layers instead of the business |
+| API and event specifications | Contract tests | Compatibility for consumers | Breaking changes reach production |
+| Threat model | Security tests and abuse cases | Mitigations that are proved | Mitigations exist on paper only |
+| Feature specification | Plan, tasks and tests | Intent carried into code | Agents and developers fill gaps with assumptions |
+| Debt register entry | Decision record and fitness function | Why the debt exists and how recurrence is prevented | The same debt is created again |
+
+: Traceability links between artifacts
+
+Links are kept as identifiers and hyperlinks in the repository: a decision record names the scenarios it answers, a test names the scenario it verifies, a fitness function names the decision it protects. A review that follows these links in both directions finds gaps quickly (Appendix E).
+
+## I.3 Right-Sizing and Life Cycle
+
+Not every system needs every artifact. The cost of an artifact is paid every time the system changes, so each one must earn its place by a decision it records or a risk it controls. Table I.7 gives a starting point by the risk and scale of the system.
+
+| System profile | Minimum set | Add when |
+| :--- | :--- | :--- |
+| Small component, one team, low risk | Characteristic list, decision records, generated C4 container and component diagrams, test strategy in the README, dependency rules | A second team or an external consumer appears |
+| Product system, several teams | All of the above, plus quality scenarios, component designs, module and API contracts, event schemas, threat models, SLOs and runbooks, debt register | Regulation, payment or personal data raise the stakes |
+| Critical or regulated system | All of the above, plus security verification level, performance budgets with load tests, ownership map, decision process and evidence retained per release | — |
+
+: Minimum artifact set by system profile
+
+**Life cycle.** Each artifact has an owner, a review trigger and a way to retire it. Executable artifacts are kept current by the build; documents are reviewed when the code they describe changes, in the same pull request (22.1). Decision records are never edited after acceptance but superseded. Artifacts that no reader uses are deleted rather than left to mislead.
+
+## I.4 Correspondence with Solution-Level Artifacts
+
+The *Solutions Architecture Handbook* defines the artifacts of a solution that spans several systems and teams. The artifacts of this appendix refine them for one system, or provide the evidence they rely on.
+
+| Software architecture artifact | Solution-level counterpart | Relationship |
+| :--- | :--- | :--- |
+| Characteristic list and quality scenarios | Requirements and quality attribute scenarios ([SA 7.2.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch07-solutions-architecture-artifacts.html#sec_7_2_1)) | Refine solution scenarios for one component |
+| Component design and C4 diagrams | Solution architecture description and high-level design ([SA 7.2.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch07-solutions-architecture-artifacts.html#sec_7_2_2), [SA 7.3.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch07-solutions-architecture-artifacts.html#sec_7_3_1)) | Zoom into one container of the solution design |
+| Decision records | RFC and ADR ([SA 7.3.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch07-solutions-architecture-artifacts.html#sec_7_3_2)) | Same format; scope limited to one system |
+| API specifications and event schemas | Interface control documents and API and event specifications ([SA 7.4.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch07-solutions-architecture-artifacts.html#sec_7_4_1)) | Implement the interfaces agreed between systems |
+| Data design and ownership | Data architecture artifacts ([SA 7.4.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch07-solutions-architecture-artifacts.html#sec_7_4_2)) | Data inside one system, within the solution's data rules |
+| Threat model and security requirements | Security and risk artifacts ([SA 7.4.3](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch07-solutions-architecture-artifacts.html#sec_7_4_3)) | Component-level threats and their tests |
+| Deprecation and migration plans | Migration and transition plan ([SA 7.5.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch07-solutions-architecture-artifacts.html#sec_7_5_1)) | Steps inside one system of a solution transition |
+| SLOs, runbooks and readiness evidence | Production readiness review ([SA 7.5.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch07-solutions-architecture-artifacts.html#sec_7_5_2)) | Evidence the review relies on |
+| Fitness functions, quality gates and design review findings | Architecture review record ([SA 7.5.4](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch07-solutions-architecture-artifacts.html#sec_7_5_4)) | Continuous, automated part of conformance |
+
+: Software architecture artifacts and their solution-level counterparts
+
+The solution-level catalog, the artifact chain and the life cycle of solution artifacts are covered in the *Solutions Architecture Handbook*, [Chapter 7](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch07-solutions-architecture-artifacts.html).

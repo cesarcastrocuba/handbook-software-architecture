@@ -1,8 +1,8 @@
-# Appendix F — Templates: Component Design, Module Contract, API Specification, ADR
+# Appendix F — Templates for Software Architecture Artifacts
 
-The templates in this appendix describe what each document should contain, what to write in each section and the quality check a reviewer applies. They are outlines, not forms to be filled completely: match the depth to the risk of the change, mark a section not applicable with the reason, and delete sections that no reader will use. Each template ends with a short example from the reference checkout.
+The templates in this appendix describe what each document should contain, what to write in each section and the quality check a reviewer applies. They are outlines, not forms to be filled completely: match the depth to the risk of the change, mark a section not applicable with the reason, and delete sections that no reader will use. Each template ends with a short example from the reference checkout. Appendix I lists all the artifacts of software architecture work and shows which of them have a template here.
 
-**Where the documents live.** All four documents are kept in the repository next to the code they describe, written in a plain-text format and reviewed in the same pull requests as the code (22.1). Identifiers stay stable so that other documents, tests and diagrams can link to them. The Solutions Architecture Handbook provides the solution-level counterparts — high-level design, interface control document and architecture review record — which these templates refine for one component.
+**Where the documents live.** All the documents are kept in the repository next to the code they describe, written in a plain-text format and reviewed in the same pull requests as the code (22.1). Identifiers stay stable so that other documents, tests and diagrams can link to them. The Solutions Architecture Handbook provides the solution-level counterparts — high-level design, interface control document and architecture review record — which these templates refine for one component.
 
 ## F.1 Component Design
 
@@ -88,3 +88,98 @@ An architecture decision record captures one significant decision with its conte
 : Template for an architecture decision record
 
 **Example.** A record titled "Publish order events through a transactional outbox" states the driver (no committed order may lose its event, and no event may describe an order that was rolled back), compares dual writes, a distributed transaction and the outbox, chooses the outbox with change data capture as relay, records the cost (a relay to operate, at-least-once delivery and idempotent consumers everywhere) and names the revisit trigger: a platform-provided transactional publish mechanism that removes the relay. Its fitness function delivers each message twice in every consumer's build (A.4).
+
+## F.5 Quality Attribute Scenario
+
+A quality attribute scenario states one measurable requirement on a characteristic in six parts (3.1). It is the input to tactics, fitness functions and performance tests, and it is short enough to keep in the component design.
+
+| Section | What to write | Quality check |
+| :--- | :--- | :--- |
+| Identifier and characteristic | A stable identifier and the characteristic it refines | The characteristic is one of the system's driving characteristics |
+| Source and stimulus | Who or what causes the event, and the event itself | The stimulus is specific: a request, a failure, a change request |
+| Artifact and environment | The part of the system affected and the conditions, such as peak load or a failed dependency | The artifact is a named component or path, not "the system" |
+| Response and measure | What the system does and the number that shows it succeeded | The measure has a unit, a percentile or limit, and a window |
+| Priority and rationale | Ranking against other scenarios and the business reason | Ranked; the reason names an outcome, not a preference |
+| Verification | The test, production metric or review that checks it, and how often | Each scenario has at least one automated check or a reason why not |
+| Linked decisions | Tactics and decision records that address it | Every high-priority scenario has at least one linked decision |
+
+: Template for a quality attribute scenario
+
+**Example.** The availability scenario of the Order service (3.8) names the Payment component as source, no response for up to fifteen minutes as stimulus, campaign peak at 500 order submissions per second as environment and the order-acceptance path as artifact. The response is acceptance with the order held in `PAYMENT_PENDING`, measured as p99 acknowledgment within 2 seconds, with every pending order reaching a final state within one hour of recovery. A nightly fault-injection test verifies it.
+
+## F.6 Component Threat Model
+
+A component threat model records what can go wrong with a component's security, what the team does about it and how each mitigation is verified (18.1). It is updated with every change that adds a trust boundary, a data flow or an entry point.
+
+| Section | What to write | Quality check |
+| :--- | :--- | :--- |
+| Scope and version | Component, change or feature modelled, date and participants | Scope is one component or one feature; participants include a developer |
+| Assets | Data and capabilities worth protecting, with their sensitivity | Personal and payment data are listed explicitly |
+| Diagram | Data flows, trust boundaries, entry points and stores | Every boundary crossing is visible; the diagram is in the repository |
+| Threats | Threats found per element, with a category such as STRIDE | Threats are specific to this design, not a generic list |
+| Mitigations | The control chosen for each threat, or the accepted risk and who accepted it | Accepted risks have an owner and a review date |
+| Verification | The test, scan or review that proves each mitigation | Each mitigation maps to an automated check where possible |
+| Abuse cases | Misuse stories added to the backlog with their acceptance criteria | Abuse cases have tests like any other story |
+| Open questions | What was not modelled and why | Gaps are explicit and scheduled |
+
+: Template for a component threat model
+
+**Example.** The threat model for saved payment methods (18.8) lists as assets the provider token, the last four digits kept for display and the expiry date, with no card number ever entering the retailer's systems. One threat is information disclosure through tokens in logs and traces, mitigated by redaction that is tested in the build. A token-replay abuse case changed the design: removing a saved method now also deletes the token at the provider.
+
+## F.7 Test Strategy
+
+A test strategy states how a component's behaviour and qualities are verified: which kinds of test exist, at which seams, where they run and what they cost (Chapter 16). It is the plan from which the test portfolio is built and reviewed.
+
+| Section | What to write | Quality check |
+| :--- | :--- | :--- |
+| Scope and risks | The component, its main risks and the scenarios that must be verified | Each risk and high-priority scenario has a verifying test type |
+| Seams | The ports, fakes and test doubles the design provides | Business rules can be tested without infrastructure |
+| Portfolio | The test types used, from the catalogue of 16.8.1, with their purpose and proportion | No type is included without a risk it addresses |
+| Contracts | Consumer-driven contracts and schema compatibility checks | Every published API and event has a contract check |
+| Quality attribute tests | Performance, resilience and security tests, with workload and pass criteria | Pass criteria come from the quality scenarios |
+| Environments and stages | Which tests run on each commit, in the pipeline stages and in production | Fast feedback stage under ten minutes; slower stages stated |
+| Test data | How data is created, anonymized and reset | No production personal data in non-production environments |
+| Measures | Run time, flakiness, escaped defects and mutation score, and how often they are reviewed | Measures have targets and an owner |
+
+: Template for a test strategy
+
+**Example.** The Order service's strategy (16.9) relies on unit tests around the `Order` aggregate and executable specifications for the pricing rules, component tests that start the service with its database and broker in containers and stub its neighbours, and consumer-driven contracts with its consumers. The full pipeline for the service runs in nine minutes against a ten-minute budget, and mutation testing showed that the pricing specifications detect 94 % of injected faults.
+
+## F.8 Technical Debt Register Entry
+
+A debt register entry records one item of technical debt with its cost to the changes the business needs, so that it can be prioritized against features (23.2).
+
+| Section | What to write | Quality check |
+| :--- | :--- | :--- |
+| Identifier, title and owner | A stable identifier, a title naming the problem and an owning team | Owner is the team that pays the interest |
+| Location | Modules, files or contracts affected | Specific enough to find in the code |
+| Classification | Deliberate or inadvertent, prudent or reckless; kind such as design, code, test or dependency | The classification explains how it arose |
+| Interest | The recurring cost: slower changes, incidents, workarounds, with evidence such as change history | Interest is measured or estimated, not asserted |
+| Principal | The effort to repay, and the approach | Repayment can be done in increments |
+| Priority and trigger | Rank against other debt and the event that makes repayment urgent | Ranked by interest on planned changes |
+| Linked decisions | The decision record that accepted the debt, if any, and the fitness function that prevents recurrence | Deliberate debt links to its decision |
+| Status | Open, in progress, repaid or accepted, with dates | Reviewed at least quarterly |
+
+: Template for a technical debt register entry
+
+**Example.** One of the nine high-interest items in the Order service's register (23.6) was the legacy returns code: it sat at the top of the hotspot report, and lead time for returns changes was three times the service average. Its interest was measured from change history; its repayment, incremental replacement behind the existing interface with characterization tests, was funded with a quarter of the team's capacity because marketplace returns depended on it.
+
+## F.9 Feature Specification for Spec-Driven Development
+
+A feature specification describes the intended behaviour of a change in the language of the domain, so that people agree on intent before code is written and coding agents work from a precise reference (25.4.1). The plan and task list derived from it are kept next to it.
+
+| Section | What to write | Quality check |
+| :--- | :--- | :--- |
+| Identifier, title, owner and status | Stable identifier, feature name, accountable person and status | Status distinguishes draft, agreed and implemented |
+| Problem and users | The problem, the users affected and the outcome sought | The outcome is measurable |
+| Behaviour | What the system does, in domain terms, without implementation detail | No class, table or framework names |
+| Acceptance scenarios | Given–when–then scenarios for the main and edge cases | Each scenario can become a test |
+| Quality and constraints | Applicable quality scenarios, security and privacy rules, and project principles | Links to existing scenarios rather than restating them |
+| Out of scope | What the feature deliberately does not do | Prevents agents and people from adding it |
+| Open questions | Questions marked rather than guessed, with who will answer them | No implementation starts while a blocking question is open |
+| Plan and tasks | Link to the plan mapping the feature onto modules, contracts and data, and to the task list | The plan names affected decision records and contracts |
+
+: Template for a feature specification
+
+**Example.** The specification for explaining pending payments to customers (25.4.3) describes eight acceptance scenarios, states that the existing `PAYMENT_PENDING` state is reused and that refunds are out of scope, and links to a plan of nine tasks in the Ordering module.
+
