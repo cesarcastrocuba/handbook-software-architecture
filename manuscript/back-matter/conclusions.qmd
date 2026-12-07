@@ -1,0 +1,88 @@
+# Conclusions {.unnumbered}
+
+Software architecture is the set of decisions about the structure of a system that are expensive to change, and the discipline of keeping those decisions visible, justified and verified while the code keeps moving. The chapters of this handbook cover styles, modules, domains, data, distribution, clients, quality and evolution, but they apply the same small set of ideas: name the quality that matters and measure it, put a boundary where change and knowledge separate, make dependencies point at what is stable, treat failure and change as normal, and let the codebase itself prove that the architecture still holds. This section draws those ideas together, shows how the chapters build on one another, and suggests how to put the handbook to work in a team.
+
+## Cross-Cutting Principles
+
+::: {.rc2-list-group}
+1. **A structure is good only relative to the qualities it must deliver.** Architecture characteristics are identified, defined and measured before styles or patterns are chosen, and every choice is a trade-off among them (Chapters 1, 3).
+2. **Manage complexity by hiding decisions, not by adding layers.** A module earns its boundary by hiding a decision that is likely to change behind an interface that is smaller than its implementation (2.1–2.3, Chapter 6).
+3. **Dependencies point toward stability and toward policy.** Domain rules depend on nothing technical; infrastructure depends on the domain through ports that the domain owns (2.6, Chapter 5).
+4. **Choose the simplest style that meets the characteristics, and distribute only with a reason.** A modular monolith is the default until a measured driver — independent deployment, scale, fault isolation or team autonomy — justifies the cost of a network boundary (Chapter 4, 11.1).
+5. **Boundaries follow the domain and its language.** Bounded contexts, aggregates and module boundaries align with how the business partitions knowledge and invariants, not with technical layers or database tables (Chapters 8, 9).
+6. **Each piece of data has one owner, and consistency is chosen per invariant.** Transactions protect the invariants that must hold at once; everything else is eventually consistent by design, observable and reconcilable (Chapter 10, 11.4, Chapter 15).
+7. **A contract is a product.** APIs, events and module interfaces are designed from the consumer's side, versioned deliberately and verified by tests that the consumer can rely on (Chapters 12, 14, 16.5).
+8. **Failure is a normal outcome of a remote call.** Timeouts, retries with idempotency, the outbox and explicit pending states turn partial failure into a recoverable state rather than an incident (Chapters 14, 15).
+9. **The client is part of the architecture.** Rendering, state, composition and performance budgets are decided with the same rigor as server-side structure, and the user's experience is the final quality measure (Chapter 13).
+10. **Quality is designed in, not inspected in.** Testability, security, performance and deployability are properties of the structure — seams, trust boundaries, resource limits and configuration — and are hard to add after the code exists (Chapters 16–20).
+11. **Every architectural rule that can be checked by a machine should be.** Fitness functions, dependency rules, quality gates and generated documentation keep the architecture from eroding between reviews (3.7, 6.3, 17.4, Chapter 21).
+12. **Decisions are recorded where the code lives.** A decision record with its alternatives, consequences and revisit trigger, kept next to the code it shapes, outlives the people who made it (21.3).
+13. **Change is incremental and reversible.** Strangler migrations, parallel change, feature flags and expand-and-contract schema changes keep each step small enough to undo (10.7, 11.5, 20.5, Chapter 22).
+14. **Technical debt is a decision with interest, not a moral failing.** It is identified, classified and prioritized by its cost to the changes the business actually needs (22.2).
+15. **Architecture and organization shape each other.** Team boundaries, ownership and cognitive load are designed together with system boundaries, and a decision process that teams trust is part of the architecture (Chapter 23).
+:::
+
+## How the Chapters Fit Together
+
+The chapters are ordered so that each one relies mainly on those before it.
+
+- **Foundations (Chapters 1–3).** The foundations chapter defines architecture as significant structure and makes quality attributes measurable; design principles give the vocabulary of complexity, cohesion, coupling and dependency direction; quality attribute tactics connect each measurable scenario to the design moves that achieve it, and introduce fitness functions as the way to keep checking them.
+- **Structuring a system (Chapters 4–7).** Architectural styles fix the large-scale partitioning and deployment topology; domain-centric architectures fix the direction of dependencies inside a deployable unit; modularity turns both into enforced boundaries; and design patterns supply proven solutions at each level, placed in the context of the structure they serve.
+- **Domain and data (Chapters 8–10).** Strategic domain-driven design finds the boundaries that the business already has; tactical modeling expresses the rules inside them as aggregates, value objects and events; data design chooses how that model is stored, queried, cached and migrated without breaking its invariants.
+- **Distributed and client design (Chapters 11–15).** Decomposition decides whether and where to cross a process boundary; API design and messaging define the contracts that cross it; the client chapter extends the structure to the user's device; distributed workflows and resilience make the whole tolerate the partial failures that distribution introduces.
+- **Building quality in (Chapters 16–20).** Testability, code quality, security, performance and deployability are treated as properties of the structure designed in the earlier parts, each with its own seams, gates and evidence.
+- **Evolution and practice (Chapters 21–23).** Living documentation keeps the architecture visible; evolutionary architecture and debt management keep it changeable; socio-technical design keeps the organization and the system aligned while both change.
+
+One example runs through the book: the checkout of the Solutions Architecture Handbook, seen from inside the Order service and the web storefront. It is framed by its characteristics (1.6), its pricing code is untangled (2.7) and its scenarios are met with tactics (3.8). Its style is chosen (4.8), ports are introduced into the existing service (5.7), its modular core is built (6.6) and its patterns are named (7.7). Its domain is mapped (8.7), the Order aggregate is modeled (9.7) and its data is designed for ordering and search (10.8). It is decomposed incrementally (11.7), exposed through the Order API (12.7), presented by a rebuilt storefront (13.8), and confirmed through events (14.7) and a resilient placement workflow (15.7). It is tested (16.7), cleaned up (17.6), secured (18.8), prepared for the annual sale (19.7) and moved to daily deployment (20.6). Finally it is documented in the repository (21.6), evolved over two years (22.6) and reorganized around its contexts (23.6). Appendix A assembles these steps into a set of worked cases. Following that thread is a quick way to see how the chapters depend on each other.
+
+## Applying the Handbook in a Team
+
+The work of a software architect follows the life of a system rather than a single project phase. The stages below are listed in the handbook's reading order; in practice they overlap and repeat with every significant change. The Software Architect Role section at the start of the handbook describes the activities behind them.
+
+| Stage | Key questions | Chapters | Typical outputs |
+| :--- | :--- | :--- | :--- |
+| Frame | Which characteristics matter, and how will they be measured? | 1, 3 | Characteristic list with measures, quality scenarios, first fitness functions |
+| Shape | Which style, dependency direction and modules fit those characteristics? | 2, 4–7 | Style decision record, module map, dependency rules (Appendix F) |
+| Model | Where are the domain boundaries, invariants and data owners? | 8–10 | Context map, aggregate designs, data ownership and migration plan |
+| Connect | Where do process boundaries fall, and what crosses them? | 11–15 | Decomposition decision, API specifications and event schemas (Appendix F), saga and failure design |
+| Build in quality | How are testability, security, performance and deployability achieved and proved? | 16–20 | Test architecture, threat model, performance budgets, delivery pipeline |
+| Keep visible | Does the documentation agree with the code, and is each decision recorded? | 21 | Diagrams as code, decision records in the repository, generated reference documentation |
+| Evolve | Which debt matters, and how does the structure change safely? | 22 | Debt register, migration and deprecation plans, fitness-function dashboard |
+| Align | Do team boundaries, ownership and decision process fit the architecture? | 23 | Team and ownership map, decision process, delivery metrics |
+
+: Stages of software architecture work, questions and outputs
+
+The stages are not gates. A team that has been delivering for two years may start at Evolve, discover that the debt it cares about is a boundary problem, and return to Model. What matters is that each stage leaves an artifact that the next change can find, and that the codebase checks as much of it as possible.
+
+## Getting Started
+
+The handbook does not need to be adopted all at once. A useful start depends on the reader.
+
+- **A developer stepping into the architect role** can begin with three practices: write down the three to five characteristics that matter most with a measure for each (1.3), record each significant decision as a decision record in the repository (21.3, Appendix F), and review designs and pull requests with the design review checklist (Appendix E).
+- **A team with a growing monolith** can start by making its modules explicit and enforced (Chapter 6), checking the dependency rule automatically (5.1, 6.3) and listing the debt that slows the changes it actually makes (22.2), before considering any extraction (Chapter 11).
+- **A team already running distributed services** can start from the contracts it owns — APIs, events and their schemas — make each one explicit, versioned and covered by consumer-driven contract tests (Chapters 12, 14, 16.5), and check that every remote call has a deadline, a retry policy and an idempotency key (Chapter 15).
+- **An organization raising architecture practice across teams** can start with a shared decision process and decision records (23.5, 21.3), a small set of fitness functions applied in every pipeline (3.7), and team boundaries that follow the domain (Chapters 8, 23).
+
+The catalogs support whichever route is taken: patterns (Appendix B), smells (Appendix C), tactics (Appendix D) and terms (Appendix G) can each be scanned in one place, and each entry links to the section that explains it. The templates in Appendix F give a starting point for the documents that the chapters recommend.
+
+## Recurring Failure Modes
+
+The pitfalls of the individual chapters (Appendix C) are specific, but many of them are instances of a few recurring failures. Recognizing the family makes a new instance easier to spot.
+
+- **Choosing the shape before the qualities.** Microservices adopted because they are current (4.6, 11.1), a layered structure applied by default (4.2) and a pattern used because the team knows it (7.1) fix a structure before the characteristics that should drive it are known.
+- **Boundaries that do not hide anything.** Shallow modules that expose their internals (2.3), an entity model shared across contexts (8.3), a shared database between services (11.4) and a public API that mirrors the table schema (12.2) create coupling while appearing to separate.
+- **Rules that exist only in documents.** A dependency rule nobody checks (5.1), a module boundary enforced only by convention (6.3) and diagrams that drift from the code (21.2) erode quietly until a review discovers them, usually too late.
+- **Assuming the network behaves.** Remote calls treated like local ones (15.1), retries without idempotency (12.3, 15.4), at-least-once delivery read as exactly-once (14.6) and a dual write between database and broker (15.3) fail exactly under the load or outage that matters.
+- **Inspecting quality at the end.** Tests written against a structure without seams (16.1), security reviewed after the design is fixed (18.1), performance tested only before launch (19.6) and deployment designed after the code (20.1) turn design problems into late, expensive fixes.
+- **Treating change as an exception.** Big-bang rewrites (22.3), breaking schema changes without an expand-and-contract path (10.7), long-lived branches (20.4) and debt that is never prioritized (22.2) make every change harder than the last.
+- **Ignoring the organization.** A system design that contradicts team boundaries (23.1), components with no clear owner (23.3) and decisions taken by the most senior voice rather than a shared process (23.5) undo good structure over time.
+
+## Limits of This Handbook
+
+The handbook provides concepts, criteria and evidence patterns; it cannot replace contextual judgment. The right structure depends on the domain, the team, the existing code and the constraints of the business, and several sound answers often exist. When guidance here conflicts with a measured result from the actual system, the measurement takes precedence, and the relevant decision should be revisited.
+
+The handbook stays inside one system: its structure, its code and its team. Questions that span many systems or the whole organization — solution governance, enterprise frameworks, cloud and platform design, reliability engineering at scale and AI capabilities — belong to the Solutions Architecture Handbook and are cross-referenced rather than repeated. Languages, frameworks and tools change faster than any edition; the products named in the text are labelled examples, and the principles are meant to outlive them. The handbook is versioned so that its own changes are recorded (Document Control).
+
+## Closing
+
+The software architect's contribution is rarely a single diagram. It is a structure that lets a team keep changing a system with confidence: boundaries that hide the right decisions, dependencies that point the right way, contracts that consumers can trust, failure handled as a normal case, and a codebase that keeps proving its own architecture. The chapters describe that structure from the first characteristic to the last team boundary; the role section at the start of the handbook describes the daily work of keeping it intact.
