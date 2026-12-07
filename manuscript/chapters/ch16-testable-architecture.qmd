@@ -425,8 +425,8 @@ only when something is actually wrong.
 
 **Example.** The Order service has about 1,400 unit tests running in eight seconds, 60 adapter tests
 against a containerized database and broker, and 45 component tests that start the service with stub
-servers for Stock and Payment and assert on API responses, stored orders and outbox messages. Component
-tests include Stock timeouts and Payment rejections. Three end-to-end tests cover placing, cancelling and
+servers for Inventory and Payment and assert on API responses, stored orders and outbox messages. Component
+tests include Inventory timeouts and Payment rejections. Three end-to-end tests cover placing, cancelling and
 returning an order in a pre-production environment.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
@@ -663,7 +663,7 @@ Releases waited for a weekly window in which all teams tested together.
 | Unit tests | Classical style; output- and state-based; mocks only at the outbox and external ports |
 | Development practice | Walking skeleton, outside-in acceptance tests, test-first bug fixes |
 | Adapter tests | Real database and broker in containers; shared port contract suites |
-| Component tests | Service started with stub servers; failure scenarios for Stock and Payment |
+| Component tests | Service started with stub servers; failure scenarios for Inventory and Payment |
 | Contracts | Consumer contracts from the web BFF and Loyalty, verified and gating deployment |
 | Business rules | Pricing and shipping rules as executable specifications at service level |
 | End-to-end | Three critical journeys in pre-production |

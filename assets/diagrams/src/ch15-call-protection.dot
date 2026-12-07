@@ -4,7 +4,7 @@ digraph G {
  br [class="focal", label="Circuit breaker\nclosed / open / half-open"];
  rt [label="Retry\nmax 2, jittered backoff,\nidempotency key"];
  to [label="Timeout\n500 ms per attempt"];
- dep [label="Stock service"];
+ dep [label="Inventory service"];
  fb [label="Fallback or\nfast failure"];
  app->br->rt->to->dep;
  br->fb [style=dashed, label="open"];
