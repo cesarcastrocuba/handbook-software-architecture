@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ low [label="Simple rules\nsequential steps"]; mid [label="Moderate rules\nrecord sets"]; high [label="Rich, interacting\nrules"];
+ ts [label="Transaction script"]; tmod [label="Table module"]; dm [class="focal", label="Domain model\nwith aggregates"];
+ sl [label="Service layer\nentry point for all"];
+ gw [label="Gateways or\nactive record"]; map [label="Data mapper and\nrepositories"];
+ low->ts; mid->tmod; high->dm;
+ ts->gw; tmod->gw; dm->map;
+ sl->ts [style=dashed]; sl->tmod [style=dashed]; sl->dm [style=dashed];
+}

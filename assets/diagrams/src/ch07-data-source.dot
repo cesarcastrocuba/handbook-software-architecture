@@ -1,0 +1,7 @@
+digraph G {
+ rankdir=LR;
+ tdg [label="Table data gateway"]; rdg [label="Row data gateway"]; ar [label="Active record"]; dmp [label="Data mapper"]; repo [class="focal", label="Repository\nover data mapper"];
+ tdg->rdg->ar->dmp->repo [label="looser\ncoupling"];
+ uow [shape=note, label="Unit of work\nidentity map\nlazy load"];
+ uow->dmp [style=dashed, label="supports"];
+}

@@ -1,0 +1,8 @@
+digraph G {
+ rankdir=LR;
+ idiom [label="Idioms\none language\ne.g. resource scoping"];
+ design [label="Design patterns\na few classes\ne.g. adapter, strategy"];
+ arch [class="focal", label="Architectural patterns\na subsystem\ne.g. repository, reactor,\nremote facade"];
+ style [label="Styles\nwhole system\ne.g. modular monolith,\nevent-driven"];
+ idiom->design->arch->style [label="larger scope"];
+}

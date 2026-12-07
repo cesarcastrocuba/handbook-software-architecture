@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ conns [label="Many client\nconnections"];
+ loop [label="Event loop\n(reactor)\nnon-blocking I/O"];
+ q [label="Bounded queue\nreject when full"];
+ pool [class="focal", label="Worker pool\nsynchronous\nbusiness logic"];
+ db [shape=cylinder, label="Database\nversioned aggregates"];
+ conns->loop->q->pool;
+ pool->db [label="optimistic\nlock check"];
+}
