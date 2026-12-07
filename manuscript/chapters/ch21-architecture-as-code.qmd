@@ -131,6 +131,35 @@ The overview describes Ordering's responsibilities, its place in the checkout an
 scenarios, but contains no instance counts or library versions; those are generated from configuration
 into a reference page. A link checker and a spell checker run in the pipeline.
 
+### 21.1.5 Onboarding Guides and Runbooks
+
+**Definition.** An onboarding guide is a short, task-oriented path that takes a new team member from
+a fresh clone to a first meaningful change. A runbook is a step-by-step procedure for an operational
+task or alert, written for the person on call. Both are documentation whose value is measured by
+whether someone can follow them under real conditions.
+
+**Purpose.** These two documents carry the knowledge that is most often held only in people's heads:
+how to get started and what to do when something breaks. Keeping them in the repository, next to the
+code and alerts they describe, makes them part of the system rather than an afterthought.
+
+**What it includes.** An onboarding guide that links the architecture overview, the local
+environment (Section 20.2.5), the main decision records and a suggested first task, with an estimate
+of the time each step takes. Runbooks linked directly from each alert, stating the symptom, the
+likely causes, the diagnostic steps with the exact queries or dashboards, the mitigation and the
+escalation path (Section 19.5.3). A rule that whoever follows a guide or runbook and finds it wrong
+fixes it in the same week, through the usual review. Periodic testing: new team members follow the
+onboarding guide without help and record where they got stuck; runbooks are exercised in game days
+or drills. And a "last verified" date on each runbook, with an owner.
+
+**Why it is needed.** Onboarding without a guide relies on the availability of senior developers and
+is slow and uneven. Incidents without runbooks depend on whoever happens to be on call remembering
+what was done last time. Both become fragile exactly when a team changes or grows.
+
+**Example.** The checkout's onboarding guide is followed by every new developer, who records the
+time each step took; the median from clone to first merged change fell to four days. Each of the
+Order service's eleven alerts links to a runbook; a quarterly drill picks two at random, and the
+last drill found a renamed dashboard in one of them, fixed the same day.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 The documentation sprint. Before an audit, the team spends two weeks writing a hundred-page document in a
 word processor. Six months later it is wrong in most places, and nobody knows which. Keep a small set of
@@ -244,6 +273,37 @@ checkout system, its containers and the external payment provider. Each team's r
 components of its own containers and their mapping to modules. The pipeline renders context, container and
 component views from the model, and a check compares Ordering's component dependencies, extracted from the
 code, with the model's relationships, failing on any dependency that the model does not show.
+
+### 21.2.5 Diagrams for Behaviour: Sequences and States
+
+**Definition.** Behavioural diagrams show how a system acts over time rather than how it is
+structured. Sequence diagrams show the messages exchanged between participants in one scenario;
+state diagrams show the states an entity or workflow can be in and the events that move it between
+them.
+
+**Purpose.** Structural views answer "what are the parts?" but not "what happens when an order is
+placed?" or "can a confirmed order be cancelled?". Behavioural diagrams answer those questions for
+the scenarios that matter most, and they are often the fastest way to find a missing timeout, a race
+or an impossible state.
+
+**What it includes.** Sequence diagrams for the few critical scenarios — the main success path, the
+most important failure paths and the asynchronous flows — showing synchronous calls, messages,
+timeouts and compensations, rather than for every request. State diagrams for entities and workflows
+with significant life cycles, such as an order or a saga, generated from the code's state machine
+where possible so that the diagram cannot drift (Section 21.4.1). Both kept as text alongside the
+structural views and linked from the decision records that shaped them. And a review habit: when a
+scenario changes, its sequence diagram is updated in the same pull request, and a state diagram that
+shows a transition the code does not allow, or vice versa, is treated as a defect.
+
+**Why it is needed.** Behaviour is where distributed systems fail: messages arrive late, steps time
+out, states are reached that nobody designed for. Teams that document only structure discover these
+behaviours in production. A small set of behavioural diagrams, kept current, makes them visible in
+design and review.
+
+**Example.** The Order aggregate's state diagram is generated at build time from the transition
+table in the code and published with the reference documentation. The order-placement sequence
+diagram, written as text, shows the payment timeout and the `payment_unknown` path; during a review
+of the saved-cart proposal, it showed immediately that the proposed flow skipped Pricing.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 One diagram for everything. A single diagram shows users, services, databases, classes, queues and cloud
@@ -457,6 +517,34 @@ configuration classes and a glossary from annotated domain types. Code samples i
 compiled and run against a test instance. The result is published to the organization's developer portal,
 where each page shows its owner and the commit it was built from.
 
+### 21.4.5 Checking Documentation Quality
+
+**Definition.** Documentation quality checks are automated and manual checks that documentation is
+correct, current, findable and readable: links resolve, examples run, diagrams match the code,
+owners exist and pages have been reviewed recently.
+
+**Purpose.** Documentation decays silently, like code without tests. Checks make decay visible and
+keep the cost of maintenance low by catching problems at the change that causes them.
+
+**What it includes.** Automated checks in the documentation build: broken internal and external
+links, code examples compiled or run as tests (Section 21.4.2), diagrams regenerated and compared
+with the committed versions, model checks that flag dependencies present in code but absent from the
+architecture model (Section 21.2.4), and spelling and style linting for consistency. Metadata on
+hand-written pages — owner and last-reviewed date — with a report of pages past their review
+interval. Periodic sampling, in which a few statements are checked against the running system and
+the result recorded as an accuracy measure. Feedback from readers, through a simple way to flag a
+page as wrong or unclear from the page itself. And search analytics where available, to find
+questions readers ask that the documentation does not answer.
+
+**Why it is needed.** Readers who find one wrong statement stop trusting the whole documentation set
+and go back to asking colleagues. Without checks, the team has no signal that documentation has
+drifted until that loss of trust has happened.
+
+**Example.** The checkout's documentation build fails on broken links and on code samples that no
+longer compile. A monthly report lists pages past their review date by owner. Every six months, the
+team samples twenty statements and checks them against the system; the accuracy measure is recorded
+with the delivery metrics.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Hand-copied reference tables. A developer copies the list of API endpoints and their parameters into a
 wiki page. Within a month, three endpoints have changed. Generate reference documentation from its source,
@@ -614,6 +702,13 @@ were planning to move on.
 
 : Documentation approach for the checkout
 
+**Behaviour, onboarding and checks.** The structural views were complemented by a generated state
+diagram of the Order aggregate and three text-based sequence diagrams for order placement, payment
+timeout and cancellation (Section 21.2.5). An onboarding guide and a runbook for every alert were
+added to the repository, each with an owner and a last-verified date (Section 21.1.5). The
+documentation build checks links, compiles examples and regenerates diagrams, and a monthly report
+lists pages past their review date (Section 21.4.5).
+
 **Verification.** After six months, the team sampled twenty statements from the documentation and checked
 them against the system; all twenty were accurate, against seven of twenty in the old document. The model
 check had blocked four changes that would have introduced undocumented dependencies. Measured effort was modest:
@@ -633,6 +728,9 @@ reversed without a superseding record.
 - Reference documentation is generated, and examples and claims are tested in the pipeline.
 - A lightweight template gives documents a familiar shape, mapped to living sources.
 - Documentation is published to one discoverable place, with owners and build provenance.
+- Critical scenarios and life cycles have sequence and state diagrams, generated from code where possible.
+- Onboarding guides and runbooks live in the repository, have owners and are exercised regularly.
+- The documentation build checks links, examples and diagrams, and stale pages are reported to their owners.
 :::
 
 ## 21.7 Further Reading

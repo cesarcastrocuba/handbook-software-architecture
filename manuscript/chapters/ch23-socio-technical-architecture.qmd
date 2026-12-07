@@ -116,6 +116,38 @@ schema. The rebuild organized five stream-aligned teams around Ordering, Payment
 the storefront, each owning its bounded contexts end to end. Within a year, ninety percent of changes
 touched only one team's repositories, against fifteen percent before.
 
+### 23.1.5 Architecture Across Organizational Boundaries
+
+**Definition.** Architecture across organizational boundaries is the design of interfaces and
+responsibilities between parts of a system built by different organizations: vendors, partners,
+outsourced teams or other business units with their own priorities and release cycles.
+
+**Purpose.** Conway's law applies with particular force when the communication path between two
+teams runs through contracts, account managers and change requests. Designing for that reality keeps
+the system's most rigid boundaries in the places where organizational boundaries are also rigid, and
+keeps rapid change on the side the team controls.
+
+**What it includes.** Placing interfaces with external organizations at stable, well-understood
+business boundaries, rather than inside a domain that changes frequently. Explicit, versioned
+contracts with a compatibility policy, written into the commercial agreement where necessary
+(Section 12.4). Anti-corruption layers on the team's side, so that the partner's model and release
+cycle do not shape the internal design (Section 9.6). Conformance and contract tests that the
+partner can run against a sandbox, so that integration does not depend on joint testing windows.
+Clear ownership of each side of the interface, including who operates it, who is alerted and how
+incidents are handled across the boundary. And recognition that change across the boundary will be
+slow: features that require coordinated change with an external party are planned accordingly, or
+the boundary is moved.
+
+**Why it is needed.** Systems built by several organizations often place interfaces where it was
+convenient at contract time, not where the domain is stable. Every change then requires a
+negotiation, and the slowest organization sets the pace for all. Designing with the organizational
+boundary in mind confines that slowness to changes that genuinely cross it.
+
+**Example.** The checkout integrates with three logistics partners. The interface sits at the
+shipment boundary — "here is a shipment to deliver", "here is a tracking update" — rather than at
+the order, so that order changes never require partner changes. Each partner integration has its own
+adapter, a published conformance test suite and a named operational contact.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Drawing service boundaries without changing teams. The architecture defines eight services, but the same
 three layered teams build them. Every service is changed by every team, and the services end up as
@@ -341,6 +373,36 @@ developer portal lists each component's owner, on-call rotation and runbooks. Th
 libraries are owned by the platform team and accept contributions from any team; a checkout team added
 currency rounding modes to the money library, reviewed by the platform team, rather than building its own.
 
+### 23.3.5 Knowledge Distribution and the Bus Factor
+
+**Definition.** Knowledge distribution is how widely the understanding of a component is shared
+within and across teams. The bus factor is the number of people who would have to leave before a
+component could no longer be maintained safely.
+
+**Purpose.** Ownership by a team (Section 23.3.1) only works if the knowledge is held by the team,
+not by one of its members. Spreading knowledge deliberately protects the team from departures and
+absences, shortens onboarding and improves design, because more people can challenge it.
+
+**What it includes.** Measuring concentration: version history shows which files have been changed
+by only one person in the past year, and these are the first candidates for spreading knowledge.
+Practices that spread it as part of normal work: pairing and ensemble programming on unfamiliar
+areas (Section 17.3.4), reviews by someone who did not write the code, rotation of on-call and of
+ownership of maintenance tasks, and deliberately assigning changes in concentrated areas to someone
+new with the expert as reviewer. Documentation of the reasoning that is hardest to recover from code
+— decision records, runbooks, the onboarding guide (Chapter 21). And attention during team changes:
+when someone is about to move on, the team plans the handover of their concentrated areas rather
+than discovering them afterwards.
+
+**Why it is needed.** Many teams discover their bus factor during an incident, when the only person
+who understands a component is unavailable. Concentrated knowledge also hides design problems,
+because nobody else reads the code closely enough to question it.
+
+**Example.** An analysis of the Order service's history showed that the payment reconciliation job
+had been changed by one developer for two years. The team assigned the next three changes to two
+other developers, with the original author reviewing, and added a runbook and a decision record for
+its retry rules. When the original author moved teams six months later, the handover took one
+meeting.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Orphaned components. After a reorganization, three services have no owning team. Their alerts go to a
 channel nobody reads, and their dependencies fall years behind. Record ownership in machine-readable form,
@@ -559,6 +621,35 @@ platform team pointed out an operational limit of the event store. Ordering adju
 recorded the decision. The architect's work that month was mostly facilitation: running an event-storming
 session for the new marketplace capability and updating the fitness functions for its boundaries.
 
+### 23.5.5 Growing Architecture Skills in the Team
+
+**Definition.** Growing architecture skills means deliberately developing the ability of developers
+to make and evaluate architectural decisions, so that architecture becomes a shared competence of
+the team rather than the work of one role.
+
+**Purpose.** Decentralized decision-making (Section 23.5.1) is only as good as the decisions teams
+can make. Investing in skills raises the quality of everyday design, reduces the load on architects
+and creates the next generation of people who can hold the whole system in mind.
+
+**What it includes.** Practice on safe problems: architecture katas, in which small groups design a
+system for a short brief and present their trade-offs for critique; design reviews of past
+decisions, asking what the team would choose now and why. Involvement in real decisions: developers
+write decision records, lead lightweight evaluations (Section 1.5.4) and present proposals in the
+architecture forum, with an experienced architect as advisor rather than author. Exposure to the
+wider system: rotations into other teams, participation in incident reviews and walks through the
+context map. Shared reading and discussion of the sources in this handbook's references. And
+recognition: architectural contributions are visible in career frameworks and reviews, not treated
+as a distraction from feature work.
+
+**Why it is needed.** In many organizations, architectural skill grows only by accident, through
+years of exposure to failures. Teams then depend on a few people for every significant decision, and
+those people become bottlenecks. Deliberate practice spreads the skill faster and more evenly.
+
+**Example.** The checkout's architecture forum runs a kata every two months, using a brief drawn
+from a real upcoming change. Developers write most decision records, and in the second year after
+the reorganization more than half of the records were authored by developers who had not written one
+before. Two of them later became architects of new contexts.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 The architecture review board as a gate. Every significant change waits for a monthly board meeting, which
 sees each proposal for twenty minutes and approves most of them. Teams either wait or stop calling their
@@ -600,6 +691,14 @@ pace of change, and the remaining team members knew only their own layer of the 
 
 : Socio-technical design for the checkout
 
+**Partners, knowledge and skills.** Three practices supported the new structure. The integrations
+with logistics partners were placed at the shipment boundary, with conformance tests partners could
+run themselves, so that the partners' release cycles stopped constraining the ordering team (Section
+23.1.5). A history analysis identified five components changed by only one person in the previous
+year, and each received a deliberate plan for spreading knowledge (Section 23.3.5). The architecture
+forum added katas and mentored decision records, so that decision-making skill spread with
+decision-making authority (Section 23.5.5).
+
 **Verification.** The teams tracked the share of changes touching only one team, delivery measures and
 survey results for a year. The share of single-team changes rose from fifteen to ninety percent, and
 cognitive-load survey scores improved for four of the five teams; the fifth led to moving the
@@ -621,6 +720,9 @@ than a hundred, most of them made within teams with advice from others.
 - The repository strategy is chosen deliberately and matches ownership.
 - Delivery performance is measured per team and used to find architectural bottlenecks.
 - Architecture decisions are decentralized with an advice process, records, guardrails and facilitation.
+- Interfaces with external organizations sit at stable business boundaries, with contracts and conformance tests.
+- Knowledge concentration is measured, and components known by one person have a plan to spread knowledge.
+- The team practises architectural decision-making through katas, mentored records and evaluations.
 :::
 
 ## 23.7 Further Reading
