@@ -89,7 +89,9 @@ Six parts and 23 chapters, plus front matter, appendices and references. The ful
 | V — Building quality in | 16–20 | How are testability, security, performance and deployability designed in? |
 | VI — Evolution and practice | 21–23 | How does the architecture stay visible and changeable over time? |
 
-Proposed targets: 3,000–5,000 words per chapter. Targets are confirmed after the pilot.
+Target: 6,500–9,000 words per chapter (about 7,500 on average), consistent with the *Solutions
+Architecture Handbook* (mean about 8,600 words, range 4,800–13,100, measured 2026-12-07). Revised
+after the pilot; length comes from additional units and fuller worked examples, not padding.
 
 ## 7. Reference scenario
 
