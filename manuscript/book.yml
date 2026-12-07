@@ -19,6 +19,7 @@ chapters:
   - chapters/ch16-testable-architecture.qmd
   - chapters/ch17-code-quality.qmd
   - chapters/ch18-secure-software-design.qmd
+  - chapters/ch19-performance-observability.qmd
 back: []
 appendices: []
 references: []

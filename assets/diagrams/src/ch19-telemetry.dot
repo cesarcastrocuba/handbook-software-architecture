@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ code [label="Instrumented code\nopen standard API"];
+ ctx [class="focal", label="Shared context\ntrace id, service,\nversion, business ids"];
+ ev [label="Structured events\nand logs"];
+ met [label="Metrics\nRED and USE"];
+ tr [label="Traces\nspans and links"];
+ col [label="Collector\nsample, redact,\nroute"];
+ back [label="Analysis backends"];
+ code->ctx; ctx->ev; ctx->met; ctx->tr; ev->col; met->col; tr->col; col->back;
+}

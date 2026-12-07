@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ req [label="Request"];
+ cache [label="Cache\ncoalesced misses,\nearly refresh"];
+ svc [class="focal", label="Service\nbounded thread\nand memory use"];
+ pool [label="Connection pool\nbounded, acquire\ntimeout"];
+ db [label="Database\nbatched, paginated\nqueries"];
+ async [label="Asynchronous work\noff the request path"];
+ req->cache->svc; svc->pool->db; svc->async [style=dashed];
+}
