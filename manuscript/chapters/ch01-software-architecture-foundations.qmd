@@ -230,6 +230,37 @@ by adapters and can be changed in weeks. The format of the order identifier is a
 significant: it appears in customer emails, partner APIs and analytics, so it is recorded in a
 decision record and reviewed before the first release.
 
+### 1.2.4 Recognizing Significance in Everyday Changes
+
+**Definition.** Most architecturally significant decisions are not taken in design meetings; they
+arrive as ordinary changes — a pull request that adds a dependency, a new table, a public endpoint
+or a call between modules. Recognizing significance in everyday changes means having explicit
+signals that route such a change to architectural attention before it is merged.
+
+**Purpose.** The signals let developers, not only architects, notice when a local change carries a
+long-lived consequence. They turn the significance test of Section 1.2.1 into something that can be
+applied in a code review in a minute, and in part by a machine.
+
+**What it includes.** A short list of change signals agreed by the team: a new runtime dependency or
+framework; a new data store, table or schema owned by the component; a new or changed public
+contract, such as an API operation, event or message schema; a new call or dependency across a
+module or service boundary; a change to identifiers, money or time representations; a new trust
+boundary or a new kind of sensitive data; and a change to deployment topology or runtime
+configuration. For each signal the team states the response: a decision record, a reviewer from a
+named role, or simply a note in the pull request. Several signals can be detected automatically —
+new dependencies, schema migrations, specification diffs and dependency-rule violations — and
+flagged by the build so that the reviewer does not need to remember them (Section 17.4).
+
+**Why it is needed.** Architecture erodes through many small changes, each reasonable on its own.
+When no one sees that a change crosses a boundary or creates a contract, the cost appears months
+later, as a coupling nobody chose. Signals in the everyday flow of work catch these decisions while
+they are still a few lines of code.
+
+**Example.** In the Order service, a pull request added a direct query from the support screen to
+the payment tables "for one report". The build flagged a cross-schema access and a new dependency on
+Payment's internals. The reviewer asked for a decision record; the team chose a support read model
+instead, and the record now explains to newcomers why the shortcut is not allowed.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Treating the biggest or newest technology choice as the most significant decision. A team spends
 weeks choosing a framework and minutes on the event schema that five other services will consume.
@@ -561,6 +592,39 @@ and modifiability. It deferred the choice between a relational and a document st
 repository port until load tests on the first increment were available, and recorded the deadline:
 before the first partner integration.
 
+### 1.5.4 Lightweight Architecture Evaluation
+
+**Definition.** An architecture evaluation checks whether a design is likely to meet its priority
+characteristics, by walking quality scenarios through the structure and recording the risks,
+sensitivity points and trade-off points found. Lightweight evaluation applies the same reasoning at
+the scale of one team and one component, in hours rather than weeks.
+
+**Purpose.** Evaluation exposes the gap between what the design is supposed to achieve and what its
+structure can actually deliver, before the gap becomes an incident or an expensive rewrite. At team
+scale, its aim is not certification but a short list of risks with owners.
+
+**What it includes.** A two- to three-hour session with the developers, a product representative
+and, where possible, someone from operations or security; the ranked characteristics and three to
+six scenarios with measures (Section 1.3.2); a walkthrough of each scenario against the current
+views, asking which elements respond, what could prevent the response and what evidence exists; the
+risks, non-risks, sensitivity points and trade-off points found (Section 1.4.3), each written in one
+sentence; and a follow-up list that turns each risk into a test, a spike, a fitness function or a
+decision record. Heavier methods, such as scenario-based evaluations with many stakeholders, remain
+appropriate for systems that span teams and are covered in the Solutions Architecture Handbook.
+Lightweight variants, including risk-storming sessions in which participants mark risks directly on
+the diagrams, fit the cadence of iterative delivery and can be repeated whenever the design changes
+materially.
+
+**Why it is needed.** Designs are rarely evaluated at all between the first sketch and production,
+and the people who know where the design is weak are often the developers who were never asked. A
+short, structured session brings that knowledge out while the design can still change at low cost.
+
+**Example.** Before the first release, the Order service team walked its four scenarios through the
+runtime view. The duplicate-payment scenario was covered by the idempotency rule; the campaign-peak
+scenario revealed an unbounded thread pool in the payment adapter, recorded as a risk with a load
+test as follow-up; and the partner-channel scenario showed that the order identifier format was a
+trade-off point between readability and enumeration resistance.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Using "we are agile" to justify no design and "we will refactor later" to defer decisions about
 data and contracts. Code can be refactored cheaply; stored data and published interfaces cannot.
@@ -618,6 +682,20 @@ the first week, runs a two-day spike against the provider sandbox to measure lat
 and schedules a load test before release. The store decision stays open until that test, with a
 deadline before the first partner goes live.
 
+**Evaluation.** Two weeks before release, the team ran a three-hour lightweight evaluation (Section
+1.5.4) with an operations engineer and the product owner. Walking the four characteristics'
+scenarios through the runtime view produced seven findings: three non-risks confirmed by existing
+tests, two risks — the unbounded payment-adapter pool and the absence of a timeout on the inventory
+call — and two trade-off points, the payment-call timeout and the order identifier format. Each risk
+received an owner and a follow-up: a load test for the pool and a fault-injection test for the
+inventory call. Both were fixed before release, and the evaluation notes were filed next to the
+decision records so that the next review could start from them.
+
+**Everyday significance.** The team also agreed the change signals of Section 1.2.4 and configured
+the build to flag new dependencies, schema migrations and changes to the API specification. In the
+first two months, the flags routed nine pull requests to a second reviewer; three of them produced a
+decision record, and one — the support-screen query — was redesigned before merge.
+
 The resulting description fits on four pages, is linked from the repository's architecture note, and
 each part of it answers a question that a named stakeholder asked.
 
@@ -629,6 +707,8 @@ each part of it answers a question that a named stakeholder asked.
 - Each characteristic has a stated means of verification.
 - Trade-off comparisons include the simplest credible option and state what each option sacrifices.
 - Up-front design effort is linked to named risks, and deferred decisions have deadlines.
+- Everyday changes that add dependencies, data stores, contracts or cross-boundary calls are flagged for review.
+- The design is evaluated against its priority scenarios before release, and each risk found has an owner.
 :::
 
 ## 1.7 Further Reading
