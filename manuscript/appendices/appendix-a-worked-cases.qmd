@@ -44,7 +44,7 @@ This case follows one order through the layers of the design and names the decis
 | 5 | The repository saves the order and an `OrderAccepted` row in the outbox in one transaction | One transaction per aggregate; transactional outbox | 10.3, 15.3 |
 | 6 | The API returns `202 Accepted` with the order resource and its status; the client shows "We are confirming your payment" | Asynchronous confirmation exposed as a resource state | 12.1, 13.2 |
 | 7 | The outbox relay publishes `OrderAccepted`; the saga orchestrator in Ordering sends `ReserveStock` and then `AuthorizePayment` with the `payment_attempt_id` | Orchestrated saga; commands on queues | 15.2, 14.1 |
-| 8 | Payments calls the provider through an ambassador with one retry layer; on timeout the order moves to `payment_unknown` and a status query resolves it | Ambiguous outcomes modelled, not guessed | 15.1, 15.4 |
+| 8 | Payment calls the provider through an ambassador with one retry layer; on timeout the order moves to `PAYMENT_PENDING` and a status query resolves it | Ambiguous outcomes modelled, not guessed | 15.1, 15.4 |
 | 9 | On `PaymentAuthorized`, the inbox discards duplicates and `ConfirmPayment` moves the order to `CONFIRMED` — the pivot of the saga | Idempotent consumers; pivot step | 14.6, 15.2 |
 | 10 | `OrderConfirmed` is published; Notification, Loyalty and Fulfilment react independently; the history read model updates | Event-carried state transfer; read models | 14.3, 10.4 |
 | 11 | The client polls the order resource with backoff, or receives a push, and shows the confirmation | Freshness handled by the query cache | 13.2 |
@@ -93,7 +93,7 @@ Each boundary crossed in this path has a test that pins its behaviour: unit test
 
 **Preparation already in place.** Payment had its own schema, its own transaction boundary and an interface called only through the orchestrator in Ordering (Section 6.6). There were no joins across the boundary. The extraction therefore changed the deployment topology, not the design.
 
-**Steps.** The team followed the incremental pattern of Section 11.5: it deployed Payment as a separate service reading and writing its existing schema; replaced the in-process call with an asynchronous command and reply on the existing message channels, behind the same port; moved the schema to a separate database with change data capture during a short dual-run; and removed the in-process adapter once all traffic had moved. Each step was reversible by configuration until the last.
+**Steps.** The team followed the incremental pattern of Section 11.5: it deployed Payment as a separate service reading and writing its existing schema; moved the consumers of `AuthorizePayment` and `CapturePayment` to the new service, which needed only configuration because the orchestrator in Ordering already sent them through the broker behind the same port; moved the schema to a separate database with change data capture during a short dual-run; and removed Payment's code from the core once all traffic had moved. Each step was reversible by configuration until the last.
 
 **Verification.** Contract tests for the payment port ran against both adapters during the transition. A shadow period compared authorizations from both paths for a week, and reconciliation with the provider showed no difference.
 

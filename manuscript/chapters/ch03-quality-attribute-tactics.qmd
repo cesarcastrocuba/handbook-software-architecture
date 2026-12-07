@@ -733,6 +733,33 @@ consumers did not need; the event now carries a customer reference instead. A pl
 order-line table was split into expand and contract steps so that it could ship with a normal
 progressive rollout.
 
+**Scenario figures.** Each scenario was written in the six parts of Section 3.1, with figures the
+team could test. For availability, the source is the Payment component, the stimulus is no response
+for up to fifteen minutes, the environment is campaign peak at 500 order submissions per second, the
+artifact is the order-acceptance path, the response is acceptance with the order held in
+`PAYMENT_PENDING`, and the measure is p99 acknowledgment within 2 seconds with every pending order
+reaching a final state within one hour of recovery. For performance, normal load was measured at
+about 100 submissions per second, so five times normal load is the 500 per second of the reference
+scenario. For modifiability, the measure is that a new provider changes one adapter and its contract
+fixtures, and nothing in the domain or application packages.
+
+**Parameters on record.** The tactics depend on numbers, and each number was recorded with the
+reason for it. The payment call has a 1.5-second timeout, set above the provider's measured p99 of
+0.9 seconds and well inside the 3-second deadline of the whole request. The circuit breaker opens
+when half of at least twenty calls in ten seconds fail, and it tests the provider again after thirty
+seconds. Reconciliation queries the provider for pending orders every five minutes. Each value lives
+in named configuration that links to this record, so that a change to it is reviewed against the
+scenario it serves.
+
+**Alternatives rejected.** Three tactics were considered and not adopted. Retrying the payment call
+inside the request would have hidden short failures, but at peak it multiplies load on a provider
+that is already struggling, and the retry budget it needed could not be met within the deadline. A
+second payment provider as an automatic fallback would have improved availability, but it required a
+second contract, a second reconciliation process and agreement from finance, which the campaign
+timeline did not allow; it was recorded as a later option. Queuing order submissions before
+acceptance would have absorbed any burst, but it would have delayed the order identifier and broken
+the acknowledgment measure, so acceptance stayed synchronous and only payment became asynchronous.
+
 **Result.** During the campaign, Payments had a twelve-minute partial outage. Order acceptance stayed
 within its objective, 3,100 orders waited in `PAYMENT_PENDING`, and the reconciliation job completed
 them within forty minutes with no duplicate charge. The post-campaign review found no tactic that had been

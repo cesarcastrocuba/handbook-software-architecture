@@ -715,6 +715,32 @@ unknown. The decision record states that a rule engine will be reconsidered when
 rule appears. The campaign hierarchy was replaced by composition (Section 2.4.4), which removed six
 subclasses.
 
+**Options considered.** The team compared three ways forward before changing code. Adding tests
+around the existing pricing classes and leaving their structure alone was the cheapest option, but
+it would have kept the eleven-file changes and the hidden ordering of rules; the tests would have
+described the defect-prone structure rather than removed it. Extracting pricing into a separate
+service was proposed by one developer, on the grounds that it would force a clean interface. It was
+rejected because the problem was the shape of the code, not its deployment: a service with the same
+shallow classes behind a network call would have added latency to every order and made the cycle
+harder to see. A commercial rules product was rejected because the rules were stable in kind and
+changed in values, which configuration already handled. The deep module was chosen because it
+attacked the measured cause, files touched per change, with the least new machinery.
+
+**Sequence and safety.** The changes were made over three iterations without a feature freeze. The
+team first wrote characterization tests that fixed the quoted totals of 2,400 recorded production
+orders across the three markets, so that any change in behaviour would show up as a difference in a
+total. It then introduced the value types, which the compiler helped to propagate, and broke the
+cycle by adding the `PriceQuote` interface before moving any implementation. Only after the
+interface was stable did it move the helpers out of `common` and replace the campaign hierarchy.
+Each step was released on its own, and the recorded orders were re-priced after every step; one step
+changed a rounding result in a single market, which turned out to be the second defect of the
+previous quarter and was corrected deliberately with the product owner's agreement.
+
+**Measures kept.** The team kept two measures after the work: files touched per pricing change,
+reported in the monthly review, and the number of modules importing `pricing`, which the build
+reports. Both are listed in the module's documentation with the values reached, so that drift can be
+noticed before it becomes another eleven-file change.
+
 **Result.** The next market-specific discount touched two files, one new `MarketPolicy` and one line in
 the composition root. The cycle check has since rejected two attempts to import `orders` from
 `pricing`. The pricing tests run against `quote` without the rest of the service.

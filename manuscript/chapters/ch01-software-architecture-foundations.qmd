@@ -696,6 +696,35 @@ the build to flag new dependencies, schema migrations and changes to the API spe
 first two months, the flags routed nine pull requests to a second reviewer; three of them produced a
 decision record, and one — the support-screen query — was redesigned before merge.
 
+**Starting figures.** The team wrote down the figures it was given before drawing anything, so that
+every later view and decision could be checked against them. The reference scenario fixed the peak
+at 500 order submissions per second, about five times an ordinary day's 100, with p99 acknowledgment
+within 2 seconds and no duplicate charge per `payment_attempt_id`. The business added three facts:
+two campaigns a year produce most of the margin, the three logistics partners would start sending
+orders through the new channel within six months, and the payment provider allows 600 authorization
+calls per second per merchant. The team had six developers, one product owner and an operations
+engineer shared with another service. Figures the team could not confirm, such as the inventory
+call's capacity, were listed as assumptions with an owner and a date by which each would be
+measured, rather than written into the description as facts.
+
+**What the description contains.** The four pages are organized so that each reader finds an answer
+without reading everything. A one-paragraph purpose and scope comes first, followed by a context
+diagram naming the storefront, the partners, Inventory, Payment, Notification and the provider. The
+four ranked characteristics follow, each with its scenario and measure. The three views come next,
+each with its audience stated in the caption. A table lists the five significant decisions and links
+to their records, and a short list of risks, trade-off points and assumptions closes the
+description, each with an owner. The team reviewed the draft with each stakeholder in turn and
+recorded one change from every review: operations asked for the failure path in the runtime view,
+security asked for the token flow, and the product owner asked for the partner channel's launch date
+to appear next to the store decision's deadline.
+
+**Alternatives for the description itself.** The team considered two other forms. A full
+architecture document following every section of a standard template was rejected because most
+sections would have been empty or speculative four weeks before release. Keeping only the decision
+records was rejected because no record answered the operations team's question about failure
+behaviour. The four-page description, with records and views linked from it, was the smallest form
+that answered every stakeholder's question.
+
 The resulting description fits on four pages, is linked from the repository's architecture note, and
 each part of it answers a question that a named stakeholder asked.
 

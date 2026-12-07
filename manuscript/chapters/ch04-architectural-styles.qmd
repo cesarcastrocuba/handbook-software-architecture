@@ -261,7 +261,7 @@ document types or new rules, a microkernel keeps that variation out of the core.
 fills with conditional logic for each variant.
 
 **Example.** The checkout calculates taxes for several markets. The team implemented tax calculation
-as a microkernel inside the Order service: the core computes line totals and invokes a tax plug-in
+as a microkernel inside the Pricing module of the core: the core computes line totals and invokes a tax plug-in
 selected by market through a registry loaded at start-up. Adding a market means adding one plug-in and
 its tests. Separately, the nightly settlement export is a pipeline: read confirmed orders, enrich with
 payment references, group by provider, format and transfer, each step a filter with its own tests.
@@ -706,7 +706,7 @@ skill set and a container platform already operated by a platform team.
 is a modular monolith containing Cart, Order and Payment, each a domain module with its own schema,
 structured internally in the hexagonal style of Chapter 5. The Catalogue quantum is a separate service
 with a read-optimized store, scaled independently. Notification and Loyalty subscribe to events from
-the core through a broker. Tax rules use a microkernel inside Order, and receipt generation is a
+the core through a broker. Tax rules use a microkernel inside Pricing, and receipt generation is a
 serverless function.
 
 **Rejected alternatives on record.** The decision record keeps the reasoning for the two rejected
@@ -721,6 +721,34 @@ year had criteria to be judged against.
 **Fitness functions.** Architecture tests fail the build on any cross-module reference to internals or
 cross-schema query. A contract test checks that every event the core publishes matches its schema. A
 nightly load test checks the core at 500 orders per second and Catalogue at its own peak.
+
+**The decision record.** The choice was recorded as the first decision of the rebuild, in the form
+of Appendix F. Its context section restated the ranked characteristics, the two teams of four
+developers and the container platform. Its decision section named the two quanta, the modules of the
+core and the integration by events. Its consequences section listed what the team accepted: one
+deployable unit for the core, which means one release for Cart, Order and Payment; a shared database
+server with separate schemas, which keeps local transactions but makes the database a single point
+of failure for the core; and an event broker to operate from the first release. The record also
+listed the work it created, such as the architecture tests and the broker's runbook, so that the
+cost of the choice was visible in the plan.
+
+**Revisit triggers.** The record named four conditions that would reopen the decision, each with a
+measure. A third team formed to own one module would make independent deployment worth its cost. A
+module whose release cadence differed from the rest for two consecutive quarters would be a
+candidate for extraction. A regulatory requirement for separate access controls or audit on one
+module would justify a separate deployment. And core load above 1,500 orders per second, three times
+the design peak, would require a new capacity analysis, because the single database would then be
+the limit. The second and third triggers were both met eighteen months later for Payment, which led
+to the extraction described in Appendix A.5; the record of that extraction cites this one.
+
+**Cost comparison.** The team also estimated the running cost of each candidate, because the
+business had asked whether the hybrid was cheaper or only simpler. The modular monolith with a
+separate Catalogue needed three production deployments, one relational database server and one
+broker. The microservices candidate needed eight deployments, eight databases or schemas with
+separate credentials, the same broker and a service mesh for the traffic between services. The
+estimate put the operating cost of the microservices candidate at about two and a half times the
+hybrid's, before counting on-call duty, and the team included the figure in the record as one reason
+among several, not as the deciding one.
 
 **Result after one year.** Two new markets were added through tax plug-ins and configuration. During
 the autumn campaign, Catalogue scaled to six times its normal instance count while the core needed only

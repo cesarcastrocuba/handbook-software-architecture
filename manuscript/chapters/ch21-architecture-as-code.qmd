@@ -302,7 +302,7 @@ design and review.
 
 **Example.** The Order aggregate's state diagram is generated at build time from the transition
 table in the code and published with the reference documentation. The order-placement sequence
-diagram, written as text, shows the payment timeout and the `payment_unknown` path; during a review
+diagram, written as text, shows the payment timeout and the `PAYMENT_PENDING` path; during a review
 of the saved-cart proposal, it showed immediately that the proposed flow skipped Pricing.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
@@ -682,8 +682,8 @@ Decide how documentation is structured across systems.
 written for a review three years earlier, a wiki with diagrams in a graphical tool and no decision history.
 New developers took six weeks to make their first significant change, and two decisions, on caching and on
 payment retries, had been reversed and re-reversed by successive teams. The old document described a single
-application with three layers; by the time of the rebuild, the checkout consisted of nine deployable
-parts, and the only accurate picture of them was in the deployment scripts. Developers answered
+application with three layers; by the time of the rebuild, the monolith was surrounded by nine separately deployed
+batch jobs, adapters and scripts, and the only accurate picture of them was in the deployment scripts. Developers answered
 questions about the architecture by asking the two people who had been on the team longest, both of whom
 were planning to move on.
 
