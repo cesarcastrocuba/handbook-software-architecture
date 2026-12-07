@@ -1,0 +1,9 @@
+digraph G {
+ rankdir=LR;
+ c [label="Consumers\nstorefront, mobile,\npartners"];
+ g [label="Goals\nplace order, track,\ncancel, list shipped"];
+ r [class="focal", label="Resources and\noperations in the\ndomain language"];
+ rep [label="Representations\nshaped for consumers"];
+ sg [shape=note, label="Style guide\nnames, formats, errors,\npaging, versions"];
+ c->g->r->rep; sg->r [style=dashed]; sg->rep [style=dashed];
+}

@@ -1,0 +1,8 @@
+digraph G {
+ rankdir=LR;
+ v1 [label="v1 published"]; add [label="Compatible additions\nwithin v1"]; v2 [class="focal", label="v2 for an\nunavoidable break"];
+ dep [label="v1 deprecated\nheaders, notices,\nusage tracking"]; ret [label="v1 retired\nusage zero or\nnotice expired"];
+ v1->add->v2->dep->ret;
+ ct [shape=note, label="Spec diff and consumer\ncontract tests in build"];
+ ct->add [style=dashed];
+}

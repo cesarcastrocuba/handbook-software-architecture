@@ -1,0 +1,7 @@
+digraph G {
+ rankdir=LR;
+ spec [class="focal", label="API specification\nin version control"];
+ docs [label="Reference\ndocumentation"]; mock [label="Mock server\nfor review"]; lint [label="Style-guide lint\nand breaking-change diff"]; clients [label="Generated\nclients"]; tests [label="Validation and\ncontract tests"];
+ impl [label="Implementation"];
+ spec->docs; spec->mock; spec->lint; spec->clients; spec->tests; tests->impl [label="verifies"];
+}

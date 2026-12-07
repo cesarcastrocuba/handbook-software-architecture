@@ -12,6 +12,7 @@ chapters:
   - chapters/ch09-tactical-domain-modeling.qmd
   - chapters/ch10-data-design.qmd
   - chapters/ch11-decomposition.qmd
+  - chapters/ch12-api-design.qmd
 back: []
 appendices: []
 references: []

@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ client [label="Storefront"];
+ api [class="focal", label="Order API\nchecks Idempotency-Key"];
+ store [shape=cylinder, label="Key store\nkey → order id\n(24 h)"];
+ order [label="Order created\nonce"];
+ client->api [label="1. POST /orders\nkey K"]; api->order [label="2. create"]; api->store [label="3. save K"];
+ api->client [style=dashed, label="4. response lost\n(timeout)"];
+ client->api [label="5. retry\nkey K"]; store->api [label="6. K found:\nsame result"];
+}
