@@ -16,8 +16,8 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Ambassador | A helper process that handles outbound connectivity concerns, such as retries and routing, on behalf of an application. | 15.6.2 |
 | Anti-corruption layer | A translation layer that protects a model from the concepts of a foreign or legacy model. | 9.6.1 |
 | Anti-pattern | A commonly used structure that looks like a solution but produces more problems than it solves in its context. | 7.1.3 |
-| API | Application programming interface: the contract through which a component offers operations to other software. | 12.1 |
 | API composition | Assembling one response from several services in a composing component. | 13.3.2 |
+| API | Application programming interface: the contract through which a component offers operations to other software. | 12.1 |
 | arc42 | A lightweight, open template for documenting software architecture in twelve sections. | 21.5.1 |
 | Architectural runway | The existing structure and infrastructure needed to implement near-term features without excessive redesign. | 1.5.2 |
 | Architecturally significant decision | A decision about structure that is expensive to reverse or that strongly affects a priority characteristic. | 1.2.1 |
@@ -65,6 +65,7 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Core Web Vitals | Field metrics of user-perceived web performance, such as largest contentful paint and interaction responsiveness. | 13.7.1 |
 | Coupling | The degree to which a change in one element forces changes in another. | 2.2.2 |
 | CQRS | Command query responsibility segregation: separating the model that changes state from the models used to read it. | 10.4.1 |
+| CVSS | Common Vulnerability Scoring System: an open standard for rating the severity of a software vulnerability on a scale from 0 to 10. | 18.7.5 |
 | Data mapper | A data source pattern that moves data between objects and a database while keeping them independent. | 7.4.2 |
 | Data transfer object (DTO) | An object that carries data across a process boundary, with no behaviour. | 7.5.1 |
 | Dead-letter channel | A channel to which messages that cannot be processed are moved for later inspection and replay. | 14.6.4 |
@@ -83,15 +84,16 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | DORA metrics | Delivery performance measures: deployment frequency, lead time for changes, change failure rate and time to restore service. | 23.4.1 |
 | DRY | Don't repeat yourself: each piece of knowledge should have one authoritative representation. | 2.1.4 |
 | Dual write | Writing to two systems, such as a database and a broker, without a shared transaction; a source of inconsistency. | 15.3.1 |
+| Dynamic application security testing | Testing a running application by sending it crafted requests, ideally authenticated, to find exploitable weaknesses. | 18.7.3 |
 | Encapsulation | Bundling data with the operations on it and restricting direct access to the data. | 2.3.2 |
 | End-to-end test | A test that exercises a complete user journey through all deployed components. | 16.4.3 |
 | Entity | A domain object defined by its identity, which persists through changes to its attributes. | 9.2.1 |
 | Environment parity | Keeping development, test and production environments as similar as practical. | 20.2.2 |
 | Essential complexity | Complexity inherent in the problem being solved. | 2.1.1 |
-| Event | A message announcing that something has happened, published without knowledge of who will react. | 14.1.1 |
 | Event notification | An event form that signals a change and carries little data, so subscribers fetch details if needed. | 14.3.1 |
 | Event sourcing | Storing the state of an entity as the sequence of events that changed it and rebuilding state by replay. | 10.5 |
 | Event storming | A collaborative workshop that models a domain by placing domain events on a timeline. | 8.5.1 |
+| Event | A message announcing that something has happened, published without knowledge of who will react. | 14.1.1 |
 | Event-carried state transfer | An event form that carries the state subscribers need, so they do not call back. | 14.3.2 |
 | Eventual consistency | A guarantee that replicas or derived data converge to the same state if no new updates occur. | 10.3.3 |
 | Evolutionary architecture | An architecture that supports guided, incremental change across several dimensions. | 22.1 |
@@ -106,6 +108,7 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Functional core, imperative shell | A structure that keeps decisions in pure functions and confines side effects to a thin outer shell. | 5.5 |
 | Gateway | An object that encapsulates access to an external system or resource. | 7.4.1, 7.5.2 |
 | Generic subdomain | A subdomain that every business needs in a similar way, usually bought or reused rather than built. | 8.1.2 |
+| GitFlow | A branching strategy with long-lived develop and main branches and separate feature, release and hotfix branches, suited to versioned releases. | 20.4.6 |
 | Graceful degradation | Continuing to provide the core function with reduced capability when a part fails. | 15.4.4 |
 | Hexagonal architecture | See ports and adapters. | 5.2 |
 | Idempotency key | A client-supplied identifier that lets a server recognize and safely ignore a repeated request. | 12.3.3 |
@@ -151,8 +154,8 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | OWASP | Open Worldwide Application Security Project: a community that publishes application security standards and guides. | 18.7 |
 | Parallel run | Running old and new implementations side by side and comparing their results. | 11.5.2 |
 | Partition | A subset of a log or data set; ordering is guaranteed within a partition, not across partitions. | 14.4.1 |
-| Pattern | A named, reusable solution to a recurring problem in a context. | 7.1.1 |
 | Pattern language | A set of related patterns in which each pattern sets the context for others. | 7.1.2 |
+| Pattern | A named, reusable solution to a recurring problem in a context. | 7.1.1 |
 | Performance budget | A limit on a measure, such as script size or latency, checked in the build. | 13.7.1, 19.1.4 |
 | Pipes and filters | A style that processes data through a chain of independent processing steps. | 4.3.1 |
 | Pivot step | The saga step after which the transaction can only move forward. | 15.2.4 |
@@ -179,6 +182,8 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Schema registry | A service that stores message schemas and checks the compatibility of new versions. | 14.5.3 |
 | Seam | A place where behaviour can be changed without editing the code at that place. | 16.1.1 |
 | Secure by design | Building security into the design of the domain and code rather than adding it afterwards. | 18.2.1 |
+| Secure coding standard | A named, versioned set of rules for writing code that resists known classes of attack, such as the SEI CERT standards. | 18.7.4 |
+| Security champion | A developer in a team who receives deeper security training and acts as first reviewer for security-relevant changes. | 18.7.4 |
 | Serverless | A deployment model in which functions run on demand without managed servers. | 4.6.2 |
 | Service layer | A layer that defines an application's operations and coordinates the domain for each. | 7.3.3 |
 | Service-based architecture | A style of a few coarse-grained, separately deployed services, often sharing a database. | 4.4.2 |
@@ -212,6 +217,7 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Value object | An immutable domain object defined only by its attributes. | 9.2.2 |
 | Versioning | The policy for introducing breaking changes to a contract under a new identifier. | 12.4.2, 14.5.2 |
 | Vertical slice architecture | Organizing code by feature, each slice containing everything needed for one request. | 5.4 |
+| Vulnerability disclosure | Informing affected customers or the public of a confirmed vulnerability, its severity, affected versions and fix. | 18.7.5 |
 | Walking skeleton | A minimal end-to-end implementation that exercises the main architectural elements. | 1.5.3 |
 | WCAG | Web Content Accessibility Guidelines: the W3C standard for accessible web content. | 13.7.2 |
 | YAGNI | You aren't gonna need it: capability should not be built before it is needed. | 2.1.4 |

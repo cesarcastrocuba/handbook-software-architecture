@@ -527,6 +527,41 @@ pull-request labels for each deployment and publishes the API specification's ch
 to consumers. During an incident, the on-call engineer identified the deployment that introduced a
 latency regression within two minutes from the deployment records.
 
+### 20.4.6 Branching Strategies: GitFlow, Short-Lived Feature Branches and Trunk-Based Development
+
+**Definition.** A branching strategy is the team's agreed rule for where changes are made, how long
+they live apart from the main line and how they reach a release. The three common strategies are
+GitFlow, short-lived feature branches merged through review, and trunk-based development.
+
+**Purpose.** The strategy decides how often code is integrated and how releases are assembled, so it
+shapes delivery speed, merge risk and the deployment architecture as much as any design decision.
+
+**What it includes.** GitFlow, described by Vincent Driessen in 2010, keeps a `develop` branch for
+integration and a `main` branch for released code, with feature branches from `develop`, release
+branches for stabilizing a version and hotfix branches from `main`; it suits software released in
+numbered versions that must be maintained in parallel, such as installed products, libraries and
+mobile apps waiting for store review. Short-lived feature branches, merged to the main line through
+a pull request within a day or two, keep review and continuous integration together and are the
+usual form of trunk-based development in teams that require review. Trunk-based development commits
+to the main line at least daily and hides incomplete work behind flags (Section 20.5), and it suits
+services deployed continuously from a single running version. A team can combine them: trunk-based
+development for a service and release branches cut from the trunk for a client app that ships
+through a store.
+
+**Why it is needed.** Teams often adopt GitFlow by default because it is well known, and then find
+that long-lived `develop` and feature branches delay integration, produce large merges and make each
+release a project. Its own author noted in 2020 that continuously delivered web software is better
+served by a simpler flow. Conversely, a product with several supported versions cannot be released
+from a single trunk without release branches. Choosing deliberately, from the release model, avoids
+both mismatches.
+
+**Example.** The checkout's services moved from GitFlow, inherited from the monolith's monthly
+releases, to trunk-based development with feature branches that live less than a day and merge after
+review. The mobile app keeps release branches cut from the trunk, because each version waits for
+store review and the previous version must be patchable while the next one is in review; fixes are
+made on the trunk first and cherry-picked to the release branch. The decision record states the
+release model of each component and the strategy that follows from it.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Continuous integration without integration. A team runs a build server but keeps feature branches for
 weeks, so the server builds branches that nobody has merged. Integrate into the trunk at least daily and
@@ -762,6 +797,7 @@ change fell from hours to minutes, because rollback is redeployment of the previ
 - Schema changes follow expand-and-contract and keep the previous version working.
 - Images are minimal, non-root and declared with resources, probes and update strategy.
 - Changes are integrated into the trunk daily and verified by an automated pipeline.
+- The branching strategy of each component follows from its release model: trunk-based for continuously deployed services, release branches only where several versions are supported.
 - Deployment is separated from release with governed flags and progressive delivery.
 - A new developer can run the component locally with one command against production-version dependencies.
 - Running instances expose their version, and each deployment has a change log and a recorded rollback or roll-forward plan.
