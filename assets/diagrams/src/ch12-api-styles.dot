@@ -1,0 +1,6 @@
+digraph G {
+ rankdir=LR;
+ i1 [label="CRUD and lifecycle of\nbusiness entities,\npublic consumers"]; i2 [label="Commands between\nservices, low latency"]; i3 [label="Varied client views\nof related data"]; i4 [label="Notifications and\nlong-running work"];
+ s1 [class="focal", label="Resource-oriented\n(HTTP)"]; s2 [label="RPC\n(typed, generated)"]; s3 [label="Query\n(typed graph)"]; s4 [label="Asynchronous\n(events, callbacks)"];
+ i1->s1; i2->s2; i3->s3; i4->s4;
+}

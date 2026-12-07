@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ req [label="Request"];
+ gw [label="Gateway\nTLS, rate limits,\ntoken validation"];
+ ad [label="Adapter\nschema validation,\nallowed fields"];
+ uc [class="focal", label="Use case\nfunction- and\nobject-level authorization"];
+ resp [label="Response\nonly permitted fields"];
+ log [shape=note, label="Access logs and\nanomaly alerts"];
+ req->gw->ad->uc->resp; gw->log [style=dashed]; uc->log [style=dashed];
+}
