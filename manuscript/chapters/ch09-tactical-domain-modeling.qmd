@@ -722,6 +722,34 @@ The payment provider's decline codes, which had begun to appear in the order log
 behind the anti-corruption layer of the Payment context, so that the `Order` aggregate sees only the
 four domain outcomes (Section 9.6.4).
 
+**States and transitions.** The state machine at the heart of the aggregate was written down before
+the code, because every consumer and every screen depends on it. An order is created in `ACCEPTED`.
+When payment authorization starts, it moves to `PAYMENT_PENDING`. A successful authorization moves
+it to `CONFIRMED`, the pivot of the saga; a decline moves it to `REJECTED` and releases the stock
+reservation. From `CONFIRMED`, a customer cancellation before shipment moves it to `CANCELLED` and
+triggers a void or refund; once Fulfilment reports the shipment, the order records its shipment time
+and refuses cancellation. `REJECTED` and `CANCELLED` are terminal, and a shipped order changes only
+through the returns process of Customer Care. Every transition is a method on the aggregate that
+checks the invariants and records a domain event, so the state diagram generated from the code
+(Section 21.2.5) and this description cannot drift apart without a failing test.
+
+**Alternatives considered.** The aggregate boundary was the main design decision, and two
+alternatives were recorded with it. A larger aggregate including the customer's open orders, so that
+a limit on unpaid orders could be enforced atomically, was rejected: the limit is a soft business
+rule that can be checked by a query and corrected afterwards, and the larger aggregate would have
+made every order of a busy customer contend for the same version. Making `PaymentAttempt` an
+aggregate of its own was also considered, to let Payment update attempts without loading the order;
+it was rejected because the invariant that successful authorizations sum to the order total binds
+the attempts to the order and must be checked in one transaction. The record states that the
+boundary would be revisited if orders with more than about fifty payment attempts became common,
+which the gift-card feature of Appendix A.3 did not change.
+
+**Size and load.** The team measured the aggregate under the campaign load test to confirm the
+choice. A typical order holds three lines and one payment attempt, and the largest observed held 140
+lines from a business customer; loading and saving it took under 5 milliseconds in both cases. At
+500 placements per second, each order is changed four or five times over its life, mostly by its own
+saga, which explains why version conflicts stayed rare.
+
 **Result.** Unit tests of the `Order` aggregate, with no database, cover all five invariants and run in
 under a second. In the first six months, no invariant violation reached production, compared with
 eleven incidents in the previous year caused by the old system's status updates from several code

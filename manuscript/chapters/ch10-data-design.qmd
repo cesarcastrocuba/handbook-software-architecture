@@ -722,6 +722,33 @@ projection for ten minutes; search served slightly stale results, and the projec
 minutes after restart. A rebuild test recreated the history read table from events in forty minutes,
 which the team recorded as its recovery time for that read model.
 
+**Alternatives considered.** Each store choice was recorded with the option it displaced. A document
+store for orders was proposed because an order and its lines are read together; it was rejected
+because the reservation and the order had to be written with the outbox in one transaction, and
+because the team's operational skills and the existing backups were relational. Full-text search
+inside the relational database was tried first for product search; it met the latency target for
+simple queries but not for faceted filters at 3,000 queries per second, so a dedicated search index
+derived from Catalogue events was adopted. Event sourcing for orders, discussed in Section 7.7, was
+kept for the Payment ledger only, where the history of authorizations, captures and refunds is the
+record finance needs.
+
+**Recovery and retention.** The data design also stated what happens when something is lost, with
+figures for each store. The Ordering database is the system of record: it is backed up continuously
+with point-in-time recovery, a recovery point objective of five minutes and a recovery time
+objective of one hour, and a restore is rehearsed every quarter on a copy. The history read table
+and the search index are derived and are not backed up; they are rebuilt from events, in forty
+minutes and about two hours respectively. The broker's thirty-day retention bounds how far back a
+rebuild can start without the system of record, so a rebuild that must reach further back starts
+from a snapshot taken from the system of record and then replays the broker. Order data is kept for
+the period required by tax law, and personal data in closed orders is pseudonymized after
+twenty-four months.
+
+**Sizing.** The figures that sized the stores were recorded with the design, so that growth can be
+compared with them. At the design peak of 500 placements per second the database receives about
+2,500 writes per second, including order lines, reservations and outbox rows. A year of orders,
+about thirty million, occupies about 180 gigabytes with indexes, and the outbox table stays below a
+few thousand rows because published rows are cleaned up hourly (Section 15.7).
+
 **Result.** Product search latency fell from seconds to under 100 milliseconds at the 95th percentile.
 No lost update or double reservation was observed in the first quarter, and two schema changes were
 released with expand-and-contract without downtime.

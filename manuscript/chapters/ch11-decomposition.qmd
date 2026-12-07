@@ -718,6 +718,31 @@ step reused those capabilities, so no later step needed new delivery or observab
 tables into the new Ordering schema for four weeks, with a nightly reconciliation report, before the
 old tables became read-only.
 
+**Alternatives considered.** The programme's plan was chosen against two others, both recorded. A
+rewrite of the whole checkout, with a cut-over at the end, was estimated at eighteen months,
+delivered nothing until the end and carried the risk that the old system's undocumented behaviour
+would be discovered in production. Decomposing into the eight microservices of the first proposal
+was rejected for the operating reasons of Section 4.8. A third option, improving the monolith in
+place without any extraction, was assessed seriously: it would have solved the Pricing release
+problem with better modularity but not Catalogue's scaling profile, which needed separate scaling
+during campaigns. The incremental hybrid was the only option that addressed both measured reasons.
+
+**Rollback at each step.** Each step had a way back that was tested before the step went live. For
+Catalogue, the strangler routing could send any share of traffic back to the old pages within a
+minute. For Pricing, the branch by abstraction kept the old implementation behind the same
+interface, and the parallel run compared every quote for three weeks; 0.3 percent of quotes differed
+at first, all traced to rounding rules that had never been documented, and the step went live only
+when the difference reached zero. For Ordering and Payment, change data capture kept the old tables
+current during the four weeks of dual running, so that routing could be reversed without data loss;
+the team rehearsed the reversal once in production during a quiet hour.
+
+**Risks and how they were handled.** The programme's risk list held five items, each with an owner.
+The largest was a data mismatch between old and new order tables during step 3, handled by the
+nightly reconciliation report and a rule that any difference stopped the step. A slower campaign
+than planned was handled by scheduling step 3 to finish six weeks before the autumn campaign, with
+step 4 after it. Loss of knowledge of the old system was handled by pairing the two longest-serving
+developers with the teams that extracted each capability.
+
 **Result.** The program took eight months instead of the eighteen estimated for a rewrite, delivered
 value from the second month, and ended with two services, one modular core and one function rather
 than the eight services of the first proposal. The decision records for each boundary list the

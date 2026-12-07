@@ -732,6 +732,34 @@ app's query API showed a few expensive queries that fetched order history with a
 the team added a cost limit and a default date range, communicated in the changelog, which cut the
 query's database load by an order of magnitude without breaking the app.
 
+**One call in detail.** The team wrote out the main exchange in the specification's examples, so
+that every consumer saw the same shape. The storefront's backend for frontend sends `POST
+/v1/orders` with the cart identifier, the delivery address and the payment-method token, an
+`Idempotency-Key` header and the customer's token. The API answers `202 Accepted` with a `Location`
+header pointing to `/v1/orders/{orderId}`, a body containing the order identifier, the
+customer-facing order number, the status `PAYMENT_PENDING` and a `Retry-After` hint of two seconds.
+A repeated request with the same key returns the same response without creating a second order; the
+same key with a different body returns `422` with a problem details type for a key conflict. When
+the stock for a line is no longer available, the API returns `409` with a problem type for
+out-of-stock items and the affected line identifiers, so that the client can offer the customer a
+choice.
+
+**Alternatives considered.** Three styles were evaluated for the API as a whole. A single query API
+for all consumers was attractive for the mobile team, but partners needed stable, cacheable
+resources and simple authorization per operation, and the team did not want query cost limits on the
+order-placement path. A remote-procedure style with operations such as `placeOrder` and
+`cancelOrder` matched the use cases closely but gave partners no standard way to page or cache, and
+made the API harder to evolve without versions. The chosen design is resource-oriented for the
+shared contract, with a query API only for the mobile account screens, where screens vary often and
+the team owns the client.
+
+**Service levels.** The API's published objectives were set from the reference scenario: order
+placement answers within 2 seconds for 99 percent of requests at 500 per second, and reads of a
+single order within 300 milliseconds. Each partner has a rate limit of 50 requests per second, and
+the bulk tracking operation counts as one request. The objectives, limits and retirement notice are
+part of the specification, so that a consumer can read in one place what the API promises and what
+it expects in return.
+
 **Result.** All nine goals required at most two calls, compared with up to six in the old API. In the
 first year, the API received eleven compatible changes and no breaking change. Support tickets about
 the API fell by two thirds.

@@ -758,6 +758,33 @@ state, no payment was captured twice, and checkout p99 stayed under its objectiv
 and Loyalty were unavailable. A load test at three times peak traffic shed order history requests and
 kept order placement within objective.
 
+**Failure scenarios.** The design was reviewed scenario by scenario, and each scenario has a test
+and an expected result. When the provider times out after charging the card, the order stays in
+`PAYMENT_PENDING`, the status query by `payment_attempt_id` finds the authorization within five
+minutes and the order is confirmed; no second charge is attempted. When the outbox relay crashes
+after publishing a row but before marking it, the row is published again and the inbox of every
+consumer discards the duplicate. When a payment callback arrives twice or out of order, the
+attempt's recorded outcome makes the second delivery a no-operation. When Inventory fails after
+payment has been authorized, the saga voids the authorization and rejects the order, and the
+customer is told why. When a message cannot be processed, it reaches the dead-letter channel after
+five attempts and the on-call engineer is alerted with the runbook for replay.
+
+**Alternatives considered.** The decision record for the workflow kept two alternatives.
+Choreography of the payment steps through events would have avoided an orchestrator, but the
+compensations of Section 15.2 would have been spread across three components and nobody could have
+answered "where is this order?" without assembling events. A distributed transaction across the
+order and stock databases, as in the old design, was rejected because the provider cannot take part
+in one and because it had caused the forty-minute outage. Synchronous payment inside the order
+request was kept as a reference for comparison: it is simpler, but it ties the customer's wait to
+the provider's latency and cannot meet the 2-second acknowledgment when the provider degrades.
+
+**Operated processes.** The design created three processes that people must run, and each has an
+owner. Reconciliation of pending payments is owned by the payment team and has a backlog alert at
+one hundred orders older than one hour. Dead-letter review is owned by the ordering team, with a
+target of handling each message within one working day. Saga instances older than fifteen minutes
+page the ordering team's on-call engineer. The readiness review before go-live checked that each
+process had a runbook that someone other than its author had followed.
+
 **Result.** During the next provider slowdown, orders moved to `PAYMENT_PENDING` and were resolved by
 status queries within minutes; the storefront remained available. Reconciliation has reported no
 unrecorded charges since the rebuild.

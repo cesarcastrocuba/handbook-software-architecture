@@ -724,6 +724,33 @@ disk; under a cold start this blocked the loop for several hundred milliseconds.
 loaded at start-up instead, and an architecture test now forbids blocking file and database clients in
 code that runs on the event loop.
 
+**Proposals declined.** The review also looked at patterns that had been proposed and not adopted,
+because their absence is a decision too. Event sourcing for the `Order` aggregate had been suggested
+to obtain an audit trail; it was declined because the order's history is short, its states are few
+and the outbox events already give consumers what they need, while the Payment ledger, whose history
+is the record, uses it (Section 10.5). A mediator library to dispatch every command was declined
+because the command-handler pipeline already gave uniform validation and transactions with less
+indirection. A generic "unit of work" spanning several aggregates was declined because it would have
+encouraged transactions across aggregates, which the domain model forbids (Section 9.3). Each
+declined proposal is listed on the patterns page with one sentence on why, so that the next
+suggestion starts from the earlier reasoning.
+
+**Measures.** The team recorded what the review changed in numbers it could check again a year
+later. The pattern map listed eleven patterns before the review and nine after it. About 900 lines
+were removed in total, with no change in behaviour: the full test suite and the contract suites
+passed unchanged before and after each removal. The interfaces with a single implementation fell
+from twenty-three to nine, and each of the remaining nine is either a port with a fake used in tests
+or an extension point with a second implementation planned. The cold-start pause on the event loop,
+measured at about 400 milliseconds before the fix, fell below 5 milliseconds.
+
+**How the map is kept current.** Two mechanisms keep the patterns page from going stale. Part of it
+is generated: classes that follow the naming conventions of decorators, strategies, repositories and
+handlers are listed automatically with their locations, so a new decorator appears on the page in
+the build that adds it. The hand-written part, the force each pattern balances, is reviewed once a
+year in the review described above and whenever a pattern is added or removed. A change that
+introduces a new kind of pattern needs a decision record, which keeps the inventory and the
+reasoning together.
+
 **Result.** The new developer made a first change, a new cancellation rule, in the `Order` aggregate
 within two days, guided by the map. The team made the inventory a yearly review item, with the
 question "which force does this pattern still balance?"

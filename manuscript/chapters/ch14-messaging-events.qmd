@@ -724,6 +724,33 @@ includes the shared fixture that delivers messages twice and out of order (Secti
 mid-processing. No loyalty points were double-counted and no shipment reverted to an older state. A
 replay of a day of events into a new analytics consumer produced the same totals as the finance report.
 
+**The event contract.** The `OrderConfirmed` schema was agreed with its four consumers before
+implementation. Each message carries an envelope and a body. The envelope holds the event
+identifier, used by inboxes for deduplication; the event type and schema version; the time the event
+occurred; the order identifier, which is also the partition key; and the correlation and causation
+identifiers. The body holds the customer reference, never the email address (Section 3.8); the
+customer-facing order number; each line's product identifier, quantity, unit price and line total;
+the order total, tax and currency; the delivery address; and the confirmation time. Payment details
+are deliberately absent: consumers that need payment status ask Payment. Every field is documented
+in the generated event catalogue (Section 21.6), with the consumers that use it.
+
+**Alternatives considered.** Two other designs were discussed. Thin notification events carrying
+only the order identifier, with consumers calling back the Order API for details, would have kept
+the event small and the contract narrow; they were rejected because four consumers calling back at
+peak would have added 2,000 reads per second to Ordering at the moment it is busiest, and because a
+consumer replaying a month of events would read today's order instead of the order as it was
+confirmed. Choreography, with each consumer reacting to the previous one's events, was considered
+for the whole flow from acceptance to fulfilment and rejected for payment, where the steps must be
+ordered and compensated, but kept for the reactions to confirmation, which are independent of each
+other.
+
+**Figures.** At the design peak, the confirmation flow produces about 500 `OrderConfirmed` events
+per second, each about two kilobytes, and the order topic has twenty-four partitions, which keeps
+each consumer within its measured throughput with room for a doubling of load. Consumer lag is
+monitored per consumer group, with an alert when the oldest unprocessed confirmation is more than
+two minutes old, which the Notification team chose because customers expect a confirmation email
+within five.
+
 **Result.** Order confirmation no longer waits for any downstream component; its p99 fell from 1.8 to 0.4
 seconds. During a two-hour Loyalty outage, orders continued to be confirmed, and Loyalty processed the
 backlog in twelve minutes after recovery.
