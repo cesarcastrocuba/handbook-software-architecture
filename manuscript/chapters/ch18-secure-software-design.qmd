@@ -102,6 +102,38 @@ provider. Mitigations became acceptance criteria: ownership checks on every save
 signed, time-limited callbacks verified on receipt. The model is stored in the Payment repository and
 updated whenever a flow changes.
 
+### 18.1.4 Abuse Cases and Security Requirements in the Backlog
+
+**Definition.** An abuse case describes how an actor could misuse a feature to cause harm — the
+security counterpart of a user story. Security requirements in the backlog are the acceptance
+criteria and tasks derived from abuse cases and threat models, planned and tested like any other
+requirement.
+
+**Purpose.** Threat models are only useful if their findings reach the work that developers actually
+do. Expressing threats as abuse cases and acceptance criteria puts security into refinement,
+estimation and testing, instead of leaving it in a separate document reviewed once.
+
+**What it includes.** For each feature that changes a trust boundary or handles sensitive data, one
+or more abuse cases written from the attacker's point of view — "as a logged-in customer, I change
+the identifier in the request to read another customer's saved cards". Acceptance criteria that
+state the expected defence and how it is tested — "the request returns not found, the attempt is
+logged, and an automated test covers it". Non-functional security requirements drawn from a
+verification standard at the chosen level, attached to the stories they affect rather than listed
+separately (Section 18.7.2). A definition of done that includes the security tests and an update of
+the threat model where the design changed. And a review of abuse cases with someone who did not
+design the feature, because designers tend to imagine only the misuse their design already prevents.
+
+**Why it is needed.** Security work that is not in the backlog competes with features informally and
+usually loses. Features are then accepted on their functional criteria alone, and the defences that
+the threat model called for are added late, if at all. Abuse cases make the security behaviour part
+of what "done" means.
+
+**Example.** The saved-payment-methods feature had four abuse cases: reading another customer's
+methods by identifier, replaying a removed method's token, enumerating customers through error
+messages and triggering mass provider calls to incur fees. Each became acceptance criteria with
+tests; the second led to a design change in which removed tokens are deleted at the provider, not
+only locally.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Threat modeling as a gate at the end. A security team reviews the design a week before release, finds a
 structural flaw, and the release either slips or ships with an accepted risk nobody likes. Model threats
@@ -277,6 +309,36 @@ The storefront's templating framework encodes output by default, and the one pla
 merchant-supplied rich text uses a sanitizer with an allow-list of tags. The invoice upload accepts only
 PDF files under five megabytes, checks their content type and stores them in object storage under
 generated names.
+
+### 18.3.4 Safe Parsing and Deserialization
+
+**Definition.** Safe parsing and deserialization means converting untrusted bytes — request bodies,
+messages, files, tokens — into objects in a way that cannot execute code, exhaust resources or
+produce objects that bypass the domain's validity rules.
+
+**Purpose.** Parsing is the first code that touches attacker-controlled data, and general-purpose
+deserializers are powerful enough to instantiate arbitrary types or build huge structures.
+Constraining parsing removes whole classes of vulnerabilities before validation even begins.
+
+**What it includes.** Data-only formats and parsers configured to produce plain data structures,
+never arbitrary types named in the input; polymorphic deserialization disabled or restricted to an
+explicit allow-list of types. Limits on input size, nesting depth, collection length and string
+length, enforced before or during parsing, so that a small request cannot expand into a large
+structure. Parsing directly into domain types with their own validation — "parse, don't validate" —
+so that an invalid value cannot exist as a domain object (Section 9.2.4). Rejection of unknown or
+duplicate fields where they could change meaning, and tolerant reading only where compatibility
+requires it (Section 14.5.2). Safe defaults in XML and similar parsers, with external entity
+resolution disabled. And fuzz tests for parsers of custom formats, run in the pipeline.
+
+**Why it is needed.** Insecure deserialization has led to remote code execution in widely used
+frameworks, and resource-exhaustion attacks through deeply nested or very large inputs remain
+common. Because parsing is usually handled by libraries and configuration, these risks are easy to
+overlook in code review.
+
+**Example.** The Order API's HTTP adapter limits request bodies to 64 kilobytes and nesting to ten
+levels, uses a parser configured without polymorphic type handling and maps the body directly into
+command objects whose constructors validate amounts, quantities and identifiers. The bulk endpoint
+has its own limit of 500 items, checked while streaming, before the items are materialized.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Escaping by hand. Developers write their own functions to escape quotes before building queries or HTML.
@@ -660,6 +722,13 @@ customer's saved cards by changing an identifier.
 
 : Security design for saved payment methods
 
+**Backlog and parsing.** The threat model's findings entered the backlog as four abuse cases with
+acceptance criteria and automated tests, reviewed by a developer from another team (Section 18.1.4).
+The token-replay abuse case changed the design: removing a saved method now deletes the token at the
+provider as well as locally. The new endpoints use the shared parsing configuration — size and depth
+limits, no polymorphic deserialization, parsing into validated command objects — so that the feature
+added no new parsing code of its own (Section 18.3.4).
+
 **Verification.** The pipeline ran the generated access-control suite, static analysis and dependency
 scanning on every change. A penetration test before launch, which specifically targeted the previous
 vulnerability, found no way to access another customer's saved methods; it reported two low-severity
@@ -679,6 +748,8 @@ new provider features without design changes.
 - Sensitive data is minimized, tokenized where possible and redacted from logs and events.
 - Dependencies are updated continuously; artifacts are signed, with provenance and an SBOM.
 - A verification standard and level are chosen, tailored and traced to tests and evidence.
+- Threats become abuse cases with acceptance criteria and tests in the backlog.
+- Untrusted input is parsed into validated types with size and depth limits and no polymorphic deserialization.
 :::
 
 ## 18.9 Further Reading
