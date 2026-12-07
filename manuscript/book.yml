@@ -27,6 +27,8 @@ chapters:
   - chapters/ch21-architecture-as-code.qmd
   - chapters/ch22-evolving-architecture.qmd
   - chapters/ch23-socio-technical-architecture.qmd
-back: []
+back:
+  - back-matter/conclusions.qmd
 appendices: []
-references: []
+references:
+  - back-matter/references.qmd
