@@ -684,6 +684,32 @@ small refactoring changes. Each change was released on its own and none required
 The hotspot report showed that the files changed most often were also the most complex, and the team
 used it to order the refactoring work, starting where every later feature would benefit.
 
+**Alternatives considered.** The team discussed three other responses before adopting the measures.
+A "quality sprint" that would stop feature work for a month was rejected because the problems had
+grown through daily shortcuts and would grow back the same way; a one-off clean-up does not change
+the conditions that created the mess. Rewriting the 1,200-line application service in one change was
+rejected because no test described its behaviour well enough to make a rewrite safe, and because a
+large change would have taken longer to review than the problems it removed. A coverage gate of
+eighty percent on the whole codebase was proposed by management and rejected in favour of reporting
+coverage of changed code, because a global gate would have rewarded tests that execute code without
+checking it and penalized changes to the oldest, least-tested files, which most needed changing.
+
+**The working agreement.** The measures were written into a one-page working agreement in the
+repository, reviewed by the whole team and revisited each quarter. It states the review turnaround
+target, the size of change above which a reviewer may ask for a split, the labels for review
+comments (blocking, suggestion, question), the error-handling convention with links to examples, and
+the rule that every new architecture violation needs either a fix or an entry on the allow-list with
+an owner and a date. The debt register uses the fields of Section 22.2, and the team spends the
+weekly learning hour on a rotating topic chosen from recent review comments.
+
+**Figures behind the result.** The team kept the figures that showed the trend. Pull requests fell
+from a median of 480 changed lines to 140. Review turnaround fell from two days to under four hours
+at the median. Escaped defects fell from an average of eight per quarter to four. The application
+service's twenty-three refactoring changes were each under 300 lines, each passed the full suite,
+and the slowest took one day from start to merge. The domain package's eleven dependencies on
+adapters fell to none within two quarters, after which the architecture rule changed from a ratchet
+to an absolute check.
+
 **Result.** Change lead time returned to about one day, review turnaround fell to under four hours, and
 defects found after merge fell by half. New team members made their first production change within their
 first week, against three weeks before.

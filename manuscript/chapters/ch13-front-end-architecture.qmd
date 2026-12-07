@@ -740,6 +740,34 @@ component and feature tests against a mock of the backend for frontend, contract
 backend for frontend, and three browser journeys (Section 13.4.4). The full front-end suite ran in
 under six minutes, which made trunk-based delivery practical for both teams.
 
+**Who builds the client.** Two teams work in the storefront's code: the storefront team owns the
+checkout, the account pages and the web backend for frontend, and the catalogue team owns the
+product listing and product pages, close to the Catalogue service it also runs (Section 23.6).
+Before the rebuild, both teams released one bundle and queued behind each other. The feature folders
+follow the same split, and the lint rules that enforce feature boundaries also define which team
+reviews a change, so the code structure and the review routing say the same thing.
+
+**Alternatives considered.** Three other client architectures were evaluated and recorded. Keeping
+the client-rendered application and adding server rendering to every route would have improved first
+visits, but it would have rendered the checkout on the server for no benefit and kept the global
+store that caused the price inconsistencies. Splitting the storefront into micro-frontends, one per
+team, was rejected using the signals of Section 13.5.3: two teams and a shared design system do not
+need run-time composition, and the release queue had a cheaper cure in trunk-based delivery. A
+content-first approach with interactive islands on otherwise static pages suited the content routes,
+and was adopted there, but could not serve the personalized checkout. The chosen per-route rendering
+model combines the parts of each option that fit each route.
+
+**Budgets and measures.** The team set budgets before the migration and checked them on every build
+and in real-user data. The script budget is 170 kilobytes compressed for product pages and 250 for
+the checkout, measured in the build. Largest contentful paint must stay under 2.5 seconds and
+interaction to next paint under 200 milliseconds at the 75th percentile on mobile, measured from
+real users. Every page must pass the automated accessibility checks at the standard's AA level, with
+a manual keyboard and screen-reader review before each new route goes live. A build that breaks a
+script budget fails; a real-user measure that breaks its budget for three days opens an issue for
+the owning team. The checkout's state machine, with its `submitting`, `pending payment`, `confirmed`
+and `failed` states, is shown in the component library with an example of each, so that designers
+and developers review the same states.
+
 **Result.** Largest contentful paint at the 75th percentile on mobile fell from 6.1 to 2.2 seconds. Price
 inconsistencies disappeared because no page held prices in a long-lived client store. The two teams
 released independently several times a day, without micro-frontends, once feature boundaries were

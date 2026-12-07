@@ -728,6 +728,35 @@ legacy orders in its own language, and moved one capability at a time, starting 
 core subdomain with the highest rate of change. Each moved capability published events that the old
 system consumed through a translator until it was retired.
 
+**Relationships in detail.** The context map recorded each relationship with its pattern and the
+direction of adaptation. Ordering and Payment are partners: they plan changes to the payment
+commands together, and their shared kernel is limited to identifiers and the `Money` type. Pricing
+is an upstream supplier to Ordering, which states its needs as a consumer contract; the quote is the
+only interface between them. Ordering is an open-host service for Fulfilment, Notification, Loyalty
+and analytics, through the published language of order events. Fulfilment protects itself from the
+warehouse system with an anti-corruption layer that translates the warehouse's pick lists and status
+codes into shipments. Identity is consumed as a conformist: the contexts accept its token claims as
+they are. The external tax service and payment provider are reached through adapters that translate
+their codes into domain outcomes.
+
+**Alternatives considered.** Two other ways of drawing the boundaries were discussed and recorded. A
+single Sales context containing Pricing, Ordering and Payment matched the old system's structure and
+would have avoided the integration work between them, but it kept the three meanings of "order"
+together and gave the fastest-changing rules, promotions, the same release rhythm as payment
+handling, which changes slowly and under audit. A context per entity, with separate Cart, Order,
+Order Line, Invoice and Shipment contexts, was rejected because the invariants of Section 9.7 span
+the order and its lines; splitting them would have required distributed coordination for rules that
+are local by nature. The chosen map separates contexts where language and rate of change differ and
+keeps together what one invariant binds.
+
+**Documents produced.** The exercise left four artefacts in the architecture repository, each with
+an owner: the event-storming boards, photographed and transcribed into a list of events and hot
+spots; the subdomain classification of Table 8.1 with the investment decision for each; the context
+map as a diagram generated from a text model; and a glossary per context, with the terms that differ
+between contexts marked. These artefacts are the input to the later design of each context, and the
+team linked each context's glossary from its module documentation so that names in code could be
+checked against it.
+
 **Result after the first year.** New promotion types, the most frequent core change, were delivered in
 one to two weeks inside Pricing. Changes to warehouse processes no longer touched ordering code,
 because the anti-corruption layer absorbed them. The glossary had been revised eleven times, each

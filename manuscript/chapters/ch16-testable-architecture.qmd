@@ -743,6 +743,34 @@ quarantined tests, and reviewed suite duration and flaky-failure rate every mont
 The pricing and state-transition rules were covered by property-based tests in addition to examples,
 and mutation testing ran weekly on the domain package (Section 16.2.5).
 
+**The portfolio in numbers.** After the rebuild, the Order service's suite had a shape the team
+could describe in figures. About 1,400 unit tests cover the domain and application packages and run
+in about forty seconds without infrastructure. About 120 adapter tests run against a real database
+and broker in containers, in about three minutes. Sixty component tests start the service with stub
+servers for Inventory, Payment and the provider and exercise the failure scenarios of Section 15.7.
+Fourteen consumer contracts, from the web backend for frontend, the mobile backend for frontend,
+three partners' integrations, Loyalty and Notification among others, are verified on every change to
+the API or events. Three end-to-end journeys run in pre-production after each deployment: place and
+confirm an order, cancel before shipment, and recover from a payment timeout.
+
+**Alternatives considered.** The test strategy record kept the two approaches the team did not take.
+Parallelizing the 400 browser tests across many machines would have cut the nightly run to about
+twenty minutes, but it would have kept the shared environment, the flakiness and the late feedback;
+speed was not the main problem, confidence was. A unit-test style that mocks every collaborator,
+which the old suite used, was rejected because those tests broke on every refactoring and passed
+when behaviour was wrong; the classical style with fakes at ports was chosen instead (Section 16.2).
+A shared integration environment in which all services' latest versions run together was kept only
+for exploratory testing, not as a gate, because consumer contracts gave the same protection without
+coupling releases.
+
+**What the tests revealed.** The new architecture found defects that the old suite had missed for
+years. A component test for the provider timeout showed that the reconciliation job and the saga
+could both act on the same pending order; the fencing token of Section 15.6 was added to the job. A
+contract test from the mobile backend for frontend failed when a field was renamed in a refactoring,
+before the change was merged. And a property-based test of the pricing rules found a rounding
+difference in orders with more than one hundred lines, which matched one of the old system's
+unexplained finance discrepancies.
+
 **Result.** Ordering releases several times a day, independently of other teams. In the first quarter after
 the rebuild, two defects reached production, against an average of eleven per quarter before, and the
 shared test week was retired.

@@ -734,6 +734,33 @@ scanning on every change. A penetration test before launch, which specifically t
 vulnerability, found no way to access another customer's saved methods; it reported two low-severity
 findings in response headers, fixed before release.
 
+**Data flow and trust boundaries.** The threat model began with a data-flow diagram of the feature.
+The customer's browser talks to the web backend for frontend across the internet boundary; the
+backend for frontend calls the Order API and the Payment component inside the service boundary;
+Payment calls the provider across the external boundary, and the provider calls back to a dedicated
+callback endpoint. The provider's hosted fields collect the card number in the browser and return a
+token, so the card number never crosses into the retailer's systems. The data stores are Payment's
+saved-method table, holding the provider token, the last four digits for display and the expiry
+date, and the audit log of every add, use and removal.
+
+**Threats by category.** The eleven threats were classified with STRIDE per element, and the main
+ones show the reasoning. Spoofing: a forged provider callback could mark a method as verified,
+mitigated by signed callbacks with a timestamp and a replay window of five minutes. Tampering: a
+customer could change the method identifier in a request, mitigated by the ownership check in every
+use case. Repudiation: a customer could deny adding a method, mitigated by the audit log with the
+session and device. Information disclosure: tokens in logs and traces, mitigated by redaction tested
+in the pipeline. Denial of service: repeated verification attempts could exhaust the provider's rate
+limit, mitigated by a limit per customer. Elevation of privilege: the support screen could list any
+customer's methods, mitigated by a separate support role with audited, time-limited access.
+
+**Alternatives considered.** Two designs were rejected. Storing encrypted card numbers in the
+retailer's own vault would have allowed switching provider without asking customers to re-enter
+their cards, but it would have brought the whole Payment component into the scope of card-data
+obligations, with audits, network segmentation and key-management duties that far exceeded the
+benefit. Letting the browser call the provider and the Payment component directly, without the
+backend for frontend, would have removed one hop but exposed the customer's token in the browser and
+spread authorization across clients, the condition that had caused the earlier vulnerability.
+
 **Result.** The feature launched on schedule. Payment remained out of scope for card-data storage
 obligations because no card data enters the system, and the threat model has since been updated twice for
 new provider features without design changes.
