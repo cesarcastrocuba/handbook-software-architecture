@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ ctx [label="1. System context\ncheckout, customers,\npayment provider"];
+ cont [label="2. Containers\nstorefront, BFF, Ordering,\nPayment, databases, broker"];
+ comp [class="focal", label="3. Components\ninside Ordering: API, saga,\norder model, outbox"];
+ code [label="4. Code\nclasses, usually\ngenerated or omitted"];
+ ctx->cont [label="zoom in"]; cont->comp [label="zoom in"]; comp->code [label="zoom in", style=dashed];
+ dyn [label="Supplementary:\ndynamic and\ndeployment views"];
+ dyn->cont [style=dashed];
+}

@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ need [label="Significant\ndecision needed"];
+ prop [label="Proposed\nrecord as\npull request"];
+ disc [label="Discussion\nwith affected\nteams"];
+ acc [class="focal", label="Accepted\nmerged,\nimmutable"];
+ sup [label="Superseded\nby a new record"];
+ dep [label="Deprecated"];
+ rej [label="Rejected\n(also recorded)"];
+ need->prop->disc->acc; disc->rej; acc->sup [style=dashed, label="context\nchanges"]; acc->dep [style=dashed];
+}
