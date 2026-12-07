@@ -3,8 +3,8 @@ project:
   output-dir: _output
 
 book:
-  title: "Handbook Template"
-  author: "Template Author"
+  title: "Software Architecture Handbook"
+  author: "Franz César Castro Cuba"
   date: "2026-11-06"
   search:
     type: overlay
@@ -12,16 +12,16 @@ book:
     collapse-after: 0
     show-item-context: parent
     keyboard-shortcut: []
-  repo-url: "https://github.com/OWNER/REPOSITORY"
+  repo-url: "https://github.com/cesarcastrocuba/handbook-software-architecture"
   repo-actions: [issue]
   navbar:
     right:
       - text: "Handbook Hub"
         href: "https://cesarcastrocuba.github.io/handbooks-hub/"
       - text: "Source"
-        href: "https://github.com/OWNER/REPOSITORY/tree/main/manuscript"
+        href: "https://github.com/cesarcastrocuba/handbook-software-architecture/tree/main/manuscript"
       - text: "Downloads"
-        href: "https://github.com/OWNER/REPOSITORY/releases"
+        href: "https://github.com/cesarcastrocuba/handbook-software-architecture/releases"
 
 format:
   html:
