@@ -34,5 +34,8 @@ appendices:
   - appendices/appendix-b-pattern-catalog.qmd
   - appendices/appendix-c-smell-catalog.qmd
   - appendices/appendix-d-tactics-catalog.qmd
+  - appendices/appendix-e-design-review-checklist.qmd
+  - appendices/appendix-f-templates.qmd
+  - appendices/appendix-g-glossary.qmd
 references:
   - back-matter/references.qmd

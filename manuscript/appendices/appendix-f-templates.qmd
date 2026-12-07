@@ -1,0 +1,90 @@
+# Appendix F — Templates: Component Design, Module Contract, API Specification, ADR
+
+The templates in this appendix describe what each document should contain, what to write in each section and the quality check a reviewer applies. They are outlines, not forms to be filled completely: match the depth to the risk of the change, mark a section not applicable with the reason, and delete sections that no reader will use. Each template ends with a short example from the reference checkout.
+
+**Where the documents live.** All four documents are kept in the repository next to the code they describe, written in a plain-text format and reviewed in the same pull requests as the code (21.1). Identifiers stay stable so that other documents, tests and diagrams can link to them. The Solutions Architecture Handbook provides the solution-level counterparts — high-level design, interface control document and architecture review record — which these templates refine for one component.
+
+## F.1 Component Design
+
+A component design document describes the internal structure of one deployable component or service: what it is responsible for, how it is organized and how its qualities are achieved. It is the arc42-style overview of Section 21.5 reduced to one component.
+
+| Section | What to write | Quality check |
+| :--- | :--- | :--- |
+| Identifier, owner and status | Component name, owning team, status and last review date | Owner is a team, not a person; review date is recent |
+| Purpose and scope | The business capability served and what is explicitly out of scope | Scope matches one bounded context or a clear part of one |
+| Driving characteristics | Three to five characteristics with measures and the scenario for each | Each characteristic has a number and a way to test it |
+| Context | Consumers, dependencies and the contracts between them (C4 context and container level) | Every dependency names its contract and its owner |
+| Internal structure | Style, layers or rings, modules and the dependency rules between them (C4 component level) | Rules are enforced in the build; the diagram is generated or checked |
+| Domain model | Aggregates, their invariants, value objects and domain events | Invariants are listed and covered by unit tests |
+| Data | Stores owned, system of record, read models, caches and their staleness | One owner per table; staleness stated per read model |
+| Contracts provided | APIs and events published, with links to their specifications | Each contract has a specification and a compatibility policy |
+| Failure behaviour | Timeouts, retries, sagas, compensations and degraded modes | Every remote call has a timeout and a stated retry layer |
+| Security | Trust boundaries, threat-model summary, authorization model, sensitive data | Threats map to mitigations and tests |
+| Operability | Telemetry, health signals, runbooks, deployment and rollback | Alerts link to runbooks; rollback is tested or declared impossible |
+| Decisions and debt | Links to decision records and to the debt register | Significant choices have records; debt has owners |
+
+: Template for a component design
+
+**Example.** The Order service design states its purpose as "own the life of an order from checkout to fulfilment hand-off", lists the six characteristics of Table A.1, shows the structure of Figure A.1, records the five invariants of the `Order` aggregate (9.7) and links to the Order API specification, the event schemas and eleven decision records.
+
+## F.2 Module Contract
+
+A module contract states what a module offers to the rest of the codebase and what it promises not to change without notice. It makes the interface of Section 6.2 explicit, so that boundaries can be enforced and reviewed.
+
+| Section | What to write | Quality check |
+| :--- | :--- | :--- |
+| Module and owner | Module name, owning team and the capability it represents | The name is a business capability, not a technical layer |
+| Public operations | The operations other modules may call, with inputs, outputs and errors | Operations are coarse enough that callers need few of them |
+| Published events | Events the module publishes, with their meaning and payload | Events are business facts in the module's language |
+| Views and queries | Read-only views offered to other modules | No view exposes internal tables or entities |
+| Data owned | Schemas and tables owned exclusively by the module | No other module reads or writes them |
+| Allowed dependencies | Modules this module may depend on, and through which interface | Matches the dependency rules in the build; acyclic |
+| Stability and change policy | Which parts are stable, which are experimental, and how changes are announced | Breaking changes have a deprecation period and a migration path |
+| Consistency guarantees | Which operations are transactional and which are eventually consistent | Consistency is stated per operation, not assumed |
+| Tests | Contract tests that consumers rely on, and fakes for consumers' tests | Fakes pass the same contract tests as the real module |
+
+: Template for a module contract
+
+**Example.** The Payment module contract offers `authorize`, `capture` and `refund`; publishes `PaymentAuthorized` and `PaymentFailed`; owns the `payment` schema and attempt records; depends on no other checkout module; and guarantees that each operation is idempotent for a given `payment_attempt_id` (6.6). Because the contract was explicit, extracting Payment later changed only its deployment (A.5).
+
+## F.3 API Specification
+
+An API specification describes a network interface from the consumer's side. The machine-readable specification (12.5) is the source of truth; this template lists what it and its accompanying guide must cover.
+
+| Section | What to write | Quality check |
+| :--- | :--- | :--- |
+| Identifier, owner, version and status | API name, owning team, major version, lifecycle status | Version policy is stated; status is current |
+| Consumers and goals | Known consumers and the goals the API serves | Each goal maps to at most a few calls |
+| Style | Resource, RPC, query or asynchronous, and why | Style fits the interactions; the choice is recorded |
+| Resources and operations | Resources, representations, actions and their semantics | Names follow the domain language and the style guide |
+| Errors | Error types, status codes and the problem-details body | Types are stable and documented; no internal codes |
+| Pagination and filtering | Cursor or offset paging, limits, filters and sorting | Limits are enforced; cursors are stable |
+| Idempotency and concurrency | Idempotency keys, their retention and conditional requests | All creating operations are idempotent |
+| Security | Authentication, scopes, object-level rules and rate limits | Every operation lists its authorization rule |
+| Compatibility and deprecation | Compatible-change rules, deprecation notice and retirement process | Breaking changes require a new version |
+| Service levels | Latency and availability objectives and usage limits | Objectives are measured and published |
+| Examples and test environment | Request and response examples; mock server or sandbox | Examples are validated against the specification in the build |
+
+: Template for an API specification
+
+**Example.** The Order API specification (12.7) declares a resource-oriented style for the storefront and partners, problem-details errors, cursor pagination up to 100 items, a required `Idempotency-Key` on every `POST` stored for 24 hours, major versions in the path with six months' notice for retirement, and per-caller rate limits. The specification is linted and compared with the previous version in every build.
+
+## F.4 Architecture Decision Record
+
+An architecture decision record captures one significant decision with its context, alternatives and consequences (21.3). It is short, immutable once accepted and superseded rather than edited when the decision changes.
+
+| Section | What to write | Quality check |
+| :--- | :--- | :--- |
+| Identifier, title and status | A stable number, a title that states the decision, and its status | Title states the choice, not the question; status reflects reality |
+| Date and decision owner | When it was decided and who is accountable | Owner is accountable, not only the author |
+| Context and drivers | The forces that make a decision necessary: characteristics, constraints, scenarios | Drivers trace to measurable requirements or evidence |
+| Options considered | The real alternatives, including doing nothing where relevant | Rejected options are genuine, not straw men |
+| Decision | The option chosen, stated in one or two sentences | Unambiguous; a reader can tell whether code complies |
+| Rationale and trade-offs | Why it wins against the drivers and what is given up | At least one negative consequence is recorded |
+| Consequences and follow-up | Changes required, risks, and fitness functions that protect the decision | Follow-up actions have owners |
+| Revisit trigger | The event, measure or date that would reopen the decision | Trigger is concrete and observable |
+| Links | Related records, superseded records, issues and code | Links resolve |
+
+: Template for an architecture decision record
+
+**Example.** A record titled "Publish order events through a transactional outbox" states the driver (no committed order may lose its event, and no event may describe an order that was rolled back), compares dual writes, a distributed transaction and the outbox, chooses the outbox with change data capture as relay, records the cost (a relay to operate, at-least-once delivery and idempotent consumers everywhere) and names the revisit trigger: a platform-provided transactional publish mechanism that removes the relay. Its fitness function delivers each message twice in every consumer's build (A.4).
