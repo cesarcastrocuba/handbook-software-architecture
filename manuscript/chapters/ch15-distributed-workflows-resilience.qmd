@@ -230,6 +230,39 @@ requests fulfilment (retriable). Loyalty and Notification react to `OrderConfirm
 because their work does not affect the order's outcome. Each saga instance is stored with its current
 step, and support staff can see every order stuck in a step for longer than its timeout.
 
+### 15.2.5 Saga State, Timeouts and Stuck Workflows
+
+**Definition.** Saga state is the durable record of where each saga instance is: which steps have
+completed, which are in progress, which compensations have run and what data the next step needs. A
+stuck saga is an instance that has stopped progressing because a reply never arrived, a participant
+failed permanently or a defect prevents the next step.
+
+**Purpose.** A saga replaces one atomic transaction with many steps over time, so its correctness
+depends on never losing its place and never waiting forever. Durable state and step timeouts make
+the saga recoverable after crashes and make stuck instances visible before customers notice them.
+
+**What it includes.** Saga state persisted in the orchestrator's database in the same transaction as
+each state change and outgoing command, through the outbox (Section 15.3.2). A timeout for each
+step, after which the saga retries the command, queries the participant's status or moves to
+compensation, depending on whether the step's outcome may be unknown (Section 15.1.2). A deadline
+for the saga as a whole, after which it is escalated rather than retried indefinitely. Metrics on
+the number of instances in each state, their age and the rate of compensations, with an alert on
+instances older than their expected duration. Tooling for operators to inspect an instance, retry a
+step or trigger a compensation, with every manual action audited. And versioning of saga
+definitions, so that instances started under an old definition can finish under it after a
+deployment.
+
+**Why it is needed.** Sagas fail quietly. A lost reply leaves an order pending; a defect in one step
+leaves thousands pending; and without age metrics, the first signal is a customer complaint days
+later. Deployments add another risk: changing a saga's steps while instances are in flight can
+strand them.
+
+**Example.** The order-placement saga has a five-second timeout on stock reservation, after which it
+retries once and then rejects the order with a customer message; and a payment step that, on
+timeout, moves the order to `payment_unknown` and queries the provider by idempotency key. A
+dashboard shows sagas by state and age, and an alert fires when any instance has been in a
+non-terminal state for more than fifteen minutes.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Choreography without a map. Ten services react to each other's events, and nobody can say what happens
 when payment fails after stock is reserved. Use orchestration for flows with compensation logic, and
@@ -332,6 +365,38 @@ order. A CDC connector publishes outbox rows to the order events log within a se
 identifier. Loyalty's handler checks its inbox, adds points and records the message identifier in one
 transaction. During a broker maintenance window, outbox rows accumulated for twenty minutes and were
 published in order when the broker returned; no order confirmation was lost and none was applied twice.
+
+### 15.3.5 Operating the Outbox and Inbox
+
+**Definition.** Operating the outbox and inbox means running the tables and relay processes that
+make messaging reliable as production components: monitoring their lag, cleaning up processed rows,
+preserving ordering where required and handling failures of the relay itself.
+
+**Purpose.** The outbox and inbox move reliability from the network into the database. That only
+holds if the relay keeps up, the tables do not grow without bound and failures are detected;
+otherwise messages are delayed silently and the guarantees the design relies on are lost.
+
+**What it includes.** Lag metrics: the age of the oldest unpublished outbox row and the number of
+pending rows, with alerts set from the end-to-end latency the business expects. Clean-up of
+published outbox rows and of inbox entries older than the longest possible redelivery window, by
+partition or scheduled deletion, so that the tables stay small and fast. Ordering: the relay
+publishes rows for the same aggregate in commit order, using the aggregate identifier as the
+partition key (Section 14.6.2). A single active relay per outbox, using leader election with fencing
+where several instances run (Section 15.6.3), or a change-data-capture connector that provides the
+same guarantee (Section 15.3.3). Handling of rows that cannot be published, for example because a
+schema check fails, by moving them aside with an alert rather than blocking the rows behind them.
+And a runbook for relay outages, including how to verify that every committed row was eventually
+published.
+
+**Why it is needed.** The outbox is often added as a pattern and then forgotten as a component.
+Teams discover months later that the outbox table has grown to hundreds of millions of rows, or that
+the relay has been stopped for hours while orders kept being accepted and no events were published.
+
+**Example.** The Ordering outbox is published by change data capture, partitioned by order
+identifier. Processed rows are deleted after seven days by a scheduled job; inbox entries in
+consumers are kept for fourteen days, twice the broker's maximum redelivery window. An alert fires
+when the oldest unpublished row is older than thirty seconds; it fired once during a connector
+upgrade and the backlog of 18,000 rows drained in two minutes after restart.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Publishing after commit "because it almost never fails". It fails during deployments, node restarts and
@@ -681,6 +746,12 @@ unavailable for forty minutes; afterwards, 212 orders had been charged but not r
 
 : Resilience design for order placement
 
+**Operations.** The design was completed with the operational controls of Sections 15.2.5 and
+15.3.5. Each saga step has a timeout and a defined action when it expires, and a dashboard shows
+saga instances by state and age, with an alert on any instance older than fifteen minutes. The
+outbox has a lag alert at thirty seconds, scheduled clean-up of published rows and a runbook for
+relay outages; consumers keep inbox entries for twice the broker's redelivery window.
+
 **Verification.** Fault-injection tests in a pre-production environment added latency and errors to each
 dependency in turn and killed instances during saga steps. Every saga reached a completed or compensated
 state, no payment was captured twice, and checkout p99 stayed under its objective while Recommendations
@@ -700,6 +771,7 @@ unrecorded charges since the rebuild.
 - Circuit breakers and fallbacks protect callers from optional dependencies.
 - Bulkheads, bounded queues and prioritized load shedding contain overload.
 - Single-run tasks use leader election with fencing, and the placement of resilience logic is documented.
+- Saga instances have durable state, step timeouts and age alerts; outbox lag and table size are monitored.
 :::
 
 ## 15.8 Further Reading
