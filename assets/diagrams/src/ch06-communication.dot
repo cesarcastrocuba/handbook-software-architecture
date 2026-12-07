@@ -1,0 +1,15 @@
+digraph G {
+ rankdir=LR;
+ ord [class="focal", label="Ordering"];
+ pri [label="Pricing"];
+ notif [label="Notification"]; loy [label="Loyalty"];
+ sup [label="Support\nread model"];
+ cust [label="Customer"];
+ ord->pri [label="sync call\nquotePrice"];
+ ord->notif [style=dashed, label="OrderConfirmed\nafter commit"];
+ ord->loy [style=dashed, label="OrderConfirmed\nafter commit"];
+ ord->sup [style=dashed, label="order events"]; cust->sup [style=dashed, label="customer events"];
+ db1 [shape=cylinder, label="ordering schema"]; db2 [shape=cylinder, label="customer schema"];
+ ord->db1; cust->db2;
+ sup->db1 [style=dotted, label="no cross-module\njoin", arrowhead=none];
+}

@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_ord { label="Ordering module interface"; labeljust="l";
+  facade [class="focal", label="Facade\nplaceOrder, cancelOrder"];
+  events [label="Published events\nOrderConfirmed"];
+  views [label="Query views\nOrderSummary"];
+ }
+ web [label="Web adapter"]; notif [label="Notification"]; support [label="Support module"];
+ web->facade [label="calls"]; events->notif [label="subscribes"]; support->views [label="queries"];
+ kernel [shape=note, label="Shared kernel\nmoney, identifiers"];
+ facade->kernel [style=dashed]; views->kernel [style=dashed];
+}

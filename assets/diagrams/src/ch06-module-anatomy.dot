@@ -1,0 +1,14 @@
+digraph G {
+ rankdir=LR;
+ caller [label="Other module"];
+ subgraph cluster_mod { label="Ordering module"; labeljust="l";
+  api [class="focal", label="Public interface\ncommands, queries,\nevents, view types"];
+  subgraph cluster_int { label="Private internals"; labeljust="l";
+   app [label="Use-case handlers"]; dom [label="Domain model\naggregates, rules"]; repo [label="Repositories\nand adapters"];
+  }
+  db [shape=cylinder, label="ordering schema\n(owned data)"];
+  api->app->dom; app->repo->db;
+ }
+ caller->api [label="allowed"];
+ caller->repo [style=dashed, label="forbidden"];
+}

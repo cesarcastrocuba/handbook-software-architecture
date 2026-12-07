@@ -1,0 +1,5 @@
+digraph G {
+ rankdir=LR;
+ c [label="Naming and\nfolder conventions"]; v [label="Visibility\nmodifiers"]; m [label="Language\nmodule system"]; b [label="Separate\nbuild units"]; t [class="focal", label="Architecture tests\nwith shrinking\nallow-list"]; d [label="Separate\ndeployment"];
+ c->v->m->b->t->d [label="stronger"];
+}
