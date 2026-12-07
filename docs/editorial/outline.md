@@ -2,12 +2,13 @@
 
 | Field | Value |
 | --- | --- |
-| Status | **Proposed** — Gate 2 pending owner approval |
+| Status | **Approved** — Gate 2, 2026-12-07 |
+| Approval evidence | Owner merge of [PR #1](https://github.com/cesarcastrocuba/handbook-software-architecture/pull/1) |
 | Version | 0.1 |
 | Date | 2026-12-07 |
 | Depends on | [Editorial brief](brief.md) approval (Gate 1) |
 | Profile | `standard` `1.1.0` |
-| Pilot candidate | Section 5.2 Hexagonal Architecture (Ports and Adapters) |
+| Pilot | Section 5.2 Hexagonal Architecture (Ports and Adapters), in `manuscript/chapters/ch05-domain-centric-architectures.qmd` — **written, Gate 3 pending** |
 
 Every chapter opens with *When to Use This Chapter* and *Key Takeaway* and ends with a *Worked
 Example* (with its *Review Checklist*) and *Further Reading*; those elements are not repeated below.

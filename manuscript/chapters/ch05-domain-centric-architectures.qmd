@@ -1,0 +1,199 @@
+---
+title: "5. Domain-Centric Architectures"
+profile: standard
+---
+
+# 5. Domain-Centric Architectures {#sec-domain-centric-architectures}
+
+Domain-centric architectures put the business rules at the center of the system and make every
+technology depend on them, never the reverse. This chapter is the pilot for the handbook: only
+Section 5.2 is written; the remaining sections follow after the pilot review.
+
+::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
+- Business rules are hard to test because every test needs a database, a broker or a web server.
+- A framework or provider upgrade forces changes inside business logic.
+- The same use case is reached from several entry points and its rules drift between them.
+- A team is choosing the internal structure of a new service or module.
+:::
+
+::: {.callout-tip appearance="simple" icon=false title="Key Takeaway"}
+Decide the direction of dependencies before the folder structure. When every technology depends on
+the application and the application depends on nothing technical, business rules can be tested in
+isolation and technologies can be replaced at the edge.
+:::
+
+## 5.2 Hexagonal Architecture (Ports and Adapters) {#sec-hexagonal-architecture}
+
+Hexagonal architecture separates an application from the technologies around it through explicit
+ports, so that the application can be driven and tested without any of them. The *Solutions
+Architecture Handbook* introduces the dependency rule at solution level (its Section 11.2.1); this
+section shows how to apply it inside one service.
+
+### 5.2.1 Ports and Adapters
+
+**Definition.** Hexagonal architecture, also called ports and adapters, structures an application
+so that all interaction with the outside world passes through ports owned by the application. A
+port is an interface defined in the application's own vocabulary; an adapter is the code that
+connects one port to one technology, such as an HTTP framework, a database driver or a message
+client.
+
+**Purpose.** The pattern lets the application run unchanged whether it is driven by a user
+interface, an automated test or another system, and whether it stores data in a relational
+database, a document store or memory. It turns "replace the technology" and "test the business
+rule" from rewrites into adapter work.
+
+**What it includes.** An application core with the use cases and domain rules; a set of ports at
+its boundary, each named for what the application needs or offers rather than for a technology;
+one or more adapters per port; and a configurator that chooses which adapters to plug in for a
+given run. The hexagon shape has no meaning of its own: it only signals that an application has
+several equivalent sides, not a top and a bottom. A port is a conversation with a purpose, such as
+"place orders" or "authorize payments", and it may have several adapters at once: a REST adapter
+and a message consumer can drive the same port in production while a test harness drives it in the
+build.
+
+**Why it is needed.** Without explicit ports, technology calls spread through business code. Each
+one is convenient on the day it is written, but together they make the rules untestable without
+infrastructure and make every upgrade a change to business logic. Explicit ports keep that
+coupling in a small, replaceable layer whose size is visible in review.
+
+### 5.2.2 Driving and Driven Ports
+
+**Definition.** A driving port, also called a primary port, is an interface through which an
+external actor asks the application to do something. A driven port, also called a secondary port,
+is an interface through which the application asks something external to do work for it, such as
+storing data, sending a message or calling a provider.
+
+**Purpose.** Distinguishing the two sides tells the team who owns each interface and which way the
+dependency runs. The application implements its driving ports and is called through them; it
+declares its driven ports and calls them, while an adapter outside the core implements them.
+
+**What it includes.** Driving ports usually map to use cases: one interface per cohesive group of
+operations, with input and output types that belong to the application, never to a web framework.
+Driven ports express needs in domain terms: `OrderRepository.save(order)`, not
+`executeSql(statement)`; `PaymentAuthorization.authorize(attempt)`, not `postJson(url, body)`. Both
+kinds use the application's types, so no framework, driver or SDK type crosses a port. Error
+handling follows the same rule: an adapter translates a timeout, a status code or a driver
+exception into an outcome the application understands, such as "unknown result", and the
+application decides what that outcome means for the business.
+
+**Why it is needed.** When the direction is implicit, driven interfaces tend to mirror the
+technology they wrap and end up shaped by the provider instead of by the domain. Naming the side
+and the owner of every port keeps the application in charge of its own vocabulary and prevents a
+provider change from rippling into use cases.
+
+### 5.2.3 Adapters, Configuration and Test Doubles
+
+**Definition.** An adapter converts between a port and a specific technology. A configurator,
+often called the composition root, is the one place that creates the application and connects
+each port to an adapter for a particular environment.
+
+**Purpose.** Keeping all technology knowledge in adapters and all wiring in one configurator makes
+the set of technologies a system uses explicit, and lets the same application run with
+production adapters, lightweight local adapters or test doubles.
+
+**What it includes.** Driving adapters translate requests from a protocol into calls on a driving
+port: an HTTP controller, a message consumer, a command-line entry point or a test. Driven
+adapters implement a driven port with a technology: a repository on a database, a payment client on
+a provider API, a publisher on a broker. Each driven port should also have an in-memory or fake
+adapter that honors the same contract, verified by one shared contract test suite that runs against
+both the fake and the real adapter. The configurator reads configuration, constructs the adapters
+and passes them to the application; nothing else in the code base imports both the core and an
+adapter.
+
+**Why it is needed.** Without a single configurator, wiring is scattered through the code and the
+application quietly constructs its own infrastructure, which defeats the substitution the pattern
+exists for. Without contract tests, fakes drift from the real adapters and tests pass against
+behavior that production does not have.
+
+### 5.2.4 Sizing and Enforcing the Boundary
+
+**Definition.** Sizing decides how many ports an application needs and how much code each adapter
+may hold. Enforcement is the set of automated checks that keep dependencies pointing from adapters
+toward the core.
+
+**Purpose.** A boundary that is too fine adds an interface for every helper and buries the design
+in indirection; a boundary that is not enforced erodes with the first convenient import. Sizing
+and enforcement together keep the pattern worth its cost.
+
+**What it includes.** Add a port where it isolates a real source of change, a business boundary or
+a test seam: an external system, a store, a clock, a message channel. Do not add one for a pure
+function or a stable library inside the core. Keep adapters thin: mapping, protocol handling and
+error translation only, with no business decision. Enforce the rule with a dependency check in the
+build that fails when a core module imports an adapter or a framework package, and place adapters
+in separate modules or packages so that the check is simple to write. Review the list of ports when
+a use case changes, because an unused port is cost without benefit.
+
+**Why it is needed.** Teams adopt the pattern with good intentions and lose it gradually. The
+evidence that the boundary still holds is a passing dependency check, core tests that run without
+infrastructure, and a provider change whose diff touches only an adapter and the configurator.
+
+**Example.** In the reference checkout, the Order service exposes one driving port, `PlaceOrder`,
+used by three adapters: a REST controller for the web storefront, a consumer for orders that arrive
+from a partner channel as messages, and the acceptance-test harness. It declares four driven ports:
+`OrderRepository`, `InventoryReservation`, `PaymentAuthorization` and `OrderEvents`. In production
+they are implemented by a relational repository, HTTP clients for the Inventory and Payments
+services and a broker publisher; in the build, by in-memory fakes that pass the same contract
+tests. When the payment provider changes its API, the team rewrites one adapter and its contract
+test fixtures; `PlaceOrder`, the order state machine and the idempotency rule for
+`payment_attempt_id` are untouched, and the dependency check confirms that no core module imported
+the new SDK.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Treating ports and adapters as a folder layout rather than a dependency rule. A team creates
+`ports/` and `adapters/` directories, but the use cases still receive framework request objects and
+return database entities, and an adapter maps a provider timeout to "payment declined". The
+structure looks hexagonal while the business rules remain coupled to technology. Check the types
+that cross each port and the outcomes adapters are allowed to decide, not the directory names.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Choose how strictly to separate the application from its technologies.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Full ports and adapters | Business rules are significant, several entry points or providers exist, or providers are likely to change | Testable core and replaceable technology; more interfaces, mapping code and wiring |
+| Ports only for external systems | Rules are moderate and the store is unlikely to change | Most of the testing benefit at lower cost; persistence stays coupled to one technology |
+| Framework-centric layering | A thin data-entry service with little business logic and a short expected life | Fastest to build; rules become hard to test and to move if the service grows |
+:::
+
+## 5.7 Worked Example — Introducing Ports into an Existing Order Service {#sec-domain-centric-worked-example}
+
+*In practice:* The Order service of the reference checkout started as framework-centric code: its
+HTTP controllers queried the database directly and called the payment provider's SDK. Tests needed
+a running database and a provider sandbox, and a planned provider change was estimated as a rewrite
+of the order flow.
+
+The team introduced the boundary incrementally instead of rewriting. First, it extracted the
+`PlaceOrder` use case behind a driving port and moved the order state machine into it, leaving the
+controller as a thin adapter. Second, it declared `PaymentAuthorization` as a driven port in domain
+terms and wrapped the existing SDK in an adapter that translates timeouts into an "unknown outcome"
+result. Third, it wrote one contract test suite for that port and ran it against both an in-memory
+fake and the provider sandbox. Fourth, it added a dependency check to the build so that no new code
+in the core could import the SDK or the web framework. The repository and inventory client
+followed the same steps over the next iterations.
+
+The provider change then touched one adapter, its contract fixtures and the configurator. The core
+test suite ran without infrastructure and the change shipped without modifying the order rules.
+
+::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Domain-Centric Architectures"}
+- Every port is named in domain terms and owned by the application, not by a technology.
+- No framework, driver or SDK type crosses a port in either direction.
+- Adapters translate protocols and errors but make no business decision.
+- One configurator wires adapters to ports for each environment.
+- Each driven port has a fake that passes the same contract tests as the real adapter.
+- A build check fails when the core imports an adapter or framework package.
+- Core tests run without a database, broker, network or provider sandbox.
+:::
+
+## 5.8 Further Reading
+
+- Alistair Cockburn and Juan Manuel Garrido de Paz, *Hexagonal Architecture Explained* (2025): the
+  pattern described by its originator, including driving and driven ports and the configurator.
+- Tom Hombergs, *Get Your Hands Dirty on Clean Architecture*, 2nd edition (2023): an incremental,
+  code-level implementation of ports and adapters with enforcement of the dependency rule.
+- Robert C. Martin, *Clean Architecture* (2018): the dependency rule and its relation to
+  component principles.
+- Steve Freeman and Nat Pryce, *Growing Object-Oriented Software, Guided by Tests* (2010): using
+  ports and test doubles to drive design from the outside in.
+- *Solutions Architecture Handbook*, Section 11.2: internal structure and domain modeling at
+  solution level.
