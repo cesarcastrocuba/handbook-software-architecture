@@ -1,0 +1,8 @@
+digraph G {
+ rankdir=TB;
+ e2e [label="End-to-end tests\ncritical journeys across services (few)"];
+ comp [label="Component tests\nOrder service + own DB and broker; neighbours stubbed"];
+ adp [label="Adapter integration tests\nrepository vs real DB, publisher vs real broker"];
+ unit [class="focal", label="Unit tests\ndomain and application logic in memory (many)"];
+ e2e->comp->adp->unit [style=dashed, label=" push checks down"];
+}

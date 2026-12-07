@@ -16,6 +16,7 @@ chapters:
   - chapters/ch13-front-end-architecture.qmd
   - chapters/ch14-messaging-events.qmd
   - chapters/ch15-distributed-workflows-resilience.qmd
+  - chapters/ch16-testable-architecture.qmd
 back: []
 appendices: []
 references: []

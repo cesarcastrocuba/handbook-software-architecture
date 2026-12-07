@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ story [label="Feature or\nuser story"];
+ acc [class="focal", label="Failing acceptance test\nat the system boundary"];
+ subgraph cluster_inner { label="Inner loop (repeat)"; labeljust="l";
+  red [label="Red\nfailing unit test"]; green [label="Green\nsimplest code"]; ref [label="Refactor"];
+  red->green->ref; ref->red [style=dashed];
+ }
+ done [label="Acceptance test\npasses: feature done"];
+ story->acc->red; ref->done;
+}

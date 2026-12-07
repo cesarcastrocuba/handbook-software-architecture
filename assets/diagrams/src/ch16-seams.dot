@@ -1,0 +1,16 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_in { label="Driving side"; labeljust="l";
+  api [label="HTTP controller"]; msg [label="Message handler"];
+ }
+ subgraph cluster_core { label="Application core"; labeljust="l";
+  app [label="Application services\n(driving port)"]; dom [class="focal", label="Domain model\npure, no side effects"];
+  app->dom;
+ }
+ subgraph cluster_out { label="Driven ports and adapters"; labeljust="l";
+  repo [label="Repository port\nDB adapter | in-memory fake"]; clk [label="Clock port\nsystem | fixed clock"]; stk [label="Stock port\nHTTP client | stub"];
+ }
+ api->app; msg->app; app->repo; app->clk; app->stk;
+ t1 [label="Unit tests"]; t2 [label="Service tests\nwith fakes"]; t3 [label="Adapter tests\nreal infrastructure"];
+ t1->dom [style=dashed]; t2->app [style=dashed]; t3->repo [style=dashed];
+}
