@@ -1,0 +1,9 @@
+digraph G {
+ rankdir=LR;
+ web [label="Web storefront"]; mob [label="Mobile app"];
+ bffw [class="focal", label="Web BFF\nsession, composition"]; bffm [label="Mobile BFF\nimage sizes, versions"];
+ cat [label="Catalogue API"]; pri [label="Pricing API"]; stock [label="Stock API"]; ord [label="Order API"]; rec [label="Recommendations\n(optional, 300 ms)"];
+ web->bffw; mob->bffm;
+ bffw->cat; bffw->pri; bffw->stock; bffw->ord; bffw->rec [style=dashed];
+ bffm->cat; bffm->pri; bffm->ord;
+}

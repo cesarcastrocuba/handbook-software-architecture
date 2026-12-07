@@ -13,6 +13,7 @@ chapters:
   - chapters/ch10-data-design.qmd
   - chapters/ch11-decomposition.qmd
   - chapters/ch12-api-design.qmd
+  - chapters/ch13-front-end-architecture.qmd
 back: []
 appendices: []
 references: []

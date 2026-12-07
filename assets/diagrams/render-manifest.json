@@ -359,6 +359,41 @@
       "png_sha256": "cee358b9fc4bd7bddcf67756ab556811d0383507ecffab38804c960356b152a7",
       "source_sha256": "4bc6fd8938757b6a8ca5290655434ef43e822730d482a2f2985588fc1b9c6623",
       "styled_source_sha256": "78ffeae1551c223ed809a7cb319640e750bd04e101136900d1ae9a97119893d6"
+    },
+    "ch13-bff": {
+      "png_sha256": "272588d123e1b569cbc2619d4b3f6d5cd19aebea149558736b5d0cad3dbe3fb4",
+      "source_sha256": "e53e09c42a8d738eb8d6012460b065e094fc0806eb32fb237e198913412c110b",
+      "styled_source_sha256": "26f4508b431225117146554d1c1a0a6bdbd14da72b860c6d6d66719098ad7bc0"
+    },
+    "ch13-budgets": {
+      "png_sha256": "a6ba70badd413243e439cd05a3b0631e7d521b074785046f41cd534aff3ea8f1",
+      "source_sha256": "1ba81c95f052b2a1b62c347761f1a210923a874b7887675061e1d652b99272cc",
+      "styled_source_sha256": "d5c0c4542b2a66fd884944808f1e82e781fad57246321bc9591e9399eb1d71bf"
+    },
+    "ch13-components": {
+      "png_sha256": "ef6d76d8d8f243106bf7fbd827c8d35b4711d235a721a9e0cc04cbcd74df5021",
+      "source_sha256": "d825f15e7561468169416791c208cd78df241e9c3a9b628412131a8e30f4fa00",
+      "styled_source_sha256": "0a9d124291f8e7d8888dadee8db41514855b96fe3a504fef7a481ce2aa8fbdad"
+    },
+    "ch13-micro-frontends": {
+      "png_sha256": "8173d30b8b76c6edd3eb68d354de66428250a73ac58932a4419429b59a217345",
+      "source_sha256": "186a2271b5de8a37605ad89bbd62eeb32f536982fa94a442029bd685b8f9f662",
+      "styled_source_sha256": "e9bed2eb7a9f8325cfc74c93dc9d628af8a5d7f2b79acc131991cf8e215e4084"
+    },
+    "ch13-offline": {
+      "png_sha256": "34dd36ae027e98c8958c3e10b22ae76b0669b7a3c2610c7119c1840b207e519b",
+      "source_sha256": "21dd5c61428f4fb4e0a39a9dbad3ad998a9acc80a9cd14601c9062542c61faf0",
+      "styled_source_sha256": "deb6fb84c3258757f3d9434ee9c393c56cf2e1bfff78ca0bf32b50477e3730e3"
+    },
+    "ch13-rendering": {
+      "png_sha256": "fb1603fe223e00bd1675dc8173262d4910f5cb45a481bc977fc950aa74233085",
+      "source_sha256": "00f71fb40358b9f7c09556761432f82b9919c042f594841b223fbf800c6d3ebb",
+      "styled_source_sha256": "3550262a6ba001b3be016666a207b142fd3872726ca8634e6aa4b9028bf2075c"
+    },
+    "ch13-state": {
+      "png_sha256": "10412d9cd280dbdfaf36bfcc74d14360d4218af28e57c263404b1bd199617f28",
+      "source_sha256": "fb19523cb99f908ecb4c5e3d5128c2b0d787bf168e563462a882c35cea683e32",
+      "styled_source_sha256": "d1df749569396e6249f4163cc610880dc86ad0668e4fa7dc29f97dff73c32b32"
     }
   },
   "style": {

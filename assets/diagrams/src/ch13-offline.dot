@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ ui [label="Interface"];
+ repo [label="Repository layer\nlocal first"];
+ local [shape=cylinder, label="Local store"];
+ queue [class="focal", label="Mutation queue\nclient ids,\nidempotency keys"];
+ sync [label="Sync engine\nconflict rules"];
+ server [label="Server API"];
+ ui->repo; repo->local; repo->queue; queue->sync [label="when online"]; sync->server [dir=both]; sync->local [label="apply results"];
+}
