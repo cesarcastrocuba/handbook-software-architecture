@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ prob [label="Problem domain\nrules, variation, regulation"];
+ sol [label="Solution choices\nframeworks, layers, tooling"];
+ ess [label="Essential complexity"];
+ acc [label="Accidental complexity"];
+ model [class="focal", label="Model faithfully\nand contain in\ndeep modules"];
+ inv [label="Deliberate investment\nrecorded with its benefit"];
+ debt [label="Debt\nremove or simplify"];
+ prob->ess->model; sol->acc; acc->inv [label="buys a\ncharacteristic"]; acc->debt [label="buys\nnothing"];
+}

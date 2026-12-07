@@ -1,0 +1,14 @@
+digraph G {
+ rankdir=LR;
+ root [class="focal", label="Composition root\n(API process)"];
+ cfg [label="Configuration"];
+ subgraph cluster_objs { label="Object graph"; labeljust="l";
+  ctrl [label="REST controller"];
+  uc [label="PlaceOrder handler"];
+  repo [label="Relational\nOrderRepository"];
+  pay [label="PaymentAuthorization\nadapter"];
+ }
+ cfg->root;
+ root->ctrl [label="constructs"]; root->uc [label="constructs"]; root->repo [label="constructs"]; root->pay [label="constructs"];
+ ctrl->uc [label="injected"]; uc->repo [label="injected"]; uc->pay [label="injected"];
+}
