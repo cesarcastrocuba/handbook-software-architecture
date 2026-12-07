@@ -226,6 +226,36 @@ required three calls per order. The redesigned API offers `GET /shipped-orders?s
 orders with lines and tracking in one representation, paged by cursor. The style guide's linter
 flagged two field names in snake case and one date in local time, which were fixed before release.
 
+### 12.2.5 Bulk and Batch Operations
+
+**Definition.** A bulk operation applies one request to many items — creating, updating or
+retrieving a set of resources in a single call. A batch operation groups several independent
+requests into one call. Both trade per-item simplicity for fewer round trips.
+
+**Purpose.** Some consumers, typically partners and back-office tools, work with hundreds or
+thousands of items at a time. Without bulk operations, they issue one call per item, multiplying
+latency, load and the number of partial failures that must be handled.
+
+**What it includes.** A decision on atomicity: either the whole request succeeds or fails, which is
+simple for the consumer but limits size, or each item succeeds or fails independently, which scales
+but requires a per-item result in the response. A per-item result format that reports success, the
+created identifier or a problem-details error for each item, in the order received (Section 12.3.1).
+Limits on request size and item count, published in the specification and enforced at the adapter.
+Idempotency for the request as a whole and, where items can be retried individually, per item
+(Section 12.3.3). Asynchronous processing for large sets, returning a job resource whose status and
+results can be retrieved later (Section 12.3.5). And authorization checked per item, because a bulk
+request can mix objects the caller may and may not access (Section 12.6.1).
+
+**Why it is needed.** Partners who must loop over single-item calls generate load spikes, hit rate
+limits and implement their own fragile retry logic. A bulk operation designed into the API lets the
+provider control the cost and gives consumers clear, item-level outcomes.
+
+**Example.** Logistics partners update shipment tracking for thousands of orders each evening. The
+Order API offers `POST /v1/shipments:bulk-update`, accepting up to 500 items, applying each
+independently and returning a per-item status. Larger uploads create a job resource processed
+asynchronously. Before the bulk operation, one partner's nightly loop produced 40,000 single calls
+and regularly triggered rate limiting.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 The database as an API. Endpoints mirror tables one to one, with internal column names and status codes.
 Consumers must join resources on the client and understand internal states, and every schema change
@@ -329,6 +359,36 @@ the created order's identifier for twenty-four hours. When the storefront times 
 receives the same order. Errors use the problem details format with types such as
 `/errors/insufficient-stock`, which the storefront maps to a user message. Order lists use cursor
 pagination with a maximum of one hundred items per page.
+
+### 12.3.5 Long-Running Operations
+
+**Definition.** A long-running operation is a request whose work takes longer than a client can
+reasonably wait on one connection. The API accepts the request, returns a reference to the work in
+progress and lets the client retrieve the outcome later by polling, by callback or by subscribing to
+an event.
+
+**Purpose.** It keeps request latency bounded and resources free while slow work — payment
+authorization, document generation, imports — completes in the background, and it gives the client
+an explicit, queryable state instead of a timeout with an unknown outcome.
+
+**What it includes.** An initial response of `202 Accepted` with a `Location` that points to either
+the target resource in a pending state or a dedicated operation resource (Section 12.1.3). A status
+model with clear terminal states — succeeded, failed with a problem-details error, cancelled — and
+non-terminal states that the client can display. Guidance on polling, such as a `Retry-After` value,
+so that clients do not poll aggressively, and optional callbacks or events for consumers that prefer
+push. Idempotency of the initial request, so that a client that lost the `202` response can resubmit
+safely (Section 12.3.3). Retention rules for operation resources, and cancellation where the
+business allows it. And consistency between the operation's status and the target resource's state,
+so that the two never disagree.
+
+**Why it is needed.** Long-running work exposed as a synchronous call ties up threads and
+connections, fails at gateway timeouts and leaves clients unable to tell whether the work happened.
+Modeling the work as a resource turns an ambiguous failure into a state the client can query.
+
+**Example.** `POST /v1/orders` returns `202 Accepted` with the order resource in `PAYMENT_PENDING`,
+a `Location` header and `Retry-After: 2`. The storefront polls with backoff; the mobile app
+subscribes to order status pushes through its backend for frontend. Both read the same order status,
+which moves to `CONFIRMED` or `REJECTED` when the saga completes (Section 15.7).
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Returning `200 OK` with an error in the body. The API reports failures inside successful responses, so
@@ -656,6 +716,13 @@ orders since a time". Each goal was mapped to operations, with the number of cal
 
 : Design decisions for the Order API
 
+**Asynchronous and bulk work.** Two consumer goals needed more than single synchronous calls. "Place
+an order and know its outcome" became a long-running operation: order creation returns `202
+Accepted` with the order in a pending state and a polling hint, and the mobile app receives status
+pushes (Section 12.3.5). "Update tracking for many shipments" became a bulk operation of up to 500
+items with per-item results and an asynchronous job for larger uploads (Section 12.2.5); the partner
+whose nightly loop had made 40,000 calls now makes about eighty.
+
 **Validation.** Each consumer team built a prototype against the mock server before implementation.
 The partner team found that tracking numbers were missing from the shipped-orders representation,
 which was added before any code was written.
@@ -677,6 +744,7 @@ the API fell by two thirds.
 - Changes are compatible by default; breaking changes get a new version and a retirement plan.
 - A machine-readable specification is the source of documentation and is validated in the build.
 - Every operation checks authentication, function-level and object-level authorization in the owning component.
+- Long-running work returns a queryable resource with clear terminal states, and bulk operations report per-item results.
 :::
 
 ## 12.8 Further Reading

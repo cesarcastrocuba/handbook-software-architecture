@@ -119,6 +119,39 @@ Ordering publishes `OrderConfirmed` as an event for any subscriber. Every messag
 identifier, correlation identifier set when the customer clicked "place order", causation identifier
 and trace context, so a single trace shows the order's whole journey across six components.
 
+### 14.1.5 Testing Message-Driven Code
+
+**Definition.** Testing message-driven code means verifying producers, consumers and the flows
+between them at the right levels: the handler's logic in isolation, its integration with the real
+broker client, the message contract between producer and consumer, and a few asynchronous flows end
+to end.
+
+**Purpose.** Asynchronous code is hard to test with the techniques used for request–response code,
+because outcomes appear later, in another component, and failure modes such as duplicates,
+reordering and poison messages rarely occur in a happy-path test. A deliberate test structure makes
+those behaviours testable and fast.
+
+**What it includes.** Handlers written as plain functions or use cases that receive a message
+object, so that their logic is unit-tested without a broker. Adapter tests that publish and consume
+through a real broker started in a container, checking serialization, headers, acknowledgement and
+retry configuration (Section 16.4.1). Contract tests between producer and consumers on the message
+schema, run in both builds (Section 14.5.4). Tests that deliver the same message twice, deliver
+messages out of order and deliver a malformed message, asserting idempotency, ordering rules and
+dead-lettering (Section 14.6). For flows across components, tests that wait on an observable outcome
+— a database state, an emitted event — with a bounded polling assertion rather than a fixed sleep.
+And trace identifiers in test messages, so that a failing asynchronous test can be followed through
+logs.
+
+**Why it is needed.** Message-driven systems are often tested only end to end, with fixed waits that
+make suites slow and flaky. The failures that matter most in production — duplicates and reordering
+— are then never exercised, because the test environment delivers each message exactly once and in
+order.
+
+**Example.** Loyalty's `OrderConfirmed` handler has unit tests for points calculation, an adapter
+test against a containerized broker, a contract test against Ordering's published schema and a
+shared fixture that delivers every message twice and in reverse order. The fixture found the
+duplicate-notification defect described in Appendix A.4 when it was later applied to Notification.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Commands disguised as events. A service publishes `SendWelcomeEmail` to a topic "so that anyone can
 listen". In practice one consumer must act, the publisher depends on it, and nobody notices when it
@@ -409,6 +442,37 @@ replay a week of events after a fix. A stream processor counts orders per accoun
 event-time windows and emits an alert above a threshold, which feeds the throttling described in Section
 3.5. Payment commands use a simple queue.
 
+### 14.4.4 Replay, Reprocessing and Backfills
+
+**Definition.** Replay is the re-delivery of past events from a retained log to a consumer.
+Reprocessing uses replay to rebuild a consumer's state after a defect or a change in logic. A
+backfill feeds historical data to a new consumer that did not exist when the events were published.
+
+**Purpose.** A retained, ordered log makes the past available again. Used deliberately, replay fixes
+data after a consumer defect, builds new read models and analytics from history and verifies a new
+version of a consumer against real traffic.
+
+**What it includes.** Consumers designed to be replay-safe: idempotent effects, no external side
+effects such as emails or payments triggered during reprocessing, or a mode that suppresses them
+(Section 14.6.3). Retention set from the replay needs — how far back a rebuild must reach — together
+with compaction or snapshots for data that must be kept longer than the log retains it. A procedure
+to reset a consumer group to a point in time or an offset, with a separate consumer group or target
+store for the rebuilt state so that the live consumer keeps running until the switch. Throttling of
+replay so that it does not starve live processing or overload downstream stores. Schema handling for
+old events, which must still be readable by the new consumer version (Section 14.5.2). And a
+verification step that compares the rebuilt state with the previous one or with a reference such as
+a financial report.
+
+**Why it is needed.** Without a replay procedure, a consumer defect that corrupted data for a week
+is repaired by hand-written scripts against production, and a new read model can only show data from
+the day it was deployed. With one, both become routine operations.
+
+**Example.** A defect in Loyalty's handler awarded points on cancelled orders for five days. The
+team fixed the handler, replayed the five days of `OrderConfirmed` and `OrderCancelled` events into
+a new consumer group writing to a shadow table, compared the result with the live table and switched
+over. No emails were sent during reprocessing because the handler's notification side effect is
+disabled in replay mode.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 A partition key that breaks ordering. Order events are partitioned randomly for load balancing, and an
 order's `OrderCancelled` is processed before its `OrderConfirmed` by another instance. Partition by the
@@ -651,6 +715,11 @@ and a Loyalty failure rolled back the order. The rebuild redesigned the flow aro
 
 : Messaging design decisions for order confirmation
 
+**Replay and testing.** The design also prepared for repair. Every consumer has a replay mode that
+suppresses external side effects, and the log's thirty-day retention was chosen so that a defect
+found within a month can be repaired by reprocessing (Section 14.4.4). Each consumer's build
+includes the shared fixture that delivers messages twice and out of order (Section 14.1.5).
+
 **Verification.** A test environment injected duplicate and reordered messages and killed consumers
 mid-processing. No loyalty points were double-counted and no shipment reverted to an older state. A
 replay of a day of events into a new analytics consumer produced the same totals as the finance report.
@@ -667,6 +736,8 @@ backlog in twelve minutes after recovery.
 - Schemas are registered, and compatibility is checked in the producer's build.
 - Every consumer is idempotent, with durable deduplication where effects are not naturally idempotent.
 - Failed messages reach a dead-letter channel with alerting and a tested replay procedure.
+- Consumers can be replayed safely, and retention matches the reprocessing window.
+- Message handlers are tested for duplicates, reordering and malformed messages, not only the happy path.
 :::
 
 ## 14.8 Further Reading
