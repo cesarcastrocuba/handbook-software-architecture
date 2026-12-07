@@ -1,0 +1,13 @@
+digraph G {
+ rankdir=LR;
+ app [label="Application service\ncoordinates use case"];
+ fac [label="Factory\nCart.checkout()"];
+ ds [label="Domain service\nPricingService"];
+ agg [class="focal", label="Order aggregate\nrules and invariants"];
+ repo [label="Repository\nOrderRepository"];
+ store [shape=cylinder, label="Store"];
+ port [label="Port\ntax rates"];
+ app->ds [label="price cart"]; app->fac [label="create"]; fac->agg [label="valid new"];
+ app->repo [label="load / save"]; repo->agg [style=dashed, label="reconstitute"]; repo->store;
+ ds->port;
+}

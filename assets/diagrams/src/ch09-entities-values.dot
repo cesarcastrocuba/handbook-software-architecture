@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_ent { label="Entities: identity and lifecycle"; labeljust="l";
+  order [class="focal", label="Order\nOrderId"]; attempt [label="PaymentAttempt\npayment_attempt_id"];
+ }
+ subgraph cluster_val { label="Value objects: immutable, equal by value"; labeljust="l";
+  line [label="OrderLine"]; money [label="Money"]; qty [label="Quantity"]; addr [label="DeliveryAddress"]; pid [label="ProductId"];
+ }
+ order->attempt [label="contains"]; order->line [label="has"]; order->addr [label="has"];
+ line->pid; line->qty; line->money; attempt->money;
+}

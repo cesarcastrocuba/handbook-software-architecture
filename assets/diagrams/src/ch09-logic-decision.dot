@@ -1,0 +1,14 @@
+digraph G {
+ rankdir=LR;
+ start [label="Bounded context"];
+ q1 [shape=diamond, label="Complex\nrules?"];
+ q2 [shape=diamond, label="History is a\nbusiness need?"];
+ q3 [shape=diamond, label="Complex data\nstructures?"];
+ es [label="Event-sourced\ndomain model"];
+ dm [class="focal", label="Domain model"];
+ ar [label="Active record"];
+ ts [label="Transaction script"];
+ start->q1; q1->q2 [label="yes"]; q1->q3 [label="no"];
+ q2->es [label="yes"]; q2->dm [label="no"];
+ q3->ar [label="yes"]; q3->ts [label="no"];
+}
