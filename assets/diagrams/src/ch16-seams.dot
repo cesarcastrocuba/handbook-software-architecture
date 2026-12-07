@@ -8,7 +8,7 @@ digraph G {
   app->dom;
  }
  subgraph cluster_out { label="Driven ports and adapters"; labeljust="l";
-  repo [label="Repository port\nDB adapter | in-memory fake"]; clk [label="Clock port\nsystem | fixed clock"]; stk [label="Stock port\nHTTP client | stub"];
+  repo [label="Repository port\nDB adapter | in-memory fake"]; clk [label="Clock port\nsystem | fixed clock"]; stk [label="Inventory port\nHTTP client | stub"];
  }
  api->app; msg->app; app->repo; app->clk; app->stk;
  t1 [label="Unit tests"]; t2 [label="Service tests\nwith fakes"]; t3 [label="Adapter tests\nreal infrastructure"];

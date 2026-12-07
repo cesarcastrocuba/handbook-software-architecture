@@ -432,7 +432,7 @@ for no reason. Deciding fallbacks in advance turns many dependency outages into 
 
 **Example.** The web BFF calls Recommendations with a 300-millisecond timeout, no retries and a circuit
 breaker that opens at a 50 % failure rate over twenty calls; when open, the product page renders without
-recommendations. Ordering calls Stock with a 500-millisecond timeout and two retries with jittered
+recommendations. Ordering calls Inventory with a 500-millisecond timeout and two retries with jittered
 backoff, using the reservation identifier as idempotency key. Payment calls the provider with a deadline
 derived from the order request and never retries a capture without the provider's idempotency key.
 
@@ -638,7 +638,7 @@ not reimplement mutual TLS. Clear placement keeps each concern where it can be d
 
 **Example.** The checkout runs on a platform with a service mesh. Sidecars provide mutual TLS, telemetry
 and default timeouts for every call; Ordering's configuration overrides the timeout and retry policy for
-Stock. The outbox relay and the nightly payment reconciliation run in Ordering's instances under leader
+Inventory. The outbox relay and the nightly payment reconciliation run in Ordering's instances under leader
 election through a lease in the database, and each publication batch carries the lease's fencing token.
 Compensations, fallbacks and idempotency rules stay in application code.
 
