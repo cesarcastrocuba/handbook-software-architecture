@@ -511,6 +511,38 @@ integration event `order.confirmed.v1` with the order identifier, customer ident
 totals, consumed by Fulfilment, Notification and Loyalty. When the team later split the internal event
 into `PaymentCaptured` and `OrderConfirmed`, no consumer was affected.
 
+### 9.5.4 Events and Business Time
+
+**Definition.** Business time is the time at which something happened or takes effect in the domain;
+recording time is the time at which the system learned about it. Modeling events with business time
+means carrying both, and designing rules that handle facts arriving late or taking effect in the
+future.
+
+**Purpose.** Many domain rules depend on when something happened, not on when it was processed: a
+payment is on time if it was made before the due date, a price applies from a given date, a
+cancellation is valid if it was requested before shipment. Separating the two times keeps those
+rules correct when messages are delayed, replayed or entered after the fact.
+
+**What it includes.** Events that carry an `occurredAt` or `effectiveFrom` value set by the domain,
+distinct from the infrastructure timestamp of the message (Section 14.1.3). Rules written against
+business time — for example, comparing the cancellation's `requestedAt` with the shipment's
+`dispatchedAt`, not with the time either message was processed. Explicit handling of late facts:
+deciding whether a late event changes past results, triggers a correction event, or is rejected with
+a reason. Value objects for time concepts, such as `Period`, `DueDate` or `EffectiveDate`, rather
+than raw timestamps (Section 9.2.2). And a clock injected into the domain, so that tests can control
+time (Section 16.1.3).
+
+**Why it is needed.** Systems that use processing time for business decisions behave correctly in
+tests and incorrectly in production, where queues, retries and outages reorder and delay messages.
+The resulting defects are hard to reproduce, because they depend on timing, and they often surface
+as customer disputes about deadlines.
+
+**Example.** A customer cancelled an order one minute before the warehouse dispatched it, but the
+cancellation message was delayed in a queue and processed after `ShipmentDispatched`. The original
+Order aggregate rejected the cancellation because the order was already shipped. The rule now
+compares the cancellation's `requestedAt` with the dispatch time; because the goods were already on
+their way, the late but valid cancellation becomes a return authorization instead of a rejection.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Events as commands in disguise. An aggregate publishes `SendConfirmationEmailRequested`, which is an
 instruction to a specific consumer rather than a fact. The publisher is coupled to the consumer's
@@ -599,6 +631,37 @@ clarified with warehouse staff, and turns status changes polled every minute int
 and `ShipmentDelivered` events. When the warehouse system was later replaced, only the adapter
 changed.
 
+### 9.6.4 Protecting the Model from Third-Party APIs
+
+**Definition.** A third-party anti-corruption layer is an anti-corruption layer placed between a
+context and an external provider's API, such as a payment, tax or shipping service, so that the
+provider's concepts, codes and failure modes are translated into the context's language.
+
+**Purpose.** Third-party APIs are designed for many customers and change on the provider's schedule.
+Translating them at the boundary keeps the domain model stable when the provider changes, makes it
+possible to support several providers and lets the domain express provider outcomes in business
+terms.
+
+**What it includes.** A port in domain terms, such as `PaymentAuthorization`, whose operations and
+results use the context's language (Section 5.2.2). An adapter per provider that maps requests and
+responses, including the translation of provider status and error codes into a small set of domain
+outcomes — authorized, declined with a business reason, or unknown. Translation of identifiers and
+units: the provider's references are stored alongside, never instead of, the domain's own
+identifiers, and amounts are converted into the domain's `Money` type with explicit rounding.
+Isolation of provider quirks, such as pagination styles, rate limits and webhook formats, entirely
+inside the adapter. And contract tests that run the same scenarios against a fake and the provider's
+sandbox, so that changes in the provider are detected before production (Section 16.5).
+
+**Why it is needed.** Provider codes and data structures tend to spread through a codebase: a
+decline code checked in the order logic, a provider reference used as a primary key, a status string
+compared in a report. When the provider changes its API or the business adds a second provider,
+every one of those places must change. An anti-corruption layer limits the change to one adapter.
+
+**Example.** The payment provider returns more than forty decline codes. The Payment context's
+adapter maps them to four domain outcomes — insufficient funds, card problem, suspected fraud and
+technical failure — each with a customer message and a retry rule. When a second provider was added,
+its adapter mapped its own codes to the same four outcomes, and no code outside the adapter changed.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 A thin pass-through called an anti-corruption layer. The layer forwards legacy objects with renamed
 fields, and the legacy status codes still drive the new context's logic. Translate meanings into the
@@ -652,6 +715,13 @@ application service reloaded the order and re-ran the command, and the rules the
 cancellation because the order was already confirmed. The conflict rate stayed below one in ten
 thousand commands, which the team recorded as evidence that the aggregate was small enough.
 
+**Time and providers.** Two refinements followed the first months of operation. A delayed
+cancellation exposed a rule written against processing time; the cancellation rule now compares
+business times, and the `OrderCancellationRequested` event carries `requestedAt` (Section 9.5.4).
+The payment provider's decline codes, which had begun to appear in the order logic, were moved
+behind the anti-corruption layer of the Payment context, so that the `Order` aggregate sees only the
+four domain outcomes (Section 9.6.4).
+
 **Result.** Unit tests of the `Order` aggregate, with no database, cover all five invariants and run in
 under a second. In the first six months, no invariant violation reached production, compared with
 eleven incidents in the previous year caused by the old system's status updates from several code
@@ -665,6 +735,8 @@ paths.
 - Business rules live in aggregates, value objects and domain services, not in application services.
 - Domain events are named as business facts and dispatched reliably after commit.
 - Foreign and legacy models reach the context only through anti-corruption layers that translate meaning.
+- Time-dependent rules use business time carried by events, not processing time.
+- Third-party codes and structures are translated into domain outcomes at the adapter.
 :::
 
 ## 9.8 Further Reading
