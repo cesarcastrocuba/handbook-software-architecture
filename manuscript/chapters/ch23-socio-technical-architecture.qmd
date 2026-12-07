@@ -707,6 +707,34 @@ than the old structure, while teams learned unfamiliar layers and the platform t
 tooling the stream-aligned teams needed. The teams agreed afterwards that collaboration mode during that
 period, rather than immediate service interfaces, was what made the boundaries settle quickly.
 
+**Teams and what they own.** The structure reached after eighteen months is the reference for the
+rest of the book. The storefront team, seven people, owns the web client's checkout and account
+pages, the mobile app and both backends for frontend. The catalogue team, six people, owns the
+Catalogue service, search and the product pages. The ordering team, seven people, owns Ordering,
+Customer and the order events; Notification, which it also owned at first, moved to the fulfilment
+team after the first cognitive-load survey. The payment team, five people, formed when Payment was
+extracted (Appendix A.5), owns the Payment service, reconciliation and the provider relationship.
+The fulfilment team, six people, owns Fulfilment, the partner integrations and the Customer Care
+context. The pricing team of four is the complicated-subsystem team for the pricing engine, and a
+platform team of six runs the deployment platform, observability and messaging.
+
+**Alternatives considered.** Three other structures were discussed when the rebuild started. Keeping
+the layer-based teams and improving coordination would have avoided the transition cost, but it
+would have preserved the shared schema and the three-team changes that caused the six-week lead
+time. Feature teams that take any work from a shared backlog across the whole codebase were
+considered for their flexibility; they were rejected because nobody would have owned the order
+events or the saga in the long term, and because each team would have needed to know every context.
+A single large team of about thirty people was rejected because coordination within it would have
+recreated the meetings the rebuild was meant to remove.
+
+**The transition plan.** The change was made in three steps over eighteen months, aligned with the
+decomposition of Section 11.7. The ordering and catalogue teams were formed first, from the back-end
+and database teams, together with the platform team. The storefront team followed when the new
+client was started, and the fulfilment team when the warehouse integration moved behind its
+anti-corruption layer. The payment team was formed last, when the regulatory audit made Payment's
+separate deployment necessary. Each step changed both the code ownership file and the on-call rota
+on the same day, so that responsibility and authority moved together.
+
 **Result.** Lead time for a typical feature fell from six weeks to under a week. The architecture board was
 replaced by the architecture forum, and the number of recorded decisions rose from a handful a year to more
 than a hundred, most of them made within teams with advice from others.
