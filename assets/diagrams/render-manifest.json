@@ -484,6 +484,31 @@
       "png_sha256": "d5828f9ebb1c373fbd05b71ee98f5213bd3bc39f63abe304391d0a943423792c",
       "source_sha256": "ee0a88d98bcdaa491d43c9fa29f50938d431f8f24ba9032f2cbc52eaf076ad15",
       "styled_source_sha256": "31210e62b2007cc8714b63a54bc091491bebb6fbd757b0ce3f261045bfdedb2f"
+    },
+    "ch17-gates": {
+      "png_sha256": "4d0697b3385d219b24d021eafd308c7e4c2ab07d03619861f0079ee6161095f8",
+      "source_sha256": "066c4855ec8ab1f65d4fe7a9e8e6958446f8756816167056f86aec7199b046a6",
+      "styled_source_sha256": "e46e6cc2302cdd422c3fc211e75eb077fb6161ddcfe43899625915d5f79dbeef"
+    },
+    "ch17-practice": {
+      "png_sha256": "b69c4b2332a5c63da3337d4908b0a3c6c09abf8065ac495035e92ab9bac471d8",
+      "source_sha256": "af7f4a54278ca417e4ea53c9abea5707e81e4d3090f2b1aac223ebb0ca26819c",
+      "styled_source_sha256": "9eb04b61807d0e068fe5b9a6f75c70a18cc880b84d881d07245e134753c54c26"
+    },
+    "ch17-readability": {
+      "png_sha256": "b876b7d50a370f7de6b241137fb737cbb5dd6f63b34b7fda0d5fbb406f7a01d9",
+      "source_sha256": "a719052dff4aed7ea46b1a2c39739b7eda1d0b2089d5affc7c9463e9720bb65e",
+      "styled_source_sha256": "b70e195b47a36dacd551964f078e550c70f55376469381716e8ac6e9ffe182f7"
+    },
+    "ch17-refactoring": {
+      "png_sha256": "7f7ef519f7c5e017a46a70365497c791e4608ff35292bc91043b01e82c745645",
+      "source_sha256": "566e0ecb54ac005a339e5f18cce85e20a392e946d9376579f751144ecbdc886b",
+      "styled_source_sha256": "3888f5bc993a1097920a3f528edc1c433bcd2b68c7a390a5c746988ea358fef6"
+    },
+    "ch17-review": {
+      "png_sha256": "743da20345bd70898ba7966b727841db7e8dbe713a4c9dd7a50f64a587aff23e",
+      "source_sha256": "078ed359de64dc7adb82d20116e40014ffdbea496dcb19317c388b596efdd9ce",
+      "styled_source_sha256": "de472a03d2183999c5624c840897611befdf8f3ac24f8f67b86e6a4890cb3282"
     }
   },
   "style": {

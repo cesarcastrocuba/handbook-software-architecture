@@ -17,6 +17,7 @@ chapters:
   - chapters/ch14-messaging-events.qmd
   - chapters/ch15-distributed-workflows-resilience.qmd
   - chapters/ch16-testable-architecture.qmd
+  - chapters/ch17-code-quality.qmd
 back: []
 appendices: []
 references: []
