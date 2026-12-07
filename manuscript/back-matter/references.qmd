@@ -40,6 +40,7 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Fowler, M. *Patterns of Enterprise Application Architecture*. Addison-Wesley, 2002.
 - Gamma, E., Helm, R., Johnson, R. and Vlissides, J. *Design Patterns: Elements of Reusable Object-Oriented Software*. Addison-Wesley, 1994.
 - Hombergs, T. *Get Your Hands Dirty on Clean Architecture*, 2nd ed. Packt, 2023.
+- Kircher, M. and Jain, P. *Pattern-Oriented Software Architecture, Volume 3: Patterns for Resource Management*. Wiley, 2004.
 - Martin, R. C. *Clean Architecture: A Craftsman’s Guide to Software Structure and Design*. Prentice Hall, 2018.
 - Schmidt, D. C., Stal, M., Rohnert, H. and Buschmann, F. *Pattern-Oriented Software Architecture, Volume 2: Patterns for Concurrent and Networked Objects*. Wiley, 2000.
 
@@ -84,6 +85,7 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Freeman, S. and Pryce, N. *Growing Object-Oriented Software, Guided by Tests*. Addison-Wesley, 2010.
 - Khorikov, V. *Unit Testing: Principles, Practices, and Patterns*. Manning, 2020.
 - Nicieja, K. *Writing Great Specifications*. Manning, 2018.
+- Rajput, D. *Hands-On Microservices — Monitoring and Testing*. Packt, 2018.
 - Smart, J. F. *BDD in Action*. Manning, 2015.
 
 ## Secure Software Design
@@ -104,6 +106,8 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Breshears, C. *The Art of Concurrency*. O’Reilly, 2009.
 - Davis, C. *Cloud Native Patterns*. Manning, 2019.
 - Flanders, S. *Mastering OpenTelemetry and Observability*. Wiley, 2025.
+- Gregg, B. *Systems Performance: Enterprise and the Cloud*, 2nd ed. Addison-Wesley, 2020. Recommended acquisition.
+- Hidalgo, A. *Implementing Service Level Objectives*. O’Reilly, 2020. Recommended acquisition.
 - Humble, J. and Farley, D. *Continuous Delivery*. Addison-Wesley, 2010.
 - Ibryam, B. and Huß, R. *Kubernetes Patterns*. O’Reilly, 2019.
 - Majors, C., Fong-Jones, L. and Miranda, G. *Observability Engineering*. O’Reilly, 2022.

@@ -10,7 +10,7 @@ shape performance, consistency and the cost of every later change. This chapter 
 inside one system or bounded context: choosing data models and storage engines, mapping objects to
 storage, transactions and consistency, separating reads from writes, event sourcing, caching, and
 evolving schemas without downtime. The *Solutions Architecture Handbook* covers data architecture
-across systems in its Chapter 9, including data platforms, governance and analytics; this chapter
+across systems in its [Chapter 9](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch09-data-architecture.html), including data platforms, governance and analytics; this chapter
 stays inside the boundary of a context that owns its data (Section 8.6).
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
@@ -776,5 +776,5 @@ released with expand-and-contract without downtime.
   and transition periods; recommended acquisition, not yet in the source library.
 - Greg Young, *Versioning in an Event Sourced System* (Leanpub): techniques for evolving events;
   recommended acquisition, not yet in the source library.
-- *Solutions Architecture Handbook*, Chapter 9: data architecture across systems, including data
+- *Solutions Architecture Handbook*, [Chapter 9](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch09-data-architecture.html): data architecture across systems, including data
   platforms, governance and analytics.

@@ -48,15 +48,15 @@ The primary readers are software architects and tech leads responsible for the s
 | Profile | What they use the handbook for | Start with |
 | :--- | :--- | :--- |
 | Software architect | The structure of one system, its decisions and how they are kept intact | The Software Architect Role; Chapters 1–7, then the relevant later parts |
-| Tech lead | Turning design into everyday practice in the team | Chapters 5, 6, 16, 17 and 20 |
+| Tech lead | Turning design into everyday practice in the team | Chapters 5, 6, 16, 17, 20 and 21 |
 | Senior developer moving into design | Principles, tactics and patterns in order | Chapters 1–3, then 5–7 |
 | Developer | The boundaries, contracts and tests that touch their code | Chapters 2, 6, 12 and 16 |
 | Domain-focused engineer | Modeling the business domain in code | Chapters 8–10 |
 | Front-end architect or engineer | Client architecture and its interfaces | Chapters 12 and 13 |
 | Engineer working on distributed components | Messaging, workflows and resilience | Chapters 11, 14 and 15 |
 | Security champion | Secure design at component and code level | Chapter 18 |
-| Solutions architect | The internals of a system under review | Chapters 1, 4, 11 and 22; Appendix E |
-| Engineering manager | Judging design health and delivery impact | Chapters 22 and 23; Appendix E |
+| Solutions architect | The internals of a system under review | Chapters 1, 4, 11 and 23; Appendix E |
+| Engineering manager | Judging design health and delivery impact | Chapters 23 and 24; Appendix E |
 
 : The handbook as a reference for each role and reader
 
@@ -72,8 +72,8 @@ The chapters are grouped in six parts, each answering one question.
 | II — Structuring a system | 4–7 | Which shapes can a system take, and how are boundaries kept? |
 | III — Domain and data | 8–10 | How does the domain drive the model and its data? |
 | IV — Distributed and client design | 11–15 | How do parts communicate across processes and with their clients? |
-| V — Building quality in | 16–20 | How are testability, security, performance and deployability designed in? |
-| VI — Evolution and practice | 21–23 | How does the architecture stay visible and changeable over time? |
+| V — Building quality in | 16–21 | How are testability, security, performance, observability and deployability designed in? |
+| VI — Evolution and practice | 22–24 | How does the architecture stay visible and changeable over time? |
 
 : Parts of the handbook
 
@@ -82,8 +82,8 @@ The chapters are grouped in six parts, each answering one question.
 - **Part II (Chapters 4–7)** covers architectural styles, domain-centric architectures such as hexagonal and clean architecture, modularity and design patterns in architectural context.
 - **Part III (Chapters 8–10)** covers strategic domain-driven design, tactical domain modeling and data design inside the system.
 - **Part IV (Chapters 11–15)** covers decomposition and service granularity, API design, client and front-end architecture, messaging and event-driven design, and distributed workflows and resilience.
-- **Part V (Chapters 16–20)** covers testable architecture, code quality, secure software design, performance, concurrency and observability, and designing for deployment.
-- **Part VI (Chapters 21–23)** covers architecture as code and living documentation, evolving architecture and technical debt, and socio-technical architecture.
+- **Part V (Chapters 16–21)** covers testable architecture and the complete test portfolio, code quality, secure software design, performance and concurrency, observability and operability, and designing for deployment.
+- **Part VI (Chapters 22–24)** covers architecture as code and living documentation, evolving architecture and technical debt, and socio-technical architecture.
 - **Conclusions** draw the cross-cutting principles together. **Appendices** provide worked cases on the reference scenario, catalogs of patterns, smells and tactics, a design review checklist, templates and the glossary. **References** list the sources cited and recommended for further reading.
 
 Every chapter follows the same anatomy: when to use it, a key takeaway, sections made of units that answer what a concept is, what it is for, what it includes and why it is needed, an example from the reference scenario for each section, a common pitfall, a decision and trade-off table, a worked example, a review checklist and further reading. Each concept is explained in one primary location and referenced elsewhere.
@@ -110,11 +110,11 @@ Rows are ordered by the handbook's reading sequence.
 | Keep a multi-step workflow correct and a component resilient | Chapter 15 |
 | Make the design testable and the tests trustworthy | Chapter 16 |
 | Build security into components and code | Chapter 18 |
-| Diagnose latency, contention or missing observability | Chapter 19 |
-| Deploy safely and often | Chapter 20 |
-| Keep diagrams and decisions in step with the code | Chapter 21 |
-| Prioritize technical debt or change legacy code | Chapter 22 |
-| Align teams with the architecture | Chapter 23 |
+| Diagnose latency, contention or missing observability | Chapters 19 and 20 |
+| Deploy safely and often | Chapter 21 |
+| Keep diagrams and decisions in step with the code | Chapter 22 |
+| Prioritize technical debt or change legacy code | Chapter 23 |
+| Align teams with the architecture | Chapter 24 |
 | Review a design before building or changing it | Appendix E |
 
 : Reading routes by need
@@ -125,7 +125,7 @@ Rows are ordered by the handbook's reading sequence.
 
 **Numbers and products.** All numeric targets are illustrative and must be calibrated to each system's demand, constraints and measurements. Languages, frameworks, tools and vendor products are named only as labelled examples.
 
-**Cross-references.** References such as "Section 6.3" point within this handbook. References to the companion book name it explicitly, as in "the *Solutions Architecture Handbook*, Section 10.3".
+**Cross-references.** References such as "Section 6.3", "Figure 6.1" or "Table 6.1" point within this handbook and, in the digital editions, are links to that place. References to the companion book name it explicitly, as in "the *Solutions Architecture Handbook*, [Section 10.3](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html#sec_10_3)"; in the digital editions they link to the published companion book.
 
 **Sources.** Each chapter's further reading lists the sources it draws on. Books that are recommended but not yet in the author's source library are marked as recommended acquisitions.
 

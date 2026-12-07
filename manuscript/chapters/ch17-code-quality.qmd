@@ -11,7 +11,7 @@ and is reviewed by people who understand the design. Code quality is therefore n
 or of individual pride: it determines how fast a team can change the system and how often those
 changes break it. This chapter covers readable code in large codebases, refactoring, code review as an
 architectural practice, static analysis and quality gates, and the professional practices that keep
-quality sustainable. Chapter 2 covered the design principles that code quality expresses; Chapter 22
+quality sustainable. Chapter 2 covered the design principles that code quality expresses; Chapter 23
 covers technical debt at the scale of the whole architecture.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
@@ -88,7 +88,7 @@ what a reader must know before changing it.
 or with the implementation (Ousterhout); comments that explain why, such as a regulatory constraint or a
 workaround for a defect in a dependency, with a reference; avoidance of comments that restate the code
 or that compensate for bad names (Martin, *Clean Code*); architecture decision records for decisions that
-span components (Chapter 21); and module-level documentation that explains a module's responsibility and
+span components (Chapter 22); and module-level documentation that explains a module's responsibility and
 its place in the design.
 
 **Why it is needed.** Code can say what and how; it rarely says why. Without the why, later developers
@@ -104,8 +104,8 @@ dialects, and makes deviations stand out as deliberate.
 
 **What it includes.** A written style guide, preferably adopting a community standard for the language;
 automatic formatting so that layout is never discussed; templates or reference implementations for
-common component types; shared conventions for errors, logging and configuration (Chapter 19 and
-Chapter 20); and the principle that a change follows local conventions unless it is changing them
+common component types; shared conventions for errors, logging and configuration (Chapter 20 and
+Chapter 21); and the principle that a change follows local conventions unless it is changing them
 everywhere (Winters, Manshreck and Wright).
 
 **Why it is needed.** In a large codebase, inconsistency is a tax on every reader and every tool. When
@@ -137,7 +137,7 @@ boundary. Translation at each architectural boundary: adapters convert technolog
 the port's terms (Section 5.2.3), and the outermost adapter converts outcomes into the protocol's
 representation, such as problem details (Section 12.3.1). A rule that each failure is logged once,
 where it is handled, with context and a correlation identifier, rather than logged and re-thrown at
-every layer (Section 19.4.1). No swallowed errors: a catch block either handles the failure,
+every layer (Section 20.1.1). No swallowed errors: a catch block either handles the failure,
 translates it or lets it propagate. And a documented pattern, with examples in the codebase, so that
 reviewers can point to it.
 
@@ -261,7 +261,7 @@ each step, with tests that assert behaviour rather than structure (Section 16.2)
 green step, so that a failed experiment can be abandoned cheaply; parallel change, in which a new
 interface is added, callers are migrated and the old interface removed in separate steps; and, for code
 without tests, characterization tests and seams introduced first. Working with legacy code and
-refactoring at the scale of many teams are covered in Chapter 22.
+refactoring at the scale of many teams are covered in Chapter 23.
 
 **Why it is needed.** Refactoring without safety turns into rewriting with hope. Developers who have been
 burned by a "small cleanup" that broke production stop refactoring. Tools, tests and small steps make
@@ -271,7 +271,7 @@ refactoring routine enough to be continuous.
 across three application services, a smell of divergent change. They first extracted a status policy
 into the `Order` aggregate in four commits, each passing all tests, and only then added the gift-order
 rules in one place. Later, replacing the money library across the codebase was run as a large-scale
-refactoring planned with the techniques of Chapter 22: a wrapper around the old library, an automated
+refactoring planned with the techniques of Chapter 23: a wrapper around the old library, an automated
 rewrite that migrated 340 call sites in batches, and a final change that removed the old library.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
@@ -287,7 +287,7 @@ Decide how to improve the structure of an area of code.
 | :--- | :--- | :--- |
 | Continuous refactoring within feature work | Most improvements; area under test | Steady improvement; needs discipline and tests |
 | Planned large-scale refactoring | Structural change across many modules | Big improvement; needs coordination and completion |
-| Rewrite of a component | Structure cannot be evolved or technology is obsolete | Clean result; high risk and long period of parallel systems (Chapter 22) |
+| Rewrite of a component | Structure cannot be evolved or technology is obsolete | Clean result; high risk and long period of parallel systems (Chapter 23) |
 :::
 
 ## 17.3 Code Review as Architecture Practice {#sec-code-review}
@@ -324,8 +324,8 @@ architecture: its layers, ports, module boundaries, dependencies and recorded de
 
 **Purpose.** It catches architectural erosion at the moment it is introduced, when it is cheapest to fix.
 
-**What it includes.** Questions such as: does this dependency point in the allowed direction (Section
-5.1)? Does this change reach into another module's internals (Section 6.3)? Does it put business rules in
+**What it includes.** Questions such as: does this dependency point in the allowed direction
+(Section 5.1)? Does this change reach into another module's internals (Section 6.3)? Does it put business rules in
 an adapter or a controller? Does it introduce a new pattern where an existing one applies? Does it
 contradict an architecture decision record? It also includes designated reviewers, such as code owners,
 for architecturally significant areas; and escalation to a design discussion when a change reveals that
@@ -440,7 +440,7 @@ rather than discovered months later.
 **What it includes.** Dependency rules between layers and modules (Section 6.3), such as "domain must not
 depend on infrastructure"; cycle detection between packages (Section 2.5); rules on which modules may use
 which external libraries; checks that public interfaces of modules are the only entry points; and
-fitness functions that measure architectural characteristics over time (Section 3.7 and Chapter 21). Rules
+fitness functions that measure architectural characteristics over time (Section 3.7 and Chapter 22). Rules
 are introduced with a baseline of existing violations, which are then reduced rather than ignored.
 
 **Why it is needed.** Architecture diagrams describe intent; code describes reality. Automated rules keep
@@ -456,7 +456,7 @@ duplication, coupling, test coverage and change frequency.
 **What it includes.** Cyclomatic and cognitive complexity per function; duplication; coupling and
 instability between components (Section 2.5); test coverage as a signal of untested code rather than a
 target; hotspots, the combination of high complexity and frequent change, which identify where
-improvement pays most (Chapter 22); trends rather than absolute values; and awareness that any metric used
+improvement pays most (Chapter 23); trends rather than absolute values; and awareness that any metric used
 as a target will be gamed.
 
 Table 17.3 summarizes how common metrics are best used.
@@ -486,7 +486,7 @@ rest to judgment.
 **What it includes.** Gates on new code rather than on the whole codebase, so that legacy problems do not
 block every change; a small set of blocking conditions, such as failing tests, type errors, broken
 architecture rules, known vulnerable dependencies (Chapter 18) and secrets in code; non-blocking reports
-for metrics and minor warnings; fast execution, so that gates do not slow feedback (Chapter 20); and a
+for metrics and minor warnings; fast execution, so that gates do not slow feedback (Chapter 21); and a
 process to change gates when they block legitimate work.
 
 **Why it is needed.** Too few gates and standards erode; too many and teams learn to bypass them. Gates
@@ -517,7 +517,7 @@ and updated by the build when a change improves it. Measures chosen for their li
 and risk: architecture violations (Section 17.4.2), new warnings from linters and type checkers,
 complexity of the most frequently changed files and missing tests for critical paths. Reporting of
 the trend, so that the team sees progress. A "boy-scout" convention that changes to a file leave it
-slightly better, focused on the hotspots that the team will touch again (Section 22.2.2). And a
+slightly better, focused on the hotspots that the team will touch again (Section 23.2.2). And a
 time-boxed exception procedure for urgent fixes that must temporarily worsen a measure, with a
 follow-up task.
 
@@ -584,7 +584,7 @@ system.
 **What it includes.** Estimates given as ranges with assumptions, not as promises (Martin, *The Clean
 Coder*); explaining trade-offs in business terms, such as risk of incidents or slower future delivery;
 offering options, such as reduced scope at full quality instead of full scope at reduced quality;
-recording deliberate shortcuts as technical debt with an owner and a plan (Chapter 22); and refusing to
+recording deliberate shortcuts as technical debt with an owner and a plan (Chapter 23); and refusing to
 skip practices, such as tests or review, that are part of the definition of done.
 
 **Why it is needed.** Pressure to deliver is constant, and shortcuts are invisible to those who request
@@ -618,7 +618,7 @@ degrading the quality of its work or the well-being of its members.
 includes refactoring, review and operational work rather than treating them as overhead; limits on work
 in progress, so that people finish tasks rather than juggle them; psychological safety, so that people
 raise problems and admit mistakes early; and attention to cognitive load, which architecture and team
-design influence (Chapter 23).
+design influence (Chapter 24).
 
 **Why it is needed.** Tired, overloaded developers make more mistakes, skip practices and leave. A codebase
 cannot remain healthy if the team that maintains it does not.
@@ -699,7 +699,7 @@ repository, reviewed by the whole team and revisited each quarter. It states the
 target, the size of change above which a reviewer may ask for a split, the labels for review
 comments (blocking, suggestion, question), the error-handling convention with links to examples, and
 the rule that every new architecture violation needs either a fix or an entry on the allow-list with
-an owner and a date. The debt register uses the fields of Section 22.2, and the team spends the
+an owner and a date. The debt register uses the fields of Section 23.2, and the team spends the
 weekly learning hour on a rotating topic chosen from recent review comments.
 
 **Figures behind the result.** The team kept the figures that showed the trend. Pull requests fell

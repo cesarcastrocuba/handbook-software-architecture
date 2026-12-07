@@ -14,7 +14,7 @@ in code, input handling and injection defenses, authentication and authorization
 application, secrets, cryptography and data protection, dependencies and the software supply chain, and
 verification standards. Section 3.5 introduced security tactics and Section 12.6 covered API security;
 the *Solutions Architecture Handbook* covers security architecture across systems, including identity,
-trust boundaries, vulnerability management and privacy engineering, in its Chapter 13. This chapter
+trust boundaries, vulnerability management and privacy engineering, in its [Chapter 13](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html). This chapter
 covers how a team designs and builds one system so that it is secure by construction.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
@@ -72,7 +72,7 @@ trees for high-value goals; abuse cases, which describe how a malicious or carel
 feature; attention to trust boundaries, where data or control passes between parties with different
 levels of trust; and catalogues such as the OWASP Top 10 lists as reminders of frequent weaknesses
 (Section 12.6). The *Solutions Architecture Handbook* covers methods and security requirements at system
-level in Section 13.1.
+level in [Section 13.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html#sec_13_1).
 
 **Why it is needed.** Unstructured discussions find the threats people already know about. A method
 prompts the questions nobody thought to ask, such as what happens if a message on an internal topic is
@@ -88,7 +88,7 @@ part of design and development, rather than producing it once for a release (Tar
 **What it includes.** Triggers for a threat-modeling conversation, such as a new data flow, a new external
 dependency, a change of trust boundary or handling of a new kind of sensitive data; short sessions within
 design discussions or refinement; threat models stored as text and diagrams in the repository next to
-the code (Chapter 21); threats tracked as work items or as tests; and periodic review of the whole model
+the code (Chapter 22); threats tracked as work items or as tests; and periodic review of the whole model
 for drift.
 
 **Why it is needed.** Large, infrequent threat models are out of date by the time they are approved, and
@@ -298,7 +298,7 @@ uploads outside the application's executable paths, under generated names; scann
 risk justifies it; serving user content from a separate origin; for outbound requests, allow-lists of
 destinations, rejection of internal and metadata addresses, no automatic following of redirects to other
 hosts, and network policies that restrict where components can connect (Section 12.6 and the *Solutions
-Architecture Handbook*, Section 13.4).
+Architecture Handbook*, [Section 13.4](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html#sec_13_4)).
 
 **Why it is needed.** Features such as "import from URL" or "upload an invoice" look harmless and are
 often added quickly. They are among the most common routes from an application into internal networks.
@@ -373,7 +373,7 @@ established by an identity provider, typically through tokens.
 decisions about who is calling.
 
 **What it includes.** Delegating authentication to a standards-based identity provider rather than
-building login (the *Solutions Architecture Handbook*, Section 13.2); validating every token's signature,
+building login (the *Solutions Architecture Handbook*, [Section 13.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html#sec_13_2)); validating every token's signature,
 issuer, audience, expiry and algorithm, using maintained libraries; mapping token claims to an application
 principal at the boundary, so that domain code depends on the principal and not on token formats;
 propagating identity between components with tokens issued for each audience rather than forwarding the
@@ -399,7 +399,7 @@ for every use case, not only in the user interface or gateway; object-level chec
 a specific resource, the defense against broken object level authorization (Section 12.6); deny by
 default; and the option of an externalized policy engine for complex, shared rules, with the domain still
 responsible for loading the data the decision needs. Authorization at system level is covered in the
-*Solutions Architecture Handbook*, Section 13.3.
+*Solutions Architecture Handbook*, [Section 13.3](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html#sec_13_3).
 
 **Why it is needed.** Broken access control is the most common serious weakness in web applications and
 APIs. It arises not from complex attacks but from a single forgotten check in one path.
@@ -417,7 +417,7 @@ not own the resource; a matrix of operations and roles maintained as test data; 
 endpoint lacks an authorization rule; audit records for security-relevant actions, such as changes of
 permissions, access to sensitive data and administrative operations, with the principal, time and object;
 protection of audit records from tampering; and exclusion of secrets and unnecessary personal data from
-those records (Chapter 19).
+those records (Chapter 20).
 
 **Why it is needed.** Positive tests, which show that allowed users can act, are written naturally.
 Negative tests, which show that others cannot, are the ones that catch vulnerabilities, and they are
@@ -465,7 +465,7 @@ limits the damage when one does leak.
 a secret store from which components obtain secrets at runtime, preferably with workload identity rather
 than a bootstrap secret; short-lived, automatically rotated credentials where the platform supports them;
 secret scanning in repositories and pipelines (Section 17.4); separation of secrets per environment and per
-component; and a tested procedure for revoking and rotating a leaked secret (Chapter 20).
+component; and a tested procedure for revoking and rotating a leaked secret (Chapter 21).
 
 **Why it is needed.** Secrets committed to repositories are found by automated scanners within minutes of
 being pushed to public locations, and they remain in history after deletion. Applications designed to
@@ -483,7 +483,7 @@ apparent.
 libraries that choose safe modes and parameters; authenticated encryption for data; password storage with
 slow, salted password-hashing functions designed for the purpose, not general hash functions; secure
 random number generators for tokens and keys; transport encryption for all traffic, including internal
-traffic between components (Chapter 15 and the *Solutions Architecture Handbook*, Section 13.4); keys held
+traffic between components (Chapter 15 and the *Solutions Architecture Handbook*, [Section 13.4](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html#sec_13_4)); keys held
 in a key management service and rotated; and crypto-agility, the ability to change algorithms through
 configuration as recommendations change (Stallings).
 
@@ -501,10 +501,10 @@ and control the processing of personal and other sensitive data.
 **What it includes.** Data minimization, collecting and keeping only what a feature needs; classification of
 fields, recorded in schemas and code; field-level encryption or tokenization for the most sensitive values,
 such as payment data handed to a provider's vault; masking in user interfaces and redaction in logs,
-traces and error messages (Chapter 19); limits on sensitive data in events (Section 14.1); retention and
+traces and error messages (Chapter 20); limits on sensitive data in events (Section 14.1); retention and
 deletion implemented in code and tested; and support for data-subject requests through well-defined
 access paths. Privacy engineering at system level is covered in the *Solutions Architecture Handbook*,
-Section 13.9.
+[Section 13.9](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html#sec_13_9).
 
 **Why it is needed.** Data that was never collected cannot leak, and data that is tokenized or encrypted at
 field level is useless to most attackers. Logs and events are the most common places where sensitive data
@@ -552,7 +552,7 @@ licence and the size of the code pulled in; pinned versions with lock files; aut
 vulnerability databases in the pipeline and continuously for deployed versions; automated update
 proposals, merged regularly so that updates stay small; removal of unused dependencies; and a policy for
 response times by severity. Vulnerability management across the organization is covered in the *Solutions
-Architecture Handbook*, Section 13.6.
+Architecture Handbook*, [Section 13.6](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html#sec_13_6).
 
 **Why it is needed.** Most known exploited vulnerabilities in applications are in dependencies. Teams that
 update rarely face large, risky upgrades when a critical vulnerability is announced; teams that update
@@ -570,7 +570,7 @@ through review (Section 17.3); builds on managed, ephemeral infrastructure from 
 definitions; dependency retrieval from trusted registries or internal mirrors, with protection against
 dependency confusion; signed artifacts and verification of signatures at deployment; provenance
 attestations recording how each artifact was built, as described by frameworks such as SLSA (a labelled
-example); and minimal permissions for pipeline credentials (Chapter 20).
+example); and minimal permissions for pipeline credentials (Chapter 21).
 
 **Why it is needed.** Supply-chain attacks target the build because one compromised pipeline or package
 reaches every system that uses it. Verifiable integrity turns "we think this is what we built" into
@@ -588,7 +588,7 @@ deployed system, and supports customers and regulators who ask for that informat
 CycloneDX are labelled examples); storage alongside the artifact and its provenance; continuous matching of
 SBOMs for deployed artifacts against new vulnerability reports; a response procedure that identifies
 affected services, owners and fixes; and practice runs of that procedure. Third-party and supplier
-security beyond the software itself is covered in the *Solutions Architecture Handbook*, Section 13.8.
+security beyond the software itself is covered in the *Solutions Architecture Handbook*, [Section 13.8](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html#sec_13_8).
 
 **Why it is needed.** When a critical vulnerability in a widely used library is announced, organizations
 without inventories spend days searching repositories and servers. Those with SBOMs know the answer at once
@@ -673,7 +673,7 @@ matrices and input validation (Section 18.4); dynamic application security testi
 periodic manual testing and penetration testing for business-logic flaws and chained attacks, guided by
 references such as the OWASP Web Security Testing Guide; and traceability from requirement identifiers to
 tests and their results. Security testing across systems is covered in the *Solutions Architecture
-Handbook*, Section 13.5.
+Handbook*, [Section 13.5](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html#sec_13_5).
 
 **Why it is needed.** Point-in-time assessments are out of date after the next release. Evidence generated by
 every build stays current and costs little to produce once the checks exist.
@@ -868,5 +868,5 @@ new provider features without design changes.
 - William Stallings, *Cryptography and Network Security*, 8th edition (2023): cryptographic algorithms and
   protocols.
 - OWASP, *Web Security Testing Guide* 4.2 (2020): testing techniques for web applications.
-- *Solutions Architecture Handbook*, Chapter 13: security architecture across systems, including identity,
+- *Solutions Architecture Handbook*, [Chapter 13](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html): security architecture across systems, including identity,
   trust boundaries, vulnerability management and privacy engineering.

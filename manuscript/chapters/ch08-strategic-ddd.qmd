@@ -421,7 +421,7 @@ line with the actual integrations and team arrangements as both change.
 landscape quickly and reveals relationships that have drifted from their intended pattern.
 
 **What it includes.** The map kept as a diagram in version control, drawn as code where possible
-(Chapter 21), with each relationship labelled by pattern and direction; a short description per
+(Chapter 22), with each relationship labelled by pattern and direction; a short description per
 relationship of the interface, contract tests and contact people; a review when a team, an
 integration or an external system changes; and checks against reality, such as comparing the map with
 actual dependencies found in code, build files and message subscriptions. The map should also show
@@ -512,7 +512,7 @@ software, rather than remaining a photograph that no one revisits.
 **What it includes.** Writing down candidate contexts, their language and their relationships within
 days; recording open questions with owners; creating or updating the glossary per context; validating
 the model with small spikes of code or tests that express the key rules; recording significant
-boundary decisions as architecture decision records (Chapter 21); and repeating sessions when
+boundary decisions as architecture decision records (Chapter 22); and repeating sessions when
 significant new knowledge or confusion appears, rather than treating modeling as a one-time phase.
 
 **Why it is needed.** Workshops create enthusiasm and insight that fade quickly. Without a deliberate
@@ -553,8 +553,8 @@ depends on.
 
 **Example.** The checkout's post-purchase event storming involved warehouse staff in one country,
 finance in another and the development teams in a third. It ran as three ninety-minute sessions over
-a week on a shared board. Silent writing in the first session produced the 180 events of Section
-8.7; the second session clustered them and found the three meanings of "order"; the third assigned
+a week on a shared board. Silent writing in the first session produced the 180 events of
+Section 8.7; the second session clustered them and found the three meanings of "order"; the third assigned
 hot spots to owners.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
@@ -631,7 +631,7 @@ between teams then matches the relationships between contexts.
 cognitive capacity; context relationships reflected in team interactions, such as partnerships
 between teams that plan together and customer–supplier agreements between teams with a clear
 upstream and downstream; and reorganization of contexts or teams when the mapping breaks down.
-Chapter 23 develops team design in depth.
+Chapter 24 develops team design in depth.
 
 **Why it is needed.** A context owned by several teams loses its consistent model, because each team
 pulls it toward its own needs. A team that owns many unrelated contexts cannot model any of them
@@ -783,5 +783,5 @@ revision followed by renaming in code.
   bounded contexts in practice.
 - Alberto Brandolini, *Introducing EventStorming* (Leanpub): the event-storming technique and its
   levels; recommended acquisition, not yet in the source library.
-- *Solutions Architecture Handbook*, Chapter 11: decomposition and domain modeling at solution
+- *Solutions Architecture Handbook*, [Chapter 11](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html): decomposition and domain modeling at solution
   level.

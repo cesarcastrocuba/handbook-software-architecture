@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_change { label="Every change";
+  unit [label="Unit, property,\napproval"]; stat [label="Static analysis,\ncomposition analysis"]; comp [label="Adapter, component,\ncontract"]; }
+ subgraph cluster_sched { label="Nightly or weekly";
+  load [label="Load, soak,\nfault injection"]; fuzz [label="Fuzzing,\ndynamic scans"]; }
+ subgraph cluster_release { label="Release";
+  smoke [class="focal", label="Smoke tests,\ncanary analysis"]; e2e [label="End-to-end\njourneys"]; }
+ subgraph cluster_prod { label="Production";
+  synth [label="Synthetic\njourneys"]; expl [label="Exploratory\nsessions"]; }
+ unit->load; comp->e2e; stat->fuzz; load->smoke; e2e->smoke; smoke->synth; fuzz->expl [style=dashed];
+}

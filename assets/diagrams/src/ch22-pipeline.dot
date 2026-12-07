@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_src { label="Sources"; labeljust="l";
+  s1 [label="Hand-written\nMarkdown"]; s2 [label="Architecture model"]; s3 [label="Code, annotations,\nspecs, schemas, config"];
+ }
+ gen [label="Generate\nviews, references,\nglossary"];
+ chk [class="focal", label="Check\nlinks, samples run,\nmodel vs code,\ncoverage of endpoints"];
+ pub [label="Publish\nportal with owner\nand commit"];
+ s1->chk; s2->gen; s3->gen; gen->chk->pub;
+}

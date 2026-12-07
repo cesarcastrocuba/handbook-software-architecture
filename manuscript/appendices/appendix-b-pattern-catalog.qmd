@@ -159,10 +159,10 @@ This catalog lists the patterns used in the handbook in one place, grouped by th
 | Test double (fake, stub, mock, spy) | Replace a collaborator in a test | Doubles drift from real behaviour without contract tests | 16.2.4 |
 | Walking skeleton | Prove the end-to-end architecture with a thin slice first | Early infrastructure effort before features | 1.5.3, 16.3.2 |
 | Consumer-driven contract | Let consumers state and verify what they need from a provider | Contract management and broker tooling | 16.5.1 |
-| Characterization test | Pin the current behaviour of legacy code before changing it | Pins bugs as well as features | 22.3.2 |
+| Characterization test | Pin the current behaviour of legacy code before changing it | Pins bugs as well as features | 23.3.2 |
 | Policy enforcement point | Check access where the resource is owned | Authorization logic in each owning component | 18.4.2 |
-| Feature flag | Separate deployment from release | Flag debt and combinatorial testing | 20.5.1 |
-| Canary and progressive delivery | Expose a change to a growing share of traffic | Requires good telemetry and automated rollback | 20.5.3 |
-| Immutable artifact | Build once and promote the same artifact through environments | Configuration must be fully externalized | 20.3.1 |
+| Feature flag | Separate deployment from release | Flag debt and combinatorial testing | 21.5.1 |
+| Canary and progressive delivery | Expose a change to a growing share of traffic | Requires good telemetry and automated rollback | 21.5.3 |
+| Immutable artifact | Build once and promote the same artifact through environments | Configuration must be fully externalized | 21.3.1 |
 
 : Testing, security and delivery patterns

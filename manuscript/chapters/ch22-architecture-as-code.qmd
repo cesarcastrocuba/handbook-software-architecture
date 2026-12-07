@@ -1,9 +1,9 @@
 ---
-title: "21. Architecture as Code and Living Documentation"
+title: "22. Architecture as Code and Living Documentation"
 profile: standard
 ---
 
-# 21. Architecture as Code and Living Documentation {#sec-architecture-as-code}
+# 22. Architecture as Code and Living Documentation {#sec-architecture-as-code}
 
 Architecture documentation has a reputation for being expensive to write and out of date by the time
 it is read. Both problems come from the same cause: documentation kept apart from the code, written in
@@ -12,7 +12,7 @@ is written in plain text, is generated from the code where possible and is teste
 changes with the system and stays trustworthy. This chapter covers documentation close to the code,
 diagrams as code and the C4 model, decision records in the repository, generated and tested
 documentation, and lightweight templates such as arc42. The *Solutions Architecture Handbook* covers
-architecture views, dynamic views and documentation practice across systems in its Chapter 5. This
+architecture views, dynamic views and documentation practice across systems in its [Chapter 5](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch05-architecture-documentation.html). This
 chapter covers how a team documents the internal architecture of one system so that the documentation
 remains accurate as the code evolves.
 
@@ -30,18 +30,18 @@ records, generate what can be derived from the code and test what must stay true
 template so that every system is documented in a familiar shape with the minimum needed.
 :::
 
-## 21.1 Documentation Close to the Code {#sec-docs-close-to-code}
+## 22.1 Documentation Close to the Code {#sec-docs-close-to-code}
 
 Documentation is more likely to be read, trusted and updated when it is found where developers work and
 changed in the same way as code. The aim is not to write more documentation but to put each piece of
 knowledge where the people who change the system will see it, and where the cost of keeping it accurate
 is lowest. Much of what teams write in separate documents is better expressed in the code itself, in a
-short file beside it, or in something generated from it. Figure 21.1 shows the kinds of knowledge a team keeps and where each is
+short file beside it, or in something generated from it. Figure 22.1 shows the kinds of knowledge a team keeps and where each is
 best held.
 
-![Figure 21.1 — Where architecture knowledge lives, from code to the repository to shared spaces](../../assets/diagrams/rendered/ch21-knowledge.png){#fig-21-1 width="100%"}
+![Figure 22.1 — Where architecture knowledge lives, from code to the repository to shared spaces](../../assets/diagrams/rendered/ch22-knowledge.png){#fig-22-1 width="100%"}
 
-### 21.1.1 Docs as Code
+### 22.1.1 Docs as Code
 
 **Definition.** Docs as code is the practice of writing documentation in plain-text formats, storing it in
 version control with the code, reviewing it through the same pull requests and publishing it through the
@@ -54,13 +54,13 @@ effort of keeping it current.
 each repository with a predictable structure; changes to documentation in the same pull request as the
 behaviour they describe; review of documentation by the code's reviewers (Section 17.3); automated
 publishing to a browsable site; and checks for broken links, spelling and formatting in the pipeline
-(Section 21.4).
+(Section 22.4).
 
 **Why it is needed.** Documentation kept in separate tools is changed by different people at different
 times, if at all. When it is part of the change, it is updated when the change is made, by the people who
 know what changed.
 
-### 21.1.2 Kinds of Knowledge and Where They Belong
+### 22.1.2 Kinds of Knowledge and Where They Belong
 
 **Definition.** Knowledge placement is the decision about where each kind of architectural knowledge is
 recorded: in the code itself, beside it in the repository, or in shared spaces outside it.
@@ -71,9 +71,9 @@ the amount of documentation that must be maintained by hand (Martraire).
 **What it includes.** Knowledge expressed in code, such as module structure, names in the domain language
 and annotations that mark architectural roles (Chapter 5 and Section 17.1); knowledge beside the code,
 such as decision records, diagrams as code, runbooks and the architecture overview; generated knowledge,
-such as API references and dependency diagrams (Section 21.4); and knowledge in shared spaces, such as
-cross-system landscapes and organization-wide standards, which belong to no single repository. Table
-21.1 summarizes the placement.
+such as API references and dependency diagrams (Section 22.4); and knowledge in shared spaces, such as
+cross-system landscapes and organization-wide standards, which belong to no single repository.
+Table 22.1 summarizes the placement.
 
 | Knowledge | Best placed | Kept accurate by |
 | :--- | :--- | :--- |
@@ -89,7 +89,7 @@ cross-system landscapes and organization-wide standards, which belong to no sing
 **Why it is needed.** A single wiki that tries to hold everything goes stale everywhere at once. Placing
 knowledge deliberately means most of it is maintained as a side effect of normal work.
 
-### 21.1.3 Evergreen and Living Content
+### 22.1.3 Evergreen and Living Content
 
 **Definition.** Evergreen content is documentation that remains true for a long time because it describes
 stable things, such as vision, principles and domain concepts. Living documentation evolves at the same
@@ -107,7 +107,7 @@ documents for drift.
 **Why it is needed.** Most stale documentation is evergreen prose that mentions volatile facts. Separating
 the two keeps hand-written documents stable and moves volatile facts into forms that update themselves.
 
-### 21.1.4 Writing for Readers
+### 22.1.4 Writing for Readers
 
 **Definition.** Writing for readers is the practice of shaping each document for a specific audience and
 question, rather than describing everything for everyone.
@@ -120,7 +120,7 @@ build, run and test it, and where to find more; an architecture overview for dev
 how-to guides for common tasks; reference material, often generated; explanations of key concepts and
 decisions; and a clear separation between these kinds, as suggested by documentation frameworks that
 distinguish tutorials, how-to guides, reference and explanation. Documentation for audiences beyond the
-team, such as auditors or partner teams, is covered in the *Solutions Architecture Handbook*, Section 5.3.
+team, such as auditors or partner teams, is covered in the *Solutions Architecture Handbook*, [Section 5.3](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch05-architecture-documentation.html#sec_5_3).
 
 **Why it is needed.** Documents that mix tutorial, reference and rationale serve no reader well. A few
 short documents, each with a clear reader and purpose, are read and maintained; one long document is not.
@@ -131,7 +131,7 @@ The overview describes Ordering's responsibilities, its place in the checkout an
 scenarios, but contains no instance counts or library versions; those are generated from configuration
 into a reference page. A link checker and a spell checker run in the pipeline.
 
-### 21.1.5 Onboarding Guides and Runbooks
+### 22.1.5 Onboarding Guides and Runbooks
 
 **Definition.** An onboarding guide is a short, task-oriented path that takes a new team member from
 a fresh clone to a first meaningful change. A runbook is a step-by-step procedure for an operational
@@ -143,10 +143,10 @@ how to get started and what to do when something breaks. Keeping them in the rep
 code and alerts they describe, makes them part of the system rather than an afterthought.
 
 **What it includes.** An onboarding guide that links the architecture overview, the local
-environment (Section 20.2.5), the main decision records and a suggested first task, with an estimate
+environment (Section 21.2.5), the main decision records and a suggested first task, with an estimate
 of the time each step takes. Runbooks linked directly from each alert, stating the symptom, the
 likely causes, the diagnostic steps with the exact queries or dashboards, the mitigation and the
-escalation path (Section 19.5.3). A rule that whoever follows a guide or runbook and finds it wrong
+escalation path (Section 20.2.3). A rule that whoever follows a guide or runbook and finds it wrong
 fixes it in the same week, through the usual review. Periodic testing: new team members follow the
 onboarding guide without help and record where they got stuck; runbooks are exercised in game days
 or drills. And a "last verified" date on each runbook, with an owner.
@@ -176,17 +176,17 @@ Decide where a component's architecture documentation lives.
 | Generated portal from repositories | Many repositories need one browsable view | Consistent and current; tooling to build and run |
 :::
 
-## 21.2 Diagrams as Code and the C4 Model {#sec-diagrams-c4}
+## 22.2 Diagrams as Code and the C4 Model {#sec-diagrams-c4}
 
 Diagrams communicate structure faster than prose, but hand-drawn diagrams drift and mean different things
 to different people. A shared notation and diagrams generated from text or models address both
 problems. A small set of diagrams at clearly defined levels of detail is enough for most systems;
 more diagrams mean more to keep aligned, so each one should earn its place by answering a question that
-readers actually ask. Figure 21.2 shows the levels of the C4 model.
+readers actually ask. Figure 22.2 shows the levels of the C4 model.
 
-![Figure 21.2 — The C4 model's levels: context, containers, components and code](../../assets/diagrams/rendered/ch21-c4.png){#fig-21-2 width="100%"}
+![Figure 22.2 — The C4 model's levels: context, containers, components and code](../../assets/diagrams/rendered/ch22-c4.png){#fig-22-2 width="100%"}
 
-### 21.2.1 The C4 Model
+### 22.2.1 The C4 Model
 
 **Definition.** The C4 model is a hierarchical way to describe software architecture through four levels of
 diagram: system context, containers, components and code (Brown).
@@ -201,7 +201,7 @@ major building blocks inside one container and their responsibilities; and the c
 to tools or omitted. Supplementary diagrams include dynamic diagrams for important flows and deployment
 diagrams for mapping containers to infrastructure (Brown).
 
-Table 21.2 relates each level to the question it answers and its typical audience.
+Table 22.2 relates each level to the question it answers and its typical audience.
 
 | Level | Question it answers | Typical audience |
 | :--- | :--- | :--- |
@@ -216,7 +216,7 @@ Table 21.2 relates each level to the question it answers and its typical audienc
 process, a library or a team. A shared, simple model removes that ambiguity without the weight of a formal
 modeling language.
 
-### 21.2.2 Notation and Diagram Discipline
+### 22.2.2 Notation and Diagram Discipline
 
 **Definition.** Diagram discipline is the set of conventions that make each diagram self-explanatory: a
 title, a key, labelled elements and labelled relationships.
@@ -228,12 +228,12 @@ elements labelled with name, type and a short description of responsibility; rel
 intent and, where useful, technology, such as "places orders using JSON over HTTPS"; direction of
 arrows used consistently; and avoidance of acronyms and unexplained icons (Brown). The *Solutions
 Architecture Handbook* discusses views and notations for communicating architecture across systems in
-Section 5.1.
+[Section 5.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch05-architecture-documentation.html#sec_5_1).
 
 **Why it is needed.** A diagram that needs a narrator fails as documentation. Discipline turns diagrams
 into durable artifacts that new readers can trust.
 
-### 21.2.3 Diagrams as Code
+### 22.2.3 Diagrams as Code
 
 **Definition.** Diagrams as code are diagrams described in text, either as drawings in a diagram language
 or as views of an architecture model, and rendered by tools.
@@ -252,7 +252,7 @@ Tools are labelled examples.
 merged, and each is updated separately. Diagrams from a shared model change together when the model
 changes.
 
-### 21.2.4 Keeping Diagrams Aligned with the Code
+### 22.2.4 Keeping Diagrams Aligned with the Code
 
 **Definition.** Alignment is the degree to which diagrams reflect the structure actually present in the
 code and deployment.
@@ -262,7 +262,7 @@ code and deployment.
 **What it includes.** Mapping between model elements and code, such as modules or packages annotated with
 the component they implement; generation of component or dependency diagrams from the code for
 comparison with the intended model; architecture rules that enforce the dependencies the model shows
-(Section 17.4); extraction of container information from deployment descriptors (Section 20.3); and
+(Section 17.4); extraction of container information from deployment descriptors (Section 21.3); and
 review of the model when a change adds, removes or renames a container or component.
 
 **Why it is needed.** The gap between the diagram and the code is called the model–code gap (Brown). Left
@@ -274,7 +274,7 @@ components of its own containers and their mapping to modules. The pipeline rend
 component views from the model, and a check compares Ordering's component dependencies, extracted from the
 code, with the model's relationships, failing on any dependency that the model does not show.
 
-### 21.2.5 Diagrams for Behaviour: Sequences and States
+### 22.2.5 Diagrams for Behaviour: Sequences and States
 
 **Definition.** Behavioural diagrams show how a system acts over time rather than how it is
 structured. Sequence diagrams show the messages exchanged between participants in one scenario;
@@ -290,7 +290,7 @@ or an impossible state.
 most important failure paths and the asynchronous flows — showing synchronous calls, messages,
 timeouts and compensations, rather than for every request. State diagrams for entities and workflows
 with significant life cycles, such as an order or a saga, generated from the code's state machine
-where possible so that the diagram cannot drift (Section 21.4.1). Both kept as text alongside the
+where possible so that the diagram cannot drift (Section 22.4.1). Both kept as text alongside the
 structural views and linked from the decision records that shaped them. And a review habit: when a
 scenario changes, its sequence diagram is updated in the same pull request, and a state diagram that
 shows a transition the code does not allow, or vice versa, is treated as a defect.
@@ -321,16 +321,16 @@ Decide how architecture diagrams are produced.
 | Graphical editor | One-off sketches and workshops | Fast and expressive; hard to maintain and review |
 :::
 
-## 21.3 Decision Records in the Repository {#sec-decision-records}
+## 22.3 Decision Records in the Repository {#sec-decision-records}
 
 Code shows what was decided; it rarely shows why, or what was rejected. Decision records capture the
 reasoning so that future developers can understand, respect or deliberately revise a decision. Records
 are cheap to write, a page or less, and their value grows with the age of the system: the decisions most
-in need of explanation are those made years earlier by people who have since left. Figure 21.3 shows the lifecycle of a decision record.
+in need of explanation are those made years earlier by people who have since left. Figure 22.3 shows the lifecycle of a decision record.
 
-![Figure 21.3 — The lifecycle of an architecture decision record](../../assets/diagrams/rendered/ch21-adr.png){#fig-21-3 width="100%"}
+![Figure 22.3 — The lifecycle of an architecture decision record](../../assets/diagrams/rendered/ch22-adr.png){#fig-22-3 width="100%"}
 
-### 21.3.1 Architecture Decision Records
+### 22.3.1 Architecture Decision Records
 
 **Definition.** An architecture decision record (ADR) is a short document that captures one significant
 decision, its context, the options considered and its consequences.
@@ -345,7 +345,7 @@ The format was popularized by Michael Nygard's 2011 article "Documenting Archite
 such as MADR are labelled examples. The decision tables at the end of each section of this book follow the
 same idea in compact form.
 
-Table 21.3 shows a compact record structure that suits most decisions.
+Table 22.3 shows a compact record structure that suits most decisions.
 
 | Field | Content |
 | :--- | :--- |
@@ -362,24 +362,24 @@ Table 21.3 shows a compact record structure that suits most decisions.
 developer who finds an odd design without a record either preserves it blindly or removes it unaware of
 the problem it solved.
 
-### 21.3.2 What Deserves a Record
+### 22.3.2 What Deserves a Record
 
 **Definition.** Decision significance is the judgment of which decisions are worth recording, based on their
 impact, cost of reversal and likelihood of being questioned.
 
 **Purpose.** It keeps the set of records small enough to be read while covering the decisions that matter.
 
-**What it includes.** Decisions that affect structure, such as decomposition and module boundaries (Chapter
-6 and Chapter 11); decisions that affect quality attributes, such as consistency models and caching
+**What it includes.** Decisions that affect structure, such as decomposition and module boundaries
+(Chapter 6 and Chapter 11); decisions that affect quality attributes, such as consistency models and caching
 (Chapter 10); choices of frameworks, platforms and protocols; decisions that constrain other teams, such
 as event schemas and API styles (Chapter 12 and Chapter 14); decisions that were contested or surprising;
-and decisions that deliberately accept technical debt (Chapter 22). Architecturally significant decisions
+and decisions that deliberately accept technical debt (Chapter 23). Architecturally significant decisions
 were introduced in Chapter 1.
 
 **Why it is needed.** Recording every choice buries the important ones; recording none loses them. A shared
 test of significance makes the decision to write a record itself quick.
 
-### 21.3.3 Writing and Reviewing Decisions
+### 22.3.3 Writing and Reviewing Decisions
 
 **Definition.** The decision process is the way a record moves from proposal to acceptance through
 discussion and review.
@@ -391,12 +391,12 @@ discussion in the pull request, with the people affected invited as reviewers; a
 kind of decision, such as the owning team or an architecture forum; acceptance by merging; supersession
 rather than editing, so that accepted records are immutable and history is preserved; and links between
 records and the code, issues and other records they affect. Facilitation of decisions in teams is covered
-in Chapter 23.
+in Chapter 24.
 
 **Why it is needed.** Decisions made privately are resented and ignored; decisions made by committee are slow.
 Records reviewed as pull requests combine openness with a clear point of decision.
 
-### 21.3.4 Using Records over Time
+### 22.3.4 Using Records over Time
 
 **Definition.** Using decision records over time means treating the collection as a navigable history that
 informs new decisions and onboarding.
@@ -434,16 +434,16 @@ Decide where decision records are kept.
 | Both, with links | Mixed local and shared decisions | Each decision where it belongs; links to maintain |
 :::
 
-## 21.4 Generated and Tested Documentation {#sec-generated-docs}
+## 22.4 Generated and Tested Documentation {#sec-generated-docs}
 
 The most reliable documentation is the documentation nobody has to remember to update. Generation
 derives it from the system; tests fail when hand-written documentation and the system disagree.
 Together they move the burden of accuracy from people's memory to the pipeline, which never forgets and
-runs on every change. Figure 21.4 shows the sources and checks of a documentation pipeline.
+runs on every change. Figure 22.4 shows the sources and checks of a documentation pipeline.
 
-![Figure 21.4 — A documentation pipeline: sources, generation, checks and publication](../../assets/diagrams/rendered/ch21-pipeline.png){#fig-21-4 width="100%"}
+![Figure 22.4 — A documentation pipeline: sources, generation, checks and publication](../../assets/diagrams/rendered/ch22-pipeline.png){#fig-22-4 width="100%"}
 
-### 21.4.1 Generating Reference Documentation
+### 22.4.1 Generating Reference Documentation
 
 **Definition.** Generated reference documentation is documentation produced automatically from
 authoritative sources, such as code, specifications, schemas and configuration.
@@ -452,23 +452,23 @@ authoritative sources, such as code, specifications, schemas and configuration.
 
 **What it includes.** API references generated from specifications (Section 12.5); event catalogues
 generated from schema registries (Section 14.5); module and dependency views generated from the code;
-configuration references generated from typed configuration classes (Section 20.2); database schema
+configuration references generated from typed configuration classes (Section 21.2); database schema
 documentation from migrations; and glossaries generated from annotated domain types, so that the
 ubiquitous language is documented where it is implemented (Section 8.2).
 
 **Why it is needed.** Detailed reference material is exactly the kind of documentation that drifts fastest
 when written by hand. Generated, it is always as current as its source.
 
-### 21.4.2 Executable and Tested Documentation
+### 22.4.2 Executable and Tested Documentation
 
 **Definition.** Tested documentation is documentation whose claims are checked automatically, so that the
 build fails when documentation and system disagree.
 
 **Purpose.** It makes documentation trustworthy by construction.
 
-**What it includes.** Executable specifications that serve as documentation of business rules (Section
-16.6); code samples in documentation compiled and run as tests; architecture rules that verify the
-dependencies described in diagrams (Section 21.2 and Section 17.4); checks that every public endpoint and
+**What it includes.** Executable specifications that serve as documentation of business rules
+(Section 16.6); code samples in documentation compiled and run as tests; architecture rules that verify the
+dependencies described in diagrams (Section 22.2 and Section 17.4); checks that every public endpoint and
 event is documented; link checkers and validators for documentation structure; and tests that fail when a
 documented configuration key no longer exists.
 
@@ -476,7 +476,7 @@ documented configuration key no longer exists.
 examples and claims are tested, readers can rely on them, and writers learn of drift at the moment it
 happens.
 
-### 21.4.3 Annotations and Knowledge Augmentation
+### 22.4.3 Annotations and Knowledge Augmentation
 
 **Definition.** Knowledge augmentation adds information to the code that cannot be inferred from it, such
 as architectural roles, design decisions or domain concepts, in a form that tools can read (Martraire).
@@ -493,7 +493,7 @@ architecture reports.
 port. A small amount of augmentation unlocks a large amount of generated documentation and enforceable
 rules.
 
-### 21.4.4 Publishing and Discoverability
+### 22.4.4 Publishing and Discoverability
 
 **Definition.** Publishing is the automated build of documentation from repositories into browsable sites
 or portals. Discoverability is the ease with which readers find the right document.
@@ -505,7 +505,7 @@ catalogue that aggregates documentation from many repositories, with ownership a
 consistent structure across repositories, so readers know where to look; search; versioned documentation
 for libraries and APIs with several supported versions; and metadata such as owner, last review date and
 status shown on each page. Developer portals and documentation site generators are labelled examples, and
-platform capabilities for them are covered in the *Solutions Architecture Handbook*, Chapter 17.
+platform capabilities for them are covered in the *Solutions Architecture Handbook*, [Chapter 17](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch17-platform-architecture.html).
 
 **Why it is needed.** Excellent documentation that cannot be found is not used. Publishing from the
 repositories into one discoverable place keeps the single source of truth in the code while making it
@@ -517,7 +517,7 @@ configuration classes and a glossary from annotated domain types. Code samples i
 compiled and run against a test instance. The result is published to the organization's developer portal,
 where each page shows its owner and the commit it was built from.
 
-### 21.4.5 Checking Documentation Quality
+### 22.4.5 Checking Documentation Quality
 
 **Definition.** Documentation quality checks are automated and manual checks that documentation is
 correct, current, findable and readable: links resolve, examples run, diagrams match the code,
@@ -527,9 +527,9 @@ owners exist and pages have been reviewed recently.
 keep the cost of maintenance low by catching problems at the change that causes them.
 
 **What it includes.** Automated checks in the documentation build: broken internal and external
-links, code examples compiled or run as tests (Section 21.4.2), diagrams regenerated and compared
+links, code examples compiled or run as tests (Section 22.4.2), diagrams regenerated and compared
 with the committed versions, model checks that flag dependencies present in code but absent from the
-architecture model (Section 21.2.4), and spelling and style linting for consistency. Metadata on
+architecture model (Section 22.2.4), and spelling and style linting for consistency. Metadata on
 hand-written pages — owner and last-reviewed date — with a report of pages past their review
 interval. Periodic sampling, in which a few statements are checked against the running system and
 the result recorded as an accuracy measure. Feedback from readers, through a simple way to flag a
@@ -561,17 +561,17 @@ Decide how a piece of documentation is kept accurate.
 | Hand-written and reviewed | Rationale and explanation | Expressive; accuracy depends on review discipline |
 :::
 
-## 21.5 Lightweight Templates (arc42) {#sec-arc42}
+## 22.5 Lightweight Templates (arc42) {#sec-arc42}
 
 A template gives every system's documentation the same shape, so that readers know where to look and
 writers know what to cover. Lightweight templates make every section optional and keep the emphasis on
 the minimum that is useful. A template is a checklist of questions a reader may have, not a form to be
 filled in, and its value lies as much in the sections a team deliberately leaves out as in those it
-writes. Figure 21.5 shows the sections of the arc42 template.
+writes. Figure 22.5 shows the sections of the arc42 template.
 
-![Figure 21.5 — The arc42 template's sections grouped by purpose](../../assets/diagrams/rendered/ch21-arc42.png){#fig-21-5 width="100%"}
+![Figure 22.5 — The arc42 template's sections grouped by purpose](../../assets/diagrams/rendered/ch22-arc42.png){#fig-22-5 width="100%"}
 
-### 21.5.1 The arc42 Template
+### 22.5.1 The arc42 Template
 
 **Definition.** arc42 is an open template for documenting software architectures, organized into twelve
 sections that cover goals, constraints, context, structure, behaviour, deployment, concepts, decisions,
@@ -589,7 +589,7 @@ real systems (Starke et al.).
 instead of the content, and each system ends up documented differently. A common template saves effort
 and makes systems comparable.
 
-### 21.5.2 Mapping the Template to Living Documentation
+### 22.5.2 Mapping the Template to Living Documentation
 
 **Definition.** Mapping is the decision about which template sections are written by hand, which link to
 other artifacts and which are generated.
@@ -598,11 +598,11 @@ other artifacts and which are generated.
 duplicated.
 
 **What it includes.** Hand-written sections for goals, constraints, solution strategy and quality
-requirements, kept short and evergreen (Section 21.1); context, building block and deployment views
-rendered from the architecture model (Section 21.2); the decisions section linking to the decision records
-(Section 21.3); crosscutting concepts linking to guides on topics such as error handling, security and
-observability; risks and technical debt linking to the debt register (Chapter 22); and the glossary
-generated from domain types (Section 21.4). Table 21.4 shows a typical mapping.
+requirements, kept short and evergreen (Section 22.1); context, building block and deployment views
+rendered from the architecture model (Section 22.2); the decisions section linking to the decision records
+(Section 22.3); crosscutting concepts linking to guides on topics such as error handling, security and
+observability; risks and technical debt linking to the debt register (Chapter 23); and the glossary
+generated from domain types (Section 22.4). Table 22.4 shows a typical mapping.
 
 | Template section | Source |
 | :--- | :--- |
@@ -620,7 +620,7 @@ generated from domain types (Section 21.4). Table 21.4 shows a typical mapping.
 **Why it is needed.** A template filled in by hand becomes another stale document. Mapped to living sources,
 it becomes an index that is always current.
 
-### 21.5.3 Right-Sizing Documentation
+### 22.5.3 Right-Sizing Documentation
 
 **Definition.** Right-sizing is the choice of how much documentation a system needs, based on its size,
 risk, audience and expected lifetime.
@@ -632,12 +632,12 @@ runbooks; more for systems with many teams, long lifetimes, regulatory scrutiny 
 the template by omitting sections that add nothing; documentation goals stated for each audience, such as
 onboarding in one week or passing an audit without a separate document; and review of documentation
 effort against its use. The *Solutions Architecture Handbook* works through right-sizing the checkout's
-description across systems in Section 5.4.
+description across systems in [Section 5.4](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch05-architecture-documentation.html#sec_5_4).
 
 **Why it is needed.** Documentation has a cost, and every page must be maintained. Documenting to an explicit
 goal keeps the effort proportionate.
 
-### 21.5.4 Other Templates and Views
+### 22.5.4 Other Templates and Views
 
 **Definition.** Other templates and view models are alternative structures for documenting architecture,
 such as the Views and Beyond approach and formal view sets.
@@ -676,7 +676,7 @@ Decide how documentation is structured across systems.
 | No template, README only | Small, short-lived components | Minimal effort; inconsistent across systems |
 :::
 
-## 21.6 Worked Example — Living Documentation for the Checkout {#sec-living-docs-worked-example}
+## 22.6 Worked Example — Living Documentation for the Checkout {#sec-living-docs-worked-example}
 
 *In practice:* Before the rebuild, checkout documentation consisted of a 90-page architecture document
 written for a review three years earlier, a wiki with diagrams in a graphical tool and no decision history.
@@ -687,7 +687,7 @@ batch jobs, adapters and scripts, and the only accurate picture of them was in t
 questions about the architecture by asking the two people who had been on the team longest, both of whom
 were planning to move on.
 
-**Design.** Table 21.5 records the documentation approach adopted for the rebuilt checkout.
+**Design.** Table 22.5 records the documentation approach adopted for the rebuilt checkout.
 
 | Concern | Decision |
 | :--- | :--- |
@@ -704,10 +704,10 @@ were planning to move on.
 
 **Behaviour, onboarding and checks.** The structural views were complemented by a generated state
 diagram of the Order aggregate and three text-based sequence diagrams for order placement, payment
-timeout and cancellation (Section 21.2.5). An onboarding guide and a runbook for every alert were
-added to the repository, each with an owner and a last-verified date (Section 21.1.5). The
+timeout and cancellation (Section 22.2.5). An onboarding guide and a runbook for every alert were
+added to the repository, each with an owner and a last-verified date (Section 22.1.5). The
 documentation build checks links, compiles examples and regenerates diagrams, and a monthly report
-lists pages past their review date (Section 21.4.5).
+lists pages past their review date (Section 22.4.5).
 
 **Verification.** After six months, the team sampled twenty statements from the documentation and checked
 them against the system; all twenty were accurate, against seven of twenty in the old document. The model
@@ -760,7 +760,7 @@ reversed without a superseding record.
 - The documentation build checks links, examples and diagrams, and stale pages are reported to their owners.
 :::
 
-## 21.7 Further Reading
+## 22.7 Further Reading
 
 - Cyrille Martraire, *Living Documentation* (2019): knowledge placement, evergreen content, knowledge
   augmentation and generated documentation.
@@ -770,5 +770,5 @@ reversed without a superseding record.
   the arc42 template applied to real systems.
 - Paul Clements et al., *Documenting Software Architectures: Views and Beyond* (2002): view-based
   documentation and its structure.
-- *Solutions Architecture Handbook*, Chapter 5: architecture views, dynamic views and documentation practice
+- *Solutions Architecture Handbook*, [Chapter 5](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch05-architecture-documentation.html): architecture views, dynamic views and documentation practice
   across systems.

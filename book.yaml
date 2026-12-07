@@ -18,8 +18,10 @@ license:
 manuscript:
   root: manuscript
   reading_order: manuscript/book.yml
+  glossary: appendices/appendix-g-glossary.qmd
 
 publication:
+  cross_reference_links: true
   formats:
     - html
     - pdf

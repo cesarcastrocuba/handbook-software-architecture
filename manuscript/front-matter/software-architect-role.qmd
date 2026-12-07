@@ -9,9 +9,9 @@ The software architect is accountable for the structural integrity of one system
 2. **Structure and boundaries.** Choose the system's style, define its modules or services from the domain, and keep the dependencies between them deliberate and enforced (Chapters 4–6 and Chapter 8).
 3. **Interfaces and contracts.** Make sure that APIs, events and module interfaces are designed for their consumers and can evolve compatibly (Chapters 12 and 14).
 4. **Quality by design.** Ensure that testability, security, performance, observability and deployability are designed into components rather than added after problems appear (Part V).
-5. **Decisions and documentation.** Make significant decisions visible, recorded and reviewable, and keep the architecture description close to the code (Chapter 21).
-6. **Evolution.** Protect architectural characteristics with fitness functions, keep technical debt visible and prioritized, and lead structural change in small steps (Chapter 22).
-7. **People.** Grow design skills in the team, facilitate decisions and align the architecture with the team structure (Chapter 23).
+5. **Decisions and documentation.** Make significant decisions visible, recorded and reviewable, and keep the architecture description close to the code (Chapter 22).
+6. **Evolution.** Protect architectural characteristics with fitness functions, keep technical debt visible and prioritized, and lead structural change in small steps (Chapter 23).
+7. **People.** Grow design skills in the team, facilitate decisions and align the architecture with the team structure (Chapter 24).
 :::
 
 ## Architect, Tech Lead and Developer
@@ -38,10 +38,10 @@ The tech lead owns how the team delivers: its practices, its pipeline and the da
 The software architect works mostly inside the team's normal flow rather than in separate architecture activities. Architecture happens in the following places:
 
 - **Refinement and planning.** Spotting stories that touch boundaries, contracts or quality attributes, and scheduling the design conversation before the code (Section 1.5).
-- **Design discussions.** Short, focused sessions on significant changes, using the decision tables and quality scenarios of the relevant chapters, ending in a decision record when the change is significant (Section 21.3).
+- **Design discussions.** Short, focused sessions on significant changes, using the decision tables and quality scenarios of the relevant chapters, ending in a decision record when the change is significant (Section 22.3).
 - **Code review.** Reviewing changes for design and boundaries first, and turning recurring findings into automated rules (Section 17.3 and Section 17.4).
 - **Pairing.** Working on the hardest or most structural changes alongside developers, which keeps the architect's knowledge of the code current and spreads design skills (Section 17.3.4).
-- **The pipeline.** Maintaining fitness functions and architecture rules so that the structure is checked on every change (Section 3.7 and Section 22.1).
+- **The pipeline.** Maintaining fitness functions and architecture rules so that the structure is checked on every change (Section 3.7 and Section 23.1).
 - **Incidents and retrospectives.** Using failures to find where the design let a problem spread, and feeding improvements back into the structure (Chapter 15 and Chapter 19).
 
 An architect who writes some production code, even a small amount, keeps the judgment that only contact with the code provides. An architect who writes none loses it within months.
@@ -52,7 +52,7 @@ The solutions architect is accountable for how a system fits into the wider solu
 
 - **Inputs from the solution level.** Quality attribute scenarios and service-level objectives that apply to the system, cross-system contracts and their evolution rules, security and privacy obligations, platform constraints and decisions that the system must respect. The *Solutions Architecture Handbook* describes how these are produced.
 - **Outputs to the solution level.** Evidence that the system meets its obligations, such as fitness-function results, contract test results and performance test results; the system's own decision records where they affect other systems; risks and constraints discovered inside the system that change solution-level assumptions; and estimates of the cost of proposed changes.
-- **Shared decisions.** Decisions that sit on the boundary, such as event schemas, API styles, consistency between systems and the split of responsibilities with neighbouring systems, are made together and recorded where both roles can find them (Section 21.3.4).
+- **Shared decisions.** Decisions that sit on the boundary, such as event schemas, API styles, consistency between systems and the split of responsibilities with neighbouring systems, are made together and recorded where both roles can find them (Section 22.3.4).
 
 When the two roles are held by the same person, these remain distinct perspectives, and switching between them deliberately avoids optimizing one system at the expense of the solution, or the reverse.
 
@@ -61,8 +61,8 @@ When the two roles are held by the same person, these remain distinct perspectiv
 The software architect's most durable contribution is a team that designs well without the architect in the room. That contribution comes from teaching and facilitation more than from decisions.
 
 - **Mentoring.** Explaining the reasons behind decisions, not only the decisions; reviewing designs with developers rather than for them; pairing on unfamiliar techniques; and gradually handing over areas of the design as developers gain confidence.
-- **Making knowledge explicit.** Turning tacit knowledge into principles, decision records, architecture rules and short guides that new team members can read (Chapter 21).
-- **Facilitating decisions.** Running collaborative modeling, trade-off discussions and advice processes in which the people closest to the problem decide (Section 8.5 and Section 23.5).
+- **Making knowledge explicit.** Turning tacit knowledge into principles, decision records, architecture rules and short guides that new team members can read (Chapter 22).
+- **Facilitating decisions.** Running collaborative modeling, trade-off discussions and advice processes in which the people closest to the problem decide (Section 8.5 and Section 24.5).
 - **Creating safety.** Treating disagreement as information, inviting quieter team members to contribute, and admitting when a decision of the architect's turned out to be wrong.
 
 A useful test of the role is to ask how many of the team's significant design decisions in the last quarter were made, well, without the architect's direct involvement. A rising number is a sign of success, not of irrelevance.
@@ -74,9 +74,9 @@ The role needs depth in software design and at least one technology stack, bread
 Common anti-patterns:
 
 - **Ivory-tower architect** — designs without writing or reviewing code; decisions are ignored or quietly reversed by the team.
-- **Architecture astronaut** — adds abstraction, layers and generality beyond what the requirements justify (Section 22.1).
+- **Architecture astronaut** — adds abstraction, layers and generality beyond what the requirements justify (Section 23.1).
 - **Framework-first design** — lets a framework or product dictate the structure before the domain and characteristics are understood (Chapter 5).
-- **Decision bottleneck** — every design choice waits for the architect, which slows the team and teaches it not to decide (Section 23.5).
-- **Diagram-only architecture** — maintains diagrams that no longer match the code, with no rules or tests to keep them aligned (Section 21.2).
-- **Hero refactorer** — fixes structural problems alone and in large batches, rather than in small steps with the team, so knowledge does not spread (Section 22.4).
-- **Silent trade-offs** — accepts shortcuts without recording them, so technical debt is invisible until it is expensive (Section 22.2).
+- **Decision bottleneck** — every design choice waits for the architect, which slows the team and teaches it not to decide (Section 24.5).
+- **Diagram-only architecture** — maintains diagrams that no longer match the code, with no rules or tests to keep them aligned (Section 22.2).
+- **Hero refactorer** — fixes structural problems alone and in large batches, rather than in small steps with the team, so knowledge does not spread (Section 23.4).
+- **Silent trade-offs** — accepts shortcuts without recording them, so technical debt is invisible until it is expensive (Section 23.2).

@@ -12,7 +12,7 @@ covers strategies for finding service boundaries, the drivers that set their siz
 with them, how an existing system is decomposed incrementally, and the anti-patterns that make
 distributed systems worse than the monoliths they replaced. Chapter 4 introduced the distributed
 styles and Chapter 6 the modules that make good services; the *Solutions Architecture Handbook*
-treats decomposition across a portfolio of systems in its Sections 11.1 and 18.1.
+treats decomposition across a portfolio of systems in its Sections [11.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_1) and [18.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html#sec_18_1).
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - A team is considering moving from a monolith to services, or is designing a new distributed system.
@@ -69,7 +69,7 @@ the network is reliable, latency is zero, bandwidth is infinite and the topology
 (Section 15.1); loss of local transactions, replaced by sagas and eventual consistency; operational
 effort for deployment, monitoring, tracing and on-call per service; testing across services;
 versioning of interfaces; and the platform that all of this requires (*Solutions Architecture
-Handbook*, Chapter 17).
+Handbook*, [Chapter 17](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch17-platform-architecture.html)).
 
 **Why it is needed.** The costs of distribution are paid every day, by every change and every incident,
 while the benefits are realized only if the reasons were real. Teams that underestimate the costs end
@@ -114,8 +114,8 @@ before its benefits, and the first incidents in production are spent learning sk
 have been in place.
 
 **What it includes.** A deployment pipeline that can build, test and deploy each unit independently,
-with rollback (Section 20.4). Distributed tracing and correlated logs, so that a request can be
-followed across services (Section 19.4). Contract tests between consumer and provider, so that
+with rollback (Section 21.4). Distributed tracing and correlated logs, so that a request can be
+followed across services (Section 20.1). Contract tests between consumer and provider, so that
 independent deployment does not mean independent breakage (Section 16.5). Resilience defaults in
 every remote call — timeouts, retries with idempotency and circuit breakers (Section 15.4). On-call
 ownership for each unit, with runbooks. And a modular codebase in which the candidate boundary is
@@ -205,7 +205,7 @@ releases, which is the main organizational benefit of services.
 **What it includes.** Team topology as an input to the boundaries: one team owns one or a few related
 services; no service is owned by several teams; team cognitive load considered when sizing; and, where
 the current organization does not fit the desired architecture, a plan to change both together
-(Chapter 23). Team boundaries are a constraint and a check, not the only criterion; a boundary that
+(Chapter 24). Team boundaries are a constraint and a check, not the only criterion; a boundary that
 fits a team but cuts a context will cause coordination anyway.
 
 **Why it is needed.** Services that several teams must change together reintroduce the release
@@ -310,7 +310,7 @@ leaves an explanation for future maintainers.
 **What it includes.** A table of drivers for the candidate boundary with evidence and a weight derived
 from the characteristic each affects; a qualitative or simple numerical comparison; an architecture
 decision record stating the boundary, the drivers that decided it and the evidence that would reverse
-it (Chapter 21); and a review date. When drivers are balanced, the default is to keep functions
+it (Chapter 22); and a review date. When drivers are balanced, the default is to keep functions
 together, because splitting later is easier than merging later.
 
 **Why it is needed.** Granularity decisions are usually made in meetings and forgotten. When the next
@@ -444,7 +444,7 @@ would couple the services again.
 (Section 10.4); a reporting or analytical store outside the services, fed by events or change data
 capture from each service's store, with its own schema designed for analysis; data contracts that tell
 service teams which fields downstream reporting depends on; and clear ownership of the analytical
-store by a data team or platform (*Solutions Architecture Handbook*, Chapter 9). Reports that need
+store by a data team or platform (*Solutions Architecture Handbook*, [Chapter 9](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch09-data-architecture.html)). Reports that need
 up-to-the-second accuracy are rare and are served by service APIs rather than by the analytical store.
 
 **Why it is needed.** Reports are often the last reason a shared database survives a decomposition. If
@@ -773,5 +773,5 @@ evidence that would justify further splitting.
   subdomain, sagas and the database-per-service pattern.
 - Mark Richards, *Microservices Antipatterns and Pitfalls* (2016): common decomposition mistakes and
   their remedies.
-- *Solutions Architecture Handbook*, Sections 11.1 and 18.1: decomposition and modernization across a
+- *Solutions Architecture Handbook*, Sections [11.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_1) and [18.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html#sec_18_1): decomposition and modernization across a
   portfolio of systems.

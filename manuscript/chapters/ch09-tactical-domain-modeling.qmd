@@ -10,8 +10,8 @@ tactical patterns of domain-driven design give business rules a precise structur
 identity, value objects that are defined by their attributes, aggregates that protect invariants,
 domain services, factories and repositories, domain events, and anti-corruption layers that keep
 foreign models out. This chapter explains each pattern with the decisions it involves, and shows how
-they combine in the Order context of the checkout. It builds on the domain logic patterns of Section
-7.3 and on the bounded contexts of Chapter 8.
+they combine in the Order context of the checkout. It builds on the domain logic patterns of
+Section 7.3 and on the bounded contexts of Chapter 8.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - A bounded context has rich, interacting business rules, and the team is designing its model.
@@ -272,7 +272,7 @@ different parts of one aggregate at once, the aggregate is probably too large.
 aggregates that are too small cannot enforce their rules. Boundaries derived from invariants rather
 than from data relationships avoid both problems.
 
-### 9.3.3 Transactions and References Between Aggregates
+### 9.3.3 Transactions and Referencing Between Aggregates
 
 **Definition.** The aggregate transaction rule states that one transaction changes one aggregate;
 aggregates refer to each other by identity rather than by object reference.
@@ -446,8 +446,8 @@ Decide where a business rule lives.
 ## 9.5 Domain Events {#sec-domain-events}
 
 A domain event records that something significant happened in the domain. Events connect aggregates
-without coupling them, and they are the natural boundary between a context and its neighbors. Figure
-9.5 shows events flowing from an aggregate to handlers inside and outside the context.
+without coupling them, and they are the natural boundary between a context and its neighbors.
+Figure 9.5 shows events flowing from an aggregate to handlers inside and outside the context.
 
 ![Figure 9.5 — Domain events from an aggregate to internal handlers and integration events](../../assets/diagrams/rendered/ch09-domain-events.png){#fig-9-5 width="100%"}
 
@@ -459,8 +459,8 @@ the past tense, such as `OrderConfirmed` or `PaymentRejected`, with the data nee
 **Purpose.** It makes significant state changes explicit in the model and in the language, and it lets
 other parts of the system react without the source knowing them.
 
-**What it includes.** Event names that experts recognize, often discovered in event storming (Section
-8.5); data including the aggregate identifier, the time it occurred and the relevant facts, but not
+**What it includes.** Event names that experts recognize, often discovered in event storming
+(Section 8.5); data including the aggregate identifier, the time it occurred and the relevant facts, but not
 the whole aggregate; creation by the aggregate root inside the method that changes state, so that
 the event and the change cannot diverge; and collection of events by the aggregate for dispatch after
 the transaction succeeds.
@@ -618,7 +618,7 @@ step and keeping the business running throughout.
 model hurts most; building it in a new context; routing its requests to the new context; keeping data
 synchronized in both directions through the anti-corruption layer during the transition; and removing
 the legacy part once no consumer depends on it. Chapter 11 covers the routing and data-migration
-patterns, and Chapter 22 the wider management of evolution.
+patterns, and Chapter 23 the wider management of evolution.
 
 **Why it is needed.** Legacy replacement projects that try to rebuild everything before switching over
 often fail or run years late. Incremental strangling, protected by anti-corruption layers, turns
@@ -731,7 +731,7 @@ triggers a void or refund; once Fulfilment reports the shipment, the order recor
 and refuses cancellation. `REJECTED` and `CANCELLED` are terminal, and a shipped order changes only
 through the returns process of Customer Care. Every transition is a method on the aggregate that
 checks the invariants and records a domain event, so the state diagram generated from the code
-(Section 21.2.5) and this description cannot drift apart without a failing test.
+(Section 22.2.5) and this description cannot drift apart without a failing test.
 
 **Alternatives considered.** The aggregate boundary was the main design decision, and two
 alternatives were recorded with it. A larger aggregate including the customer's open orders, so that
@@ -777,5 +777,5 @@ paths.
   event-sourced domain models.
 - Scott Wlaschin, *Domain Modeling Made Functional* (2018): modeling with types, value objects and
   workflows in a functional style; recommended acquisition, not yet in the source library.
-- *Solutions Architecture Handbook*, Section 11.2: internal structure and domain modeling at solution
+- *Solutions Architecture Handbook*, [Section 11.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_2): internal structure and domain modeling at solution
   level.

@@ -1,9 +1,9 @@
 ---
-title: "22. Evolving Architecture and Technical Debt"
+title: "23. Evolving Architecture and Technical Debt"
 profile: standard
 ---
 
-# 22. Evolving Architecture and Technical Debt {#sec-evolving-architecture}
+# 23. Evolving Architecture and Technical Debt {#sec-evolving-architecture}
 
 No architecture survives contact with years of changing requirements unchanged. Markets shift, teams
 grow, technologies age and early assumptions turn out wrong. The question is not whether the
@@ -12,7 +12,7 @@ crises and rewrites. This chapter covers evolutionary architecture, technical de
 classify and prioritize it, working with legacy code, refactoring at scale, and large-scale change and
 deprecation. Chapter 17 covered everyday refactoring and Section 11.5 covered incremental migration from
 a monolith to services; the *Solutions Architecture Handbook* covers modernization, architecture
-economics and roadmaps across systems in its Chapter 18. This chapter covers how a team keeps the
+economics and roadmaps across systems in its [Chapter 18](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html). This chapter covers how a team keeps the
 internal architecture of one system fit for purpose over its whole life.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
@@ -30,17 +30,17 @@ changing it, run large refactorings as incremental, measured programmes with a d
 every migration by removing what it replaces.
 :::
 
-## 22.1 Evolutionary Architecture {#sec-evolutionary-architecture}
+## 23.1 Evolutionary Architecture {#sec-evolutionary-architecture}
 
 An evolutionary architecture supports guided, incremental change across multiple dimensions. It does not
 predict the future; it makes change cheap and protects what must not degrade. The architect's role
 shifts from producing a design up front to setting the guardrails within which many teams can change the
-system safely, and to adjusting those guardrails as the business and the system evolve. Figure 22.1 shows the
+system safely, and to adjusting those guardrails as the business and the system evolve. Figure 23.1 shows the
 elements that guide evolution.
 
-![Figure 22.1 — Guided evolution: fitness functions, incremental change and reversible decisions](../../assets/diagrams/rendered/ch22-evolution.png){#fig-22-1 width="100%"}
+![Figure 23.1 — Guided evolution: fitness functions, incremental change and reversible decisions](../../assets/diagrams/rendered/ch23-evolution.png){#fig-23-1 width="100%"}
 
-### 22.1.1 Designing for Change
+### 23.1.1 Designing for Change
 
 **Definition.** Designing for change is the practice of structuring a system so that the changes most
 likely to happen are cheap to make, without speculating about specific future features.
@@ -48,8 +48,8 @@ likely to happen are cheap to make, without speculating about specific future fe
 **Purpose.** It keeps the cost of change low over the system's life, which is where most of its total
 cost lies.
 
-**What it includes.** Modularity and information hiding around the decisions most likely to change (Section
-2.3 and Chapter 6); dependency inversion so that volatile details depend on stable policies (Chapter 5);
+**What it includes.** Modularity and information hiding around the decisions most likely to change
+(Section 2.3 and Chapter 6); dependency inversion so that volatile details depend on stable policies (Chapter 5);
 contracts that can evolve compatibly (Section 12.4 and Section 14.5); avoidance of speculative generality,
 which adds flexibility nobody uses; and a preference for simple designs that can be refactored over
 complex designs that try to anticipate every need. Richards and Ford describe architecture as the parts of
@@ -59,7 +59,7 @@ a system that are hard to change, which makes reducing the number of such parts 
 requirements change, which they always do. Systems designed for change absorb new requirements in the
 places built to absorb them.
 
-### 22.1.2 Fitness Functions as Guardrails
+### 23.1.2 Fitness Functions as Guardrails
 
 **Definition.** An architectural fitness function is an objective, automated or manual check of how well
 a system meets an architectural characteristic, such as a dependency rule, a latency budget or a
@@ -69,14 +69,14 @@ coupling metric (Section 3.7).
 evolution does not degrade them unnoticed.
 
 **What it includes.** Atomic fitness functions that check one characteristic, such as cycles between
-modules (Section 17.4); holistic ones that check several together, such as latency under load (Section
-19.6); triggered checks in the pipeline and continuous checks in production; thresholds derived from
+modules (Section 17.4); holistic ones that check several together, such as latency under load
+(Section 16.7); triggered checks in the pipeline and continuous checks in production; thresholds derived from
 quality scenarios (Chapter 1); and review of fitness functions when priorities change, since the
 characteristics that matter evolve too. Building evolutionary architectures around fitness functions is
 described by Ford, Parsons and Kua; the second edition of their book is a recommended acquisition, not yet
 in the source library.
 
-Table 22.1 gives examples of fitness functions for common characteristics.
+Table 23.1 gives examples of fitness functions for common characteristics.
 
 | Characteristic | Fitness function | Where it runs |
 | :--- | :--- | :--- |
@@ -92,7 +92,7 @@ Table 22.1 gives examples of fitness functions for common characteristics.
 Architectural qualities erode a little with each change until they are lost. Fitness functions make that
 erosion visible at the change that causes it.
 
-### 22.1.3 Reversibility and the Last Responsible Moment
+### 23.1.3 Reversibility and the Last Responsible Moment
 
 **Definition.** Reversibility is the ease with which a decision can be undone. The last responsible moment
 is the latest point at which a decision can be made before the cost of not deciding exceeds the benefit
@@ -106,12 +106,12 @@ reversible ones and careful analysis for irreversible ones (Chapter 1); abstract
 decisions likely to be revisited, such as the choice of a message broker behind a port (Section 16.1);
 spikes and prototypes that buy information before committing; staged commitments, such as starting with a
 modular monolith before splitting services (Section 11.1); and decision records that state the conditions
-under which a decision should be revisited (Section 21.3).
+under which a decision should be revisited (Section 22.3).
 
 **Why it is needed.** Many early architectural decisions are made with the least information the project
 will ever have. Making those decisions reversible, or deferring them, avoids locking in guesses.
 
-### 22.1.4 Incremental Change and Feedback
+### 23.1.4 Incremental Change and Feedback
 
 **Definition.** Incremental change is the practice of evolving an architecture through small, independently
 deployable steps, each verified in production before the next.
@@ -119,8 +119,8 @@ deployable steps, each verified in production before the next.
 **Purpose.** It reduces the risk of architectural change and provides feedback that informs the next step.
 
 **What it includes.** Architecture changes delivered through the same pipeline and practices as features
-(Chapter 20); parallel change and expand-and-contract for interfaces and data (Section 20.2); feature flags
-and abstractions that let old and new structures coexist (Section 20.5); measurement of the effect of each
+(Chapter 21); parallel change and expand-and-contract for interfaces and data (Section 21.2); feature flags
+and abstractions that let old and new structures coexist (Section 21.5); measurement of the effect of each
 step on fitness functions and delivery metrics; and the willingness to stop or reverse a direction that
 evidence does not support.
 
@@ -134,7 +134,7 @@ record classified it as costly to reverse; the team first moved all broker acces
 publisher and consumer ports, ran a two-week spike with the candidate broker behind the same ports, and
 only then decided, keeping the option to return.
 
-### 22.1.5 Measuring Evolvability
+### 23.1.5 Measuring Evolvability
 
 **Definition.** Evolvability is the ease with which a system absorbs the changes its business needs.
 Measuring it means tracking indicators of how expensive change has become — in time, in scope and in
@@ -145,11 +145,11 @@ evolvability make that trend visible, connect it to specific parts of the system
 for investing in structural work before delivery slows to a crawl.
 
 **What it includes.** Delivery measures that reflect the cost of change: lead time for changes,
-deployment frequency and change failure rate, tracked per component where possible (Section 23.4.1).
+deployment frequency and change failure rate, tracked per component where possible (Section 24.4.1).
 Change-scope measures: the number of files, modules or teams touched by a typical change, and the
 share of changes confined to one module (Section 6.6). Coupling and hotspot measures from version
 history: files that change together across boundaries, and files that are both complex and
-frequently changed (Section 22.2.2). Architectural measures from fitness functions: dependency
+frequently changed (Section 23.2.2). Architectural measures from fitness functions: dependency
 violations, cycles and contract breaks over time. And a short review, quarterly or after each
 significant change, that reads the trends together and decides whether structural work should enter
 the plan. No single number is enough; the combination shows where and why change is getting harder.
@@ -162,7 +162,7 @@ that explains it.
 **Example.** The Order service team reviews four measures each quarter: lead time per component, the
 share of single-module changes, the top ten hotspots and fitness-function violations. A rise in lead
 time for returns, together with a hotspot report dominated by legacy returns code, justified the
-returns work in the evolution programme of Section 22.6.
+returns work in the evolution programme of Section 23.6.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Designing for every future. The team builds plug-in mechanisms, generic workflow engines and configurable
@@ -180,16 +180,16 @@ Decide how to approach an uncertain architectural decision.
 | Spike or prototype first | Decision is costly to reverse | Evidence before commitment; time spent on the spike |
 :::
 
-## 22.2 Technical Debt: Identify, Classify, Prioritize {#sec-technical-debt}
+## 23.2 Technical Debt: Identify, Classify, Prioritize {#sec-technical-debt}
 
 Technical debt is a useful metaphor only if it leads to decisions. That requires knowing where the debt
 is, what kind it is and what it costs. Most teams know intuitively which parts of their system are
 painful; the work of managing debt is to turn that intuition into evidence that others can weigh against
-features, and into a plan that reduces the pain where it matters most. Figure 22.2 shows the cycle of managing technical debt.
+features, and into a plan that reduces the pain where it matters most. Figure 23.2 shows the cycle of managing technical debt.
 
-![Figure 22.2 — Managing technical debt: identify, classify, prioritize, pay down and prevent](../../assets/diagrams/rendered/ch22-debt.png){#fig-22-2 width="100%"}
+![Figure 23.2 — Managing technical debt: identify, classify, prioritize, pay down and prevent](../../assets/diagrams/rendered/ch23-debt.png){#fig-23-2 width="100%"}
 
-### 22.2.1 What Technical Debt Is
+### 23.2.1 What Technical Debt Is
 
 **Definition.** Technical debt is the future cost of change created by a design or implementation that is
 expedient now but makes later work harder. Like financial debt, it has a principal, the effort to fix it,
@@ -208,7 +208,7 @@ from prudent debt (Fowler's technical debt quadrant).
 **Why it is needed.** "Technical debt" used for every complaint about code loses meaning and persuasive
 power. A precise definition focuses attention on what actually costs the business.
 
-### 22.2.2 Identifying Debt
+### 23.2.2 Identifying Debt
 
 **Definition.** Identifying debt is the systematic search for parts of a system whose design or
 implementation makes change more expensive than it should be.
@@ -225,14 +225,14 @@ areas slow them down; and outdated dependencies and platforms (Section 18.6).
 **Why it is needed.** Debt that is not recorded cannot be prioritized and is forgotten until it causes an
 incident. Combining code measures with change history finds the debt that is actually costing time.
 
-### 22.2.3 Classifying Debt
+### 23.2.3 Classifying Debt
 
 **Definition.** Classifying debt groups items by kind and by cause, so that each kind can be addressed with
 the right remedy and its recurrence prevented.
 
 **Purpose.** It turns a long list into a picture of where the system and the process are weak.
 
-**What it includes.** Kinds of debt, as Table 22.2 shows, and their typical remedies; causes, such as time
+**What it includes.** Kinds of debt, as Table 23.2 shows, and their typical remedies; causes, such as time
 pressure, missing skills, changed requirements or unowned code; and the scale of each item, from a single
 function to a cross-cutting architectural problem.
 
@@ -240,17 +240,17 @@ function to a cross-cutting architectural problem.
 | :--- | :--- | :--- |
 | Code | Long functions, duplication, unclear names | Everyday refactoring (Chapter 17) |
 | Design | Misplaced responsibilities, leaky abstractions | Planned refactoring of a module |
-| Architecture | Wrong boundaries, cycles, shared databases | Incremental restructuring (Section 22.4) |
+| Architecture | Wrong boundaries, cycles, shared databases | Incremental restructuring (Section 23.4) |
 | Test | Missing or brittle tests, slow suites | Characterization tests, test redesign (Chapter 16) |
-| Dependency and platform | Outdated libraries, unsupported runtimes | Continuous updates, migration (Section 22.5) |
-| Documentation | Missing decisions, stale diagrams | Living documentation (Chapter 21) |
+| Dependency and platform | Outdated libraries, unsupported runtimes | Continuous updates, migration (Section 23.5) |
+| Documentation | Missing decisions, stale diagrams | Living documentation (Chapter 22) |
 
 : Kinds of technical debt and typical remedies
 
 **Why it is needed.** Different kinds of debt need different remedies and different owners. Classifying them
 also shows patterns, such as recurring test debt that points to a missing practice rather than to code.
 
-### 22.2.4 Prioritizing and Paying Down Debt
+### 23.2.4 Prioritizing and Paying Down Debt
 
 **Definition.** Prioritizing debt ranks items by the value of paying them down: the interest saved and the
 risk reduced, relative to the principal.
@@ -264,7 +264,7 @@ and alignment with upcoming features, paying down debt in an area just before wo
 includes paydown strategies: continuous refactoring within feature work (Section 17.2), a fixed share of
 capacity reserved for debt, and dedicated initiatives for large items with a business case; and prevention
 through quality gates and recorded decisions. Architecture economics across systems is covered in the
-*Solutions Architecture Handbook*, Section 18.2.
+*Solutions Architecture Handbook*, [Section 18.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html#sec_18_2).
 
 **Why it is needed.** Paying down all debt is neither possible nor worthwhile. Prioritizing by interest
 concentrates effort where it speeds up delivery, which is the argument that persuades stakeholders.
@@ -275,7 +275,7 @@ most of the lead time. Those two items were paid down first, as part of features
 A deprecated date library, used in one stable module that has not changed in a year, was classified as low
 interest and left for the next platform upgrade.
 
-### 22.2.5 Communicating Debt to the Business
+### 23.2.5 Communicating Debt to the Business
 
 **Definition.** Communicating technical debt means explaining its cost and the value of reducing it
 in terms that people who decide priorities can weigh against features: time to market, risk, cost
@@ -286,7 +286,7 @@ visible business work. Framing debt in business terms turns a technical complain
 decision that product and business leaders can make knowingly.
 
 **What it includes.** Linking each significant debt item to the business outcomes it affects:
-features it slows, incidents it causes, risks it carries, costs it adds (Section 22.2.4).
+features it slows, incidents it causes, risks it carries, costs it adds (Section 23.2.4).
 Quantifying where possible, with ranges rather than false precision: "changes to returns take three
 times longer than comparable changes elsewhere", "this component caused four of the last ten
 incidents". Proposing specific, bounded investments with expected effects, rather than open-ended
@@ -322,16 +322,16 @@ Decide how capacity is allocated to technical debt.
 | Dedicated initiative with a business case | Large architectural or platform debt | Focused progress; competes with features for funding |
 :::
 
-## 22.3 Working with Legacy Code {#sec-legacy-code}
+## 23.3 Working with Legacy Code {#sec-legacy-code}
 
 Legacy code is code without tests, in Feathers's definition, whatever its age. It cannot be changed with
 confidence because nobody can tell what a change breaks. Working with it means getting it under test
 first. The techniques are mechanical and low-risk by design, because the code they are applied to is, by
-definition, code whose behaviour nobody can fully vouch for. Figure 22.3 shows the legacy code change algorithm.
+definition, code whose behaviour nobody can fully vouch for. Figure 23.3 shows the legacy code change algorithm.
 
-![Figure 22.3 — Changing legacy code: identify change points, break dependencies, test, then change](../../assets/diagrams/rendered/ch22-legacy.png){#fig-22-3 width="100%"}
+![Figure 23.3 — Changing legacy code: identify change points, break dependencies, test, then change](../../assets/diagrams/rendered/ch23-legacy.png){#fig-23-3 width="100%"}
 
-### 22.3.1 The Legacy Change Algorithm
+### 23.3.1 The Legacy Change Algorithm
 
 **Definition.** The legacy change algorithm is a sequence of steps for changing code that lacks tests:
 identify change points, find test points, break dependencies, write tests, then make the change and
@@ -348,7 +348,7 @@ little more testable than before.
 **Why it is needed.** The alternative, editing and praying, makes every change risky, and the team responds
 by changing as little as possible. Code then accretes workarounds, and its legacy status hardens.
 
-### 22.3.2 Characterization Tests
+### 23.3.2 Characterization Tests
 
 **Definition.** A characterization test records what the code actually does, rather than what it should do,
 so that changes that alter that behaviour are detected (Feathers).
@@ -366,7 +366,7 @@ gradual replacement of characterization tests by tests of intended behaviour as 
 **Why it is needed.** Legacy code often embodies business rules nobody remembers. Characterization tests
 preserve those rules through refactoring, including the ones that would have been "fixed" by mistake.
 
-### 22.3.3 Breaking Dependencies
+### 23.3.3 Breaking Dependencies
 
 **Definition.** Dependency-breaking techniques are small, safe edits that introduce seams into code so that
 its parts can be tested in isolation (Feathers; Section 16.1).
@@ -382,7 +382,7 @@ introduces a seam with as little change as possible.
 **Why it is needed.** Most legacy code cannot be tested because it creates its own dependencies or calls
 global state. A few mechanical edits usually unlock it, after which ordinary testing and refactoring apply.
 
-### 22.3.4 Adding Features to Legacy Code
+### 23.3.4 Adding Features to Legacy Code
 
 **Definition.** Adding features to legacy code safely means placing new behaviour in new, tested code and
 connecting it to the old code with minimal edits.
@@ -393,7 +393,7 @@ connecting it to the old code with minimal edits.
 old code; wrap methods and classes, which add behaviour before or after existing behaviour without
 modifying it (Feathers); anti-corruption layers between new and legacy models (Section 9.6); and the
 strangler approach at larger scale, in which new components gradually take over the responsibilities of
-the old one (Section 11.5 and the *Solutions Architecture Handbook*, Section 18.1).
+the old one (Section 11.5 and the *Solutions Architecture Handbook*, [Section 18.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html#sec_18_1)).
 
 **Why it is needed.** Waiting until legacy code is clean before adding features means waiting forever. New
 code can be good from the start, and over time the proportion of good code grows.
@@ -404,7 +404,7 @@ instance method, and wrote forty characterization tests using anonymized returns
 tests revealed surprising behaviour; one was a rule the finance team confirmed, the other a defect logged
 for later. The new rule was added as a sprouted, tested class, called from one line in the old code.
 
-### 22.3.5 Rewrite or Refactor
+### 23.3.5 Rewrite or Refactor
 
 **Definition.** The rewrite-or-refactor decision is the choice between replacing a component with
 new code built separately and improving the existing code incrementally while it keeps running.
@@ -417,7 +417,7 @@ rewrite that never finishes and the endless patching of code that should have be
 
 **What it includes.** Criteria that favour incremental refactoring: the code's behaviour is valuable
 and only partly understood, the component must keep evolving during the work, and tests or
-characterization tests can be added (Section 22.3.2). Criteria that favour replacing a part: the
+characterization tests can be added (Section 23.3.2). Criteria that favour replacing a part: the
 technology is unsupported or cannot meet a requirement, the design is fundamentally misaligned with
 the domain, or the cost of understanding the code exceeds the cost of re-specifying its behaviour. A
 strong preference for incremental replacement over full rewrites: a new implementation behind the
@@ -455,16 +455,16 @@ Decide how to change an area of legacy code.
 | Replace incrementally with a new component | Area is a hotspot and its structure is unsalvageable | Clean result over time; long coexistence |
 :::
 
-## 22.4 Refactoring at Scale {#sec-refactoring-at-scale}
+## 23.4 Refactoring at Scale {#sec-refactoring-at-scale}
 
 Some structural problems cannot be fixed within one change or one team's sprint: a cycle between core
 modules, a pattern applied in two thousand places, an ownership boundary drawn in the wrong place. Large refactorings need planning, measurement and support. They are as much organizational
 undertakings as technical ones: they compete with features for capacity, touch code owned by other teams
-and succeed only if someone sees them through to the end. Figure 22.4 shows the phases of a large refactoring.
+and succeed only if someone sees them through to the end. Figure 23.4 shows the phases of a large refactoring.
 
-![Figure 22.4 — Phases of a large-scale refactoring](../../assets/diagrams/rendered/ch22-refactoring-scale.png){#fig-22-4 width="100%"}
+![Figure 23.4 — Phases of a large-scale refactoring](../../assets/diagrams/rendered/ch23-refactoring-scale.png){#fig-23-4 width="100%"}
 
-### 22.4.1 Making the Case
+### 23.4.1 Making the Case
 
 **Definition.** Making the case for a large refactoring means establishing, with evidence, why it is worth
 the investment and what success looks like (Lemaire).
@@ -481,7 +481,7 @@ refactoring enables planned work rather than competing with it (Lemaire).
 **Why it is needed.** Refactorings proposed as "the code is messy" are rarely funded. Refactorings proposed as
 "this area adds two weeks to every payment feature, and five are planned" are.
 
-### 22.4.2 Planning in Increments
+### 23.4.2 Planning in Increments
 
 **Definition.** Incremental planning breaks a large refactoring into a sequence of small, independently
 releasable steps, each of which leaves the system working.
@@ -492,13 +492,13 @@ learns.
 **What it includes.** Milestones that each deliver measurable value; techniques for coexistence, such as
 branch by abstraction, in which an abstraction is introduced over the old implementation, a new
 implementation is built behind it and callers are switched gradually; parallel change for interfaces;
-characterization tests before restructuring legacy areas (Section 22.3); identification of steps that can
+characterization tests before restructuring legacy areas (Section 23.3); identification of steps that can
 be automated; and explicit handling of the work that touches other teams' code (Lemaire).
 
 **Why it is needed.** Big-bang refactorings on long-lived branches are among the riskiest changes a team can
 make. Incremental steps on the trunk are safer, visible and reversible.
 
-### 22.4.3 Automation and Tooling
+### 23.4.3 Automation and Tooling
 
 **Definition.** Refactoring automation uses tools to apply the same transformation across many files or
 repositories, consistently and quickly.
@@ -514,7 +514,7 @@ each batch (Winters, Manshreck and Wright).
 **Why it is needed.** Manual edits at scale are slow, inconsistent and demoralizing. Automation turns a
 refactoring from a heroic effort into a routine process, and prevents the old pattern from returning.
 
-### 22.4.4 Executing and Finishing
+### 23.4.4 Executing and Finishing
 
 **Definition.** Execution is the running of a large refactoring as a programme with owners, communication
 and measurement. Finishing is the removal of the old structure once the new one is in use everywhere.
@@ -554,17 +554,17 @@ Decide how a large refactoring is executed.
 | Rewrite of the area | Incremental path is impractical | Clean result; high risk and long coexistence (Section 17.2) |
 :::
 
-## 22.5 Large-Scale Change and Deprecation {#sec-large-scale-change}
+## 23.5 Large-Scale Change and Deprecation {#sec-large-scale-change}
 
 In large organizations, many changes cut across teams: upgrading a framework everywhere, replacing an
 internal library, retiring an API version. Such changes need mechanisms for making them centrally and for
 retiring what they replace. An organization that can make such changes in weeks keeps its whole
 estate current; one that cannot accumulates versions, patterns and platforms that each cost a little to
-keep alive. Figure 22.5 shows a large-scale change and the deprecation that completes it.
+keep alive. Figure 23.5 shows a large-scale change and the deprecation that completes it.
 
-![Figure 22.5 — A large-scale change across teams and the deprecation that completes it](../../assets/diagrams/rendered/ch22-lsc.png){#fig-22-5 width="100%"}
+![Figure 23.5 — A large-scale change across teams and the deprecation that completes it](../../assets/diagrams/rendered/ch23-lsc.png){#fig-23-5 width="100%"}
 
-### 22.5.1 Large-Scale Changes
+### 23.5.1 Large-Scale Changes
 
 **Definition.** A large-scale change is a change that is logically related but must be applied across many
 files, repositories or teams, often too large to be made or reviewed as one change (Winters, Manshreck and
@@ -574,7 +574,7 @@ Wright).
 letting each team drift.
 
 **What it includes.** Central ownership of the change by a team that understands it, such as the owner of
-the library being replaced; automated generation of the edits (Section 22.4); splitting into many small,
+the library being replaced; automated generation of the edits (Section 23.4); splitting into many small,
 independently reviewable changes, grouped by owner; review by owners focused on local effects, while the
 central team owns correctness of the transformation; testing through each team's pipeline; and policies that
 allow the central team to make such changes in others' code (Winters, Manshreck and Wright).
@@ -583,7 +583,7 @@ allow the central team to make such changes in others' code (Winters, Manshreck 
 tail of teams that never get to it. Central, automated changes complete in weeks and keep the organization
 consistent.
 
-### 22.5.2 Deprecation
+### 23.5.2 Deprecation
 
 **Definition.** Deprecation is the managed process of retiring a system, API, library or pattern in favour
 of a replacement, from announcement to removal.
@@ -597,7 +597,7 @@ deprecation, which sets deadlines and eventually blocks use (Winters, Manshreck 
 finds remaining users; migration help, including automated changes where possible; and removal of the
 deprecated code, its documentation and its infrastructure.
 
-Table 22.3 shows the typical stages of a deprecation.
+Table 23.3 shows the typical stages of a deprecation.
 
 | Stage | Actions | Signal to users |
 | :--- | :--- | :--- |
@@ -612,7 +612,7 @@ Table 22.3 shows the typical stages of a deprecation.
 accumulate obsolete libraries and API versions that each cost a little to maintain and together cost a
 lot.
 
-### 22.5.3 Deprecating Interfaces and Contracts
+### 23.5.3 Deprecating Interfaces and Contracts
 
 **Definition.** Deprecating an interface or contract is the retirement of an API version, event schema or
 module interface while its consumers move to the replacement.
@@ -623,14 +623,14 @@ indefinitely.
 **What it includes.** Versioning and evolution rules that make deprecation predictable (Section 12.4 and
 Section 14.5); deprecation markers in specifications and signals in responses, such as deprecation and
 sunset headers for HTTP APIs; usage telemetry per consumer, so that the provider knows who still depends on
-the old version (Section 19.4); consumer-driven contracts that show when no consumer relies on an old field
+the old version (Section 20.1); consumer-driven contracts that show when no consumer relies on an old field
 (Section 16.5); direct contact with remaining consumers; and a published policy for minimum support
 periods.
 
 **Why it is needed.** Providers who cannot see who uses an old interface cannot retire it safely and end up
 supporting it forever. Telemetry, contracts and a clear policy make retirement a routine event.
 
-### 22.5.4 Sustaining Evolution
+### 23.5.4 Sustaining Evolution
 
 **Definition.** Sustaining evolution is the set of habits and structures that keep an architecture changing
 in small steps throughout its life, rather than in periodic crises.
@@ -638,10 +638,10 @@ in small steps throughout its life, rather than in periodic crises.
 **Purpose.** It avoids the cycle in which systems decay until they must be rewritten, at great cost and risk.
 
 **What it includes.** Regular architecture reviews of fitness functions, hotspots and the debt register;
-capacity for continuous paydown (Section 22.2); keeping dependencies and platforms current (Section 18.6);
+capacity for continuous paydown (Section 23.2); keeping dependencies and platforms current (Section 18.6);
 deprecation as a normal part of introducing replacements; architecture roadmaps that connect technical
-evolution with business plans (the *Solutions Architecture Handbook*, Section 18.3); and team structures
-with clear ownership of every part of the system (Chapter 23).
+evolution with business plans (the *Solutions Architecture Handbook*, [Section 18.3](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html#sec_18_3)); and team structures
+with clear ownership of every part of the system (Chapter 24).
 
 **Why it is needed.** Every system decays when left alone, because its environment keeps changing. Systems
 that evolve continuously remain valuable; systems that do not eventually need a rewrite that repeats the
@@ -670,14 +670,14 @@ Decide how a cross-team change is carried out.
 | Advisory deprecation only | Low cost of keeping the old version | Little effort; old version lingers indefinitely |
 :::
 
-## 22.6 Worked Example — Two Years of Evolving the Order Service {#sec-evolution-worked-example}
+## 23.6 Worked Example — Two Years of Evolving the Order Service {#sec-evolution-worked-example}
 
 *In practice:* Two years after the rebuild, the Order service faced new pressures: gift orders, marketplace
 sellers and a second payment provider. Lead time had crept up from one to three days, the debt register
 held forty items, the returns module was still legacy code, and an internal HTTP client and an old event
 version were overdue for retirement.
 
-**Design.** Table 22.4 records the evolution programme the team adopted.
+**Design.** Table 23.4 records the evolution programme the team adopted.
 
 | Concern | Decision |
 | :--- | :--- |
@@ -693,12 +693,12 @@ version were overdue for retirement.
 
 **Measures and the case for investment.** The programme was triggered and steered by evidence.
 Quarterly evolvability measures showed lead time for returns at three times the service average and
-the legacy returns code at the top of the hotspot report (Section 22.1.5). The team presented the
+the legacy returns code at the top of the hotspot report (Section 23.1.5). The team presented the
 work to product leadership as the enabler for marketplace returns, with an estimate of the time
-saved, and secured a quarter of its capacity (Section 22.2.5). Returns are being
+saved, and secured a quarter of its capacity (Section 23.2.5). Returns are being
 replaced incrementally
 behind the existing interface, with characterization tests and a parallel run, rather than rewritten
-(Section 22.3.5).
+(Section 23.3.5).
 
 **Verification.** The team tracked lead time, change failure rate, fitness-function results and the size of
 the debt register each month. Fitness functions caught six regressions at the change that caused them.
@@ -722,7 +722,7 @@ tests could pin the existing behaviour first and because each replaced rule coul
 flag and be compared with the old one on real returns.
 
 **The debt register in figures.** The register's forty items at the start were classified by the
-fields of Section 22.2. Fourteen were architectural, such as the synchronous call from Fulfilment to
+fields of Section 23.2. Fourteen were architectural, such as the synchronous call from Fulfilment to
 Ordering; eighteen were code-level, concentrated in returns and pricing; and eight were in tests and
 tooling. Nine were rated high-interest because they slowed changes the roadmap needed within two
 quarters. All nine were paid within the period, starting with the three in the code that marketplace
@@ -747,7 +747,7 @@ were delivered without a rewrite.
 - Replacement is incremental behind stable interfaces, with characterization tests and parallel runs, rather than a big-bang rewrite.
 :::
 
-## 22.7 Further Reading
+## 23.7 Further Reading
 
 - Michael C. Feathers, *Working Effectively with Legacy Code* (2005): the legacy change algorithm,
   characterization tests and dependency-breaking techniques.
@@ -761,5 +761,5 @@ were delivered without a rewrite.
 - Neal Ford, Rebecca Parsons, Patrick Kua and Pramod Sadalage, *Building Evolutionary Architectures*, 2nd
   edition (2022): guided incremental change and fitness functions. Recommended acquisition, not yet in the
   source library.
-- *Solutions Architecture Handbook*, Chapter 18: modernization and migration, architecture economics and
+- *Solutions Architecture Handbook*, [Chapter 18](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html): modernization and migration, architecture economics and
   roadmaps across systems.

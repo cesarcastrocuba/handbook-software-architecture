@@ -11,7 +11,7 @@ services behind them. This chapter covers how pages are rendered, how client sta
 are organized, how backends for frontends compose APIs for clients, how component architectures and
 design systems keep large interfaces consistent, when micro-frontends help, how offline, mobile and
 cross-platform clients are structured, and how performance and accessibility are designed in. The
-*Solutions Architecture Handbook* summarizes client architecture at solution level in its Section 11.6;
+*Solutions Architecture Handbook* summarizes client architecture at solution level in its [Section 11.6](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_6);
 this chapter goes inside the client. Product and framework names appear only as examples of a
 category.
 
@@ -64,8 +64,8 @@ in a single-page application.
 **Purpose.** It suits highly interactive applications, such as editors, dashboards and tools, where users
 stay for long sessions and expect immediate responses to interactions.
 
-**What it includes.** A client-side router; data fetching from APIs; client state management (Section
-13.2); code splitting so that each route loads only the code it needs; a loading strategy for the first
+**What it includes.** A client-side router; data fetching from APIs; client state management
+(Section 13.2); code splitting so that each route loads only the code it needs; a loading strategy for the first
 visit, which is the slowest; and attention to bundle size, because every kilobyte of script must be
 downloaded, parsed and executed on the user's device.
 
@@ -454,8 +454,8 @@ Decide how user-interface building blocks are shared.
 ## 13.5 Micro-Frontends {#sec-micro-frontends}
 
 Micro-frontends apply the ideas of services to the user interface: independent teams own and deploy
-parts of one experience. They solve an organizational problem and introduce technical costs. Figure
-13.5 shows a composition of micro-frontends in a shell.
+parts of one experience. They solve an organizational problem and introduce technical costs.
+Figure 13.5 shows a composition of micro-frontends in a shell.
 
 ![Figure 13.5 — Micro-frontends composed in an application shell](../../assets/diagrams/rendered/ch13-micro-frontends.png){#fig-13-5 width="100%"}
 
@@ -681,7 +681,7 @@ observability shows what users actually experience, which lab tests cannot.
 plurals and gender; locale-aware formatting of dates, numbers and currencies; support for right-to-left
 layouts; and fonts and layouts that tolerate longer text. For observability: real-user monitoring of
 performance metrics, client error reporting with source maps, tracing that links client actions to
-back-end traces (Chapter 19), and privacy-respecting analytics with consent where required.
+back-end traces (Chapter 20), and privacy-respecting analytics with consent where required.
 
 **Why it is needed.** Hard-coded text and formats block expansion into new markets, a change the
 checkout faced (Section 3.2). Without field data, teams optimize what they can see in the lab and miss
@@ -742,7 +742,7 @@ under six minutes, which made trunk-based delivery practical for both teams.
 
 **Who builds the client.** Two teams work in the storefront's code: the storefront team owns the
 checkout, the account pages and the web backend for frontend, and the catalogue team owns the
-product listing and product pages, close to the Catalogue service it also runs (Section 23.6).
+product listing and product pages, close to the Catalogue service it also runs (Section 24.6).
 Before the rebuild, both teams released one bundle and queued behind each other. The feature folders
 follow the same split, and the lint rules that enforce feature boundaries also define which team
 reviews a change, so the code structure and the review routing say the same thing.
@@ -797,4 +797,4 @@ enforced and the build pipeline was split by feature tests.
   and conformance levels.
 - Sam Newman, *Building Microservices*, 2nd edition (2021): the backend-for-frontend pattern and user
   interface decomposition.
-- *Solutions Architecture Handbook*, Section 11.6: client application architecture at solution level.
+- *Solutions Architecture Handbook*, [Section 11.6](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_6): client application architecture at solution level.

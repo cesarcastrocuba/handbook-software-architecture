@@ -13,7 +13,7 @@ for multi-step workflows, the transactional outbox and inbox for reliable messag
 and circuit breakers for calls between components, bulkheads, backpressure and load shedding for
 overload, and the sidecar, ambassador and leader election patterns that package these concerns.
 Section 3.4 introduced availability tactics and Chapter 14 covered messaging; the *Solutions
-Architecture Handbook* treats integration reliability across systems in its Chapter 10. This chapter
+Architecture Handbook* treats integration reliability across systems in its [Chapter 10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html). This chapter
 covers the design inside and between the components of one system.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
@@ -636,7 +636,7 @@ application's code (Burns).
 reloading and log shipping, out of each service and into a component maintained once.
 
 **What it includes.** A co-located process with access to the application's network and file system;
-capabilities such as mutual TLS (Chapter 18), metrics and trace export (Chapter 19) and certificate
+capabilities such as mutual TLS (Chapter 18), metrics and trace export (Chapter 20) and certificate
 rotation; a contract between application and sidecar, typically local network calls or shared files;
 resource limits and versioning for the sidecar itself; and the service-mesh pattern, where sidecars on
 every instance form a data plane managed by a central control plane.
@@ -655,7 +655,7 @@ discovery, routing, retries, timeouts and circuit breaking.
 
 **What it includes.** A local endpoint per dependency; service discovery and load balancing; retries,
 timeouts and breakers configured per route (Section 15.4); routing for tests and progressive delivery,
-such as sending a percentage of traffic to a new version (Chapter 20); sharding a client's requests
+such as sending a percentage of traffic to a new version (Chapter 21); sharding a client's requests
 across partitions of a dependency; and consistent telemetry for every outbound call. Policies that
 depend on business semantics, such as which operations are idempotent, still need input from the
 application team.
@@ -695,8 +695,7 @@ fallbacks and which operations are safe to retry; libraries for consistent in-pr
 single-language estate; sidecars or a mesh for language-neutral transport concerns such as encryption,
 telemetry and basic timeouts; platform services for rate limiting, load balancing and health-based
 routing; and a documented division of responsibility, so that a timeout is not configured in three
-places with three values. The *Solutions Architecture Handbook* covers platform architecture in its
-Chapter 17.
+places with three values. The *Solutions Architecture Handbook* covers platform architecture in its [Chapter 17](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch17-platform-architecture.html).
 
 **Why it is needed.** A service mesh cannot decide whether to refund a payment, and an application should
 not reimplement mutual TLS. Clear placement keeps each concern where it can be done well.
@@ -813,5 +812,5 @@ unrecorded charges since the rebuild.
   and fencing tokens.
 - Betsy Beyer, Chris Jones, Jennifer Petoff and Niall Richard Murphy (eds.), *Site Reliability
   Engineering* (2016): handling overload and addressing cascading failures.
-- *Solutions Architecture Handbook*, Chapter 10: integration reliability, delivery guarantees and
+- *Solutions Architecture Handbook*, [Chapter 10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html): integration reliability, delivery guarantees and
   workflows across systems.

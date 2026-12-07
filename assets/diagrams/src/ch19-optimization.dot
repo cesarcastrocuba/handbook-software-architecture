@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ obj [label="Objective\nor budget missed"];
+ meas [label="Measure\nrepresentative load"];
+ loc [class="focal", label="Locate\ntraces, profiles"];
+ chg [label="Change\none thing,\nstructural first"];
+ ver [label="Verify\nsame measurement"];
+ guard [label="Guard\nbenchmark or\nload threshold"];
+ obj->meas->loc->chg->ver->guard; ver->loc [style=dashed, label="not met"];
+}

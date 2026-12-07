@@ -115,7 +115,7 @@ code-owners file that routes reviews; review rules under which changes to a modu
 its owner's approval while changes inside it follow the owning team's own practice; a limit on how many
 modules one team owns, so that ownership remains real; and a route for other teams to request changes,
 such as an issue or a pull request reviewed by the owner. Modules that no team owns, or that several
-teams share equally, are flagged for a decision. Chapter 23 covers the wider relationship between team
+teams share equally, are flagged for a decision. Chapter 24 covers the wider relationship between team
 design and architecture.
 
 **Why it is needed.** A module without an owner decays, because nobody is accountable for its
@@ -303,8 +303,8 @@ immediate feedback in the editor.
 public interface is accessible outside the module. Language module systems that export only declared
 packages. Separate build projects or libraries per module, with dependencies declared explicitly and
 cycles rejected by the build tool. Separate public API projects or packages, so that a module's
-consumers depend on its contract only. The available mechanisms vary by language and ecosystem; Table
-6.1 compares the general categories.
+consumers depend on its contract only. The available mechanisms vary by language and ecosystem;
+Table 6.1 compares the general categories.
 
 | Mechanism | Prevents | Strength | Cost |
 | :--- | :--- | :--- | :--- |
@@ -621,8 +621,8 @@ existing seam. A service is not automatically small or cohesive because it is de
 order history and returns within an ordering service; the service's external API composed from those
 modules' interfaces; one schema per module within the service's database where the modules have
 distinct data; and the same architecture tests as in a monolith, scaled to the service. A service that
-contains only one capability needs no internal modules beyond its domain-centric structure (Chapter
-5); one that contains several does.
+contains only one capability needs no internal modules beyond its domain-centric structure
+(Chapter 5); one that contains several does.
 
 **Why it is needed.** Services grow. A service that started with one capability gains a second and a
 third, and without internal boundaries it becomes a small monolith with the coupling problems of a
@@ -758,4 +758,4 @@ longer than code separation and should be planned from the start, not left for t
 - David L. Parnas, "On the Criteria to Be Used in Decomposing Systems into Modules",
   *Communications of the ACM* 15(12), 1972: the origin of information hiding as the criterion for
   module boundaries.
-- *Solutions Architecture Handbook*, Section 11.1: decomposition at solution level.
+- *Solutions Architecture Handbook*, [Section 11.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_1): decomposition at solution level.

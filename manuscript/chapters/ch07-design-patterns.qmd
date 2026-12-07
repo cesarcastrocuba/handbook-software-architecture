@@ -107,7 +107,7 @@ how a part of the code behaves, where related code lives and which changes are s
 `OrderRepository` or `TaxPolicyStrategy`, used consistently rather than everywhere; a predictable
 location for each role, for example adapters in the infrastructure package of each module; a short
 pattern map in the module documentation listing patterns, their locations and the forces they balance
-(Chapter 21); and, where the language supports it, annotations or marker types that architecture tests
+(Chapter 22); and, where the language supports it, annotations or marker types that architecture tests
 can check, such as "classes marked as domain may not depend on classes marked as adapter". Names
 should describe the role in the domain first and the pattern second when both matter.
 
@@ -177,8 +177,8 @@ principle (Section 2.4) applied at the points where variation is known to occur.
 **What it includes.** Strategy for policies that vary by market, customer or configuration, such as
 tax calculation or discount rules; template method for fixed workflows with variable steps, used
 sparingly because inheritance couples the steps to the skeleton; decorator for cross-cutting
-additions such as retries, metrics or caching around a port, composed in the composition root (Section
-2.6). In languages with first-class functions, strategy and decorator are often plain functions and
+additions such as retries, metrics or caching around a port, composed in the composition root
+(Section 2.6). In languages with first-class functions, strategy and decorator are often plain functions and
 higher-order functions rather than classes.
 
 **Why it is needed.** Without a structure for variation, each new variant adds a conditional
@@ -783,4 +783,4 @@ question "which force does this pattern still balance?"
   Volume 4* (2007): a pattern language for distributed computing.
 - Gregor Hohpe and Bobby Woolf, *Enterprise Integration Patterns* (2003): messaging endpoints and
   channels.
-- *Solutions Architecture Handbook*, Chapter 11: application architecture at solution level.
+- *Solutions Architecture Handbook*, [Chapter 11](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html): application architecture at solution level.

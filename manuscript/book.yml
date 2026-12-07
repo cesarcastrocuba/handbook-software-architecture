@@ -22,11 +22,12 @@ chapters:
   - chapters/ch16-testable-architecture.qmd
   - chapters/ch17-code-quality.qmd
   - chapters/ch18-secure-software-design.qmd
-  - chapters/ch19-performance-observability.qmd
-  - chapters/ch20-designing-for-deployment.qmd
-  - chapters/ch21-architecture-as-code.qmd
-  - chapters/ch22-evolving-architecture.qmd
-  - chapters/ch23-socio-technical-architecture.qmd
+  - chapters/ch19-performance-concurrency.qmd
+  - chapters/ch20-observability-operability.qmd
+  - chapters/ch21-designing-for-deployment.qmd
+  - chapters/ch22-architecture-as-code.qmd
+  - chapters/ch23-evolving-architecture.qmd
+  - chapters/ch24-socio-technical-architecture.qmd
 back:
   - back-matter/conclusions.qmd
 appendices:

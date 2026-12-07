@@ -1,9 +1,9 @@
 ---
-title: "23. Socio-Technical Architecture"
+title: "24. Socio-Technical Architecture"
 profile: standard
 ---
 
-# 23. Socio-Technical Architecture {#sec-socio-technical}
+# 24. Socio-Technical Architecture {#sec-socio-technical}
 
 Software is built by people organized in teams, and the shape of those teams leaves its mark on the
 software. Boundaries between components tend to follow boundaries between teams; components that no team
@@ -13,7 +13,7 @@ teams that own it and the way decisions are made must be designed together. This
 law and the inverse Conway maneuver, team topologies and cognitive load, code ownership and repository
 strategy, delivery performance and its relation to architecture, and facilitating architecture decisions
 in teams. The *Solutions Architecture Handbook* covers teams and architecture at organization level in
-Section 4.10. This chapter covers how the internal architecture of a system and the teams that build it
+[Section 4.10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch04-architecture-governance.html#sec_4_10). This chapter covers how the internal architecture of a system and the teams that build it
 fit each other.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
@@ -30,17 +30,17 @@ repository, measure delivery performance to find where the architecture slows te
 architecture decision-making to the teams, with clear advice and records rather than central control.
 :::
 
-## 23.1 Conway's Law and the Inverse Conway Maneuver {#sec-conways-law}
+## 24.1 Conway's Law and the Inverse Conway Maneuver {#sec-conways-law}
 
 The relationship between organizations and the systems they build is one of the oldest observations in
 software engineering, and one of the most often ignored. It is not a rule to obey or break but a force
 to work with: like gravity in a building, it acts whether or not the design accounts for it, and designs
-that account for it stand up better. Figure 23.1 shows the mirror between team
+that account for it stand up better. Figure 24.1 shows the mirror between team
 structure and system structure.
 
-![Figure 23.1 — Conway's law: team boundaries and communication paths reflected in system structure](../../assets/diagrams/rendered/ch23-conway.png){#fig-23-1 width="100%"}
+![Figure 24.1 — Conway's law: team boundaries and communication paths reflected in system structure](../../assets/diagrams/rendered/ch24-conway.png){#fig-24-1 width="100%"}
 
-### 23.1.1 Conway's Law
+### 24.1.1 Conway's Law
 
 **Definition.** Conway's law states that organizations that design systems tend to produce designs whose
 structure mirrors the communication structure of the organization (Conway, 1968).
@@ -57,7 +57,7 @@ are coupled often (Skelton and Pais). It applies to modules inside a monolith as
 **Why it is needed.** Architects who draw boundaries without regard to teams find that the code eventually
 follows the teams instead. Recognizing the force allows designs that work with it rather than against it.
 
-### 23.1.2 The Inverse Conway Maneuver
+### 24.1.2 The Inverse Conway Maneuver
 
 **Definition.** The inverse Conway maneuver is the deliberate shaping of team structure to encourage the
 system architecture the organization wants (Skelton and Pais).
@@ -75,7 +75,7 @@ costs and should follow stable boundaries, not tentative ones.
 **Why it is needed.** Many architectural migrations fail because the teams are left organized for the old
 architecture. A modular target with a layered organization usually produces a layered result.
 
-### 23.1.3 Aligning Boundaries with the Domain
+### 24.1.3 Aligning Boundaries with the Domain
 
 **Definition.** Domain alignment is the matching of team boundaries and component boundaries to the
 boundaries of the business domain, such as subdomains and bounded contexts.
@@ -93,7 +93,7 @@ business changes direction.
 the same way, a change in pricing is a change for the pricing team; when they are not, it is a project
 across five teams.
 
-### 23.1.4 Communication as a Design Input
+### 24.1.4 Communication as a Design Input
 
 **Definition.** Treating communication as a design input means considering how much and how often teams must
 communicate when deciding component boundaries and interfaces.
@@ -104,7 +104,7 @@ components, and reduces both.
 **What it includes.** Estimating, for each proposed boundary, how often changes would cross it; preferring
 boundaries where interfaces are stable and narrow (Section 6.2); explicit contracts and documentation at
 team boundaries (Chapter 12 and Chapter 14); collaboration as a temporary mode while a boundary is being
-discovered, followed by a clearer interface (Section 23.2); and attention to physical and time-zone
+discovered, followed by a clearer interface (Section 24.2); and attention to physical and time-zone
 distance, which raises the cost of communication.
 
 **Why it is needed.** Every dependency between components is also a dependency between people. Designs that
@@ -116,7 +116,7 @@ schema. The rebuild started with an ordering team and a catalogue team (Section 
 months, into five stream-aligned teams for the storefront, Catalogue, Ordering, Payment and Fulfilment, each owning its bounded contexts end to end. Within a year, ninety percent of changes
 touched only one team's repositories, against fifteen percent before.
 
-### 23.1.5 Architecture Across Organizational Boundaries
+### 24.1.5 Architecture Across Organizational Boundaries
 
 **Definition.** Architecture across organizational boundaries is the design of interfaces and
 responsibilities between parts of a system built by different organizations: vendors, partners,
@@ -164,18 +164,18 @@ Decide how teams are organized around a system.
 | By component without domain alignment | Legacy structures | Clear ownership; business changes cross teams |
 :::
 
-## 23.2 Team Topologies and Cognitive Load {#sec-team-topologies}
+## 24.2 Team Topologies and Cognitive Load {#sec-team-topologies}
 
 A team can own only as much as it can understand. Architecture influences that limit directly: the
 number of components, technologies and integration points a team owns, and the quality of the platform
 beneath them, decide how much of a team's capacity goes to understanding its software rather than
 improving it. Team topologies describe a small set of team types and
-interaction modes that, combined with attention to cognitive load, keep teams effective. Figure 23.2 shows
+interaction modes that, combined with attention to cognitive load, keep teams effective. Figure 24.2 shows
 the team types and how they interact.
 
-![Figure 23.2 — Team types and interaction modes around a stream-aligned team](../../assets/diagrams/rendered/ch23-topologies.png){#fig-23-2 width="100%"}
+![Figure 24.2 — Team types and interaction modes around a stream-aligned team](../../assets/diagrams/rendered/ch24-topologies.png){#fig-24-2 width="100%"}
 
-### 23.2.1 Team Types
+### 24.2.1 Team Types
 
 **Definition.** Team Topologies describes four fundamental team types: stream-aligned, enabling,
 complicated-subsystem and platform teams (Skelton and Pais).
@@ -187,14 +187,14 @@ others.
 end to end; enabling teams, which help stream-aligned teams acquire new capabilities and then step back;
 complicated-subsystem teams, which own parts that require deep specialist knowledge, such as a pricing
 engine or a recommendation model; and platform teams, which provide internal services that reduce the
-load on stream-aligned teams (the *Solutions Architecture Handbook*, Chapter 17). Most teams should be
+load on stream-aligned teams (the *Solutions Architecture Handbook*, [Chapter 17](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch17-platform-architecture.html)). Most teams should be
 stream-aligned; the others exist to support them.
 
 **Why it is needed.** Organizations with many team types and unclear purposes create handoffs and
 dependencies. A clear set of types makes it obvious which team should own a new component and how
 other teams should support it.
 
-### 23.2.2 Interaction Modes
+### 24.2.2 Interaction Modes
 
 **Definition.** Interaction modes describe how two teams work together: collaboration, X-as-a-service or
 facilitating (Skelton and Pais).
@@ -206,7 +206,7 @@ relationship should change.
 boundary or build something new together; X-as-a-service, in which one team consumes another's component
 or platform through a clear interface with little coordination; facilitating, in which one team helps
 another learn or adopt something; and the evolution of modes over time, typically from collaboration to
-X-as-a-service as a boundary stabilizes. Table 23.1 relates modes to the architecture of the interface
+X-as-a-service as a boundary stabilizes. Table 24.1 relates modes to the architecture of the interface
 between the teams.
 
 | Mode | Typical duration | Interface between components |
@@ -221,7 +221,7 @@ between the teams.
 X-as-a-service while a boundary is still unclear means a premature one. Naming the mode lets teams
 see which situation they are in.
 
-### 23.2.3 Cognitive Load
+### 24.2.3 Cognitive Load
 
 **Definition.** Cognitive load is the amount of mental effort a team must spend to understand and operate the
 software it owns (Skelton and Pais).
@@ -240,7 +240,7 @@ simplifying them or improving the platform.
 things dangerously. Sizing ownership to cognitive capacity is as much an architectural decision as sizing
 components.
 
-### 23.2.4 Designing Components for Team Ownership
+### 24.2.4 Designing Components for Team Ownership
 
 **Definition.** Designing components for team ownership means shaping components so that each can be
 understood, changed, deployed and operated by one team.
@@ -250,9 +250,9 @@ understood, changed, deployed and operated by one team.
 **What it includes.** Components sized to a team's cognitive capacity rather than to an abstract ideal of
 "micro" or "macro" (Section 11.3); a team API, the set of interfaces, documentation and ways of working
 through which other teams interact with a team and its components (Skelton and Pais); self-service
-platforms that remove extraneous load (Chapter 20); and limits on the number of distinct technologies a team
+platforms that remove extraneous load (Chapter 21); and limits on the number of distinct technologies a team
 must master. The *Solutions Architecture Handbook* discusses cognitive load and developer experience across
-an organization in Section 4.10.
+an organization in [Section 4.10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch04-architecture-governance.html#sec_4_10).
 
 **Why it is needed.** Components designed without regard for who owns them either split one team's attention
 across too many parts or force several teams to share one. Both slow delivery.
@@ -279,17 +279,17 @@ Decide how to relieve an overloaded team.
 | Simplify or merge components | Many small components with high coordination cost | Fewer parts; restructuring effort |
 :::
 
-## 23.3 Code Ownership and Repository Strategy {#sec-code-ownership}
+## 24.3 Code Ownership and Repository Strategy {#sec-code-ownership}
 
 Ownership decides who maintains, reviews and answers for each part of the code. Repository strategy
 decides how the code is stored, built and shared. Both shape how teams work together. They are often decided early, by whoever creates the first
 repository, and revisited only when they hurt; treating them as architectural decisions from the start
-avoids expensive migrations later. Figure 23.3 shows
+avoids expensive migrations later. Figure 24.3 shows
 ownership mapped onto repositories.
 
-![Figure 23.3 — Code ownership mapped onto monorepo and multi-repo layouts](../../assets/diagrams/rendered/ch23-ownership.png){#fig-23-3 width="100%"}
+![Figure 24.3 — Code ownership mapped onto monorepo and multi-repo layouts](../../assets/diagrams/rendered/ch24-ownership.png){#fig-24-3 width="100%"}
 
-### 23.3.1 Ownership Models
+### 24.3.1 Ownership Models
 
 **Definition.** A code ownership model defines who may change which code and who is accountable for it:
 strong ownership, weak ownership or collective ownership.
@@ -307,7 +307,7 @@ documentation and debt, not only of code.
 decays fastest. An explicit model, usually weak ownership between teams and collective ownership within
 them, balances responsibility with flow.
 
-### 23.3.2 Making Ownership Explicit
+### 24.3.2 Making Ownership Explicit
 
 **Definition.** Explicit ownership records, in machine-readable form, which team owns each part of the code
 and each deployed component.
@@ -316,15 +316,15 @@ and each deployed component.
 code.
 
 **What it includes.** Code-owner files that map paths to teams and require their review (Section 17.3);
-ownership metadata in service catalogues and developer portals (Section 21.4); ownership of alerts and
-runbooks (Section 19.5); checks that fail when new directories or services have no owner; periodic review of
-ownership after reorganizations; and a process for adopting or retiring orphaned components (Section
-22.5).
+ownership metadata in service catalogues and developer portals (Section 22.4); ownership of alerts and
+runbooks (Section 20.2); checks that fail when new directories or services have no owner; periodic review of
+ownership after reorganizations; and a process for adopting or retiring orphaned components
+(Section 23.5).
 
 **Why it is needed.** Implicit ownership lives in people's memories and disappears with reorganizations.
 Explicit ownership survives them and makes gaps visible.
 
-### 23.3.3 Monorepo and Multi-Repo Strategies
+### 24.3.3 Monorepo and Multi-Repo Strategies
 
 **Definition.** A monorepo stores many projects in one repository; a multi-repo strategy stores each project
 or component in its own repository.
@@ -333,11 +333,11 @@ or component in its own repository.
 and dependencies are managed.
 
 **What it includes.** For monorepos: atomic changes across components, a single version of each internal
-dependency, easier large-scale changes (Section 22.5) and shared tooling, at the cost of build systems and
+dependency, easier large-scale changes (Section 23.5) and shared tooling, at the cost of build systems and
 access controls that scale (Winters, Manshreck and Wright). For multi-repos: clear boundaries, independent
 tooling and access per repository, and simple builds, at the cost of versioned internal dependencies and
 harder cross-cutting changes. Hybrids, such as one repository per team or per bounded context, are
-common. Table 23.2 summarizes the trade-offs.
+common. Table 24.2 summarizes the trade-offs.
 
 | Concern | Monorepo | Multi-repo |
 | :--- | :--- | :--- |
@@ -352,7 +352,7 @@ common. Table 23.2 summarizes the trade-offs.
 **Why it is needed.** Repository strategy is often chosen by habit and later found to fight the architecture
 or the organization. Choosing deliberately avoids costly migrations later.
 
-### 23.3.4 Shared Code and Inner Source
+### 24.3.4 Shared Code and Inner Source
 
 **Definition.** Shared code is code used by several teams, such as libraries and frameworks. Inner source
 applies open-source practices to contributions across teams inside an organization.
@@ -373,13 +373,13 @@ developer portal lists each component's owner, on-call rotation and runbooks. Th
 libraries are owned by the platform team and accept contributions from any team; a checkout team added
 currency rounding modes to the money library, reviewed by the platform team, rather than building its own.
 
-### 23.3.5 Knowledge Distribution and the Bus Factor
+### 24.3.5 Knowledge Distribution and the Bus Factor
 
 **Definition.** Knowledge distribution is how widely the understanding of a component is shared
 within and across teams. The bus factor is the number of people who would have to leave before a
 component could no longer be maintained safely.
 
-**Purpose.** Ownership by a team (Section 23.3.1) only works if the knowledge is held by the team,
+**Purpose.** Ownership by a team (Section 24.3.1) only works if the knowledge is held by the team,
 not by one of its members. Spreading knowledge deliberately protects the team from departures and
 absences, shortens onboarding and improves design, because more people can challenge it.
 
@@ -389,7 +389,7 @@ Practices that spread it as part of normal work: pairing and ensemble programmin
 areas (Section 17.3.4), reviews by someone who did not write the code, rotation of on-call and of
 ownership of maintenance tasks, and deliberately assigning changes in concentrated areas to someone
 new with the expert as reviewer. Documentation of the reasoning that is hardest to recover from code
-— decision records, runbooks, the onboarding guide (Chapter 21). And attention during team changes:
+— decision records, runbooks, the onboarding guide (Chapter 22). And attention during team changes:
 when someone is about to move on, the team plans the handover of their concentrated areas rather
 than discovering them afterwards.
 
@@ -419,18 +419,18 @@ Decide the repository strategy for a system.
 | Repository per component | Independent components with separate lifecycles | Maximum independence; many repositories to maintain |
 :::
 
-## 23.4 Delivery Performance and Architecture {#sec-delivery-performance}
+## 24.4 Delivery Performance and Architecture {#sec-delivery-performance}
 
 How fast and how safely teams deliver depends heavily on architecture. Measuring delivery performance
 shows where the architecture helps and where it gets in the way. Research across many organizations
 has found that the ability of teams to change and deploy their components independently is among the
 strongest predictors of delivery performance, which makes architecture a lever for business outcomes and
-not only a technical concern. Figure 23.4 shows the relationships
+not only a technical concern. Figure 24.4 shows the relationships
 between architecture, practices and outcomes.
 
-![Figure 23.4 — Architecture and practices influencing delivery performance and outcomes](../../assets/diagrams/rendered/ch23-delivery.png){#fig-23-4 width="100%"}
+![Figure 24.4 — Architecture and practices influencing delivery performance and outcomes](../../assets/diagrams/rendered/ch24-delivery.png){#fig-24-4 width="100%"}
 
-### 23.4.1 Measuring Delivery Performance
+### 24.4.1 Measuring Delivery Performance
 
 **Definition.** Delivery performance is measured by throughput, through deployment frequency and lead time
 for changes, and by stability, through change failure rate and time to restore service (Forsgren, Humble
@@ -448,7 +448,7 @@ the measures are used for learning, not for ranking teams (Section 17.4).
 **Why it is needed.** Without measures, debates about architecture and process are opinions. With them,
 teams can see whether a change in architecture actually helped delivery.
 
-### 23.4.2 Loosely Coupled Architecture
+### 24.4.2 Loosely Coupled Architecture
 
 **Definition.** A loosely coupled architecture, in the sense used in delivery research, is one in which teams
 can test and deploy their components independently, without fine-grained coordination with other teams
@@ -459,15 +459,15 @@ without waiting for each other.
 
 **What it includes.** Teams able to make large-scale changes to their components without permission from
 outside the team; able to complete work without communicating with people outside the team; able to deploy
-on demand, regardless of other components; and able to test without an integrated environment (Section
-16.5 and Section 20.4). The property is about independence of change, not about any particular style: a
+on demand, regardless of other components; and able to test without an integrated environment
+(Section 16.5 and Section 21.4). The property is about independence of change, not about any particular style: a
 well-modularized monolith can satisfy it, and a set of services that must be deployed together does not.
 
 **Why it is needed.** Organizations sometimes adopt services expecting faster delivery, then find delivery
 slower because the services are coupled. Measuring independence of change, not number of services, keeps the
 focus on what matters.
 
-### 23.4.3 Finding Architectural Bottlenecks
+### 24.4.3 Finding Architectural Bottlenecks
 
 **Definition.** An architectural bottleneck is a part of the architecture that limits delivery for several
 teams, such as a shared database, a component every feature must change or a release that must be
@@ -478,23 +478,23 @@ coordinated.
 **What it includes.** Analysis of which components appear in most changes, and which changes span several
 teams; value-stream mapping of the path from idea to production, identifying waits and handoffs; lead time
 broken down by stage, such as review, testing and deployment; dependency analysis between teams'
-backlogs; and developer surveys about what slows them down (Section 22.2). Table 23.3 lists common
+backlogs; and developer surveys about what slows them down (Section 23.2). Table 24.3 lists common
 bottlenecks and responses.
 
 | Bottleneck | Symptom | Typical architectural response |
 | :--- | :--- | :--- |
 | Shared database | Schema changes need cross-team coordination | Database per component, published data (Chapter 10 and Chapter 11) |
-| Shared release | Teams wait for a joint deployment | Independent pipelines, contract tests (Chapter 16 and Chapter 20) |
+| Shared release | Teams wait for a joint deployment | Independent pipelines, contract tests (Chapter 16 and Chapter 21) |
 | Hub component | Most features change one component | Split by domain or move logic to owners (Chapter 6) |
 | Shared environment | Teams queue for integrated testing | Component tests with stubs, contracts (Section 16.4) |
-| Central team approval | Changes wait for review outside the team | Guardrails and fitness functions in the pipeline (Section 22.1) |
+| Central team approval | Changes wait for review outside the team | Guardrails and fitness functions in the pipeline (Section 23.1) |
 
 : Common architectural bottlenecks in delivery
 
 **Why it is needed.** Teams often attribute slow delivery to process or effort. The cause is frequently
 architectural, and only data about where work waits reveals it.
 
-### 23.4.4 Developer Experience as an Architectural Concern
+### 24.4.4 Developer Experience as an Architectural Concern
 
 **Definition.** Developer experience is the quality of the environment in which developers build, test and
 run software: the speed of feedback, the clarity of systems and the friction of tools.
@@ -503,10 +503,10 @@ run software: the speed of feedback, the clarity of systems and the friction of 
 improve.
 
 **What it includes.** Fast local builds and tests, aided by modular design (Chapter 6); fast, reliable
-pipelines (Chapter 20); clear documentation and ownership (Chapter 21 and Section 23.3); self-service
-environments and platforms; low cognitive load (Section 23.2); and regular measurement through surveys and
+pipelines (Chapter 21); clear documentation and ownership (Chapter 22 and Section 24.3); self-service
+environments and platforms; low cognitive load (Section 24.2); and regular measurement through surveys and
 system metrics. Developer experience across an organization is covered in the *Solutions Architecture
-Handbook*, Section 4.10.
+Handbook*, [Section 4.10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch04-architecture-governance.html#sec_4_10).
 
 **Why it is needed.** Slow feedback and high friction compound across every change and every developer. An
 architecture that is easy to work in delivers faster and retains the people who know it.
@@ -534,17 +534,17 @@ Decide where to invest to improve delivery performance.
 | Change practices | Waits are in review, batching or approvals | Quick wins; needs habit change |
 :::
 
-## 23.5 Facilitating Architecture Decisions in Teams {#sec-facilitating-decisions}
+## 24.5 Facilitating Architecture Decisions in Teams {#sec-facilitating-decisions}
 
 When many teams build a system, architecture decisions cannot all pass through one architect. Decentralized
 decision-making, supported by advice, principles and records, keeps decisions fast and well informed. The
 change is cultural as much as procedural: teams must accept responsibility for decisions, and architects
 must accept that their influence comes from advice, guardrails and trust rather than approval.
-Figure 23.5 shows a decentralized decision process.
+Figure 24.5 shows a decentralized decision process.
 
-![Figure 23.5 — A decentralized architecture decision process with advice and records](../../assets/diagrams/rendered/ch23-decisions.png){#fig-23-5 width="100%"}
+![Figure 24.5 — A decentralized architecture decision process with advice and records](../../assets/diagrams/rendered/ch24-decisions.png){#fig-24-5 width="100%"}
 
-### 23.5.1 Decentralized Decision-Making
+### 24.5.1 Decentralized Decision-Making
 
 **Definition.** Decentralized architecture decision-making lets the teams who build and run a system make
 architecture decisions that affect it, rather than reserving them for a central architect or board.
@@ -555,15 +555,15 @@ consequences, and removes a central bottleneck.
 **What it includes.** Decision rights defined by scope, so that teams decide what affects only their
 components, and decisions with wider effects follow a broader process; an advice process, in which anyone
 may make a decision after seeking advice from those affected and those with expertise, without needing
-their approval; recorded decisions (Section 21.3); and guardrails, such as principles and fitness
-functions, that bound team decisions (Section 22.1). Decision rights across an organization are covered in
-the *Solutions Architecture Handbook*, Section 4.2.
+their approval; recorded decisions (Section 22.3); and guardrails, such as principles and fitness
+functions, that bound team decisions (Section 23.1). Decision rights across an organization are covered in
+the *Solutions Architecture Handbook*, [Section 4.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch04-architecture-governance.html#sec_4_2).
 
 **Why it is needed.** Centralized decision-making does not scale with the number of teams and separates
 decisions from the people who understand their consequences. Decentralized decisions with advice and
 records scale while keeping quality.
 
-### 23.5.2 The Advice Process and Architecture Forums
+### 24.5.2 The Advice Process and Architecture Forums
 
 **Definition.** The advice process is a decision practice in which the decider must seek advice from everyone
 meaningfully affected and from people with relevant expertise, then decides and records the decision. An
@@ -572,7 +572,7 @@ architecture forum is a regular, open meeting where decisions and advice are sha
 **Purpose.** It combines the speed of individual decisions with the knowledge of the wider organization.
 
 **What it includes.** A decider, usually the team or person who will implement the decision; advice sought
-from affected teams and experts, often by sharing a draft decision record as a pull request (Section 21.3);
+from affected teams and experts, often by sharing a draft decision record as a pull request (Section 22.3);
 a regular architecture forum where proposals are presented and advice is given, without the forum
 deciding; architecture principles that guide decisions; and a technology radar or similar summary of
 recommended and discouraged technologies. The approach is described in depth by Harmel-Law, whose book is a
@@ -582,7 +582,7 @@ recommended acquisition, not yet in the source library.
 diverge. The advice process gives every decider access to the organization's experience while leaving the
 decision with them.
 
-### 23.5.3 The Role of the Architect
+### 24.5.3 The Role of the Architect
 
 **Definition.** In a decentralized model, the architect's role shifts from making decisions to enabling good
 decisions: shaping guardrails, giving advice, connecting teams and keeping the whole coherent.
@@ -591,14 +591,14 @@ decisions: shaping guardrails, giving advice, connecting teams and keeping the w
 
 **What it includes.** Writing and maintaining principles, guardrails and fitness functions; coaching teams on
 analysis and trade-offs; facilitating decisions that span teams; maintaining the shared model of the system
-and its documentation (Chapter 21); spotting conflicts between team decisions and raising them early;
+and its documentation (Chapter 22); spotting conflicts between team decisions and raising them early;
 staying close to the code, for example by pairing and reviewing (Section 17.3); and making the few decisions
 that genuinely need a single decider (Richards and Ford).
 
 **Why it is needed.** Architects who decide everything become bottlenecks and lose touch with the code;
 architects who decide nothing leave the system to drift. Enabling decisions keeps both coherence and flow.
 
-### 23.5.4 Facilitation Techniques
+### 24.5.4 Facilitation Techniques
 
 **Definition.** Facilitation techniques are structured ways of running workshops and discussions so that
 decisions draw on everyone's knowledge and reach a clear outcome.
@@ -621,13 +621,13 @@ platform team pointed out an operational limit of the event store. Ordering adju
 recorded the decision. The architect's work that month was mostly facilitation: running an event-storming
 session for the new marketplace capability and updating the fitness functions for its boundaries.
 
-### 23.5.5 Growing Architecture Skills in the Team
+### 24.5.5 Growing Architecture Skills in the Team
 
 **Definition.** Growing architecture skills means deliberately developing the ability of developers
 to make and evaluate architectural decisions, so that architecture becomes a shared competence of
 the team rather than the work of one role.
 
-**Purpose.** Decentralized decision-making (Section 23.5.1) is only as good as the decisions teams
+**Purpose.** Decentralized decision-making (Section 24.5.1) is only as good as the decisions teams
 can make. Investing in skills raises the quality of everyday design, reduces the load on architects
 and creates the next generation of people who can hold the whole system in mind.
 
@@ -667,7 +667,7 @@ Decide how architecture decisions are made across teams.
 | Each team decides alone | Truly independent components | Fastest; risk of divergence and repeated mistakes |
 :::
 
-## 23.6 Worked Example — Reorganizing Around the Checkout's Contexts {#sec-socio-technical-worked-example}
+## 24.6 Worked Example — Reorganizing Around the Checkout's Contexts {#sec-socio-technical-worked-example}
 
 *In practice:* Before the rebuild, the checkout was built by three layer-based teams, with a central
 architecture board approving designs monthly. Most features required all three teams, the database team was
@@ -676,7 +676,7 @@ typical feature was six weeks. Developers described their work as waiting: for t
 schema, for the board to meet, for the joint release. Several experienced developers had left, citing the
 pace of change, and the remaining team members knew only their own layer of the system.
 
-**Design.** Table 23.4 records the socio-technical design adopted with the rebuild.
+**Design.** Table 24.4 records the socio-technical design adopted with the rebuild.
 
 | Concern | Decision |
 | :--- | :--- |
@@ -693,11 +693,11 @@ pace of change, and the remaining team members knew only their own layer of the 
 
 **Partners, knowledge and skills.** Three practices supported the new structure. The integrations
 with logistics partners were placed at the shipment boundary, with conformance tests partners could
-run themselves, so that the partners' release cycles stopped constraining the ordering team (Section
-23.1.5). A history analysis identified five components changed by only one person in the previous
-year, and each received a deliberate plan for spreading knowledge (Section 23.3.5). The architecture
+run themselves, so that the partners' release cycles stopped constraining the ordering team
+(Section 24.1.5). A history analysis identified five components changed by only one person in the previous
+year, and each received a deliberate plan for spreading knowledge (Section 24.3.5). The architecture
 forum added katas and mentored decision records, so that decision-making skill spread with
-decision-making authority (Section 23.5.5).
+decision-making authority (Section 24.5.5).
 
 **Verification.** The teams tracked the share of changes touching only one team, delivery measures and
 survey results for a year. The share of single-team changes rose from fifteen to ninety percent, and
@@ -753,7 +753,7 @@ than a hundred, most of them made within teams with advice from others.
 - The team practises architectural decision-making through katas, mentored records and evaluations.
 :::
 
-## 23.7 Further Reading
+## 24.7 Further Reading
 
 - Matthew Skelton and Manuel Pais, *Team Topologies* (2019): team types, interaction modes, cognitive load and
   the inverse Conway maneuver.
@@ -766,5 +766,5 @@ than a hundred, most of them made within teams with advice from others.
   architect.
 - Andrew Harmel-Law, *Facilitating Software Architecture* (2024): the advice process and decentralized
   architecture decisions. Recommended acquisition, not yet in the source library.
-- *Solutions Architecture Handbook*, Section 4.10: teams and architecture, team types and cognitive load at
+- *Solutions Architecture Handbook*, [Section 4.10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch04-architecture-governance.html#sec_4_10): teams and architecture, team types and cognitive load at
   organization level.

@@ -1,0 +1,9 @@
+digraph G {
+ rankdir=LR;
+ design [label="Design\nhow will we\nknow it works?"];
+ code [label="Code\nattributes, spans,\nindicators"];
+ review [label="Review\ntelemetry in the\nsame change"];
+ test [class="focal", label="Test\ntelemetry contract,\nredaction"];
+ release [label="Release\nreadiness checklist,\nwatch the change"];
+ design->code->review->test->release; release->design [style=dashed, label="learn"];
+}

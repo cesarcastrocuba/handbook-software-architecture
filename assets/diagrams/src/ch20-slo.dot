@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ code [label="Instrumented code\ngood and valid events"];
+ sli [label="Indicators\navailability, latency,\nfreshness"];
+ slo [class="focal", label="Objectives\ntarget over window"];
+ budget [label="Error budget\nallowed failure"];
+ alert [label="Burn-rate alerts\nwith runbooks"];
+ plan [label="Planning\nreliability or features"];
+ code->sli->slo->budget; budget->alert; budget->plan;
+}

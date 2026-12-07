@@ -10,7 +10,7 @@ how its parts are deployed and how they communicate. A style sets the default an
 later decisions, and it fixes which characteristics come cheaply and which must be fought for. This
 chapter classifies the common styles, describes each by its structure, strengths, costs and failure
 modes, and ends with a method for selecting and combining them. The *Solutions Architecture
-Handbook* compares styles at the level of a whole solution landscape in its Section 11.1; this
+Handbook* compares styles at the level of a whole solution landscape in its [Section 11.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_1); this
 chapter looks inside one system and at what each style asks of the code.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
@@ -495,7 +495,7 @@ coordinating releases.
 **What it includes.** Services sized to a bounded context; a database per service; communication
 through well-defined APIs and events, with no shared tables; operational infrastructure for service
 discovery, configuration, observability and deployment, often provided by a platform team (*Solutions
-Architecture Handbook*, Chapter 17); patterns for distributed data, such as sagas and the outbox
+Architecture Handbook*, [Chapter 17](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch17-platform-architecture.html)); patterns for distributed data, such as sagas and the outbox
 (Chapter 15); and contracts and versioning between services. A service is only
 independent if it can be deployed without coordinating with others, which is the practical test.
 
@@ -606,7 +606,7 @@ implementation can waste a style's strength.
 
 **Why it is needed.** Without a comparison, style choices are made by familiarity or trend, and the
 team discovers the style's weaknesses in production. Writing the comparison down also makes the
-decision record (Chapter 21) easy to produce.
+decision record (Chapter 22) easy to produce.
 
 ### 4.7.2 Hybrids and Architecture Quanta
 
@@ -779,5 +779,5 @@ formed to own it.
 - Frank Buschmann, Regine Meunier, Hans Rohnert, Peter Sommerlad and Michael Stal,
   *Pattern-Oriented Software Architecture, Volume 1: A System of Patterns* (1996): layers, pipes and
   filters, broker and microkernel as architectural patterns.
-- *Solutions Architecture Handbook*, Section 11.1: architectural styles at solution level, and
-  Chapter 17 on the platforms that distributed styles depend on.
+- *Solutions Architecture Handbook*, [Section 11.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_1): architectural styles at solution level, and
+  [Chapter 17](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch17-platform-architecture.html) on the platforms that distributed styles depend on.

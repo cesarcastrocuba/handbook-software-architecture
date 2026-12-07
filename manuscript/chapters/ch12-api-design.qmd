@@ -11,7 +11,7 @@ system: it makes the component easy to use correctly, hard to use wrongly, and p
 without breaking its consumers. This chapter covers the choice of API style, the modeling of
 resources and operations, errors, pagination and idempotency, evolution and versioning,
 specifications and developer experience, and the security design of an API. The *Solutions
-Architecture Handbook* covers integration contracts across systems in its Section 10.2; this chapter
+Architecture Handbook* covers integration contracts across systems in its [Section 10.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html#sec_10_2); this chapter
 is about designing the interface of one component well.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
@@ -509,8 +509,8 @@ Decide how a breaking change is introduced.
 
 ## 12.5 Specifications and Developer Experience {#sec-api-specifications}
 
-An API is used through its documentation, tools and support as much as through its endpoints. Figure
-12.5 shows a specification at the centre of the API lifecycle.
+An API is used through its documentation, tools and support as much as through its endpoints.
+Figure 12.5 shows a specification at the centre of the API lifecycle.
 
 ![Figure 12.5 — The API specification as the source for documentation, tests and code](../../assets/diagrams/rendered/ch12-specification.png){#fig-12-5 width="100%"}
 
@@ -591,7 +591,7 @@ Decide how the specification and the implementation are kept in step.
 
 APIs are the main attack surface of modern systems. Their security must be designed into each
 operation, not added at the perimeter. Chapter 18 covers secure design in general; the *Solutions
-Architecture Handbook* covers identity and trust across systems in its Chapter 13. Figure 12.6 shows
+Architecture Handbook* covers identity and trust across systems in its [Chapter 13](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html). Figure 12.6 shows
 the security controls along an API request.
 
 ![Figure 12.6 — Security controls along an API request](../../assets/diagrams/rendered/ch12-security.png){#fig-12-6 width="100%"}
@@ -786,5 +786,5 @@ the API fell by two thirds.
 - Daniel Jacobson, Greg Brail and Dan Woods, *APIs: A Strategy Guide* (2012): APIs as products and
   their business context.
 - IETF, RFC 9457, "Problem Details for HTTP APIs" (2023): a standard error format.
-- *Solutions Architecture Handbook*, Section 10.2 and Chapter 13: integration contracts and security
+- *Solutions Architecture Handbook*, [Section 10.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html#sec_10_2) and [Chapter 13](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html): integration contracts and security
   across systems.

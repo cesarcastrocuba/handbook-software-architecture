@@ -71,7 +71,7 @@ runtime elements and how they interact; they answer questions about performance,
 data flow. Allocation structures map software onto its environment, such as hardware, deployment
 units, teams or files; they answer questions about deployment, cost and organization. A view
 selects elements from one structure, names its notation and audience, and states what it omits.
-Chapter 21 covers how to keep views close to the code.
+Chapter 22 covers how to keep views close to the code.
 
 **Why it is needed.** Mixing structures in one diagram creates boxes that are simultaneously a
 package, a process and a team, and arrows that mean "imports" in one place and "sends a message"
@@ -172,8 +172,8 @@ named in the system's goals; it crosses module or team boundaries; it introduces
 external dependency, such as a store, a protocol or a provider; it constrains future options, such
 as a data model shared by several components; or it is visible to clients through an interface. A
 decision that is local, easy to test and cheap to undo is design, even if it is technically
-difficult. Significant decisions are recorded in decision records in the repository (Section 21.3).
-The *Solutions Architecture Handbook* applies the same test at solution level in its Section 3.1.
+difficult. Significant decisions are recorded in decision records in the repository (Section 22.3).
+The *Solutions Architecture Handbook* applies the same test at solution level in its [Section 3.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch03-architecture-decisions.html#sec_3_1).
 
 **Why it is needed.** Without a significance test, teams either debate every choice, which slows
 delivery, or debate none, which lets expensive commitments slip in as implementation details. Both
@@ -321,7 +321,7 @@ and recovery time; structural measures, such as dependency rules, module couplin
 complexity; and process measures, such as deployment lead time or the time to add a provider. Each
 definition names its source, its threshold and how it is checked, whether by a test, a production
 metric or a review. The *Solutions Architecture Handbook* covers elicitation and quality-attribute
-scenarios in its Chapter 1; this book uses them as inputs and focuses on achieving them in the
+scenarios in its [Chapter 1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch01-architecture-requirements.html); this book uses them as inputs and focuses on achieving them in the
 design (Chapter 3).
 
 **Why it is needed.** Unmeasured characteristics cannot be traded against each other or defended
@@ -461,7 +461,7 @@ opposite directions, which become trade-off points; and the risks and non-risks 
 exposed, each with an owner and a mitigation or an explicit acceptance. A timeout on a payment call
 is a classic trade-off point: shortening it protects availability of the checkout path and increases
 the share of unknown payment outcomes that integrity logic must resolve. The *Solutions Architecture
-Handbook* describes full evaluation methods in its Chapter 6; here the vocabulary is used inside
+Handbook* describes full evaluation methods in its [Chapter 6](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch06-architecture-evaluation.html); here the vocabulary is used inside
 everyday design.
 
 **Why it is needed.** Without these distinctions, all decisions look equally important and review
@@ -484,7 +484,7 @@ history must be kept for ten years"; for each, the characteristics it affects an
 removes; and a check that each claimed constraint is real, because many are inherited assumptions
 that nobody has challenged. A useful question is who could lift the constraint and at what cost: a
 constraint that can be lifted cheaply is really a trade-off in disguise. The *Solutions Architecture
-Handbook* treats constraints at solution level in its Section 1.4.
+Handbook* treats constraints at solution level in its [Section 1.4](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch01-architecture-requirements.html#sec_1_4).
 
 **Why it is needed.** Unstated constraints appear late, as objections in a review after the design is
 finished. Stated early, they narrow the design space and make the remaining trade-offs smaller and
@@ -682,8 +682,8 @@ the first week, runs a two-day spike against the provider sandbox to measure lat
 and schedules a load test before release. The store decision stays open until that test, with a
 deadline before the first partner goes live.
 
-**Evaluation.** Two weeks before release, the team ran a three-hour lightweight evaluation (Section
-1.5.4) with an operations engineer and the product owner. Walking the four characteristics'
+**Evaluation.** Two weeks before release, the team ran a three-hour lightweight evaluation
+(Section 1.5.4) with an operations engineer and the product owner. Walking the four characteristics'
 scenarios through the runtime view produced seven findings: three non-risks confirmed by existing
 tests, two risks — the unbounded payment-adapter pool and the absence of a timeout on the inventory
 call — and two trade-off points, the payment-call timeout and the order identifier format. Each risk
@@ -752,5 +752,5 @@ each part of it answers a question that a named stakeholder asked.
   and lightweight architecture practice in delivery teams.
 - Gregor Hohpe, *The Software Architect Elevator* (2020): architecture as decisions and options,
   and the cost of change.
-- *Solutions Architecture Handbook*, Chapters 1 and 3: requirements, quality-attribute scenarios and
+- *Solutions Architecture Handbook*, Chapters [1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch01-architecture-requirements.html) and [3](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch03-architecture-decisions.html): requirements, quality-attribute scenarios and
   architecture decisions at solution level.
