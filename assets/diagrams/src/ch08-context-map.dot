@@ -1,0 +1,17 @@
+digraph G {
+ rankdir=LR;
+ ident [label="Identity service\n(generic)"];
+ pricing [label="Pricing"];
+ ordering [class="focal", label="Ordering\nopen-host service,\npublished language"];
+ payment [label="Payment"];
+ provider [label="Payment provider\n(external)"];
+ fulfil [label="Fulfilment"];
+ wh [label="Legacy warehouse\nsystem"];
+ notif [label="Notification"]; analytics [label="Analytics"];
+ ident->ordering [label="conformist"];
+ pricing->ordering [label="customer–supplier"];
+ ordering->payment [dir=both, label="partnership"];
+ provider->payment [label="anti-corruption\nlayer"];
+ ordering->fulfil [label="order events"]; ordering->notif [label="order events"]; ordering->analytics [label="order events"];
+ wh->fulfil [label="anti-corruption\nlayer"];
+}

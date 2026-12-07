@@ -1,0 +1,14 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_core { label="Core: build with rich models"; labeljust="l";
+  pricing [class="focal", label="Pricing and\npromotions"]; ordering [label="Ordering"];
+ }
+ subgraph cluster_sup { label="Supporting: build simply"; labeljust="l";
+  catalogue [label="Catalogue"]; fulfil [label="Fulfilment"]; cust [label="Customer accounts"];
+ }
+ subgraph cluster_gen { label="Generic: buy or adopt"; labeljust="l";
+  pay [label="Payment processing"]; tax [label="Tax calculation"]; ident [label="Identity"]; email [label="Email delivery"];
+ }
+ catalogue->pricing [label="products"]; pricing->ordering [label="prices"]; ordering->fulfil [label="orders"];
+ ordering->pay [style=dashed]; pricing->tax [style=dashed]; cust->ident [style=dashed]; ordering->email [style=dashed];
+}

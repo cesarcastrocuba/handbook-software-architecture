@@ -1,0 +1,8 @@
+digraph G {
+ rankdir=LR;
+ id [shape=note, label="Shared product\nidentifier"];
+ subgraph cluster_cat { label="Catalogue context"; labeljust="l"; p1 [label="Product\ndescription, images,\nattributes"]; }
+ subgraph cluster_pri { label="Pricing context"; labeljust="l"; p2 [class="focal", label="PricedItem\nlist price, promotions,\ncurrency"]; }
+ subgraph cluster_ful { label="Fulfilment context"; labeljust="l"; p3 [label="StockKeepingUnit\ndimensions, weight,\nlocations"]; }
+ id->p1 [style=dashed]; id->p2 [style=dashed]; id->p3 [style=dashed];
+}
