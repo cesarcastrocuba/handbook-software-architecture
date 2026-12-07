@@ -715,6 +715,33 @@ check had blocked four changes that would have introduced undocumented dependenc
 about two hours per developer per month went into writing records and maintaining hand-written pages,
 and the generated material required no manual work after the generators were in place.
 
+**The eight sections.** The tailored arc42 template keeps eight sections, each mapped to a source
+that keeps it accurate. Introduction and goals hold the ranked characteristics and their scenarios.
+Constraints list the technical and organizational limits. Context and scope is the C4 context view
+rendered from the model. The solution strategy summarizes the style and the main decisions and links
+to their records. The building-block view is the C4 container and component views from the same
+model, checked against the code. The runtime view holds the generated state diagram and the three
+sequence diagrams. The deployment view is generated from the platform's declared workloads.
+Decisions, risks and glossary are generated indexes over the decision records, the risk register and
+the context glossaries. Sections the team dropped, such as a separate cross-cutting concepts
+chapter, are covered by the decision records.
+
+**Decision records in practice.** Records are numbered per repository and stored next to the code,
+and cross-team decisions live in the architecture repository with their own sequence. Each record
+uses the template of Appendix F, with status, context, decision, alternatives, consequences and the
+trigger that would reopen it. In the first year the Order service's repository accumulated forty-two
+records: nine superseded, two rejected after review and the rest accepted. The caching and
+payment-retry decisions that had been reversed twice are now records 7 and 12, and the proposals to
+revisit them are linked from the records themselves.
+
+**Alternatives considered.** The team weighed two other approaches. Keeping a wiki with stricter
+ownership was cheap to start but left diagrams in a graphical tool that nobody could review in a
+pull request, and it had already been tried. Adopting a commercial modelling tool as the single
+source would have given rich views, but it separated the model from the code and limited editing to
+licence holders. Documentation in the repository, with diagrams as code from one model, was chosen
+because it put every change to the documentation in the same review as the change to the code it
+describes.
+
 **Result.** Time to a new developer's first significant change fell from six weeks to under two. Proposals
 to revisit the caching and payment retry decisions now start from the existing records, and none has been
 reversed without a superseding record.

@@ -730,6 +730,32 @@ request (Section 19.4.5).
 order placement. Shedding of order history started at the designed threshold, and soak tests ran for
 eight hours without memory growth.
 
+**Targets and budgets.** Last year's sale had peaked at about 500 placements per second, the design
+peak of the reference scenario, and the business planned for three times that, 1,500 per second. The
+800-millisecond objective for order placement was divided into budgets along the request path, each
+owned by the team that owns the component: 100 milliseconds for the backend for frontend, 50 for the
+API adapter and validation, 150 for the final price quote, 250 for the order transaction with its
+outbox row, and 250 held back as margin for network and queueing. Each budget is checked by a
+component-level test on every merge, so that a regression shows up in the component that causes it
+rather than as a vague slowdown of the whole path a week before the sale.
+
+**Alternatives considered.** Three options for the contention points were compared. A larger
+database server would have raised throughput without code changes, but the measured limit was lock
+contention on the order-number sequence and on popular stock rows, which a faster machine does not
+remove. Accepting orders into a queue and placing them asynchronously would have absorbed any burst,
+but it would have delayed the order number and broken the acknowledgment objective, the same
+reasoning as in Section 3.8. Caching stock levels for the whole sale was rejected because
+overselling scarce campaign items was the outcome the business most wanted to avoid. Per-partition
+order numbers and sharded stock rows removed the contention where it arose.
+
+**Operating the day.** The team prepared the sale as an operation, not only as a design. A dashboard
+showed placement rate, p99 per budgeted component, pool usage, broker lag and the reconciliation
+backlog on one page. Scaling limits were raised a day before, and instance counts were set to the
+capacity model's figure for the expected peak rather than left to autoscaling alone, because scaling
+up takes minutes and the first minutes of the sale were the busiest. A short list of switches, such
+as turning off recommendations and lowering the history page's limits, was rehearsed in the stress
+test, with the person who may use each one named in the runbook.
+
 **Result.** On the day of the sale, peak traffic was 2.6 times the previous year's. Order placement p99
 stayed under 700 milliseconds and the error rate under 0.1 %. One alert fired for a slow stock partition;
 a trace identified it within four minutes, and the runbook's procedure resolved it.

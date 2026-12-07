@@ -1,6 +1,6 @@
 # Appendix A — Worked Cases on the Reference Scenario
 
-The chapters develop the checkout of the Solutions Architecture Handbook one concern at a time, in the worked example at the end of each chapter. This appendix assembles those steps into cases that cross chapters. A.1 is the reference design of the Order service as it stands at the end of the book; A.2 follows one order through every layer; A.3 to A.6 show the structure under change, failure, extraction and review. Figures, measures and dates are illustrative: they come from the narrative of the chapters and are not benchmarks.
+The chapters develop the checkout of the Solutions Architecture Handbook one concern at a time, in the worked example at the end of each chapter. This appendix assembles those steps into cases that cross chapters. A.1 is the reference design of the Order service as it stands at the end of the book; A.2 follows one order through every layer; A.3 to A.6 show the structure under change, failure, extraction and review, and A.7 collects the figures the chapters share with an index of the cases. Figures, measures and dates are illustrative: they come from the narrative of the chapters and are not benchmarks.
 
 ## A.1 Reference Design: The Order Service
 
@@ -26,6 +26,8 @@ The chapters develop the checkout of the Solutions Architecture Handbook one con
 **Data.** Ordering owns one relational schema as system of record, with the outbox table in the same schema so that the order and its events commit together (Sections 10.8 and 15.3). Customer order history is a read model built from events; it is eventually consistent within one second and supports read-your-writes for thirty seconds. No other module or service reads the `ordering` schema; the database grants enforce it.
 
 **Contracts.** The Order API is resource-oriented, design-first and versioned by major version in the path, with problem details for errors, cursor pagination and a required `Idempotency-Key` on every `POST` (Section 12.7). `OrderAccepted`, `OrderConfirmed`, `OrderRejected` and `OrderCancelled` are published as integration events with event-carried state, registered schemas and full compatibility (Section 14.7).
+
+**Failure scenarios.** Each scenario has a test and an expected result (Section 15.7). The provider times out after charging the card: the order stays in `PAYMENT_PENDING`, a status query by `payment_attempt_id` finds the authorization within five minutes and the order is confirmed without a second charge. The outbox relay crashes between publishing a row and marking it: the row is published again and every consumer's inbox discards the duplicate. Inventory cannot reserve stock after payment has been authorized: the saga voids the authorization, rejects the order and tells the customer why. The broker is unavailable for an hour: orders are still accepted and acknowledged, because the order and its event commit together, and the relay drains the outbox when the broker returns. A message cannot be processed: it reaches the dead-letter channel after five attempts and the on-call engineer replays it with the runbook.
 
 **Decisions on record.** The decision records in the repository (Section 21.6) include the style choice (modular monolith first, Section 4.8), the aggregate boundary, the outbox, the orchestrated saga, the API versioning policy and the later extraction of Payment (A.5). Each record states the alternatives, consequences and the trigger that would reopen it.
 
@@ -71,6 +73,8 @@ Each boundary crossed in this path has a test that pins its behaviour: unit test
 
 : Change impact of gift cards
 
+**Alternatives considered.** Two other placements were discussed. Treating a gift card as a discount applied by Pricing would have avoided a second payment attempt, but a gift card is stored value with a balance, an expiry and legal reporting duties, not a price reduction, and a partly used card could not be represented as a discount. A separate gift-card service was proposed by the marketing team's vendor, but it would have added a dependency to every checkout that uses a gift card and a reconciliation between two ledgers. Keeping the balance in Payment, as a payment method with its own ledger stream, put the rules where the language placed them and reused the saga's compensation.
+
 **Verification.** New unit tests cover the balance rules and the reversal path; a consumer-driven contract from the storefront covers the new request shape; the saga's fault-injection suite gains a case where card authorization fails after a gift card has been redeemed. The flag was enabled in one market for two weeks before the rest.
 
 **Result.** The feature shipped in four weeks without a change to another team's code and without a new API version. The case shows the main benefit of boundaries drawn around the domain: a business change lands where the business language says it belongs.
@@ -80,6 +84,8 @@ Each boundary crossed in this path has a test that pins its behaviour: unit test
 **Symptom.** After a broker maintenance window, about two thousand customers received two or three order-confirmation emails. No order or payment was affected.
 
 **Diagnosis.** Traces showed the same `OrderConfirmed` message delivered several times after consumer rebalancing, which at-least-once delivery permits (Section 14.6). Loyalty was unaffected because it kept an inbox; Notification had been written before the inbox convention and sent an email for every delivery.
+
+**Timeline.** The maintenance window ended at 02:10, and the consumer group rebalanced three times in the following twenty minutes. The first customer complaint reached the contact centre at 07:45, and an alert on the email provider's sending volume, which had fired at 02:30 as a warning, was linked to it at 08:20. The team stopped the Notification consumer at 08:35, which paused confirmations without affecting orders, and restarted it at 11:05 with the fix deployed. The 2,100 affected customers received an apology the same day, and the 640 confirmations held during the pause were sent within ten minutes of the restart. Detection took six hours because the sending-volume warning had no runbook and nobody owned it; the review gave it an owner and made it a page.
 
 **Fix.** The team applied the idempotent consumer pattern: Notification records the message identifier with the notification in one transaction and ignores a repeated identifier. Because an email cannot be unsent, the record is written before the send and marked complete after it; a crash between the two can at worst lose one email, which the team judged preferable to duplicates and recorded as a decision.
 
@@ -94,6 +100,8 @@ Each boundary crossed in this path has a test that pins its behaviour: unit test
 **Preparation already in place.** Payment had its own schema, its own transaction boundary and an interface called only through the orchestrator in Ordering (Section 6.6). There were no joins across the boundary. The extraction therefore changed the deployment topology, not the design.
 
 **Steps.** The team followed the incremental pattern of Section 11.5: it deployed Payment as a separate service reading and writing its existing schema; moved the consumers of `AuthorizePayment` and `CapturePayment` to the new service, which needed only configuration because the orchestrator in Ordering already sent them through the broker behind the same port; moved the schema to a separate database with change data capture during a short dual-run; and removed Payment's code from the core once all traffic had moved. Each step was reversible by configuration until the last.
+
+**Alternatives considered.** The team compared the extraction with two other answers to the audit. Applying stricter access controls to the whole core would have met the audit's wording, but it would have placed every Ordering and Pricing developer under the payment controls and slowed their releases to Payment's approval process. Buying a hosted payment orchestration product was rejected because the gift-card ledger and the reconciliation process were already built and would have had to be rebuilt around the product. Extraction gave Payment its own controls and cadence while leaving the rest of the core as it was, and the earlier modular design made it a six-week change rather than a project.
 
 **Verification.** Contract tests for the payment port ran against both adapters during the transition. A shadow period compared authorizations from both paths for a week, and reconciliation with the provider showed no difference.
 
@@ -117,3 +125,53 @@ Each boundary crossed in this path has a test that pins its behaviour: unit test
 : Review findings for the saved-cart proposal
 
 **Outcome.** The revised design reused the existing module and interfaces, added one event, `CartChanged`, for the mobile client, and needed no change in Ordering. The review took one hour; the findings it prevented would each have been a cross-team change after release. The case illustrates that a review is most valuable when it checks a proposal against explicit rules — ownership, interfaces, conflict behaviour and measures — rather than against preference.
+
+## A.7 Reference Figures and Case Index
+
+The chapters use one set of figures for the checkout so that a number in one chapter can be compared with the same number in another. Table A.5 collects them. Figures that come from the companion book's reference scenario are fixed; the others are illustrative and chosen to be consistent with them. In this book, "Order service" names the core deployable unit: the Cart and Pricing, Ordering, Payment and Customer modules until Payment's extraction in A.5, after which Payment is the companion book's Payments service.
+
+| Figure | Value | Where it is used |
+| :--- | :--- | :--- |
+| Design peak | 500 order submissions per second; about 100 on an ordinary day | 1.6, 3.8, 4.8, 10.8 |
+| Acknowledgment objective | p99 within 2 seconds at the design peak; 99.9% of valid requests over 28 days | 1.3.4, 3.1.3, 12.7 |
+| Request deadline and payment timeout | 3 seconds per order request; 1.5 seconds per authorization call | 3.8, 15.7, A.2 |
+| Annual sale target | Three times last year's peak of 500, about 1,500 placements per second; p99 of 800 ms | 19.1.5, 19.7 |
+| Unresolved payment | Order held in `PAYMENT_PENDING`; status query every five minutes; nightly settlement comparison | 3.8, 15.7, A.1 |
+| Order states | `ACCEPTED`, `PAYMENT_PENDING`, `CONFIRMED`, `REJECTED`, `CANCELLED` | 9.7, A.2 |
+| Read model freshness | Order history within 1 second; read-your-writes for 30 seconds | 10.8, A.1 |
+| Ordering database recovery | Recovery point 5 minutes; recovery time 1 hour; restore rehearsed quarterly | 10.8 |
+| Event retention and partitions | 30 days; order topic keyed by order identifier, 24 partitions | 14.7 |
+| Consumers | Web and mobile backends for frontend, three logistics partners, Notification, Loyalty, Fulfilment, analytics | 12.7, 14.7 |
+| Teams | Before: three layer-based teams. Rebuild: ordering and catalogue teams of four. After eighteen months: five stream-aligned teams, a pricing team and a platform team | 4.8, 23.6 |
+
+: Reference figures used across the chapters
+
+Each chapter's closing example describes one decision or change on this system, and together with A.1 to A.6 they form a library of cases. Table A.6 lists the main ones with the problem each solves and the architecture documents that would record it, so that a reader can pick a case to study or to reproduce as a set of documents.
+
+| Case | Problem | Documents that would record it |
+| :--- | :--- | :--- |
+| 1.6 Framing the Order service | No shared description four weeks before release | Architecture description, decision records, evaluation notes |
+| 3.8 Tactics for the scenarios | Meet integrity, availability, modifiability and performance at peak | Quality scenarios, decision records, readiness review |
+| 4.8 Choosing the style | Two teams, three markets, five times normal load | Decision record with alternatives, cost estimate |
+| 6.6 The modular core | Turn a style into enforced modules and schemas | Module contracts, dependency rules, migration plan |
+| 8.7 Mapping the domain | One `Order` table shared by sales, warehouse and finance | Context map, subdomain classification, glossaries |
+| 9.7 The Order aggregate | Status updates from many code paths broke invariants | Low-level design, state diagram |
+| 10.8 Data design | Slow search and no read models | Data design with access patterns, recovery objectives |
+| 11.7 Incremental decomposition | A monolith that could not scale or release independently | Migration plan, decision records per boundary |
+| 12.7 The Order API | Endpoints grown over eight years | Interface specification, service levels |
+| 13.8 The storefront client | Slow first visits, inconsistent prices, queued releases | Front-end architecture decisions, budgets |
+| 14.7 Order confirmation events | A synchronous chain that delayed confirmation | Event contract, messaging design |
+| 15.7 Resilient order placement | A provider slowdown that took the storefront down | Resilience design, failure scenarios, runbooks |
+| 16.7 Test architecture | A three-hour, flaky nightly suite | Test strategy |
+| 18.8 Saved payment methods | An access-control flaw in the earlier design | Threat model, security requirements |
+| 19.7 The annual sale | Latency and errors at last year's peak | Performance plan, capacity model, readiness review |
+| 20.6 Daily deployment | Monthly releases with frequent rollbacks | Delivery design, release policy |
+| 21.6 Living documentation | A stale ninety-page document | Documentation plan, decision log |
+| 22.6 Two years of evolution | Rising lead time and a legacy module | Evolution plan, debt register |
+| 23.6 Reorganizing the teams | Layer-based teams and a six-week lead time | Team design, ownership map |
+| A.3 Gift cards | A new payment method across contexts | Change proposal, impact analysis |
+| A.4 Duplicate notifications | An incident after broker maintenance | Postmortem |
+| A.5 Extracting Payment | An audit requiring separate controls | Decision record, migration plan |
+| A.6 Saved carts | A proposal that broke ownership rules | Design review |
+
+: Index of cases on the reference scenario

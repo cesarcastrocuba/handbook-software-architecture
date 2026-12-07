@@ -724,6 +724,32 @@ with a roll-forward plan (Sections 20.4.5 and 20.5.5).
 about fifteen per week, lead time from commit to production fell to under an hour, and four canaries were
 rolled back automatically before affecting more than five percent of traffic.
 
+**The pipeline in detail.** Each stage has a purpose and a time limit. The commit stage compiles,
+runs the unit tests, the architecture rules and the linters, and builds the image, in under five
+minutes. The acceptance stage runs adapter, component and contract tests against the image in about
+twelve minutes. The security stage scans the image and dependencies and checks for secrets in
+parallel with acceptance. A performance stage runs a short load test against the critical paths and
+compares it with the previous build's baseline. The image that passes all stages is the one
+deployed; nothing is rebuilt after the commit stage.
+
+**Canary rules.** Each deployment goes first to five percent of traffic for ten minutes, then to
+twenty-five percent for ten minutes, then to all instances. At each step, an automated analysis
+compares the canary with the running version on error rate, p99 latency of order placement and the
+rate of orders reaching `PAYMENT_PENDING`, because a defect in payment handling shows first there.
+The canary is rolled back automatically if its error rate is more than 0.2 percentage points above
+the baseline, if its p99 is more than twenty percent higher, or if any saga instance it started
+fails. Schema migrations run before the canary, in their expand step, so both versions work against
+the same schema throughout.
+
+**Alternatives considered.** Two release strategies were compared before canaries were chosen.
+Blue-green deployment gives an instant switch and an instant way back, but it switches all traffic
+at once, so a defect affects every customer before it is noticed, and it needs double capacity
+during the switch at campaign scale. A weekly release train with automated tests, as an intermediate
+step, was rejected because it would have kept the batching that made releases risky. Canary releases
+with automated analysis give a small blast radius and need no extra capacity, at the cost of an
+analysis that must be tuned; the team spent two weeks adjusting thresholds against recorded
+deployments before enabling automatic rollback.
+
 **Result.** Releases are no longer events. The monthly release window was retired, the change failure rate
 fell from about one in three to under one in twenty, and the median time to restore service after a failed
 change fell from hours to minutes, because rollback is redeployment of the previous image.

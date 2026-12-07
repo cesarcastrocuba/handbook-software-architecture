@@ -703,6 +703,32 @@ behind the existing interface, with characterization tests and a parallel run, r
 **Verification.** The team tracked lead time, change failure rate, fitness-function results and the size of
 the debt register each month. Fitness functions caught six regressions at the change that caused them.
 
+**The second provider.** The most visible change of the period was the second payment provider,
+added for two markets where the first one had poor acceptance rates. The payment port had been
+designed for one provider, but its contract was written in domain terms, so the second provider
+needed a new adapter, its contract fixtures and a routing rule by market in the Payment component.
+The decision that remained open was how to choose between providers at run time. Automatic failover
+from one provider to the other was rejected for now: it would have required reconciling two
+providers for the same attempt and a way to prevent a charge at both, and the business case did not
+justify that complexity. Routing by market was chosen, with failover recorded as a later option
+behind the same port.
+
+**Alternatives considered for returns.** The returns module was the hardest choice of the programme.
+A rewrite was estimated at five months, with a freeze on returns features while marketplace sellers
+were waiting for them, and with the risk that rules known only to the old code would be lost.
+Wrapping the module and leaving it untouched would have been cheapest, but it held the hotspot that
+slowed every change in the area. The incremental replacement was chosen because characterization
+tests could pin the existing behaviour first and because each replaced rule could go live behind a
+flag and be compared with the old one on real returns.
+
+**The debt register in figures.** The register's forty items at the start were classified by the
+fields of Section 22.2. Fourteen were architectural, such as the synchronous call from Fulfilment to
+Ordering; eighteen were code-level, concentrated in returns and pricing; and eight were in tests and
+tooling. Nine were rated high-interest because they slowed changes the roadmap needed within two
+quarters. All nine were paid within the period, starting with the three in the code that marketplace
+returns would touch. New items kept arriving at about two a month, which the team treated as normal:
+the register's purpose is to make the cost of shortcuts visible, not to reach zero.
+
 **Result.** After nine months, lead time was back to about one day, the debt register held twenty-two items
 with no high-interest item older than a quarter, the returns module had sixty percent of its behaviour
 covered and a third of it replaced, and both retirements were complete. Gift orders and marketplace sellers
