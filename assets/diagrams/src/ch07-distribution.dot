@@ -1,0 +1,13 @@
+digraph G {
+ rankdir=LR;
+ client [label="Web storefront"];
+ subgraph cluster_os { label="Order service"; labeljust="l";
+  rf [class="focal", label="Remote facade\nreturns OrderView DTO"];
+  app [label="Application services"];
+  gw [label="Payments gateway\ntimeout, breaker"];
+  sa [label="Service activator"];
+ }
+ pay [label="Payments"]; br [label="Message broker"]; stub [shape=note, label="Service stub\nfor tests"];
+ client->rf [label="one coarse call"]; rf->app; app->gw->pay; br->sa [label="PaymentAuthorized"]; sa->app;
+ stub->gw [style=dashed, label="replaces in tests"];
+}

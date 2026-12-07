@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=TB;
+ subgraph cluster_b { label="Boundaries"; labeljust="l"; ad [class="focal", label="Adapter"]; fa [label="Facade"]; px [label="Proxy"]; ad->fa->px [style=invis]; }
+ subgraph cluster_v { label="Variation"; labeljust="l"; st [label="Strategy"]; tm [label="Template method"]; de [label="Decorator"]; st->tm->de [style=invis]; }
+ subgraph cluster_d { label="Decoupling"; labeljust="l"; ob [label="Observer"]; cm [label="Command"]; me [label="Mediator"]; ob->cm->me [style=invis]; }
+ subgraph cluster_c { label="Creation"; labeljust="l"; cr [label="Composition root"]; fm [label="Factory"]; bu [label="Builder"]; cr->fm->bu [style=invis]; }
+ ports [label="Ports and adapters\n(Chapter 5)"]; mods [label="Module interfaces\n(Chapter 6)"]; plug [label="Plug-ins and\npolicies"]; ev [label="Domain events and\ncommand handlers"]; wiring [label="Object graph\n(Section 2.6)"];
+ px->ports [style=invis]; px->mods [style=invis]; de->plug [style=invis]; me->ev [style=invis]; bu->wiring [style=invis];
+ ad->ports; fa->mods; st->plug; de->plug; ob->ev; cm->ev; cr->wiring;
+}

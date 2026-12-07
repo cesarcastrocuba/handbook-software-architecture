@@ -7,6 +7,7 @@ chapters:
   - chapters/ch04-architectural-styles.qmd
   - chapters/ch05-domain-centric-architectures.qmd
   - chapters/ch06-modularity.qmd
+  - chapters/ch07-design-patterns.qmd
 back: []
 appendices: []
 references: []
