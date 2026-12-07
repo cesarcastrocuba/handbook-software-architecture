@@ -297,6 +297,38 @@ the same product is a `PricedItem` with a list price, applicable promotions and 
 Fulfilment, it is a `StockKeepingUnit` with dimensions, weight and warehouse locations. Each context
 stores only what its rules need, keyed by a shared product identifier.
 
+### 8.3.4 Finding Contexts in an Existing System
+
+**Definition.** Finding contexts in an existing system means recovering the implicit bounded
+contexts hidden in a codebase that was built without them, by reading the language, the data and the
+change history rather than by designing from a blank page.
+
+**Purpose.** Most strategic design happens on systems that already exist. The boundaries that matter
+are usually present in some form — in how different departments use the same table, in clusters of
+code that change together, in translation logic scattered through the code — and recovering them is
+cheaper and more reliable than imposing new ones.
+
+**What it includes.** Language analysis: listing the terms used in code, screens and reports, and
+finding words with several meanings or several words for one meaning, which mark context boundaries.
+Data analysis: mapping which parts of the system read and write each table and column, and looking
+for columns that only one group uses or status codes whose values belong to different processes.
+Change analysis: mining version history for files and modules that change together, which reveals
+the actual units of change (Section 6.1.2). Conversations with the people who use each part of the
+system, because the boundaries of their work are often the boundaries of the model. And a hypothesis
+map of candidate contexts with the evidence for each, validated in an event-storming session
+(Section 8.5.1) before any code is moved.
+
+**Why it is needed.** Teams that draw contexts from an idealized domain model, ignoring the existing
+system, often produce boundaries that cut across the real units of change. The migration then fights
+the code at every step. Starting from evidence produces boundaries that the code, the data and the
+users already partly respect.
+
+**Example.** Before the checkout rebuild, the team analyzed the legacy `Order` table: of its
+sixty-two columns, nineteen were written only by warehouse processes and eleven only by finance
+jobs, and the status column mixed sales, shipment and payment states. Change history showed that
+pricing code changed together with promotion screens but almost never with fulfilment code. These
+findings became the first hypothesis for the Ordering, Fulfilment and finance contexts.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 The enterprise canonical model. An architecture group defines one `Product`, one `Customer` and one
 `Order` for all systems. Every system must carry fields it does not need, every change requires a
@@ -493,6 +525,38 @@ contexts and a policy, "whenever payment is rejected, release the reservation wi
 that had never been written down. A design-level session the following week identified the `Order`
 and `PaymentAttempt` aggregates.
 
+### 8.5.4 Modeling with Distributed Teams
+
+**Definition.** Modeling with distributed teams means running collaborative modeling — event
+storming, domain storytelling and example mapping — when participants work in different places or
+time zones, using shared digital boards and adapted facilitation.
+
+**Purpose.** The value of collaborative modeling comes from putting domain experts and developers in
+the same conversation. When teams are distributed, the same value is achievable, but only if the
+format compensates for weaker non-verbal communication, shorter attention spans online and fewer
+chances for side conversations.
+
+**What it includes.** Shorter sessions — two to three hours rather than full days — spread over
+several days, with a clear goal for each; a prepared digital board with the timeline, legend and
+colour conventions set up in advance; a facilitator and a separate scribe who moves and clusters
+notes; silent individual writing before group discussion, so that every participant contributes
+before the loudest voices shape the model; breakout rooms for parallel exploration of sub-processes,
+followed by a joint walkthrough of the whole timeline; explicit time-zone rotation so that the same
+people are not always meeting at night; and an artifact that survives the session — a cleaned-up
+board, photographs of key areas and a list of hot spots with owners. The output must feed the
+glossary and the backlog within days, or the energy is lost.
+
+**Why it is needed.** Distributed teams often skip collaborative modeling altogether, replacing it
+with documents that domain experts do not read and developers interpret alone. The result is a model
+built on assumptions. A deliberately adapted format keeps the conversation that strategic design
+depends on.
+
+**Example.** The checkout's post-purchase event storming involved warehouse staff in one country,
+finance in another and the development teams in a third. It ran as three ninety-minute sessions over
+a week on a shared board. Silent writing in the first session produced the 180 events of Section
+8.7; the second session clustered them and found the three meanings of "order"; the third assigned
+hot spots to owners.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Modeling without the experts. Developers run an event-storming session among themselves, filling the
 wall with their assumptions about the business. The result looks like a model and encodes the same
@@ -626,6 +690,13 @@ months. The organization asked the architecture team to propose new boundaries b
 post-purchase processes, produced 180 events, 25 hot spots and three meanings of "order". Domain
 storytelling with warehouse staff clarified that their unit of work was the shipment, not the order.
 
+**Evidence before boundaries.** The team did not start from a blank page. A two-week analysis of the
+legacy system (Section 8.3.4) produced the first hypothesis: column usage by department, a
+change-coupling map from five years of history and a list of twenty-three terms used with more than
+one meaning. The event-storming sessions then tested the hypothesis rather than inventing boundaries
+from scratch, and moved only one boundary: returns, first assumed to belong to Fulfilment, turned
+out to be driven by customer-service rules and became part of a separate Customer Care context.
+
 **Classification.** Table 8.1 records the resulting subdomains, their classification and the
 implementation decision.
 
@@ -670,6 +741,7 @@ revision followed by renaming in code.
 - Core contexts are protected from foreign models by anti-corruption layers.
 - Each context owns its data, and integration uses interfaces, events or a published language.
 - Deployable units and team ownership follow context boundaries.
+- Context boundaries in existing systems are derived from evidence in language, data and change history.
 :::
 
 ## 8.8 Further Reading

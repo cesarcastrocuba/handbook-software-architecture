@@ -101,6 +101,38 @@ cost reason favoring a function. Ordering, Payment and Pricing had similar load 
 one team and needed transactional consistency; no reason applied to them. The result was the hybrid of
 Section 4.8: two quanta and a function, not the eight services first proposed.
 
+### 11.1.4 Readiness to Distribute
+
+**Definition.** Readiness to distribute is the set of engineering and organizational capabilities
+that a team needs before running more than one deployable unit safely: automated delivery,
+observability across processes, contract testing, operational ownership and the ability to handle
+partial failure.
+
+**Purpose.** A valid reason to distribute (Section 11.1.1) is necessary but not sufficient. Without
+the capabilities to build, observe and operate several services, the costs of distribution arrive
+before its benefits, and the first incidents in production are spent learning skills that should
+have been in place.
+
+**What it includes.** A deployment pipeline that can build, test and deploy each unit independently,
+with rollback (Section 20.4). Distributed tracing and correlated logs, so that a request can be
+followed across services (Section 19.4). Contract tests between consumer and provider, so that
+independent deployment does not mean independent breakage (Section 16.5). Resilience defaults in
+every remote call — timeouts, retries with idempotency and circuit breakers (Section 15.4). On-call
+ownership for each unit, with runbooks. And a modular codebase in which the candidate boundary is
+already enforced, so that extraction changes deployment rather than design (Section 6.5.3). A short
+readiness review checks each capability and turns gaps into prerequisites for the first extraction.
+
+**Why it is needed.** Many distributed systems fail not because their boundaries are wrong but
+because the teams running them could not yet see, test or deploy them independently. Assessing
+readiness first turns a risky leap into a planned sequence: build the capabilities on the first
+extraction, then apply them to the rest.
+
+**Example.** Before extracting Catalogue, the checkout team found two gaps: there was no tracing
+across the existing integration with the warehouse system, and no contract tests for any interface.
+Both were built on the Catalogue extraction itself — tracing through the storefront, Catalogue and
+the core, and consumer-driven contracts for the search API — and then reused for every later
+boundary.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Distributing to enforce modularity. A team splits a codebase into services because developers keep
 violating module boundaries. The violations become network calls and shared databases, which are
@@ -292,6 +324,35 @@ checkout and a consistent view of payment attempts. Because data integrity ranke
 second, the team kept them in one deployable unit but in separate modules with separate schemas and
 credentials, and recorded that a third team owning Payment, or a new compliance requirement, would
 trigger reassessment.
+
+### 11.3.4 Revisiting Granularity Over Time
+
+**Definition.** Revisiting granularity means periodically checking whether the current service
+boundaries still match the drivers that justified them, and splitting or merging services when they
+no longer do.
+
+**Purpose.** Granularity decisions are made under assumptions about load, team structure and rates
+of change that shift as the business evolves. Treating the decision as revisable keeps the system
+from fossilizing around boundaries that once made sense.
+
+**What it includes.** Signals that a service should be split: one part's scaling, availability or
+security needs diverge from the rest; two teams contend for the same service; or change history
+shows two clusters of code that rarely change together. Signals that services should be merged: they
+are always deployed together; most changes touch both; they call each other synchronously on every
+request; or one is too small to justify its operational cost (Section 11.6.2). A review cadence,
+such as twice a year, using the decision records for each boundary and their revisit triggers
+(Section 4.7.3). And the same incremental techniques for merging as for splitting: an
+anti-corruption layer or facade during the transition, data migrated with the code, and the old
+interface retired only when no consumer depends on it.
+
+**Why it is needed.** Splitting is often treated as progress and merging as failure, so services
+that should be merged are kept apart and their coupling is paid for in every release. A neutral
+review, based on evidence, makes both directions normal engineering decisions.
+
+**Example.** Two years after the decomposition, the review found that the receipt function and
+Notification were always changed together, because both rendered customer documents from order data.
+They were merged into one Customer Communication service, removing a hop and a duplicated template
+engine. In the same review, Payment met its extraction trigger, as described in Appendix A.5.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Counting drivers without weighting them. A split has five minor disintegrators and one strong
@@ -648,6 +709,11 @@ because the release-cycle reason disappeared once the new core deployed daily.
 
 : Incremental decomposition of the checkout
 
+**Readiness.** The first extraction, Catalogue, doubled as the readiness exercise of Section 11.1.4.
+Tracing, contract tests, independent pipelines and on-call rotation were all built for it, and the
+team delayed its production cut-over by three weeks until the readiness review passed. Every later
+step reused those capabilities, so no later step needed new delivery or observability tooling.
+
 **Data.** Each step moved its data with the code. Step 3 used change data capture from the old order
 tables into the new Ordering schema for four weeks, with a nightly reconciliation report, before the
 old tables became read-only.
@@ -665,6 +731,8 @@ evidence that would justify further splitting.
 - Operations that lost a local transaction have designed consistency: sagas, outbox, reconciliation.
 - Migration proceeds in small, reversible steps with measured outcomes.
 - The system is checked periodically for distributed-monolith symptoms and hidden coupling.
+- Tracing, contract tests, independent pipelines and on-call ownership exist before the first extraction.
+- Service boundaries are reviewed periodically, and merging is considered as readily as splitting.
 :::
 
 ## 11.8 Further Reading
