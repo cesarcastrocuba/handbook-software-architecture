@@ -99,6 +99,38 @@ authorization. The team chose a timeout, a circuit breaker and asynchronous comp
 asynchronous completion hurts immediate feedback to the customer, and verified the choice with a
 fault-injection test.
 
+### 3.1.4 Making Tactics Visible in Code and Decisions
+
+**Definition.** Making a tactic visible means recording, where developers will find it, which
+scenario a piece of code serves and what must not be removed. It links the scenario, the decision,
+the code that implements the tactic and the check that protects it.
+
+**Purpose.** Tactics are often small pieces of code — a timeout value, a retry policy, a cache
+expiry, an idempotency check — whose purpose is not obvious to the next developer. Visibility
+prevents a well-meant clean-up from removing the mechanism that keeps a characteristic within its
+objective.
+
+**What it includes.** A decision record for each tactic chosen for a priority scenario, naming the
+scenario, the alternatives and the side effects accepted (Section 21.3); tactic parameters, such as
+timeouts, pool sizes and cache lifetimes, kept in named configuration with a comment that links to
+the record rather than as literal values in code; a naming convention or annotation that marks code
+implementing a tactic, for example `@Idempotent` on an operation or a policy object named after its
+scenario; and the fitness function that fails when the tactic is removed or its parameter drifts
+outside the range the scenario allows (Section 3.7). A short table of tactics per component,
+generated or maintained with the architecture documentation, lets reviewers see the whole set at
+once.
+
+**Why it is needed.** Tactics are invisible until they fail. A timeout raised "temporarily" during
+an incident, a retry added at a second layer or a cache lifetime extended for performance can each
+undo a decision that took weeks of analysis. Developers cannot respect a decision they cannot see.
+
+**Example.** In the Order service, the payment-call timeout lives in a configuration entry named
+`payment.authorization.timeout`, whose comment links to the decision record for the availability
+scenario and states the permitted range. A fitness function reads the deployed configuration and
+fails the pipeline if the value leaves that range. When an engineer proposed doubling the timeout
+during a provider slowdown, the comment led the discussion to the record and to the trade-off it
+describes.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Selecting tactics without a response measure. "Add a cache for performance" is accepted, but nobody
 knows the latency target or whether the cache moved it. Every tactic should name the scenario and the
@@ -613,6 +645,38 @@ charge; a nightly load test that fails if p99 acknowledgment exceeds 2 seconds a
 a production alert on the availability objective. Each check's failure message links to the decision
 record of the tactic it protects.
 
+### 3.7.3 A Starter Set of Fitness Functions
+
+**Definition.** A starter set is a small group of fitness functions, one or two per priority
+characteristic, that a team can put in place in its first weeks and extend as evidence accumulates.
+It turns the characteristics of Section 1.3 into checks that run from the first increment.
+
+**Purpose.** Teams often postpone fitness functions until the architecture is "stable", by which
+time erosion has already begun. A starter set gives each priority characteristic an early guard at
+low cost and establishes the habit of adding a check whenever a tactic is chosen.
+
+**What it includes.** For modifiability, a dependency rule that enforces the module map and forbids
+cycles (Section 6.3.2). For testability, a check that the core test suite runs without
+infrastructure and within a time limit. For integrity, a behavioural test of the most important
+invariant, such as one charge per payment attempt. For performance, a latency assertion on the
+critical path in a component test, with a full load test on a schedule (Section 19.6). For
+availability, a fault-injection test that removes the most critical dependency and asserts the
+degraded behaviour. For security, a dependency vulnerability scan and a check that every operation
+declares its authorization rule (Section 18.7.3). For deployability, a check that the artifact
+starts with production-like configuration and passes its readiness probe. Each check names the
+characteristic it protects, fails with an actionable message and has an owner.
+
+**Why it is needed.** Most architectural erosion is gradual and silent; the first checks catch the
+most common forms — dependency creep, removed timeouts, broken invariants — at almost no cost. A
+starter set also makes the characteristics concrete for the whole team, because each one now has a
+test that anyone can run.
+
+**Example.** The Order service's first increment shipped with five checks: the module dependency
+rule, the idempotency test, a component test asserting p99 acceptance under 300 milliseconds for the
+in-process path, a dependency scan and a start-up check. The nightly load and fault-injection tests
+were added in the third increment, once the deployment pipeline could provide a production-like
+environment.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Turning fitness functions into a wall of red that everybody ignores. Checks are added with arbitrary
 thresholds, several are flaky, and the team learns to merge on red. Start with two or three checks for
@@ -682,6 +746,7 @@ the backlog for the performance work in Chapter 19.
 - Every remote call has a timeout, and retries apply only to idempotent operations.
 - Authorization happens in the component that owns the resource.
 - Deployments are automated, progressive and reversible.
+- Tactic parameters live in named configuration that links to the decision behind them.
 - Each top characteristic is protected by at least one reliable fitness function with an owner.
 :::
 

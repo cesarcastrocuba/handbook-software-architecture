@@ -100,6 +100,41 @@ had to invoke them in the right order. The team replaced them with one `Pricing.
 operation that returns a priced order and hides the sequence. The four classes still exist inside
 the module, but no caller knows about them, and a change to rounding now touches one module.
 
+### 2.1.4 Duplication, Generality and the Rule of Three
+
+**Definition.** Three widely quoted heuristics govern how much generality code should have. *Don't
+repeat yourself* (DRY) states that each piece of knowledge should have one authoritative
+representation. *You aren't gonna need it* (YAGNI) states that capability should not be built before
+it is needed. *Keep it simple* (KISS) states that the simplest design that meets the requirements is
+preferred. The rule of three reconciles them: tolerate a second copy, and abstract on the third,
+when the shape of the variation is known.
+
+**Purpose.** The heuristics guard against the two opposite sources of accidental complexity:
+knowledge scattered across copies that drift apart, and abstractions built for cases that never
+arrive. Applied together, they keep generality proportional to evidence.
+
+**What it includes.** A distinction between duplicated *knowledge* and duplicated *code*: two
+functions that look alike but encode different business rules are not duplication, and merging them
+couples rules that change for different reasons. A preference for removing duplicated knowledge
+early when it represents one rule — a tax rate, a validation, an identifier format — because
+divergent copies cause defects. A habit of waiting for concrete cases before introducing extension
+points, plug-in mechanisms, configuration options or generic frameworks, and of deleting speculative
+generality that has not been used. And a recognition that simplicity is judged by the reader and the
+maintainer, not by the number of lines: an explicit, slightly longer solution is often simpler than
+a clever, general one.
+
+**Why it is needed.** Both failure modes are common and both are expensive. Copies of the same rule
+produce defects when only some of them are updated; premature abstractions produce code that is hard
+to understand and still does not fit the case that eventually arrives, because its shape was
+guessed. The rule of three is a cheap way to let evidence, not anticipation, decide.
+
+**Example.** The Order service had two functions that rounded amounts: one for prices shown to
+customers and one for amounts sent to the payment provider. They looked identical, and an early
+refactoring merged them. When a market required rounding of displayed prices to the nearest five
+cents, the merged function also changed the charged amounts. The team split them again and
+documented that they encode different rules; the genuinely duplicated knowledge — the currency
+precision table — was given one home in the `Money` type.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Treating "small classes" and "many layers" as signs of good design. A request passes through a
 controller, a facade, a service, a manager and a helper, each forwarding the call with minor
@@ -421,6 +456,38 @@ by actor, then introduced a `NotificationChannel` interface with one implementat
 registered in the configurator. Adding a messaging-app channel became a new class and one line of
 wiring, and the contract tests for `NotificationChannel` ran against all four implementations.
 
+### 2.4.4 Composition over Inheritance
+
+**Definition.** Composition over inheritance is the guideline to obtain reuse and variation by
+combining objects that collaborate through interfaces, rather than by extending classes. Inheritance
+shares implementation between a base class and its subclasses; composition delegates to a separate
+object that can be replaced.
+
+**Purpose.** The guideline keeps variation explicit and local. A behaviour supplied by a
+collaborator can be changed, tested and combined with others without touching a class hierarchy,
+while a behaviour inherited from a base class is coupled to every other subclass of that base.
+
+**What it includes.** Recognizing the coupling that inheritance creates: subclasses depend on the
+base class's internal behaviour, often including the order in which it calls its own methods, so a
+change to the base can break subclasses it never mentions — the fragile base class problem.
+Preferring interfaces with several implementations, strategies and decorators (Section 7.2.2) for
+variation that will grow. Keeping inheritance for genuine "is-a" relationships whose subtypes honour
+the contract of the base type (Section 2.4.2), and for frameworks that require it at an adapter
+boundary. Keeping hierarchies shallow: more than two levels of implementation inheritance is a
+signal to look for a missing collaborator. And avoiding base classes used only to share helper
+methods, which is reuse by accident rather than by design.
+
+**Why it is needed.** Inheritance is the first reuse mechanism many developers learn and the easiest
+to reach for. Deep hierarchies make behaviour hard to locate, because a method's effect depends on
+overrides spread across several files, and they make variation combinatorial: two independent
+variations become a subclass for every combination.
+
+**Example.** The first version of pricing in the Order service used a base `PriceCalculator` with
+subclasses for each market and further subclasses for campaigns within markets. Adding a campaign
+that ran in two markets required two new subclasses with the same code. The team replaced the
+hierarchy with one calculator composed with a `MarketPolicy` and a list of campaign rules, so that a
+campaign became one object usable in any market.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Applying SOLID as a checklist to every class. Each class gets an interface, a factory and an
 extension point, and the code becomes a maze of single-implementation abstractions. Apply the
@@ -639,6 +706,15 @@ implementations of a `MarketPolicy` extension point, because three markets alrea
 2.4.1). The pricing helpers moved out of `common` into `pricing` (Section 2.5.3), and a cycle check
 was added to the build.
 
+**What the team chose not to change.** Two candidates for refactoring were deliberately left alone.
+A second rounding function that looked like the pricing one encoded a provider rule rather than a
+pricing rule, so merging them would have coupled unrelated reasons for change (Section 2.1.4). A
+proposed generic "rule engine" for all discounts was rejected under the rule of three: the team had
+three market policies but only one kind of campaign rule, and the shape of future campaign rules was
+unknown. The decision record states that a rule engine will be reconsidered when a fourth kind of
+rule appears. The campaign hierarchy was replaced by composition (Section 2.4.4), which removed six
+subclasses.
+
 **Result.** The next market-specific discount touched two files, one new `MarketPolicy` and one line in
 the composition root. The cycle check has since rejected two attempts to import `orders` from
 `pricing`. The pricing tests run against `quote` without the rest of the service.
@@ -652,6 +728,8 @@ the composition root. The cycle check has since rejected two attempts to import 
 - The component graph has no cycles, and shared components are small and abstract.
 - Dependencies are injected through constructors and composed in one place per executable.
 - Third-party dependencies have adoption criteria, usage rules and an update process.
+- Duplicated knowledge has one home; similar code encoding different rules is kept separate.
+- Extension points exist for known variations, not speculative ones, and variation uses composition rather than deep inheritance.
 :::
 
 ## 2.8 Further Reading
