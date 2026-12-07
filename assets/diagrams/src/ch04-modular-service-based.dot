@@ -1,0 +1,15 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_mm { label="Modular monolith: one deployable unit"; labeljust="l";
+  m1 [label="Cart\nmodule"]; m2 [class="focal", label="Order\nmodule"]; m3 [label="Payment\nmodule"];
+  m1->m2 [label="public\ninterface"]; m2->m3 [label="public\ninterface"];
+  db1 [shape=cylinder, label="One database\nschema per module"];
+  m1->db1; m2->db1; m3->db1;
+ }
+ subgraph cluster_sb { label="Service-based: a few deployable services"; labeljust="l";
+  ui [label="User interface"];
+  s1 [label="Catalogue\nservice"]; s2 [label="Ordering\nservice"]; s3 [label="Customer\nservice"];
+  db2 [shape=cylinder, label="Shared database\nowned tables per service"];
+  ui->s1; ui->s2; ui->s3; s1->db2; s2->db2; s3->db2;
+ }
+}

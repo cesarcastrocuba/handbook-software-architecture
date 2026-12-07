@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_mono { label="Monolithic deployment"; labeljust="l";
+  layered [label="Layered\n(technical)"]; pipeline [label="Pipeline\n(technical)"]; micro [label="Microkernel\n(technical or domain)"]; modmono [class="focal", label="Modular monolith\n(domain)"];
+ }
+ subgraph cluster_dist { label="Distributed deployment"; labeljust="l";
+  sb [label="Service-based\n(domain)"]; eda [label="Event-driven\n(technical or domain)"]; space [label="Space-based\n(domain and technical)"]; ms [label="Microservices\n(domain)"]; fn [label="Serverless functions\n(domain)"];
+ }
+ layered->modmono [style=dashed, label="repartition\nby domain"];
+ modmono->sb [style=dashed, label="extract a\nfew services"];
+ sb->ms [style=dashed, label="split further"];
+}

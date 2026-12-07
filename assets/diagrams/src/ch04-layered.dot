@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=TB;
+ req [label="Request"];
+ pres [label="Presentation layer\n(closed)"];
+ bus [class="focal", label="Business layer\n(closed)"];
+ svc [label="Shared services layer\n(open)"];
+ pers [label="Persistence layer\n(closed)"];
+ db [shape=cylinder, label="Database"];
+ req->pres->bus->svc->pers->db;
+ pres->svc [style=dashed, label="may use\n(open layer)"];
+ bus->pers [style=dashed, label="bypasses\nopen layer"];
+}
