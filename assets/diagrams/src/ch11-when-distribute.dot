@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=LR;
+ start [label="Candidate part\nof the system"];
+ q1 [shape=diamond, label="Named reason\nto distribute?"];
+ q2 [shape=diamond, label="Measurable\nbenefit?"];
+ mod [class="focal", label="Keep as enforced\nmodule"];
+ prep [label="Prepare boundary,\nrevisit later"];
+ svc [label="Extract as service\nand plan costs"];
+ start->q1; q1->mod [label="no"]; q1->q2 [label="yes"]; q2->prep [label="not yet"]; q2->svc [label="yes"];
+ reasons [shape=note, label="Reasons: independent deployment,\nscaling, fault isolation, technology,\nsecurity, organization"];
+ reasons->q1 [style=dashed];
+}

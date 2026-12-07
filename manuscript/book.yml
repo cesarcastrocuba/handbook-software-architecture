@@ -11,6 +11,7 @@ chapters:
   - chapters/ch08-strategic-ddd.qmd
   - chapters/ch09-tactical-domain-modeling.qmd
   - chapters/ch10-data-design.qmd
+  - chapters/ch11-decomposition.qmd
 back: []
 appendices: []
 references: []
