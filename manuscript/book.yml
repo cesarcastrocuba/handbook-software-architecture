@@ -1,6 +1,7 @@
 # Reading order for the book. Every manuscript/*.qmd file must appear exactly once.
 front: []
 chapters:
+  - chapters/ch01-software-architecture-foundations.qmd
   - chapters/ch05-domain-centric-architectures.qmd
 back: []
 appendices: []
