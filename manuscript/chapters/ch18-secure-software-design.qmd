@@ -669,7 +669,7 @@ conformance, complemented by manual testing where automation cannot reach.
 
 **What it includes.** Static analysis for insecure patterns (Section 17.4); dependency and secret scanning
 (Section 18.6 and Section 18.5); unit and component tests for security requirements, such as access-control
-matrices and input validation (Section 18.4); dynamic scanning of running components in test environments;
+matrices and input validation (Section 18.4); dynamic application security testing of running components in test environments, authenticated so that the scanner reaches the screens and operations behind the login;
 periodic manual testing and penetration testing for business-logic flaws and chained attacks, guided by
 references such as the OWASP Web Security Testing Guide; and traceability from requirement identifiers to
 tests and their results. Security testing across systems is covered in the *Solutions Architecture
@@ -683,6 +683,76 @@ level 3 for Payment. Each component's repository contains a tailoring file listi
 and where each is met. About sixty percent of the applicable requirements are verified by automated tests
 or pipeline checks, with requirement identifiers in test names; the remainder are covered by an annual
 penetration test and by design review checklists.
+
+### 18.7.4 Secure Coding Standards and Developer Training
+
+**Definition.** A secure coding standard is a named, versioned set of rules for writing code that
+resists known classes of attack, and developer training is the planned, recorded preparation of
+every developer to apply it.
+
+**Purpose.** They make secure code the normal output of the team rather than the result of a later
+audit, and they give customers and auditors evidence that the people writing the code know how to
+avoid the common weaknesses.
+
+**What it includes.** A standard chosen per language and kind of system and stated in the
+repository, such as the SEI CERT coding standards for languages like C, C++ and Java, or the OWASP
+Top 10 and the OWASP Application Security Verification Standard for web applications and APIs,
+tailored to what the team actually builds. Rules of the standard turned into linter and
+static-analysis rules wherever possible (Section 17.4), with the remaining rules in the review
+checklist. Onboarding training before a developer's first change to a security-relevant component,
+covering the standard, the team's threat model and its secure libraries. Yearly refresher training
+based on the team's own findings, incidents and penetration-test results rather than generic
+material. A record of who completed which training and when, kept where it can be shown to an
+auditor. Security champions, one per team, who receive deeper training and act as the first reviewer
+for security-relevant changes.
+
+**Why it is needed.** Most vulnerabilities found in applications belong to a few well-known classes,
+such as injection, broken access control and unsafe deserialization, that a trained developer avoids
+at almost no cost. Customer contracts and security questionnaires increasingly require developers to
+be qualified in secure development and to follow a named standard; without a stated standard and
+training records, a team cannot show either, however good its code is.
+
+**Example.** The checkout's teams adopted the OWASP Top 10 and the ASVS as their web standard and
+mapped each Top 10 category to the linter rules, library choices and review questions that address
+it. Every new developer completes a half-day course built from the checkout's own threat models
+before their first change to Payment or the Order API, and the payment team's security champion
+reviews every change to the saved-methods feature (Section 18.8). Training completion is recorded in
+the developer portal next to code ownership, and the yearly refresher in the second year used three
+real findings from the penetration test as its exercises.
+
+### 18.7.5 Vulnerability Handling and Customer Disclosure
+
+**Definition.** Vulnerability handling is the process that receives, rates, fixes and discloses
+security weaknesses found in a component, whether by its own tests, by a scanner, by a researcher or
+in a dependency.
+
+**Purpose.** It turns a found weakness into a fix within an agreed time and keeps the customers who
+depend on the component informed of their exposure, as security agreements commonly require.
+
+**What it includes.** One intake for every source: pipeline findings from static analysis, software
+composition analysis and authenticated dynamic scans; penetration-test reports; dependency
+advisories matched against the SBOM (Section 18.6.3); and a published security contact for external
+reporters. A severity rating for each confirmed finding using the Common Vulnerability Scoring
+System (CVSS), with the version used recorded and the score adjusted for the component's real
+exposure. Remediation targets per severity, such as days for critical and weeks for medium findings,
+tracked like any other objective. A disclosure step that informs affected customers promptly, or
+publishes the vulnerability with its CVSS rating in a place they can reach, stating the affected
+versions, the risk, the workaround and the fixed version. And a record linking each finding to its
+fix, its test and its disclosure.
+
+**Why it is needed.** A vulnerability that is found but not rated sits in a backlog behind features;
+one that is fixed silently leaves customers unable to judge whether they were exposed. Contracts
+with business customers often require immediate notification of vulnerabilities in software that
+processes their data, and a team without a defined process cannot meet that obligation within hours
+of a finding.
+
+**Example.** The checkout's teams route every finding into one security queue owned by the security
+champions. A finding is confirmed within one working day and rated with CVSS; critical findings must
+be fixed or mitigated within seven days and high ones within thirty. When a dependency advisory
+affected the provider SDK, the SBOM showed within minutes which images contained it; the payment
+team rated it 7.5 under CVSS, shipped an updated image the next day, and the security advisory page
+that business partners subscribe to listed the issue, its rating and the fixed version on the same
+day.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Compliance spreadsheets disconnected from code. A team fills in a spreadsheet of requirements once a year
@@ -776,6 +846,9 @@ new provider features without design changes.
 - Dependencies are updated continuously; artifacts are signed, with provenance and an SBOM.
 - A verification standard and level are chosen, tailored and traced to tests and evidence.
 - Threats become abuse cases with acceptance criteria and tests in the backlog.
+- A named secure coding standard is enforced through tools and reviews, and developers' secure-development training is recorded.
+- Static analysis, software composition analysis and authenticated dynamic scans run in the pipeline, with periodic penetration tests.
+- Vulnerabilities are rated with CVSS, fixed within targets per severity and disclosed to affected customers.
 - Untrusted input is parsed into validated types with size and depth limits and no polymorphic deserialization.
 :::
 
