@@ -14,6 +14,7 @@ chapters:
   - chapters/ch11-decomposition.qmd
   - chapters/ch12-api-design.qmd
   - chapters/ch13-front-end-architecture.qmd
+  - chapters/ch14-messaging-events.qmd
 back: []
 appendices: []
 references: []

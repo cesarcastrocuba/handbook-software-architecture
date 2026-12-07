@@ -1,0 +1,14 @@
+digraph G {
+ rankdir=LR;
+ prod [label="Producer\nendpoint"];
+ subgraph cluster_ch { label="Channels"; labeljust="l";
+  q [label="Point-to-point\nqueue"]; t [label="Publish-subscribe\ntopic"];
+ }
+ router [class="focal", label="Router and\ntranslator"];
+ c1 [label="Competing\nconsumer 1"]; c2 [label="Competing\nconsumer 2"];
+ s1 [label="Subscriber A"]; s2 [label="Subscriber B"];
+ dlq [label="Dead-letter\nchannel"];
+ prod->router; router->q; router->t;
+ q->c1; q->c2; t->s1; t->s2;
+ c2->dlq [style=dashed, label="retries\nexhausted"];
+}

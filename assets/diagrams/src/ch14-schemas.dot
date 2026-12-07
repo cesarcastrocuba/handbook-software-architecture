@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ dev [label="Producer build\nschema change"];
+ reg [class="focal", label="Schema registry\ncompatibility rules,\nversion history"];
+ ci [label="Consumer contract\nexpectations"];
+ prod [label="Producer runtime\nserializes with\nschema id"];
+ log [label="Broker"];
+ cons [label="Consumer\nresolves schema id,\nreads with own schema"];
+ dev->reg [label="register\n(rejected if\nincompatible)"]; ci->dev [style=dashed, label="verified\nin build"];
+ reg->prod; prod->log->cons; reg->cons [style=dashed];
+}
