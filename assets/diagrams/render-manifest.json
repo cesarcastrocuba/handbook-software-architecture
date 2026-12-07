@@ -85,6 +85,41 @@
       "source_sha256": "43315b44cd58a7ff4a770faddb017705ba76352d919e80f83dddccd400da52cf",
       "styled_source_sha256": "df34e50e164e66ba4f2fc03d3ce524a6050f4d43aee2fcd83d84888f1a041cb5"
     },
+    "ch04-event-driven": {
+      "png_sha256": "4918505d35e480e2f9462d53c41c3bb6eb9438efc1bcf92e4c82954886b4770f",
+      "source_sha256": "8e64b29a806bfb35e058353cdb8a7393cdfbd51f6e3b58db0da471f171f0f31c",
+      "styled_source_sha256": "81b01b9182fda0f2af3f3fc5e810ded497af65195638f5b809e0e8968f2fca5c"
+    },
+    "ch04-granularity": {
+      "png_sha256": "40c4c38a4e1fff753e82198ddf55c413292242253693718a373721a128ff948d",
+      "source_sha256": "f5de2003e5b87d8b498045625a1063b533c51f893b0701a721451f768ce30f77",
+      "styled_source_sha256": "be031a4d2bffdcbcff5e0fd03837643a0a3fc4218748b3b6c1189a9782c1dfed"
+    },
+    "ch04-layered": {
+      "png_sha256": "542b0e9d5e303428c3a1f3ee74ffb91816cf9c91b24b89bd5cfe1c95b0dcd4ae",
+      "source_sha256": "66bfd248c5001fbd0277afda26699c73f9216b7f9e2f6036ea5d34cd52b5c814",
+      "styled_source_sha256": "b7003f50ab0c926a206de5507b9626cba4cea4cbff03c5f742893d68fa0e7d9f"
+    },
+    "ch04-modular-service-based": {
+      "png_sha256": "ca2a2e9ec95acf10743167cf91d59c07c61ec755db8685994631225a514e9b2c",
+      "source_sha256": "4574d298018a202d29778802070801ae3e5303cc4592ede81eee6b8baa0f0743",
+      "styled_source_sha256": "6c3ec878f06720c4c76bf4bef8771288edc0158269860e36825821f24527cefd"
+    },
+    "ch04-pipeline-microkernel": {
+      "png_sha256": "81ca21baf67f119c4c0a5d2572358bc04f82b90c9ff0ab5267379c940580583f",
+      "source_sha256": "2dfafb79506d3086c9196f174da922a29cbbf65d9920c15e370477b662e3260c",
+      "styled_source_sha256": "c431108839125dc96adfdcbc6c5fd58e654da2055ccffe43ae87e34c638ff006"
+    },
+    "ch04-selection": {
+      "png_sha256": "d619cbb3012a153dc500cada0ad44f0c11e8ee7e5c1ebb24d875d9a4642dc077",
+      "source_sha256": "4a204a33742b4046c59a0133e1621395dd5e60c36454f0273791eefa7fecd7dd",
+      "styled_source_sha256": "dafd3b296d1863284e860a4be10a0a521e58ded942e345131ddec56547edc865"
+    },
+    "ch04-taxonomy": {
+      "png_sha256": "510fd83e72c296a1a2ad88cc088e0af2faafef9aafe6681c439732415304365f",
+      "source_sha256": "595b93ad26c486ca1ffa8992abac1e2501c3f12bc8937b9f220ee194acb38b02",
+      "styled_source_sha256": "fa82defb6dd6107c8228dcf06e79058cb39deab30d16f1eab503c6aca6706927"
+    },
     "ch05-architecture-tests": {
       "png_sha256": "678649c3623d1b094370cc0aed89a96f2e74142c25ed7d5033253c11b0c01036",
       "source_sha256": "738e52bb0d007054122dc26ea55555b73058e3284eb5343f458c79f326c77ad7",

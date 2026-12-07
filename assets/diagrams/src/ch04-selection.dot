@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ chars [label="Ranked\ncharacteristics"];
+ cons [label="Constraints\nteams, skills, platform"];
+ quanta [label="Identify\narchitecture quanta"];
+ comp [label="Compare candidate\nstyles per quantum"];
+ style [class="focal", label="Primary style\nplus local variations"];
+ integ [label="Integration style\nbetween quanta"];
+ adr [label="Decision record\nand fitness functions"];
+ chars->quanta; cons->comp; quanta->comp->style->integ->adr;
+}

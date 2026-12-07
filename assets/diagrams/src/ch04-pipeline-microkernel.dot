@@ -1,0 +1,13 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_pipe { label="Pipeline: settlement export"; labeljust="l";
+  p1 [label="Read confirmed\norders"]; p2 [label="Enrich with\npayment references"]; p3 [label="Group by\nprovider"]; p4 [label="Format and\ntransfer"];
+  dlq [shape=note, label="Dead-letter\nitems"];
+  p1->p2->p3->p4; p2->dlq [style=dashed];
+ }
+ subgraph cluster_mk { label="Microkernel: tax calculation"; labeljust="l";
+  core [class="focal", label="Core\nline totals and\nplug-in contract"]; reg [shape=note, label="Registry\nby market"];
+  t1 [label="Tax plug-in\nmarket A"]; t2 [label="Tax plug-in\nmarket B"]; t3 [label="Tax plug-in\nmarket C"];
+  reg->core; core->t1; core->t2; core->t3;
+ }
+}

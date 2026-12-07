@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_dis { label="Disintegrators: split"; labeljust="l";
+  d1 [label="Different scope\nand cohesion"]; d2 [label="Different rate\nof change"]; d3 [label="Different scaling\nand throughput"]; d4 [label="Fault tolerance"]; d5 [label="Security boundary"];
+ }
+ b [class="focal", label="Service\nboundary"];
+ subgraph cluster_int { label="Integrators: keep together"; labeljust="l";
+  i1 [label="ACID transaction\nneeded"]; i2 [label="Chatty shared\nworkflow"]; i3 [label="Shared code that\nchanges together"]; i4 [label="Strong data\nrelationships"];
+ }
+ d1->b; d2->b; d3->b; d4->b; d5->b;
+ b->i1 [dir=back]; b->i2 [dir=back]; b->i3 [dir=back]; b->i4 [dir=back];
+}

@@ -1,0 +1,13 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_broker { label="Broker topology (choreography)"; labeljust="l";
+  ord [label="Order service"]; br [label="Broker"];
+  n [label="Notification"]; l [label="Loyalty"]; f [label="Fulfilment"];
+  ord->br [label="OrderConfirmed"]; br->n; br->l; br->f;
+ }
+ subgraph cluster_med { label="Mediator topology (orchestration)"; labeljust="l";
+  start [label="Place order"]; med [class="focal", label="Order workflow\norchestrator"];
+  inv [label="Reserve\ninventory"]; pay [label="Authorize\npayment"]; conf [label="Confirm\norder"];
+  start->med; med->inv [label="1"]; med->pay [label="2"]; med->conf [label="3"];
+ }
+}
