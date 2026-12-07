@@ -118,6 +118,7 @@ Rows are ordered by the handbook's reading sequence.
 | Design a model-backed feature or work with coding agents | Chapter 25 |
 | Review a design before building or changing it | Appendix E |
 | Choose or check the standards and guidelines a team follows | Appendix H |
+| Decide which architecture artifacts a system needs | Appendix I |
 
 : Reading routes by need
 

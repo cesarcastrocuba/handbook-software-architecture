@@ -65,7 +65,7 @@ The handbook does not need to be adopted all at once. A useful start depends on 
 - **A team already running distributed services** can start from the contracts it owns — APIs, events and their schemas — make each one explicit, versioned and covered by consumer-driven contract tests (Chapters 12, 14, 16.5), and check that every remote call has a deadline, a retry policy and an idempotency key (Chapter 15).
 - **An organization raising architecture practice across teams** can start with a shared decision process and decision records (24.5, 22.3), a small set of fitness functions applied in every pipeline (3.7), and team boundaries that follow the domain (Chapters 8, 24).
 
-The catalogs support whichever route is taken: patterns (Appendix B), smells (Appendix C), tactics (Appendix D) terms (Appendix G) and standards and guidelines (Appendix H) can each be scanned in one place, and each entry links to the section that explains it. The templates in Appendix F give a starting point for the documents that the chapters recommend.
+The catalogs support whichever route is taken: patterns (Appendix B), smells (Appendix C), tactics (Appendix D) terms (Appendix G) standards and guidelines (Appendix H) and artifacts (Appendix I) can each be scanned in one place, and each entry links to the section that explains it. The templates in Appendix F give a starting point for the documents that the chapters recommend.
 
 ## Recurring Failure Modes
 
