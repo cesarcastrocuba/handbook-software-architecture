@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ comp [class="focal", label="Model-backed\ncomponent"];
+ q1 [label="Correctness\nevaluation sets as gates"];
+ q2 [label="Latency and cost\ndeadlines, budgets, small models"];
+ q3 [label="Availability\nfallbacks off the critical path"];
+ q4 [label="Security and privacy\nleast privilege, output validation"];
+ q5 [label="Observability\nversions, cost, outcome per call"];
+ comp->q1; comp->q2; comp->q3; comp->q4; comp->q5;
+}

@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ ctx [label="Context\ninstructions, decisions,\nexamples, specifications"];
+ agent [class="focal", label="Assistant or agent\nplans and edits"];
+ change [label="Small change\nwith tests"];
+ gates [label="Pipeline gates\ntests, architecture rules,\nscans"];
+ review [label="Human review\naccountable author"];
+ main [label="Main branch"];
+ ctx->agent->change->gates->review->main;
+ gates->agent [style=dashed, label="rule messages"];
+}

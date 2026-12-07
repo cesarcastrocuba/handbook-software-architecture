@@ -709,6 +709,31 @@
       "png_sha256": "4b64f907181d587c3e0a57610895c1829f23393cf241f472e0614de0ab1e34b5",
       "source_sha256": "3993d7d194916fc3c952d463b3a3217e93a600c17bd28d6fd938353dff2f2410",
       "styled_source_sha256": "a04464c29965757f901c9ac00cf82d72c94b9a322cf157371105687b96701e21"
+    },
+    "ch25-ai-quality": {
+      "png_sha256": "c61a6ea0c512f2270379bd1ada01d6c6cccb039383ee5d037b10975ccb1e72f5",
+      "source_sha256": "d72de4cfe95f6447abd82660c71269da170e936c45c889df919bfc835fb9e06b",
+      "styled_source_sha256": "1ea94d48ef5b33883f1ddbc2f20a51f7ef4fe45264372566e6b8063631dede83"
+    },
+    "ch25-assisted": {
+      "png_sha256": "3e62c326adc440db2ba4f622b93df137db46faf835a22da8f40daccc25982de3",
+      "source_sha256": "9bce7e18a86bf5ad714f10ff4d78c7283d54e31758a9a0f336f69d4ac1d93eff",
+      "styled_source_sha256": "c66095ac6aaa3bbdecbd62f6031babb843a054c7ce55f008edfd2aa9ff2b2889"
+    },
+    "ch25-guardrails": {
+      "png_sha256": "50ede34d24c48270f9bb331bfb241e62b08873a1ee15426a88e1d354ac78c6b5",
+      "source_sha256": "ff433263a2689dccc1792b4db8adb2d8b36ed93124458f8c36340eff6aa1f999",
+      "styled_source_sha256": "f6108365c5c42118959c09621d0bccc1cf93e0b4287820411ae222f7db930348"
+    },
+    "ch25-model-port": {
+      "png_sha256": "c202fd4202afba142de8af6b2b18fd0e3be7cfd93c795873e482523858db33da",
+      "source_sha256": "857993e88e7449a95731e53da881265686bbdf5dedd0b66342152ed7a496b087",
+      "styled_source_sha256": "080950d2b17445ad84557fb9e1d32b04783dbaf90bef87cc00fe21ebf4affda0"
+    },
+    "ch25-sdd": {
+      "png_sha256": "1a9afb444aacff265632269254d9e241f60d522554e7845434ce80745fd76700",
+      "source_sha256": "1b9ee4ad487231670047d54b9fafe17860cd2898569c01f96fe6de066ae3f08e",
+      "styled_source_sha256": "31011b1588b089bc71223f33ffe15920b1a563a341d9e97fc03ecb4b10c6598e"
     }
   },
   "style": {

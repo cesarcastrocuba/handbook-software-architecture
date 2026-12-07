@@ -1,6 +1,6 @@
 # References {.unnumbered}
 
-Sources are grouped by topic, in the order of the parts of the handbook. They are the works recommended in the Further Reading sections of the chapters; a source that serves several chapters is listed once, under the topic where it is used most. Books are cited with the edition and year of the copy used for this handbook. Sources marked *recommended acquisition* are recommended but were not in the source library when this edition was written. Living online documents without editions are cited without a date, and specifications and standards are cited by their maintaining body; consult the maintainer for the current version before relying on specific clauses. Topics that belong to the solution level — governance, frameworks, cloud, platform, reliability engineering and AI — are covered by the references of the Solutions Architecture Handbook.
+Sources are grouped by topic, in the order of the parts of the handbook. They are the works recommended in the Further Reading sections of the chapters; a source that serves several chapters is listed once, under the topic where it is used most. Books are cited with the edition and year of the copy used for this handbook. Sources marked *recommended acquisition* are recommended but were not in the source library when this edition was written. Living online documents without editions are cited without a date, and specifications and standards are cited by their maintaining body; consult the maintainer for the current version before relying on specific clauses. Topics that belong to the solution level — governance, frameworks, cloud, platform, reliability engineering and AI solution architecture — are covered by the references of the Solutions Architecture Handbook.
 
 ## Architecture Foundations and Practice
 
@@ -124,3 +124,11 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Martraire, C. *Living Documentation: Continuous Knowledge Sharing by Design*. Addison-Wesley, 2019.
 - Skelton, M. and Pais, M. *Team Topologies*. IT Revolution, 2019.
 - Starke, G., Lösch, H., Simons, M., Müller, R. D. and Zörner, S. *arc42 by Example*. Leanpub, 2023.
+
+## AI in Software Architecture
+
+- Berryman, J. and Ziegler, A. *Prompt Engineering for LLMs: The Art and Science of Building Large Language Model–Based Applications*. O’Reilly, 2025.
+- Caelen, O. and Blete, M.-A. *Developing Apps with GPT-4 and ChatGPT*. O’Reilly, 2023.
+- Campesato, O. *Large Language Models for Developers: A Prompt-Based Exploration*. Mercury Learning and Information, 2024.
+- GitHub. “Spec-driven development with AI: Get started with a new open source toolkit.” GitHub Blog, 2025.
+- Huyen, C. *AI Engineering: Building Applications with Foundation Models*. O’Reilly, 2025. Recommended acquisition.

@@ -11,7 +11,7 @@ The software architect is accountable for the structural integrity of one system
 4. **Quality by design.** Ensure that testability, security, performance, observability and deployability are designed into components rather than added after problems appear (Part V).
 5. **Decisions and documentation.** Make significant decisions visible, recorded and reviewable, and keep the architecture description close to the code (Chapter 22).
 6. **Evolution.** Protect architectural characteristics with fitness functions, keep technical debt visible and prioritized, and lead structural change in small steps (Chapter 23).
-7. **People.** Grow design skills in the team, facilitate decisions and align the architecture with the team structure (Chapter 24).
+7. **People.** Grow design skills in the team, facilitate decisions and align the architecture with the team structure (Chapter 24), including how the team uses AI assistants and agents without eroding the design (Chapter 25).
 :::
 
 ## Architect, Tech Lead and Developer
