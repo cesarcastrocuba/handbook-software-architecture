@@ -1,0 +1,199 @@
+# Appendix G — Glossary of Terms and Acronyms
+
+The glossary is **Table G.1**. Terms are listed alphabetically; the last column links to the section that defines or discusses each term. Terms that belong to the solution level — governance, enterprise frameworks, cloud infrastructure, platform engineering and AI — are defined in the glossary of the Solutions Architecture Handbook.
+
+| Term | Meaning | Defined in |
+| :--- | :--- | :--- |
+| Abstraction | A simplified view of an entity that omits details irrelevant to a given purpose. | 2.3.3 |
+| Accidental complexity | Complexity introduced by the chosen tools, structure or code rather than by the problem itself. | 2.1.1 |
+| Active record | A data source pattern in which an object carries both its data and the logic to persist it. | 7.4.1 |
+| Actor model | A concurrency model in which isolated actors hold private state and communicate only by messages. | 19.2.3 |
+| Adapter | A component that translates between an external technology or interface and a port of the application. | 5.2.1, 7.2.1 |
+| ADR | Architecture decision record: a short record of one significant decision with its context, alternatives, consequences and revisit trigger. | 21.3.1 |
+| Advice process | A decentralized decision practice in which anyone may decide after seeking advice from those affected and those with expertise. | 23.5.2 |
+| Aggregate | A cluster of domain objects treated as one consistency boundary, changed only through its root. | 9.3.1 |
+| Ambassador | A helper process that handles outbound connectivity concerns, such as retries and routing, on behalf of an application. | 15.6.2 |
+| Anti-corruption layer | A translation layer that protects a model from the concepts of a foreign or legacy model. | 9.6.1 |
+| Anti-pattern | A commonly used structure that looks like a solution but produces more problems than it solves in its context. | 7.1.3 |
+| API | Application programming interface: the contract through which a component offers operations to other software. | 12.1 |
+| API composition | Assembling one response from several services in a composing component. | 13.3.2 |
+| arc42 | A lightweight, open template for documenting software architecture in twelve sections. | 21.5.1 |
+| Architectural runway | The existing structure and infrastructure needed to implement near-term features without excessive redesign. | 1.5.2 |
+| Architecturally significant decision | A decision about structure that is expensive to reverse or that strongly affects a priority characteristic. | 1.2.1 |
+| Architecture characteristic | A quality the system must exhibit, such as performance or modifiability, defined with a measure. | 1.3 |
+| Architecture quantum | An independently deployable unit with high functional cohesion and its own characteristics. | 1.3.3, 4.7.2 |
+| Architecture test | An automated test that checks structural rules of the code, such as allowed dependencies. | 6.3.2 |
+| ASVS | Application Security Verification Standard: OWASP's catalogue of verifiable application security requirements, organized by level. | 18.7.1 |
+| At-least-once delivery | A delivery guarantee under which a message may be delivered more than once but is not lost. | 14.6.1 |
+| Backend for frontend (BFF) | A server-side component dedicated to one client type that composes and adapts backend APIs for it. | 13.3.1 |
+| Backpressure | A mechanism by which a consumer signals a producer to slow down when it cannot keep up. | 15.5.2 |
+| BDD | Behaviour-driven development: specifying behaviour with concrete examples in a shared language and automating them as tests. | 16.6 |
+| Bounded context | An explicit boundary within which a domain model and its language are consistent. | 8.3.1 |
+| Branch by abstraction | Replacing a component on the main branch by introducing an abstraction, building the new implementation behind it and switching over. | 11.5.2 |
+| Bulkhead | Isolation of resources so that a failure or overload in one part cannot exhaust the resources of another. | 15.5.1 |
+| C4 model | A hierarchical set of diagrams — context, container, component and code — for describing software architecture. | 21.2.1 |
+| Cache-aside | A caching strategy in which the application reads from the cache and loads from the store on a miss. | 10.6.1 |
+| Canary release | Releasing a change to a small share of traffic and widening it as health signals confirm it. | 20.5.3 |
+| CDC | Change data capture: reading committed changes from a database's log to publish them elsewhere. | 15.3.3 |
+| Characterization test | A test that records the current behaviour of existing code so that it can be changed safely. | 22.3.2 |
+| Choreography | Coordination of a multi-step process through events, without a central coordinator. | 15.2.3 |
+| Circuit breaker | A mechanism that stops calls to a failing dependency for a period and fails fast instead. | 15.4.3 |
+| Clean architecture | A domain-centric structure of concentric rings with entities and use cases at the centre and the dependency rule pointing inward. | 5.3.1 |
+| Code review | Examination of a change by people other than its author before it is merged. | 17.3 |
+| Code smell | A surface symptom in code that usually indicates a deeper design problem. | 17.2.2 |
+| Cognitive load | The amount of information a team must hold to deliver and operate its software. | 23.2.3 |
+| Cohesion | The degree to which the elements of a module belong together. | 2.2.1 |
+| Command | A message that asks a specific receiver to perform an action. | 14.1.1 |
+| Compensating action | A business action that semantically undoes the effect of an earlier saga step. | 15.2.4 |
+| Composition root | The single place at start-up where the object graph of an application is assembled. | 2.6.2 |
+| Connascence | A measure of coupling: two elements are connascent if a change in one requires a change in the other. | 2.2.3 |
+| Consumer-driven contract | A contract written by a consumer of an interface, stating what it needs, and verified against the provider. | 16.5 |
+| Context map | A description of the bounded contexts of a system and the relationships between them. | 8.4 |
+| Continuous delivery | A practice in which every change is kept releasable through an automated deployment pipeline. | 20.4.3 |
+| Continuous deployment | Continuous delivery in which every change that passes the pipeline is deployed to production automatically. | 20.4.3 |
+| Conway's law | The observation that systems tend to mirror the communication structures of the organizations that design them. | 23.1.1 |
+| Core domain | The subdomain that differentiates the business and deserves the most design investment. | 8.1.2 |
+| Core Web Vitals | Field metrics of user-perceived web performance, such as largest contentful paint and interaction responsiveness. | 13.7.1 |
+| Coupling | The degree to which a change in one element forces changes in another. | 2.2.2 |
+| CQRS | Command query responsibility segregation: separating the model that changes state from the models used to read it. | 10.4.1 |
+| Data mapper | A data source pattern that moves data between objects and a database while keeping them independent. | 7.4.2 |
+| Data transfer object (DTO) | An object that carries data across a process boundary, with no behaviour. | 7.5.1 |
+| Dead-letter channel | A channel to which messages that cannot be processed are moved for later inspection and replay. | 14.6.4 |
+| Deadline | The absolute time by which a request must complete, propagated across calls. | 15.4.1 |
+| Decorator | A pattern that adds responsibilities to an object by wrapping it with the same interface. | 7.2.2 |
+| Deep module | A module that hides much functionality behind a simple interface. | 2.1.3 |
+| Dependency injection | Supplying a component's dependencies from outside rather than having it create them. | 2.6.2 |
+| Dependency inversion principle | High-level policy and low-level detail both depend on abstractions owned by the policy. | 2.4.3 |
+| Dependency rule | The rule that source-code dependencies point only toward higher-level policy, never outward to details. | 5.1.1 |
+| Deprecation | Announcing that an interface or feature will be removed, with a migration path and a date. | 22.5.2 |
+| Design system | A shared set of interface components, patterns and guidelines that gives clients a consistent look and behaviour. | 13.4.2 |
+| Distributed monolith | A set of services that must be changed and deployed together, combining the costs of distribution and of a monolith. | 11.6.1 |
+| Domain event | A record of a business fact that happened in the domain, named in the past tense. | 9.5.1 |
+| Domain model | A domain logic pattern that expresses business rules in objects of the domain with behaviour and data. | 7.3.2 |
+| Domain service | A stateless operation of domain logic that does not belong to a single entity or value object. | 9.4.1 |
+| DORA metrics | Delivery performance measures: deployment frequency, lead time for changes, change failure rate and time to restore service. | 23.4.1 |
+| Dual write | Writing to two systems, such as a database and a broker, without a shared transaction; a source of inconsistency. | 15.3.1 |
+| Encapsulation | Bundling data with the operations on it and restricting direct access to the data. | 2.3.2 |
+| End-to-end test | A test that exercises a complete user journey through all deployed components. | 16.4.3 |
+| Entity | A domain object defined by its identity, which persists through changes to its attributes. | 9.2.1 |
+| Environment parity | Keeping development, test and production environments as similar as practical. | 20.2.2 |
+| Essential complexity | Complexity inherent in the problem being solved. | 2.1.1 |
+| Event | A message announcing that something has happened, published without knowledge of who will react. | 14.1.1 |
+| Event notification | An event form that signals a change and carries little data, so subscribers fetch details if needed. | 14.3.1 |
+| Event sourcing | Storing the state of an entity as the sequence of events that changed it and rebuilding state by replay. | 10.5 |
+| Event storming | A collaborative workshop that models a domain by placing domain events on a timeline. | 8.5.1 |
+| Event-carried state transfer | An event form that carries the state subscribers need, so they do not call back. | 14.3.2 |
+| Eventual consistency | A guarantee that replicas or derived data converge to the same state if no new updates occur. | 10.3.3 |
+| Evolutionary architecture | An architecture that supports guided, incremental change across several dimensions. | 22.1 |
+| Expand and contract | Changing a schema or contract in compatible steps: add the new form, migrate users, then remove the old form. | 10.7.1 |
+| Facade | A pattern that provides a simple interface to a subsystem. | 7.2.1 |
+| Factory | A domain object or method responsible for creating valid aggregates or complex objects. | 9.4.2 |
+| Fake | A test double with a working but simplified implementation, such as an in-memory repository. | 16.2.4 |
+| Fallacies of distributed computing | False assumptions about networks, such as zero latency and reliability, that lead to fragile distributed designs. | 15.1.1 |
+| Feature flag | A runtime switch that enables or disables a code path without a deployment. | 20.5.1 |
+| Fencing token | A monotonically increasing number that lets a resource reject requests from a former leader. | 15.6.3 |
+| Fitness function | An objective, automated check of how well the architecture meets a characteristic. | 3.7, 22.1.2 |
+| Functional core, imperative shell | A structure that keeps decisions in pure functions and confines side effects to a thin outer shell. | 5.5 |
+| Gateway | An object that encapsulates access to an external system or resource. | 7.4.1, 7.5.2 |
+| Generic subdomain | A subdomain that every business needs in a similar way, usually bought or reused rather than built. | 8.1.2 |
+| Graceful degradation | Continuing to provide the core function with reduced capability when a part fails. | 15.4.4 |
+| Hexagonal architecture | See ports and adapters. | 5.2 |
+| Idempotency key | A client-supplied identifier that lets a server recognize and safely ignore a repeated request. | 12.3.3 |
+| Idempotent consumer | A message consumer that produces the same effect however many times a message is delivered. | 14.6.3 |
+| Identity map | A pattern that ensures each object is loaded only once per transaction. | 7.4.3 |
+| Immutable artifact | A build output that is never modified after creation and is promoted unchanged through environments. | 20.3.1 |
+| Inbox | A table recording processed message identifiers so that duplicate deliveries are ignored. | 15.3.4 |
+| Information hiding | Designing modules so that each hides a design decision likely to change. | 2.3.1 |
+| Integration event | An event published across context or service boundaries as part of a stable contract. | 9.5.3, 14.3.4 |
+| Integration test | A test that checks an adapter against the real technology it connects to. | 16.4.1 |
+| Interface segregation principle | Clients should not depend on operations they do not use. | 2.4.2 |
+| Inverse Conway maneuver | Shaping team structure deliberately so that the desired architecture emerges. | 23.1.2 |
+| Invariant | A business rule that must always hold for a consistency boundary. | 9.3.1 |
+| Law of Demeter | A guideline that an object should talk only to its immediate collaborators. | 2.3.4 |
+| Layered architecture | A style that organizes code into horizontal layers, each depending only on the layer below. | 4.2 |
+| Lazy load | Deferring the loading of related data until it is accessed. | 7.4.3 |
+| Leader election | A mechanism that chooses one instance among several to perform a task. | 15.6.3 |
+| Legacy code | Code that the team must change but cannot change safely, often because it lacks tests. | 22.3 |
+| Liskov substitution principle | Subtypes must be usable wherever their base type is expected without altering correctness. | 2.4.2 |
+| Living documentation | Documentation that evolves with the code, generated or checked automatically where possible. | 21.1.3 |
+| Load shedding | Rejecting low-priority work under overload to protect high-priority work. | 15.5.3 |
+| Mediator | A pattern that centralizes interaction among objects; also an event-driven topology with a central coordinator. | 7.2.3, 4.5.1 |
+| Micro-frontends | A user interface composed of parts that are built and deployed independently by different teams. | 13.5 |
+| Microkernel | A style with a minimal core extended by plug-ins. | 4.3.2 |
+| Microservices | A style of small, independently deployable services, each owning its data. | 4.6.1 |
+| Mock | A test double that verifies the interactions made with it. | 16.2.4 |
+| Modular monolith | A single deployment unit internally divided into enforced, domain-aligned modules. | 4.4.1 |
+| Module | A unit of code with an interface that hides its implementation. | 6.1.1 |
+| Monorepo | A single repository holding the code of many components or teams. | 23.3.3 |
+| N+1 query problem | Issuing one query for a list and then one more for each item. | 10.2.2 |
+| Observability | The ability to understand a system's internal state from its external outputs. | 19.4 |
+| Onion architecture | A domain-centric structure with the domain model at the centre and infrastructure in the outer ring. | 5.3.1 |
+| Open–closed principle | Software entities should be open for extension but closed for modification. | 2.4.1 |
+| OpenTelemetry | A vendor-neutral standard and toolkit for producing traces, metrics and logs. | 19.4.4 |
+| Optimistic concurrency | Detecting conflicting updates at write time with a version check rather than locking. | 9.3.4 |
+| Orchestration | Coordination of a multi-step process by a central coordinator that tells participants what to do. | 15.2.2 |
+| ORM | Object-relational mapping: translating between objects and relational tables. | 10.2.1 |
+| Outbox | A table written in the same transaction as a state change, from which messages are published reliably. | 15.3.2 |
+| OWASP | Open Worldwide Application Security Project: a community that publishes application security standards and guides. | 18.7 |
+| Parallel run | Running old and new implementations side by side and comparing their results. | 11.5.2 |
+| Partition | A subset of a log or data set; ordering is guaranteed within a partition, not across partitions. | 14.4.1 |
+| Pattern | A named, reusable solution to a recurring problem in a context. | 7.1.1 |
+| Pattern language | A set of related patterns in which each pattern sets the context for others. | 7.1.2 |
+| Performance budget | A limit on a measure, such as script size or latency, checked in the build. | 13.7.1, 19.1.4 |
+| Pipes and filters | A style that processes data through a chain of independent processing steps. | 4.3.1 |
+| Pivot step | The saga step after which the transaction can only move forward. | 15.2.4 |
+| Port | An interface owned by the application through which it is driven or drives external technology. | 5.2.1 |
+| Ports and adapters | A domain-centric structure that isolates the application behind ports, implemented by adapters for each technology. | 5.2 |
+| Problem details | A standard, machine-readable format for HTTP API errors (RFC 9457). | 12.3.1 |
+| Progressive delivery | Releasing a change gradually to growing audiences, with automated checks and rollback. | 20.5.3 |
+| Projection | A process that builds a read model from a stream of events. | 10.5.2 |
+| Proxy | A pattern that provides a placeholder controlling access to another object. | 7.2.1 |
+| Quality attribute scenario | A structured statement of a quality requirement: source, stimulus, environment, artifact, response and measure. | 3.1.1 |
+| Quality gate | An automated pass-or-fail check that a change must meet before it can proceed. | 17.4.4 |
+| Rate limiting | Restricting the number of requests a caller may make in a period. | 15.5.3 |
+| Read model | A data structure optimized for a specific query, derived from the system of record. | 10.4.2 |
+| Readiness check | A signal that an instance is ready to receive traffic. | 19.5.1 |
+| Refactoring | Changing the structure of code without changing its observable behaviour. | 17.2.1 |
+| Repository | A collection-like interface for loading and saving whole aggregates. | 9.4.3 |
+| Retry budget | A limit on the share of requests that may be retried, to avoid amplifying an outage. | 15.4.2 |
+| Saga | A sequence of local transactions with compensating actions that implements a business transaction across boundaries. | 15.2 |
+| SBOM | Software bill of materials: an inventory of the components and dependencies in a software artifact. | 18.6.3 |
+| Schema registry | A service that stores message schemas and checks the compatibility of new versions. | 14.5.3 |
+| Seam | A place where behaviour can be changed without editing the code at that place. | 16.1.1 |
+| Secure by design | Building security into the design of the domain and code rather than adding it afterwards. | 18.2.1 |
+| Service layer | A layer that defines an application's operations and coordinates the domain for each. | 7.3.3 |
+| Service-based architecture | A style of a few coarse-grained, separately deployed services, often sharing a database. | 4.4.2 |
+| Serverless | A deployment model in which functions run on demand without managed servers. | 4.6.2 |
+| Shared kernel | A small part of a model shared by two contexts under joint ownership. | 6.2.3, 8.4.1 |
+| Sidecar | A helper process deployed alongside an application to provide cross-cutting capabilities. | 15.6.1 |
+| Single responsibility principle | A module should have one reason to change, that is, serve one actor. | 2.4.1 |
+| SOLID | Five class-level design principles: single responsibility, open–closed, Liskov substitution, interface segregation and dependency inversion. | 2.4 |
+| Space-based architecture | A style that removes the central database bottleneck with replicated in-memory data grids. | 4.5.2 |
+| Strangler fig | Replacing a system incrementally by routing functionality to a new implementation piece by piece. | 11.5.1 |
+| Stream processing | Continuous computation over unbounded streams of events. | 14.4.2 |
+| Stub | A test double that returns predefined answers. | 16.2.4 |
+| Subdomain | A part of the business domain with its own concerns and rules. | 8.1.1 |
+| Supporting subdomain | A subdomain needed by the business but not a differentiator. | 8.1.2 |
+| Tactic | A design decision that influences the response of a system to one quality attribute stimulus. | 3.1, 1.1.4 |
+| TDD | Test-driven development: writing a failing test before the code that makes it pass, then refactoring. | 16.3.1 |
+| Team Topologies | A model of four team types and three interaction modes for designing teams around flow. | 23.2.1 |
+| Technical debt | The future cost of change caused by design or code choices that were expedient at the time. | 22.2.1 |
+| Test double | Any object that stands in for a real collaborator in a test. | 16.2.4 |
+| Test pyramid | A test portfolio with many fast unit tests, fewer integration tests and very few end-to-end tests. | 16.4.3 |
+| Threat model | A structured analysis of what can go wrong with a design from a security perspective and what is done about it. | 18.1 |
+| Timeout | The maximum time a caller waits for a response before treating the call as failed or unknown. | 15.4.1 |
+| Trade-off | Accepting less of one quality to gain more of another. | 1.4.1 |
+| Transaction script | A domain logic pattern that organizes logic as one procedure per request. | 7.3.1 |
+| Transactional outbox | See outbox. | 15.3.2 |
+| Trunk-based development | A branching practice in which developers integrate small changes into the main branch at least daily. | 20.4.1 |
+| Ubiquitous language | The shared language of domain experts and developers used consistently in conversation, code and tests within a bounded context. | 8.2 |
+| Unit of work | A pattern that tracks changes during a business transaction and commits them together. | 7.4.3 |
+| Unit test | A fast, isolated test of a unit of behaviour. | 16.2.1 |
+| Use case | An application operation that coordinates the domain to fulfil one user goal. | 5.3.3 |
+| Value object | An immutable domain object defined only by its attributes. | 9.2.2 |
+| Versioning | The policy for introducing breaking changes to a contract under a new identifier. | 12.4.2, 14.5.2 |
+| Vertical slice architecture | Organizing code by feature, each slice containing everything needed for one request. | 5.4 |
+| Walking skeleton | A minimal end-to-end implementation that exercises the main architectural elements. | 1.5.3 |
+| WCAG | Web Content Accessibility Guidelines: the W3C standard for accessible web content. | 13.7.2 |
+
+: Glossary of terms and acronyms

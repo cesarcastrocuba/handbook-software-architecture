@@ -1,0 +1,115 @@
+# Appendix E — Software Design Review Checklist
+
+This checklist consolidates the review checklists at the end of each chapter into one list for reviewing a design proposal, a significant pull request or an existing component. It is organized in the order in which a reviewer usually reads a design: purpose, structure, domain and data, contracts and distribution, built-in qualities, and evolution. Each item points to the section that explains what good looks like.
+
+**Using the checklist.** Scale the review to the risk of the change: a new service or a change to a shared contract deserves the whole list, while a change inside one module may need only the structure and quality groups. Record each finding with a classification — Critical, Major, Minor or Optional — and a resolution, as in Appendix A.6. An item that does not apply is marked not applicable with a reason. Items that can be checked by a machine should become fitness functions or quality gates (3.7, 17.4), so that the human review concentrates on the trade-offs.
+
+**Purpose and decisions**
+
+☐  The three to five characteristics that drive the design are named, defined and measurable (1.3).
+
+☐  Each significant decision has a record with alternatives, consequences and a revisit trigger (1.2, 21.3).
+
+☐  Trade-offs are explicit: the reviewer can see what was given up and why (1.4).
+
+☐  Tactics are selected for specific scenarios, and their side effects on other scenarios are recorded (3.1).
+
+☐  The amount of up-front design matches the risk; risky assumptions are tested with spikes or a walking skeleton (1.5).
+
+**Structure and boundaries**
+
+☐  The style is chosen against the characteristics, and the partitioning (technical or domain) is deliberate (4.1, 4.7).
+
+☐  Dependencies point toward policy: the core imports no framework, driver or SDK (5.1).
+
+☐  Ports are named in domain terms and owned by the core; adapters make no business decision (5.2).
+
+☐  Modules are named for business capabilities, expose narrow interfaces and never their persistence (6.1, 6.2).
+
+☐  The dependency graph is acyclic and matches the documented module map; the build enforces it (2.5, 6.3).
+
+☐  Patterns are used for a stated problem and are recognizable in the code (7.1).
+
+**Domain and data**
+
+☐  Bounded contexts are explicit, and each has its own model and language (8.3).
+
+☐  Relationships between contexts are recorded in a context map, with anti-corruption layers where models differ (8.4, 9.6).
+
+☐  Aggregates are drawn around true invariants; one transaction changes one aggregate (9.3).
+
+☐  Domain concepts are value objects, not primitives, and invalid states are hard to represent (9.2).
+
+☐  Each piece of data has one owner and one system of record; no other module or service reads its tables (6.4, 10.1).
+
+☐  Read models and caches state their staleness, and the interface handles it (10.4, 10.6).
+
+☐  Schema changes are backward compatible and staged with expand and contract (10.7).
+
+**Contracts and distribution**
+
+☐  Every process boundary is justified by a measured driver, not by preference (11.1, 11.3).
+
+☐  APIs are designed from consumer goals, with stable errors, pagination and idempotent creation (12.2, 12.3).
+
+☐  Contract changes are compatible by default; breaking changes have a version and a retirement plan (12.4).
+
+☐  Messages are classified as commands, events or queries, and their schemas are registered with compatibility checks (14.1, 14.5).
+
+☐  Every consumer is idempotent, and failed messages reach a dead-letter channel with a replay procedure (14.6).
+
+☐  State changes and messages are published through an outbox; no dual writes (15.3).
+
+☐  Multi-step operations use sagas with defined compensations and a pivot step (15.2).
+
+☐  Every remote call has a timeout and a single retry layer with backoff; ambiguous outcomes are modelled (15.1, 15.4).
+
+☐  Optional dependencies have breakers and fallbacks; overload is contained with bulkheads and shedding (15.4, 15.5).
+
+☐  Each client has a rendering model per route, a server-data cache and a backend for frontend without domain rules (13.1–13.3).
+
+**Built-in quality**
+
+☐  The design has seams at its boundaries, and the core can be tested without infrastructure (16.1).
+
+☐  The test portfolio favours fast tests, with contract tests at service boundaries and few end-to-end tests (16.4, 16.5).
+
+☐  Code is readable in the domain language and consistent with the conventions of the codebase (17.1).
+
+☐  Static analysis and quality gates run in the build, and their thresholds are owned (17.4).
+
+☐  A threat model exists for the change, and its mitigations map to tests (18.1).
+
+☐  Input is validated at the boundary; queries are parameterized and output encoded (18.3).
+
+☐  Authentication is verified at the adapter; function- and object-level authorization is enforced where the resource is owned (18.4).
+
+☐  Secrets are outside the code; cryptography uses vetted libraries; sensitive data is minimized (18.5).
+
+☐  Dependencies are pinned and scanned, and the build produces a software bill of materials (18.6).
+
+☐  Performance objectives and budgets are stated, and resources are bounded (19.1, 19.3).
+
+☐  Logs, metrics and traces are designed with the code, with context propagated across calls and messages (19.4).
+
+☐  Health, readiness and diagnostic signals exist, and alerts link to runbooks (19.5).
+
+☐  The component is stateless or externalizes its state, starts fast and shuts down gracefully (20.1).
+
+☐  Configuration is separate from the artifact; one artifact is promoted through environments (20.2, 20.3).
+
+☐  Risky changes are released behind flags or progressively, with automated rollback (20.5).
+
+**Evolution and ownership**
+
+☐  Documentation lives with the code; diagrams and reference documentation are generated or checked in the build (21.1, 21.2, 21.4).
+
+☐  Fitness functions protect the characteristics that matter and run where their feedback is useful (3.7, 22.1).
+
+☐  Technical debt introduced by the change is recorded, classified and owned (22.2).
+
+☐  Deprecated interfaces have consumers identified, a migration path and a removal date (22.5).
+
+☐  Each component has an explicit owning team, and the change fits that team's cognitive load (23.2, 23.3).
+
+☐  The decision followed the team's decision process, and the people affected were consulted (23.5).
