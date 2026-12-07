@@ -2,7 +2,8 @@
 
 | Field | Value |
 | --- | --- |
-| Status | **Proposed** — Gate 1 pending owner approval |
+| Status | **Approved** — Gate 1, 2026-12-07 |
+| Approval evidence | Owner merge of [PR #1](https://github.com/cesarcastrocuba/handbook-software-architecture/pull/1) |
 | Version | 0.1 |
 | Date | 2026-12-07 |
 | Repository | `handbook-software-architecture` |
@@ -12,9 +13,9 @@
 
 ## 1. Approval status
 
-Proposed. The owner agreed the overall size, the shared reference scenario, a dedicated front-end
-chapter and the repository name on 2026-12-07; formal Gate 1 approval of this text is still
-pending. Nothing here approves the outline (Gate 2), the pilot (Gate 3) or any chapter text.
+Approved at Gate 1 on 2026-12-07, when the owner merged PR #1. The owner also agreed the overall
+size, the shared reference scenario, a dedicated front-end chapter and the repository name. This
+approval does not cover the pilot (Gate 3) or any chapter text.
 
 ## 2. Purpose
 
