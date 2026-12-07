@@ -1,0 +1,15 @@
+digraph G {
+ rankdir=TB;
+ subgraph cluster_n { label="Event notification"; labeljust="l";
+  n1 [label="OrderConfirmed\n{orderId}"]; n2 [label="Consumer calls back\nfor details"];
+  n1->n2;
+ }
+ subgraph cluster_s { label="Event-carried state transfer"; labeljust="l";
+  s1 [class="focal", label="OrderConfirmed\n{orderId, lines, totals,\ncustomer reference}"]; s2 [label="Consumer keeps\nits own local copy"];
+  s1->s2;
+ }
+ subgraph cluster_e { label="Event sourcing (inside one context)"; labeljust="l";
+  e1 [label="Event store\nOrderPlaced, LineAdded,\nOrderConfirmed"]; e2 [label="Aggregate state\nrebuilt by replay"]; e3 [label="Projections\nand read models"];
+  e1->e2; e1->e3;
+ }
+}

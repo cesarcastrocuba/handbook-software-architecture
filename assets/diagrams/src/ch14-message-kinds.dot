@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=LR;
+ ord [label="Ordering"];
+ pay [label="Payment\n(owns the command)"];
+ bus [class="focal", label="Broker\nqueues and topics"];
+ loy [label="Loyalty"]; ana [label="Analytics"]; ful [label="Fulfilment"];
+ cat [label="Catalogue\n(owns the data)"];
+ ord->bus [label="command:\nAuthorizePayment"]; bus->pay [label="one receiver"];
+ ord->bus [label="event:\nOrderConfirmed"];
+ bus->loy [style=dashed]; bus->ana [style=dashed]; bus->ful [style=dashed, label="any number\nof subscribers"];
+ ord->cat [label="query:\nGetProduct\n(synchronous)"];
+}

@@ -1,0 +1,13 @@
+digraph G {
+ rankdir=LR;
+ msg [label="Message arrives\n(messageId m-42)"];
+ check [class="focal", label="Inbox: m-42\nalready processed?"];
+ skip [label="Acknowledge\nwithout side effects"];
+ subgraph cluster_tx { label="One local transaction"; labeljust="l";
+  work [label="Apply business change\n(add loyalty points)"]; rec [label="Record m-42\nin inbox table"];
+  work->rec;
+ }
+ ack [label="Acknowledge\nto broker"];
+ msg->check; check->skip [label="yes"]; check->work [label="no"]; rec->ack;
+ ack->msg [style=dashed, label="ack lost:\nredelivery"];
+}

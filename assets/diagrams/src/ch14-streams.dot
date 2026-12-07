@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=LR;
+ prod [label="Ordering\n(key = orderId)"];
+ subgraph cluster_log { label="Event log: order events, 30-day retention"; labeljust="l";
+  p0 [label="Partition 0\n0 1 2 3 4 5"]; p1 [class="focal", label="Partition 1\n0 1 2 3 4"]; p2 [label="Partition 2\n0 1 2 3 4 5 6"];
+ }
+ loy [label="Loyalty group\noffset: latest"];
+ ana [label="Analytics stream job\nwindows, aggregates"];
+ rm [label="New read model\nreplaying from offset 0"];
+ prod->p0; prod->p1; prod->p2;
+ p1->loy; p1->ana; p1->rm [style=dashed];
+}
