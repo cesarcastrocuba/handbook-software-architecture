@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ low [label="Low utilization\nlatency = service time\nqueues empty"];
+ mid [label="Moderate utilization\nshort queues\np99 starts to rise"];
+ high [class="focal", label="Near capacity\nqueues grow steeply\np99 far above p50"];
+ sat [label="Saturated\nthroughput flat,\nlatency unbounded"];
+ low->mid->high->sat [label=" more load"];
+ head [label="Operate here:\nheadroom for bursts"];
+ head->mid [style=dashed];
+}

@@ -1,0 +1,11 @@
+digraph G {
+ rankdir=LR;
+ comp [class="focal", label="Component"];
+ h [label="Health, readiness,\nbuild information"];
+ d [label="Diagnostics\nlog levels, profiles,\npool and breaker state"];
+ c [label="Runtime controls\nflags, kill switches,\nreplay"];
+ a [label="Symptom alerts\nwith runbooks"];
+ plat [label="Platform\nroute, restart, scale"];
+ ops [label="Operators\naccess-controlled,\naudited"];
+ comp->h->plat; comp->d->ops; comp->c; ops->c; comp->a->ops;
+}

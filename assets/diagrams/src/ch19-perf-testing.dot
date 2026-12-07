@@ -1,0 +1,9 @@
+digraph G {
+ rankdir=LR;
+ merge [label="Each merge\nshort load test,\nbudget thresholds"];
+ nightly [class="focal", label="Nightly\npeak workload mix,\nsoak"];
+ release [label="Before major events\nstress and spike tests"];
+ prod [label="Production\ncanary comparison,\nshadow traffic,\nsynthetics"];
+ base [label="Baselines\nand trends"];
+ merge->nightly->release->prod; merge->base [style=dashed]; nightly->base [style=dashed]; prod->base [style=dashed];
+}
