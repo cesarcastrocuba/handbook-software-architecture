@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=LR;
+ en [label="Enabling team\nnew capabilities"];
+ sa [class="focal", label="Stream-aligned team\nend-to-end delivery\nof a business stream"];
+ cs [label="Complicated-subsystem\nteam\npricing engine"];
+ pl [label="Platform team\ndeployment, observability,\nmessaging"];
+ en->sa [label="facilitating"];
+ cs->sa [label="X-as-a-service"];
+ pl->sa [label="X-as-a-service"];
+ sa2 [label="Other stream-aligned\nteam"];
+ sa->sa2 [dir=both, style=dashed, label="collaboration\n(temporary)"];
+}

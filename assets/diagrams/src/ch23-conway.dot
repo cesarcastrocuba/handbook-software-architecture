@@ -1,0 +1,12 @@
+digraph G {
+ rankdir=LR;
+ subgraph cluster_org { label="Teams and communication"; labeljust="l";
+  ta [label="Ordering team"]; tb [label="Payment team"]; tc [label="Fulfilment team"];
+  ta->tb [dir=both, label="frequent"]; ta->tc [dir=both, style=dashed, label="occasional"];
+ }
+ subgraph cluster_sys { label="System structure"; labeljust="l";
+  ca [class="focal", label="Ordering\ncomponents"]; cb [label="Payment\ncomponents"]; cc [label="Fulfilment\ncomponents"];
+  ca->cb [label="rich interface"]; ca->cc [style=dashed, label="narrow events"];
+ }
+ ta->ca [style=dotted, label="mirrors"]; tb->cb [style=dotted]; tc->cc [style=dotted];
+}

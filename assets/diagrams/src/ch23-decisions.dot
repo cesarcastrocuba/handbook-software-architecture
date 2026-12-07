@@ -1,0 +1,10 @@
+digraph G {
+ rankdir=LR;
+ need [label="Decision needed\nwithin a team's scope"];
+ draft [label="Draft decision\nrecord"];
+ adv [class="focal", label="Seek advice\naffected teams,\nexperts, forum"];
+ dec [label="Team decides"];
+ rec [label="Record merged\nand shared"];
+ guard [label="Guardrails\nprinciples, fitness\nfunctions"];
+ need->draft->adv->dec->rec; guard->dec [style=dashed];
+}
