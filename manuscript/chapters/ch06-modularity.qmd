@@ -236,6 +236,37 @@ receive an `OrderSummary` view, never the `Order` aggregate. Money, currency and
 in a shared kernel owned by the core team; addresses are defined separately by Ordering and Customer
 because a delivery address and a billing profile change for different reasons.
 
+### 6.2.5 Documenting a Module's Contract
+
+**Definition.** A module contract is a short, written statement of what a module offers to the rest
+of the codebase — operations, events and views — what it owns, which modules it may depend on and
+how its interface may change. Appendix F.2 gives a template.
+
+**Purpose.** Code shows what a module's public types are, but not which of them are stable, which
+are experimental, what consistency each operation guarantees or how changes are announced. The
+contract records those promises, so that callers can rely on them and the owning team can change
+everything else freely.
+
+**What it includes.** The module's purpose in one sentence, named as a business capability; the
+public operations with their inputs, outputs and errors; the published events and their meaning;
+read-only views offered to other modules; the data the module owns exclusively; the modules it may
+depend on; a stability marker for each public element, such as stable, experimental or deprecated;
+the consistency of each operation, transactional or eventual; and the contract tests and fakes that
+consumers can use (Section 6.2.4). The contract lives in the module's folder, next to the code, and
+is reviewed together with any change to the public interface. Generated reference documentation can
+supply the signatures; the contract adds the promises that the signatures cannot express.
+
+**Why it is needed.** Without a written contract, every public type is treated as part of the
+interface, and the owning team cannot refactor without breaking someone. Conversely, consumers make
+assumptions — about ordering, consistency or error behaviour — that the owner never intended to
+guarantee. Both problems surface later as coupling that nobody chose.
+
+**Example.** The Payment module's contract marks `authorize`, `capture` and `refund` as stable,
+states that each is idempotent per `payment_attempt_id`, lists `PaymentAuthorized` and
+`PaymentFailed` as published events and marks a new `listAttempts` view as experimental. When
+Ordering's developers asked to use `listAttempts` in production, the contract made the conversation
+explicit: Payment stabilized the view first, with a contract test, before Ordering depended on it.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Exposing the repository. The Ordering module makes `OrderRepository` public "for convenience", and
 other modules load and modify orders directly. The aggregate's invariants (Chapter 9) are bypassed,
@@ -465,6 +496,39 @@ Loyalty subscribe after commit through the outbox. Customer service screens need
 customer names; instead of joining Ordering and Customer tables, a read model owned by the support
 module is updated from both modules' events.
 
+### 6.4.5 Queries Across Modules
+
+**Definition.** A cross-module query is a read that needs data owned by more than one module, such
+as an order list showing customer names and payment status. Answering it without breaking data
+ownership means composing the data through module interfaces or from a read model that each owner
+feeds.
+
+**Purpose.** Reads that span modules are the most common reason for reintroducing joins across
+schemas. Having explicit options for them keeps ownership intact without making the screen or report
+impossible to build.
+
+**What it includes.** Three main options. *Composition at the caller*: the query calls each module's
+view and combines the results in memory, which is simple and always current but costs several calls
+and works poorly for large result sets, sorting or filtering across modules. *A read model fed by
+events*: a dedicated component subscribes to the owners' events and maintains a denormalized table
+for the query, which is fast and scalable but eventually consistent and one more thing to rebuild
+when it breaks (Section 10.4). *A reporting store*: owners publish or replicate their data to a
+separate store for analytics, where cross-module joins are allowed because nothing writes back. The
+choice depends on volume, freshness and whether the query filters or sorts on data from several
+modules. In every case the owning module defines what it exposes; the consumer never reads the
+owner's tables directly.
+
+**Why it is needed.** Without a recognized pattern for cross-module reads, the first report or
+support screen that needs them is built with a direct join "just for reads". The join couples
+schemas as strongly as a write would, and it is usually discovered only when the owner renames a
+column or moves a table.
+
+**Example.** The checkout's support screen needed orders with customer names and payment status,
+filtered by any of the three. Composition was too slow for the filters, so the team built a support
+read model that subscribes to `OrderAccepted`, `OrderConfirmed`, `PaymentFailed` and
+`CustomerChanged`. It is up to two seconds behind the source modules, which the support team
+accepted and the screen states.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 The reporting join. A dashboard query joins five modules' tables, and from then on none of those
 tables can change without breaking it. Serve reporting from a read model or a separate analytical
@@ -620,6 +684,13 @@ enforce the dependency matrix (Ordering may depend on Pricing and Payment APIs; 
 Ordering's implementation), forbid cycles and forbid cross-schema queries. Each module has its own
 database user with rights only on its schema.
 
+**Contracts and queries.** Each module's folder contains a contract in the form of Appendix F.2,
+reviewed with every change to its `api` project. Two cross-module reads needed attention during the
+migration. The order confirmation page needed customer and payment details; it used composition
+through the three modules' views, because it reads one order at a time. The finance export needed
+all orders with their payments for a month; it moved to the reporting store, where joins are
+allowed, and the last cross-schema query in the core disappeared with it (Section 6.4.5).
+
 **Testing.** Each module has a test suite that drives it only through its API project, against a
 containerized instance of its own schema. Ordering's suite uses fakes for Pricing and Payment that
 are checked against those modules' contract tests, so that a change to Payment's interface fails
@@ -644,6 +715,8 @@ longer than code separation and should be planned from the start, not left for t
 - Module boundaries are enforced in the build, with any exceptions on an allow-list that only shrinks.
 - The module dependency graph is acyclic and matches the documented map.
 - Change locality and coupling are measured and reviewed periodically.
+- Each module has a written contract that marks what is stable and states its consistency guarantees.
+- Reads that span modules use composition, a read model or a reporting store, never another module's tables.
 - Modules likely to be extracted avoid shared transactions and fine-grained calls.
 :::
 
