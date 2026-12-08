@@ -5,7 +5,7 @@
 | Title | Software Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 0.2.0-rc.2 |
+| Version | 0.2.0-rc.3 |
 | Status | Draft |
 | Date | December 2026 |
 | Language | English |
@@ -20,6 +20,7 @@
 
 | Version | Date | Summary of changes |
 | :--- | :--- | :--- |
+| 0.2.0-rc.3 | December 2026 | Pre-release for review: architecture tests (16.8.6); new section on code and design metrics (17.5); mapping of an application-security clause to practices and evidence (18.7.5); comparison of branching strategies (21.4.6); further methods for AI-assisted development (25.4.3–25.4.6); glossary moved to the last appendix (Appendix I), with standards as Appendix G and the artifact catalog as Appendix H |
 | 0.2.0-rc.2 | December 2026 | Pre-release for review: new Appendix G on standards, guidelines and good practices; new Appendix H, a catalog of software architecture artifacts with traceability and right-sizing; Appendix F extended with templates F.5–F.9; ISO/IEC 25010 in 1.3.1; corrected chapter numbers in the stages table of the Conclusions |
 | 0.2.0-rc.1 | December 2026 | Restructure to 25 chapters, published as a pre-release for review: performance testing and the complete test portfolio in Chapter 16 (16.7, 16.8); Chapter 19 refocused on performance and concurrency; new Chapter 20 on observability and operability; environments and promotion (21.2.6); new Chapter 25 on AI in software architecture, including spec-driven development; internal cross-references and references to the *Solutions Architecture Handbook* published as links |
 | 0.1.0-rc.1 | December 2026 | First complete draft, published as a pre-release for review: front matter, Chapters 1–24 in six parts, Conclusions, Appendices A–F, the glossary (now Appendix I) and References, written to the standard handbook profile with the checkout reference scenario shared with the *Solutions Architecture Handbook* |
