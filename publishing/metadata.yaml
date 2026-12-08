@@ -1,4 +1,9 @@
-# Provisional publication metadata. Replace identifiers before release.
+# Publication metadata. Values describe the prepared edition.
+title: "Software Architecture Handbook"
 version: "1.0.0"
 status: "Released"
 language: "en"
+author: "Franz César Castro Cuba"
+license:
+  content: "CC BY-SA 4.0"
+  code: "MIT"
