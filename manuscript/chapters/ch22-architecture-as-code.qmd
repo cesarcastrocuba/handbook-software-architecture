@@ -186,6 +186,8 @@ readers actually ask. Figure 22.2 shows the levels of the C4 model.
 
 ![Figure 22.2 — The C4 model's levels: context, containers, components and code](../../assets/diagrams/rendered/ch22-c4.png){#fig-22-2 width="100%"}
 
+Diagrams as code in one repository can feed the enterprise repository when they use the same element names and identifiers. The *Enterprise Architecture Handbook* treats enterprise models as code in [Section 5.6](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch05-modelling-and-architecture-repository.html#sec-models-as-code).
+
 ### 22.2.1 The C4 Model
 
 **Definition.** The C4 model is a hierarchical way to describe software architecture through four levels of
@@ -329,6 +331,8 @@ are cheap to write, a page or less, and their value grows with the age of the sy
 in need of explanation are those made years earlier by people who have since left. Figure 22.3 shows the lifecycle of a decision record.
 
 ![Figure 22.3 — The lifecycle of an architecture decision record](../../assets/diagrams/rendered/ch22-adr.png){#fig-22-3 width="100%"}
+
+Most decision records stay inside the team, but some decisions must go to a design authority or an architecture board. Knowing those thresholds lets a team record the decision at the right level. The *Enterprise Architecture Handbook* describes those governance structures in [Section 18.1](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch18-enterprise-architecture-governance.html#sec-governance-structures).
 
 ### 22.3.1 Architecture Decision Records
 

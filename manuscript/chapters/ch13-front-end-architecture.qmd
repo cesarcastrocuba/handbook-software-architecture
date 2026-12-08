@@ -631,6 +631,8 @@ decided by architecture. Figure 13.7 shows budgets for both checked along the de
 
 ![Figure 13.7 — Performance and accessibility budgets in the delivery pipeline](../../assets/diagrams/rendered/ch13-budgets.png){#fig-13-7 width="100%"}
 
+Accessibility targets for a client are often set by the enterprise as a standard that applies to every channel, together with the evidence required to show it is met. The *Enterprise Architecture Handbook* covers accessibility and inclusion as enterprise standards in [Section 23.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch23-sustainable-and-responsible-enterprise-architecture.html#sec-accessibility-inclusion).
+
 ### 13.7.1 Performance Budgets and Core Metrics
 
 **Definition.** A performance budget is a set of limits on measures that affect user-perceived

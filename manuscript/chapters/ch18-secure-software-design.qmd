@@ -40,6 +40,8 @@ Figure 18.1 shows a lightweight threat-modeling loop.
 
 ![Figure 18.1 — A lightweight threat-modeling loop for a development team](../../assets/diagrams/rendered/ch18-threat-modeling.png){#fig-18-1 width="100%"}
 
+Component threat models feed a wider risk picture. A threat that the team accepts locally may still need to be recorded as an enterprise risk, with an owner who can accept it. The *Enterprise Architecture Handbook* relates enterprise risk management to architecture in [Section 15.2](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.html#sec-enterprise-risk-management).
+
 ### 18.1.1 What Threat Modeling Answers
 
 **Definition.** Threat modeling is a structured analysis of a system's design to identify what can go
@@ -364,6 +366,8 @@ application. Figure 18.4 shows where identity is established and where access is
 
 ![Figure 18.4 — Authentication at the edge and authorization in the application](../../assets/diagrams/rendered/ch18-authz.png){#fig-18-4 width="100%"}
 
+Authentication and authorization in the application rely on identity services that the enterprise usually provides once for every system: the directory, identity providers and the lifecycle of accounts and roles. The *Enterprise Architecture Handbook* treats identity as an enterprise capability in [Section 15.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.html#sec-identity-capability).
+
 ### 18.4.1 Consuming Identity in the Application
 
 **Definition.** Consuming identity is the way an application receives, verifies and uses the identity
@@ -623,6 +627,8 @@ rather than being invented per project. Figure 18.7 shows how a verification sta
 requirements, design, testing and evidence.
 
 ![Figure 18.7 — Using a verification standard across requirements, design, testing and evidence](../../assets/diagrams/rendered/ch18-verification.png){#fig-18-7 width="100%"}
+
+Verification standards produce evidence for controls that the enterprise has mapped to regulations and frameworks. Naming the control a check satisfies lets the same evidence serve an audit. The *Enterprise Architecture Handbook* covers control frameworks and compliance mapping in [Section 15.5](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.html#sec-control-frameworks).
 
 ### 18.7.1 Application Security Verification Standards
 

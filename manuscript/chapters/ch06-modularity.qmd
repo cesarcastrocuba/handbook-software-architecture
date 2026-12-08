@@ -38,6 +38,8 @@ and the dependencies allowed across its boundary.
 
 ![Figure 6.1 — Anatomy of a module: public interface, private internals and owned data](../../assets/diagrams/rendered/ch06-module-anatomy.png){#fig-6-1 width="100%"}
 
+Module boundaries are easier to defend when they line up with business capabilities, because each module then has a clear owner and a reason to change. The *Enterprise Architecture Handbook* relates capabilities, domains and bounded contexts in [Section 8.5](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch08-business-capability-modelling.html#sec-capabilities-domains).
+
 ### 6.1.1 What a Module Is
 
 **Definition.** A module is a named unit of code with an explicit boundary, a public interface that

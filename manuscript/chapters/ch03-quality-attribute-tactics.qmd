@@ -602,6 +602,8 @@ write them in the code base. Figure 3.7 shows where they run.
 
 ![Figure 3.7 — Fitness functions at build, deploy and run time](../../assets/diagrams/rendered/ch03-fitness.png){#fig-3-7 width="100%"}
 
+Many fitness functions in a codebase encode rules that were not written by the team: enterprise standards on encryption, dependencies or approved technologies. Writing them as tests makes those standards a paved road instead of a review step. The *Enterprise Architecture Handbook* explains how enterprises turn standards into guardrails and paved roads in [Section 6.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch06-enterprise-principles-policies-and-standards.html#sec-guardrails-paved-roads).
+
 ### 3.7.1 Kinds of Fitness Functions
 
 **Definition.** Fitness functions are classified by scope, atomic or holistic; by trigger, run on

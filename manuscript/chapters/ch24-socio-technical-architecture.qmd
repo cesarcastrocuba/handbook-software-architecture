@@ -40,6 +40,8 @@ structure and system structure.
 
 ![Figure 24.1 — Conway's law: team boundaries and communication paths reflected in system structure](../../assets/diagrams/rendered/ch24-conway.png){#fig-24-1 width="100%"}
 
+Team boundaries for one system are set inside an enterprise organization design that decides how teams are grouped around value streams and platforms. The *Enterprise Architecture Handbook* treats team structures at enterprise scale in [Section 20.3](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch20-operating-model-and-organization-design.html#sec-team-structures).
+
 ### 24.1.1 Conway's Law
 
 **Definition.** Conway's law states that organizations that design systems tend to produce designs whose
@@ -429,6 +431,8 @@ not only a technical concern. Figure 24.4 shows the relationships
 between architecture, practices and outcomes.
 
 ![Figure 24.4 — Architecture and practices influencing delivery performance and outcomes](../../assets/diagrams/rendered/ch24-delivery.png){#fig-24-4 width="100%"}
+
+Delivery measures for one system are also inputs to enterprise measures of flow across value streams. The *Enterprise Architecture Handbook* covers delivery and flow measures at enterprise level in [Section 21.3](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch21-measuring-enterprise-architecture.html#sec-delivery-flow-measures).
 
 ### 24.4.1 Measuring Delivery Performance
 

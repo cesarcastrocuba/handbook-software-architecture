@@ -42,6 +42,8 @@ they enable.
 
 ![Figure 21.1 — Cloud-native application principles and the platform behaviours they enable](../../assets/diagrams/rendered/ch21-cloud-native.png){#fig-21-1 width="100%"}
 
+Cloud-native principles are applied within an enterprise cloud strategy that decides which providers, regions and services are allowed. The *Enterprise Architecture Handbook* covers that strategy in [Section 14.1](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch14-cloud-and-platform-strategy.html#sec-enterprise-cloud-strategy).
+
 ### 21.1.1 Statelessness and Externalized State
 
 **Definition.** A stateless application instance keeps no data between requests that another instance
@@ -335,6 +337,8 @@ it a design decision that deserves the same review as code. Figure 21.3 shows th
 image and the practices that keep it lean and safe.
 
 ![Figure 21.3 — A container image built in stages, with its layers and practices](../../assets/diagrams/rendered/ch21-containers.png){#fig-21-3 width="100%"}
+
+The packaging choices of one system depend on the platforms the enterprise offers and supports. The *Enterprise Architecture Handbook* covers the enterprise platform portfolio in [Section 14.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch14-cloud-and-platform-strategy.html#sec-platform-portfolio).
 
 ### 21.3.1 Immutable Artifacts
 

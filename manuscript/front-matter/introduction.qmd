@@ -35,11 +35,13 @@ Three architecture disciplines overlap but differ in scope, time horizon and aud
 | Time horizon | Years | Months to a few years | Releases and iterations |
 | Typical concerns | Capability maps, portfolio, target state, investment governance | Cross-system integration, quality attributes, delivery feasibility | Module structure, domain models, interfaces, patterns, code quality, testability, evolution |
 | Typical artifacts | Capability models, roadmaps, standards | Requirements, high-level designs, interface contracts, review records | Component designs, module contracts, decision records, fitness functions, code |
-| Coverage here | Context only | Interfaces: cross-references to the *Solutions Architecture Handbook* | Full coverage |
+| Coverage here | Context: cross-references to the *Enterprise Architecture Handbook* | Interfaces: cross-references to the *Solutions Architecture Handbook* | Full coverage |
 
 : Architecture discipline comparison
 
 The boundary is not sharp. A decision about event schemas, for example, matters both inside a system and between systems. Where a topic exists in both books, this handbook treats it at design and code level and names the matching section of the *Solutions Architecture Handbook*, so that readers can move between the two levels without reading the same material twice.
+
+This handbook is one of three companion handbooks that share the reference checkout scenario. The *Enterprise Architecture Handbook* gives the organization-wide context in which a system lives: strategy, capabilities, portfolio, standards and governance. Where an enterprise decision constrains a design choice in this handbook, such as an approved technology, an identity service or an accessibility standard, the chapter explains the choice at code level first and then names the section of the *Enterprise Architecture Handbook* that treats the enterprise decision; its [Section 1.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch01-enterprise-architecture-foundations.html#sec-ea-sa-swa) compares the three disciplines.
 
 ## Audience and Prerequisites
 
@@ -129,7 +131,7 @@ Rows are ordered by the handbook's reading sequence.
 
 **Numbers and products.** All numeric targets are illustrative and must be calibrated to each system's demand, constraints and measurements. Languages, frameworks, tools and vendor products are named only as labelled examples.
 
-**Cross-references.** References such as "Section 6.3", "Figure 6.1" or "Table 6.1" point within this handbook and, in the digital editions, are links to that place. References to the companion book name it explicitly, as in "the *Solutions Architecture Handbook*, [Section 10.3](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html#sec_10_3)"; in the digital editions they link to the published companion book.
+**Cross-references.** References such as "Section 6.3", "Figure 6.1" or "Table 6.1" point within this handbook and, in the digital editions, are links to that place. References to the companion books name them explicitly, as in "the *Solutions Architecture Handbook*, [Section 10.3](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html#sec_10_3)"; in the digital editions they link to the published companion books.
 
 **Sources.** Each chapter's further reading lists the sources it draws on. Books that are recommended but not yet in the author's source library are marked as recommended acquisitions.
 

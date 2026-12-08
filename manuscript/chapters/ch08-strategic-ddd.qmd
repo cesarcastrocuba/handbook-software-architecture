@@ -37,6 +37,8 @@ three kinds of subdomain in the checkout's business.
 
 ![Figure 8.1 — Core, supporting and generic subdomains of the online retail business](../../assets/diagrams/rendered/ch08-subdomains.png){#fig-8-1 width="100%"}
 
+The core domain of one system is usually a differentiating capability of the enterprise. When the enterprise assesses capabilities by strategic importance, that assessment is direct evidence for where to invest in modelling. The *Enterprise Architecture Handbook* covers capability assessment and heat maps in [Section 8.3](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch08-business-capability-modelling.html#sec-capability-assessment).
+
 ### 8.1.1 Subdomains
 
 **Definition.** A subdomain is a coherent area of business activity within the overall domain, such as

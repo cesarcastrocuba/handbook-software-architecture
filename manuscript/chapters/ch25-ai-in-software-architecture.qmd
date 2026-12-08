@@ -51,6 +51,8 @@ owning prompts, validation and fallbacks.
 
 ![Figure 25.1 — A model-backed component: model, retrieval and tools behind ports, with validation and fallback in the application](../../assets/diagrams/rendered/ch25-model-port.png){#fig-25-1 width="100%"}
 
+A model-backed component is subject to the enterprise's AI policy: risk classification, approved models and the obligations of the regulations that apply. The *Enterprise Architecture Handbook* covers AI governance and regulation in [Section 22.3](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch22-enterprise-ai-strategy-and-governance.html#sec-ai-governance).
+
 ### 25.1.1 The Model Behind a Port
 
 **Definition.** Placing the model behind a port means that application code depends on an interface
@@ -182,6 +184,8 @@ contain instructions. Figure 25.2 shows the attributes and the design responses 
 describes.
 
 ![Figure 25.2 — Quality attributes of a model-backed component and the design responses to each](../../assets/diagrams/rendered/ch25-ai-quality.png){#fig-25-2 width="100%"}
+
+Many quality attributes of a model-backed component, such as cost per request, latency and data protection, depend on the shared AI platforms and data foundations that the enterprise provides. The *Enterprise Architecture Handbook* covers them in [Section 22.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch22-enterprise-ai-strategy-and-governance.html#sec-ai-platforms).
 
 ### 25.2.1 Nondeterminism and Evaluation as Tests
 

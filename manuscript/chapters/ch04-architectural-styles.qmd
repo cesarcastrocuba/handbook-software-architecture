@@ -576,6 +576,8 @@ selection process.
 
 ![Figure 4.7 — Selecting a style from characteristics, constraints and quanta](../../assets/diagrams/rendered/ch04-selection.png){#fig-4-7 width="100%"}
 
+Style selection is rarely free. The organization's technology standards often state which runtimes, data stores and messaging products are adopted, held or retired, and a style that depends on a retired technology carries a cost from the first day. The *Enterprise Architecture Handbook* describes the enterprise standards catalogue and technology radar in [Section 13.2](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch13-technology-architecture-and-standards.html#sec-standards-catalogue-radar).
+
 ### 4.7.1 Comparing Styles Against Characteristics
 
 **Definition.** A style comparison rates candidate styles against the system's driving

@@ -413,6 +413,8 @@ time. Figure 12.4 shows the lifecycle of an API version.
 
 ![Figure 12.4 — API evolution: additive change, deprecation and retirement](../../assets/diagrams/rendered/ch12-evolution.png){#fig-12-4 width="100%"}
 
+How an API evolves depends partly on whether it is managed as a product for other teams and partners. Product APIs carry longer deprecation periods and stricter compatibility promises than internal ones. The *Enterprise Architecture Handbook* covers API strategy and API products in [Section 12.3](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch12-enterprise-integration-and-api-strategy.html#sec-api-strategy).
+
 ### 12.4.1 Compatible Change
 
 **Definition.** A compatible change is a change to an API that existing consumers can ignore without
