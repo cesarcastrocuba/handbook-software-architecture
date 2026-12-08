@@ -505,6 +505,11 @@
       "source_sha256": "066c4855ec8ab1f65d4fe7a9e8e6958446f8756816167056f86aec7199b046a6",
       "styled_source_sha256": "e46e6cc2302cdd422c3fc211e75eb077fb6161ddcfe43899625915d5f79dbeef"
     },
+    "ch17-metrics": {
+      "png_sha256": "994212cfdb29a0b0a728c4ade07528ac1500e06f4e9268f73b4b0f4c4dc63852",
+      "source_sha256": "645f8ddf14f9f4e03cf9150eb6cd3e1315841e521dd94a1010137dd99224c59e",
+      "styled_source_sha256": "8c268fbae980721c1c5cc382cb4bb6c557e6557b9a05dd572f5e66ec371b15ae"
+    },
     "ch17-practice": {
       "png_sha256": "b69c4b2332a5c63da3337d4908b0a3c6c09abf8065ac495035e92ab9bac471d8",
       "source_sha256": "af7f4a54278ca417e4ea53c9abea5707e81e4d3090f2b1aac223ebb0ca26819c",

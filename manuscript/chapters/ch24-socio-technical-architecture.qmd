@@ -299,7 +299,7 @@ answers for it.
 
 **What it includes.** Strong ownership, in which only the owning team changes its code; weak ownership, in
 which others may change it with the owner's review; collective ownership, in which any team member may
-change any code under shared conventions, usually within a team (Section 17.5); ownership at the level of
+change any code under shared conventions, usually within a team (Section 17.6); ownership at the level of
 components or bounded contexts rather than individual files; and explicit ownership of operations,
 documentation and debt, not only of code.
 

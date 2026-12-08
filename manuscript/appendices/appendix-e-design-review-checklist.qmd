@@ -78,6 +78,8 @@ This checklist consolidates the review checklists at the end of each chapter int
 
 ☐  Static analysis and quality gates run in the build, and their thresholds are owned (17.4).
 
+☐  Architecture tests enforce the structural rules, and code and design metrics on changed code are within agreed thresholds (16.8.6, 17.5).
+
 ☐  A threat model exists for the change, and its mitigations map to tests (18.1).
 
 ☐  Input is validated at the boundary; queries are parameterized and output encoded (18.3).

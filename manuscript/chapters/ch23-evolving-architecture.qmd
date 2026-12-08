@@ -199,7 +199,7 @@ and interest, the extra effort it imposes on every change that touches it.
 paying down certain debt is a business investment.
 
 **What it includes.** Deliberate debt, taken knowingly to meet a deadline, which should be recorded with a
-plan (Section 17.5); inadvertent debt, which arises when the team learns a better design after building
+plan (Section 17.6); inadvertent debt, which arises when the team learns a better design after building
 the first one; bit rot, debt that arises as dependencies, platforms and requirements change around code
 that does not; and the distinction between debt and defects, since debt is about cost of change, not
 incorrect behaviour. A widely cited classification distinguishes deliberate from inadvertent and reckless

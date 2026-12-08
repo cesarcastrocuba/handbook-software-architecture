@@ -1,6 +1,6 @@
 # Appendix F — Templates for Software Architecture Artifacts
 
-The templates in this appendix describe what each document should contain, what to write in each section and the quality check a reviewer applies. They are outlines, not forms to be filled completely: match the depth to the risk of the change, mark a section not applicable with the reason, and delete sections that no reader will use. Each template ends with a short example from the reference checkout. Appendix I lists all the artifacts of software architecture work and shows which of them have a template here.
+The templates in this appendix describe what each document should contain, what to write in each section and the quality check a reviewer applies. They are outlines, not forms to be filled completely: match the depth to the risk of the change, mark a section not applicable with the reason, and delete sections that no reader will use. Each template ends with a short example from the reference checkout. Appendix H lists all the artifacts of software architecture work and shows which of them have a template here.
 
 **Where the documents live.** All the documents are kept in the repository next to the code they describe, written in a plain-text format and reviewed in the same pull requests as the code (22.1). Identifiers stay stable so that other documents, tests and diagrams can link to them. The Solutions Architecture Handbook provides the solution-level counterparts — high-level design, interface control document and architecture review record — which these templates refine for one component.
 
@@ -181,5 +181,5 @@ A feature specification describes the intended behaviour of a change in the lang
 
 : Template for a feature specification
 
-**Example.** The specification for explaining pending payments to customers (25.4.3) describes eight acceptance scenarios, states that the existing `PAYMENT_PENDING` state is reused and that refunds are out of scope, and links to a plan of nine tasks in the Ordering module.
+**Example.** The specification for explaining pending payments to customers (25.4.7) describes eight acceptance scenarios, states that the existing `PAYMENT_PENDING` state is reused and that refunds are out of scope, and links to a plan of nine tasks in the Ordering module.
 

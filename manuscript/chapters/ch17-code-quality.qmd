@@ -10,7 +10,7 @@ earlier chapters survives only if the code that implements it stays readable, is
 and is reviewed by people who understand the design. Code quality is therefore not a matter of taste
 or of individual pride: it determines how fast a team can change the system and how often those
 changes break it. This chapter covers readable code in large codebases, refactoring, code review as an
-architectural practice, static analysis and quality gates, and the professional practices that keep
+architectural practice, static analysis and quality gates, code and design metrics, and the professional practices that keep
 quality sustainable. Chapter 2 covered the design principles that code quality expresses; Chapter 23
 covers technical debt at the scale of the whole architecture.
 
@@ -457,7 +457,7 @@ duplication, coupling, test coverage and change frequency.
 instability between components (Section 2.5); test coverage as a signal of untested code rather than a
 target; hotspots, the combination of high complexity and frequent change, which identify where
 improvement pays most (Chapter 23); trends rather than absolute values; and awareness that any metric used
-as a target will be gamed.
+as a target will be gamed. Section 17.5 describes the metrics in detail.
 
 Table 17.3 summarizes how common metrics are best used.
 
@@ -546,17 +546,190 @@ Decide how automated checks influence merging.
 | Gates on the whole codebase | Small or new codebases | Uniform standard; blocks change in legacy code |
 :::
 
-## 17.5 Professional Practice {#sec-professional-practice}
+## 17.5 Code and Design Metrics {#sec-code-design-metrics}
+
+Section 17.4.3 introduced metrics as prompts for attention and warned against using them as targets.
+This section describes the metrics most useful to a software architect in more detail: what each
+measures, how it is computed, what it says about the design and where it misleads. Metrics fall into
+four families: complexity of units of code, structure of dependencies between modules, evolution of
+the code over time, and effectiveness of the tests. Figure 17.5 shows the families and the decisions
+each one informs.
+
+![Figure 17.5 — Families of code and design metrics and the decisions they inform](../../assets/diagrams/rendered/ch17-metrics.png){#fig-17-5 width="100%"}
+
+### 17.5.1 Complexity Metrics: Cyclomatic, Cognitive and CRAP
+
+**Definition.** Cyclomatic complexity counts the independent paths through a function: one plus the
+number of decision points such as conditions, loops and case branches (McCabe). Cognitive
+complexity, defined by SonarSource, scores how hard a function is for a person to follow, adding
+weight for nesting and for breaks in linear flow rather than counting paths. The CRAP score (Change
+Risk Anti-Patterns) combines cyclomatic complexity with test coverage: for a method with complexity
+*c* and coverage *p* percent, CRAP equals *c*² × (1 − *p*/100)³ + *c* (Savoia and Evans).
+
+**Purpose.** Complexity metrics locate the functions that are hardest to understand, test and
+change. CRAP adds the question that matters most for change risk: is the complex code protected by
+tests?
+
+**What it includes.** Cyclomatic complexity as a lower bound on the number of test cases needed to
+cover each path, useful for test planning; cognitive complexity as the better guide to readability,
+because a flat `switch` with ten cases is simple to read but scores ten cyclomatically; CRAP as a
+ranking of risky methods, where a fully tested method scores only its complexity and an untested
+method with complexity 10 scores 110, with 30 a commonly used threshold above which a method is
+considered risky to change; thresholds applied to new and changed functions rather than to the whole
+codebase; and results reviewed per function together with how often it changes (Section 17.5.3).
+
+**Why it is needed.** Complex, untested code is where defects concentrate and where changes take
+longest. Without a measure, teams argue about which code is "bad"; with one, they can rank it and
+start with the code that is both complex and changed often.
+
+### 17.5.2 Dependency and Cohesion Metrics
+
+**Definition.** Dependency metrics measure how modules depend on each other. Afferent coupling (Ca)
+counts the modules that depend on a module; efferent coupling (Ce) counts the modules it depends on.
+Instability is I = Ce / (Ca + Ce), from 0 (stable, depended on) to 1 (unstable, dependent).
+Abstractness A is the share of abstract types in the module, and distance from the main sequence is
+D = |A + I − 1| (Martin). Cohesion metrics, such as lack of cohesion in methods (LCOM) from the
+object-oriented metric suite of Chidamber and Kemerer, measure how far the methods of a class use
+the same data.
+
+**Purpose.** These metrics test whether the dependency structure follows the component principles of
+Section 2.5: dependencies point toward stability, stable modules are abstract, and classes and
+modules hold together around one responsibility.
+
+**What it includes.** Instability and abstractness computed per module or package in the build and
+plotted, so that modules in the "zone of pain" (stable and concrete, hard to change because many
+depend on them) or the "zone of uselessness" (abstract and depended on by nobody) are visible;
+cycles between modules reported as violations rather than as a metric (Section 6.3); the number of
+modules a typical change touches, which measures coupling as it is felt; LCOM and the size of
+classes as prompts to split classes that serve several purposes; connascence (Section 2.2) as the
+vocabulary for discussing what kind of coupling a metric has found; and the other measures of the
+Chidamber and Kemerer suite, such as coupling between objects and depth of inheritance, used where
+object-oriented design dominates.
+
+**Why it is needed.** Dependency structure degrades one import at a time, and no single change looks
+harmful. Measured per module and tracked over time, these metrics show the drift before it becomes a
+tangle that blocks extraction or independent deployment (Chapter 11).
+
+### 17.5.3 Evolutionary Metrics: Churn, Hotspots and Change Coupling
+
+**Definition.** Evolutionary metrics are derived from version-control history rather than from the
+code alone. Churn measures how often and how much a file changes. A hotspot is code that is both
+complex and changed often. Change coupling, also called temporal coupling, identifies files that are
+repeatedly changed together in the same commits although they may not depend on each other in the
+code (Tornhill).
+
+**Purpose.** They show where complexity actually costs the team, because complex code that never
+changes costs little, and they reveal hidden dependencies that static analysis cannot see.
+
+**What it includes.** Hotspot analysis that ranks files by change frequency multiplied by a
+complexity measure, used to choose refactoring targets (Section 23.2); change coupling between
+modules owned by different teams, which signals a boundary in the wrong place (Chapter 24); change
+coupling between production code and test code, which is expected, separated from coupling between
+unrelated modules, which is not; the number of authors per file as an indicator of coordination cost
+and knowledge risk; and analysis over a window long enough to be meaningful, such as the last six to
+twelve months.
+
+**Why it is needed.** Static metrics describe the code as it is; evolutionary metrics describe how
+the team works with it. A boundary that is clean in the dependency graph but crossed by most changes
+is not working, and only history shows it.
+
+### 17.5.4 Test Effectiveness Metrics
+
+**Definition.** Test effectiveness metrics measure how well the tests protect the code: line and
+branch coverage measure which code the tests execute, and the mutation score measures the share of
+small injected faults that the tests detect (Section 16.2.5).
+
+**Purpose.** They distinguish code that is executed by tests from code that is actually checked by
+them, and they complete complexity metrics such as CRAP.
+
+**What it includes.** Branch coverage of changed code reported in each pull request; coverage of the
+whole codebase tracked as a trend, not gated; mutation scores for domain logic and other code where
+defects are costly, run on changed code or nightly because mutation testing is slow; flakiness and
+test run time as measures of the suite's health (Section 16.4.5); and escaped defects traced back to
+the missing test.
+
+**Why it is needed.** Coverage alone rewards tests that execute code without checking it. Combined
+with mutation scores and escaped defects, it shows where the tests are weak and where adding tests
+pays most.
+
+### 17.5.5 Using Metrics in Practice
+
+**Definition.** A metrics practice is the team's agreed set of metrics, the thresholds or trends it
+watches, where results are shown and how they lead to action.
+
+**Purpose.** It turns measurements into decisions and keeps metrics from becoming either noise or
+targets.
+
+**What it includes.** A small set of metrics chosen for the system's driving characteristics, such
+as cognitive complexity and CRAP for maintainability, instability and cycles for modularity, and
+hotspots for evolvability; thresholds applied as ratchets on new and changed code (Section 17.4.5),
+with whole-codebase values tracked as trends; results shown where decisions are made, in pull
+requests for unit-level metrics and in a monthly review for structural and evolutionary ones;
+fitness functions for the metrics that protect architecture decisions (Section 3.7); delivery
+measures, such as lead time and change failure rate, as the outcome the code metrics should improve
+(Section 24.4); and composite indices, such as a maintainability index, treated with caution,
+because a single number hides which property changed. Static-analysis platforms and history-analysis
+tools compute most of these metrics and are labelled examples. Table 17.4 summarizes the metrics,
+their usual thresholds and the decision each informs.
+
+| Metric | What it measures | Usual starting threshold | Decision it informs |
+| :--- | :--- | :--- | :--- |
+| Cyclomatic complexity | Independent paths through a function | 10 per function | How many tests a function needs; whether to split it |
+| Cognitive complexity | Effort to read a function | 15 per function | Which functions to simplify first |
+| CRAP | Complexity not protected by tests | 30 per method | Where to add tests before changing code |
+| Instability and abstractness | Direction and abstraction of module dependencies | Distance from main sequence below 0.3 | Where to introduce interfaces or move dependencies |
+| Cycles between modules | Mutual dependencies | Zero | Which dependency to invert or remove |
+| LCOM and class size | Cohesion of a class | Trend rather than threshold | Which classes to split |
+| Hotspots | Complex code that changes often | Top ten files | Refactoring priorities |
+| Change coupling | Files changed together across boundaries | Trend per pair of modules | Whether a boundary is in the wrong place |
+| Coverage of changed code | Code executed by tests | Reported, not gated | Where tests are missing |
+| Mutation score | Faults detected by tests | Trend for domain code | Where tests are weak |
+
+: Code and design metrics, thresholds and decisions
+
+The thresholds are common starting points from the tools and literature, not standards; calibrate
+them to the codebase and change them through a recorded decision.
+
+**Why it is needed.** Metrics chosen without a purpose create dashboards nobody reads; metrics
+imposed as targets are gamed. A small set, tied to the system's characteristics and reviewed where
+decisions are made, keeps attention on the code that matters.
+
+**Example.** The ordering team measures cognitive complexity and CRAP on every pull request,
+blocking only new methods with a CRAP score above 30; instability, abstractness and cycles per
+module in the nightly build; and hotspots and change coupling in a monthly review. In the first
+review, the pricing rules engine was both the top hotspot and the module most often changed together
+with Ordering, which led to the Pricing port refactoring described in Section 23.6. The first CRAP
+report listed fourteen methods above 30, all in the 1,200-line application service of Section 17.7;
+they were covered by characterization tests before it was split.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Metric as target. Management sets a goal of reducing average cyclomatic complexity by twenty
+percent. Developers split functions mechanically into helpers with meaningless names, the average
+falls, and the code becomes harder to read. Use metrics to find where to look, judge the code
+itself, and measure success by delivery outcomes such as lead time and change failure rate.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide how metrics influence changes.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Thresholds as ratchets on new and changed code | Metrics with clear meaning, such as CRAP and cycles | Steady improvement without blocking legacy changes |
+| Trends reviewed periodically | Structural and evolutionary metrics | Informs refactoring priorities; depends on the review happening |
+| Reports only | Early adoption or contested metrics | No friction; easy to ignore |
+:::
+
+## 17.6 Professional Practice {#sec-professional-practice}
 
 Tools and techniques do not sustain quality by themselves. Quality depends on how developers work: how
 they take responsibility, estimate, learn and say no. Craftsmanship in this sense is not
 perfectionism; it is the consistent application of known good practice, with judgment about when a
-trade-off is justified and honesty about its cost. Figure 17.5 shows the practices that support
+trade-off is justified and honesty about its cost. Figure 17.6 shows the practices that support
 sustainable quality.
 
-![Figure 17.5 — Professional practices that sustain code quality over time](../../assets/diagrams/rendered/ch17-practice.png){#fig-17-5 width="100%"}
+![Figure 17.6 — Professional practices that sustain code quality over time](../../assets/diagrams/rendered/ch17-practice.png){#fig-17-6 width="100%"}
 
-### 17.5.1 Ownership and Responsibility
+### 17.6.1 Ownership and Responsibility
 
 **Definition.** Professional ownership is the acceptance by developers of responsibility for the quality,
 behaviour and operability of the code they write, beyond the moment it is merged.
@@ -573,7 +746,7 @@ improve any part under the team's conventions.
 **Why it is needed.** When quality is someone else's job, such as a separate test team or an operations
 team, developers lose the feedback that would improve their work. Ownership closes that loop.
 
-### 17.5.2 Saying No and Negotiating Quality
+### 17.6.2 Saying No and Negotiating Quality
 
 **Definition.** Negotiating quality is the practice of making the cost and risk of shortcuts visible to
 the people who decide priorities, and refusing commitments that cannot be met without harming the
@@ -590,7 +763,7 @@ skip practices, such as tests or review, that are part of the definition of done
 **Why it is needed.** Pressure to deliver is constant, and shortcuts are invisible to those who request
 them. Without professionals who make the cost visible, quality is traded away one deadline at a time.
 
-### 17.5.3 Deliberate Learning
+### 17.6.3 Deliberate Learning
 
 **Definition.** Deliberate learning is the continuous, intentional improvement of a developer's skills
 and knowledge, as an individual and as a team.
@@ -607,7 +780,7 @@ from evenings.
 **Why it is needed.** Technology and domains change faster than any single training can cover. Teams that
 do not learn continuously apply yesterday's practices to today's problems and accumulate avoidable debt.
 
-### 17.5.4 Sustainable Pace and Team Health
+### 17.6.4 Sustainable Pace and Team Health
 
 **Definition.** Sustainable pace is a rate of work that a team can maintain indefinitely without
 degrading the quality of its work or the well-being of its members.
@@ -646,7 +819,7 @@ Decide how a team responds to schedule pressure.
 | Move the deadline | Scope and quality are both essential | Predictable result; business cost of delay |
 :::
 
-## 17.6 Worked Example — Raising Code Quality in the Order Service {#sec-code-quality-worked-example}
+## 17.7 Worked Example — Raising Code Quality in the Order Service {#sec-code-quality-worked-example}
 
 *In practice:* After the first year of the rebuild, change lead time in Ordering had risen from one day
 to four. A review found three conflicting ways of handling errors, an application service of 1,200
@@ -656,7 +829,7 @@ change. Each had grown through shortcuts that were reasonable at the time, under
 unnoticed because no tool checked the boundaries and reviewers focused on the lines in each diff. The
 team agreed to treat quality as a set of explicit, measured practices rather than as good intentions.
 
-**Design.** Table 17.4 records the quality measures the team adopted.
+**Design.** Table 17.5 records the quality measures the team adopted.
 
 | Concern | Decision |
 | :--- | :--- |
@@ -725,9 +898,11 @@ first week, against three weeks before.
 - Shortcuts are explicit and recorded, and the team works at a sustainable pace.
 - One error-handling strategy separates domain outcomes from technical faults and logs each failure once.
 - Quality gates on existing code are ratchets that block decline and lower the baseline as code improves.
+- A small set of code and design metrics, such as cognitive complexity, CRAP, instability, cycles
+  and hotspots, is measured, reviewed where decisions are made and never used as a target.
 :::
 
-## 17.7 Further Reading
+## 17.8 Further Reading
 
 - Martin Fowler, *Refactoring: Improving the Design of Existing Code* (1999): the refactoring catalogue
   and code smells. The second edition (2018) is a recommended acquisition, not yet in the source library.
@@ -737,5 +912,15 @@ first week, against three weeks before.
   windows, ownership and continuous learning.
 - Titus Winters, Tom Manshreck and Hyrum Wright, *Software Engineering at Google* (2020): style guides,
   code review and static analysis at scale.
+- Thomas J. McCabe, "A Complexity Measure", *IEEE Transactions on Software Engineering* SE-2(4)
+  (1976): the definition of cyclomatic complexity.
+- G. Ann Campbell, *Cognitive Complexity* (SonarSource white paper, 2018): a readability-oriented
+  complexity measure.
+- Alberto Savoia and Bob Evans, the CRAP metric and the Crap4j tool (2007): change risk from
+  complexity and coverage.
+- Shyam R. Chidamber and Chris F. Kemerer, "A Metrics Suite for Object Oriented Design", *IEEE
+  Transactions on Software Engineering* 20(6) (1994): coupling, cohesion and inheritance metrics.
+- Adam Tornhill, *Your Code as a Crime Scene*, 2nd edition (2024): hotspots, change coupling and
+  other metrics from version-control history. Recommended acquisition, not yet in the source library.
 - John Ousterhout, *A Philosophy of Software Design*: deep modules, interface comments and complexity.
   Recommended acquisition, not yet in the source library.

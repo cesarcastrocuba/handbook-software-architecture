@@ -1,6 +1,6 @@
-# Appendix G — Glossary of Terms and Acronyms
+# Appendix I — Glossary of Terms and Acronyms
 
-The glossary is **Table G.1**. Terms are listed alphabetically; the last column links to the section that defines or discusses each term. Terms that belong to the solution level — governance, enterprise frameworks, cloud infrastructure, platform engineering and AI solution architecture — are defined in the glossary of the Solutions Architecture Handbook.
+The glossary is **Table I.1**. Terms are listed alphabetically; the last column links to the section that defines or discusses each term. Terms that belong to the solution level — governance, enterprise frameworks, cloud infrastructure, platform engineering and AI solution architecture — are defined in the glossary of the Solutions Architecture Handbook.
 
 | Term | Meaning | Defined in |
 | :--- | :--- | :--- |
@@ -12,9 +12,11 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Adapter | A component that translates between an external technology or interface and a port of the application. | 5.2.1, 7.2.1 |
 | ADR | Architecture decision record: a short record of one significant decision with its context, alternatives, consequences and revisit trigger. | 22.3.1 |
 | Advice process | A decentralized decision practice in which anyone may decide after seeking advice from those affected and those with expertise. | 24.5.2 |
+| Afferent coupling | The number of modules that depend on a given module. | 17.5.2 |
 | Agent instruction file | A file in the repository that gives AI coding assistants the system's structure, rules, commands and conventions before they act. | 25.3.2 |
 | Aggregate | A cluster of domain objects treated as one consistency boundary, changed only through its root. | 9.3.1 |
 | AI agent | A loop in which a model chooses tools, observes their results and continues until a goal or a limit is reached. | 25.1.4 |
+| AI-assisted code review | Using a model to comment on a change before or alongside human review, with findings confirmed by people. | 25.4.5 |
 | Ambassador | A helper process that handles outbound connectivity concerns, such as retries and routing, on behalf of an application. | 15.6.2 |
 | Anti-corruption layer | A translation layer that protects a model from the concepts of a foreign or legacy model. | 9.6.1 |
 | Anti-pattern | A commonly used structure that looks like a solution but produces more problems than it solves in its context. | 7.1.3 |
@@ -28,7 +30,7 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Architecture evaluation | A structured check of whether a design is likely to meet its priority characteristics, by walking scenarios through its structure. | 1.5.4 |
 | Architecture kata | A short practice exercise in which a small group designs a system for a brief and presents its trade-offs for critique. | 24.5.5 |
 | Architecture quantum | An independently deployable unit with high functional cohesion and its own characteristics. | 1.3.3, 4.7.2 |
-| Architecture test | An automated test that checks structural rules of the code, such as allowed dependencies. | 6.3.2 |
+| Architecture test | An automated test that checks structural rules of the code, such as allowed dependencies. | 16.8.6, 17.4.2 |
 | ASVS | Application Security Verification Standard: OWASP's catalogue of verifiable application security requirements, organized by level. | 18.7.1 |
 | At-least-once delivery | A delivery guarantee under which a message may be delivered more than once but is not lost. | 14.6.1 |
 | Backend for frontend (BFF) | A server-side component dedicated to one client type that composes and adapts backend APIs for it. | 13.3.1 |
@@ -48,12 +50,14 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Capacity model | A quantitative description of how much work a component can do with given resources, derived from measured service times. | 19.1.5 |
 | Cardinality | The number of distinct label combinations of a metric; each combination becomes a separate time series. | 20.1.5 |
 | CDC | Change data capture: reading committed changes from a database's log to publish them elsewhere. | 15.3.3 |
+| Change coupling | The tendency of files or modules to be changed together in the same commits, also called temporal coupling. | 17.5.3 |
 | Characterization test | A test that records the current behaviour of existing code so that it can be changed safely. | 23.3.2 |
 | Choreography | Coordination of a multi-step process through events, without a central coordinator. | 15.2.3 |
 | Circuit breaker | A mechanism that stops calls to a failing dependency for a period and fails fast instead. | 15.4.3 |
 | Clean architecture | A domain-centric structure of concentric rings with entities and use cases at the centre and the dependency rule pointing inward. | 5.3.1 |
 | Code review | Examination of a change by people other than its author before it is merged. | 17.3 |
 | Code smell | A surface symptom in code that usually indicates a deeper design problem. | 17.2.2 |
+| Cognitive complexity | A measure of how hard a function is for a person to follow, weighted for nesting and breaks in linear flow. | 17.5.1 |
 | Cognitive load | The amount of information a team must hold to deliver and operate its software. | 24.2.3 |
 | Cohesion | The degree to which the elements of a module belong together. | 2.2.1 |
 | Command | A message that asks a specific receiver to perform an action. | 14.1.1 |
@@ -62,6 +66,7 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Composition root | The single place at start-up where the object graph of an application is assembled. | 2.6.2 |
 | Connascence | A measure of coupling: two elements are connascent if a change in one requires a change in the other. | 2.2.3 |
 | Consumer-driven contract | A contract written by a consumer of an interface, stating what it needs, and verified against the provider. | 16.5 |
+| Context engineering | Designing the instructions, files, examples and tools an AI assistant receives for a task. | 25.4.4 |
 | Context map | A description of the bounded contexts of a system and the relationships between them. | 8.4 |
 | Continuous delivery | A practice in which every change is kept releasable through an automated deployment pipeline. | 21.4.3 |
 | Continuous deployment | Continuous delivery in which every change that passes the pipeline is deployed to production automatically. | 21.4.3 |
@@ -70,7 +75,9 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Core Web Vitals | Field metrics of user-perceived web performance, such as largest contentful paint and interaction responsiveness. | 13.7.1 |
 | Coupling | The degree to which a change in one element forces changes in another. | 2.2.2 |
 | CQRS | Command query responsibility segregation: separating the model that changes state from the models used to read it. | 10.4.1 |
+| CRAP score | Change Risk Anti-Patterns: a method-level score combining cyclomatic complexity and test coverage. | 17.5.1 |
 | CVSS | Common Vulnerability Scoring System: an open standard for rating the severity of a software vulnerability on a scale from 0 to 10. | 18.7.5 |
+| Cyclomatic complexity | The number of independent paths through a function, one plus its decision points. | 17.5.1 |
 | Data mapper | A data source pattern that moves data between objects and a database while keeping them independent. | 7.4.2 |
 | Data transfer object (DTO) | An object that carries data across a process boundary, with no behaviour. | 7.5.1 |
 | Dead-letter channel | A channel to which messages that cannot be processed are moved for later inspection and replay. | 14.6.4 |
@@ -91,6 +98,7 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | DRY | Don't repeat yourself: each piece of knowledge should have one authoritative representation. | 2.1.4 |
 | Dual write | Writing to two systems, such as a database and a broker, without a shared transaction; a source of inconsistency. | 15.3.1 |
 | Dynamic application security testing | Testing a running application by sending it crafted requests, ideally authenticated, to find exploitable weaknesses. | 18.7.3 |
+| Efferent coupling | The number of modules that a given module depends on. | 17.5.2 |
 | Encapsulation | Bundling data with the operations on it and restricting direct access to the data. | 2.3.2 |
 | End-to-end test | A test that exercises a complete user journey through all deployed components. | 16.4.3 |
 | Entity | A domain object defined by its identity, which persists through changes to its attributes. | 9.2.1 |
@@ -120,20 +128,24 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Gateway | An object that encapsulates access to an external system or resource. | 7.4.1, 7.5.2 |
 | Generic subdomain | A subdomain that every business needs in a similar way, usually bought or reused rather than built. | 8.1.2 |
 | GitFlow | A branching strategy with long-lived develop and main branches and separate feature, release and hotfix branches, suited to versioned releases. | 21.4.6 |
+| GitHub Flow | A branching strategy with a single always-deployable main branch, short-lived branches and review in pull requests. | 21.4.6 |
 | Graceful degradation | Continuing to provide the core function with reduced capability when a part fails. | 15.4.4 |
 | Hexagonal architecture | See ports and adapters. | 5.2 |
+| Hotspot | Code that is both complex and changed often, identified from version-control history. | 17.5.3 |
 | Idempotency key | A client-supplied identifier that lets a server recognize and safely ignore a repeated request. | 12.3.3 |
 | Idempotent consumer | A message consumer that produces the same effect however many times a message is delivered. | 14.6.3 |
 | Identity map | A pattern that ensures each object is loaded only once per transaction. | 7.4.3 |
 | Immutable artifact | A build output that is never modified after creation and is promoted unchanged through environments. | 21.3.1 |
 | Inbox | A table recording processed message identifiers so that duplicate deliveries are ignored. | 15.3.4 |
 | Information hiding | Designing modules so that each hides a design decision likely to change. | 2.3.1 |
+| Instability | The ratio of efferent coupling to total coupling of a module, from 0 for stable to 1 for unstable. | 17.5.2 |
 | Integration event | An event published across context or service boundaries as part of a stable contract. | 9.5.3, 14.3.4 |
 | Integration test | A test that checks an adapter against the real technology it connects to. | 16.4.1 |
 | Interface segregation principle | Clients should not depend on operations they do not use. | 2.4.2 |
 | Invariant | A business rule that must always hold for a consistency boundary. | 9.3.1 |
 | Inverse Conway maneuver | Shaping team structure deliberately so that the desired architecture emerges. | 24.1.2 |
 | Kill switch | A flag that disables a feature or dependency at run time without a deployment. | 21.5.5 |
+| Lack of cohesion in methods (LCOM) | A class-level metric of how far the methods of a class use different data. | 17.5.2 |
 | Law of Demeter | A guideline that an object should talk only to its immediate collaborators. | 2.3.4 |
 | Layered architecture | A style that organizes code into horizontal layers, each depending only on the layer below. | 4.2 |
 | Lazy load | Deferring the loading of related data until it is accessed. | 7.4.3 |
@@ -173,6 +185,7 @@ The glossary is **Table G.1**. Terms are listed alphabetically; the last column 
 | Performance budget | A limit on a measure, such as script size or latency, checked in the build. | 13.7.1, 19.1.4 |
 | Pipes and filters | A style that processes data through a chain of independent processing steps. | 4.3.1 |
 | Pivot step | The saga step after which the transaction can only move forward. | 15.2.4 |
+| Plan-then-execute | A way of working in which an agent proposes a plan that a person approves before any code is changed. | 25.4.3 |
 | Port | An interface owned by the application through which it is driven or drives external technology. | 5.2.1 |
 | Ports and adapters | A domain-centric structure that isolates the application behind ports, implemented by adapters for each technology. | 5.2 |
 | Problem details | A standard, machine-readable format for HTTP API errors (RFC 9457). | 12.3.1 |

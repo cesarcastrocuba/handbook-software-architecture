@@ -423,8 +423,11 @@ How a team asks an agent for work determines what it gets. A one-line request pr
 satisfies the request as the model understands it; a specification, a plan and tests produce code
 that satisfies the team's intent and can be checked against it. Several methods have emerged, and
 they reuse practices that predate AI: specification by example, test-driven development, design
-before construction and small, verifiable increments. Figure 25.4 shows the flow of spec-driven
-development, the method this section treats in most detail.
+before construction, pair programming and small, verifiable increments. This section covers
+spec-driven development, test-driven development with agents, exploratory prompting and
+plan-then-execute, context engineering, AI-assisted code review and pairing with agents, and how to
+choose among them. Figure 25.4 shows the flow of spec-driven development, the method treated in most
+detail.
 
 ![Figure 25.4 — Spec-driven development: principles, specification, plan and tasks before implementation, with feedback at each step](../../assets/diagrams/rendered/ch25-sdd.png){#fig-25-4 width="100%"}
 
@@ -484,7 +487,97 @@ pass by construction. When the tests come first and are owned by people, the age
 limited to how the behaviour is implemented, which is where its speed is most useful and its
 mistakes are most visible.
 
-### 25.4.3 Choosing a Method
+### 25.4.3 Exploratory Prompting and Plan-Then-Execute
+
+**Definition.** Exploratory prompting, sometimes called vibe coding, is iterating with a tool
+through conversational requests, judging the result by running it rather than by reading a
+specification. Plan-then-execute asks the agent to propose a written plan — files to change, steps,
+tests and risks — that a person approves or corrects before the agent edits any code.
+
+**Purpose.** Exploratory prompting makes the cost of trying an idea very low. Plan-then-execute
+keeps most of that speed while giving a person a cheap point at which to correct the agent's
+understanding before it produces a large change.
+
+**What it includes.** For exploratory prompting: a clear boundary around what it is used for —
+prototypes, spikes, throwaway scripts and learning an unfamiliar library — and a rule that code
+produced this way is rewritten or brought under the normal method before it is kept. For
+plan-then-execute: a plan that names the modules and contracts affected and the tests to add; review
+of the plan against the architecture and decision records (Chapter 22); approval or correction
+recorded in the pull request; and the agent's execution checked against the approved plan, so that
+unplanned changes stand out in review.
+
+**Why it is needed.** Exploratory code that drifts into production carries none of the decisions the
+architecture depends on. A plan costs a person a few minutes to read and catches the most expensive
+mistakes, such as changing the wrong module or adding a dependency, before any code exists.
+
+### 25.4.4 Context Engineering
+
+**Definition.** Context engineering is the deliberate design of what an assistant or agent receives
+with each task: instructions, relevant files, examples, specifications, tool descriptions and the
+results of earlier steps, selected and ordered so that the model has what it needs and little else
+(Berryman and Ziegler).
+
+**Purpose.** The quality of generated code depends more on the context than on the request.
+Engineering the context turns recurring corrections into durable improvements, so that routine tasks
+need less guidance each time.
+
+**What it includes.** The agent instruction file and per-module notes of Section 25.3.2; reference
+implementations for recurring tasks; task templates for repeated work, such as adding an endpoint or
+upgrading a dependency, that list the files, rules and checks involved; selection of only the files
+and documents relevant to the task, because irrelevant context dilutes attention and costs tokens;
+tool access limited to what the task needs; and a feedback loop in which every repeated review
+comment on generated code becomes either an instruction, an example or, preferably, an automated
+rule (Section 25.5.1). Context-engineered maintenance applies this to mechanical, high-volume work,
+such as framework upgrades across many modules, where a well-prepared context lets agents produce
+consistent changes with little supervision.
+
+**Why it is needed.** Without deliberate context, each task starts from zero and reviewers correct
+the same mistakes repeatedly. With it, the team's knowledge accumulates in the repository instead of
+in reviewers' heads.
+
+### 25.4.5 AI-Assisted Code Review
+
+**Definition.** AI-assisted code review uses a model to read a change and comment on it — likely
+defects, missing tests, security weaknesses, departures from conventions and unclear code — before
+or alongside human review.
+
+**Purpose.** It gives every change a fast first review, so that human reviewers can concentrate on
+design, boundaries and the questions that need knowledge of the domain.
+
+**What it includes.** Automated review comments on each pull request, clearly marked as coming from
+a tool; review instructions that point the tool at the team's conventions, architecture rules and
+the specification of the change; findings treated as candidates that a person confirms or dismisses,
+never as approval (Section 25.3.3); measurement of the share of findings that lead to a change, so
+that noisy rules are tuned or removed; and use of the same tools by authors before they request
+review, which shortens review cycles. AI review complements, and does not replace, static analysis
+and architecture tests, which are deterministic and cheaper (Sections 17.4 and 16.8.6).
+
+**Why it is needed.** Review capacity is the bottleneck when agents produce more changes. A tool
+that catches routine problems first lets people spend their attention where it matters, provided its
+comments are trusted only as far as they are verified.
+
+### 25.4.6 Pairing and Ensemble Work with Agents
+
+**Definition.** Pairing with an agent is a way of working in which a developer and an assistant work
+on the same task in short turns, the developer steering, reviewing and deciding while the assistant
+proposes, writes and explains. Ensemble work extends this to a group working on one task with an
+agent at the keyboard.
+
+**Purpose.** It brings the benefits of pair and ensemble programming (Section 17.3.4) — continuous
+review, shared understanding and fewer defects — to AI-assisted work, and it is the most effective
+way to learn where a tool helps and where it misleads.
+
+**What it includes.** Small steps, each reviewed before the next; the developer, not the agent,
+deciding on design and boundaries; explanations requested from the agent for unfamiliar code or for
+its own proposals, and checked; ensemble sessions with an agent for hard or cross-cutting changes,
+such as a new module boundary or a migration plan, where the group reviews each proposal; and use of
+these sessions to decide which tasks the team will later delegate with less supervision.
+
+**Why it is needed.** Delegating a task to an agent and reviewing the result afterwards hides how
+the result was reached. Working alongside the agent keeps the developer's understanding of the code
+intact and builds the judgment needed to delegate safely.
+
+### 25.4.7 Choosing a Method
 
 **Definition.** A method for AI-assisted work is a repeatable way of dividing a change between
 people and tools, chosen according to the risk, size and novelty of the change.
@@ -598,7 +691,7 @@ policy; agents run with the least privilege needed — no production credentials
 secrets, network access limited to what the task needs, and sandboxes or ephemeral environments for
 execution (Section 21.2.6); the agent instruction files and specifications treated as part of the
 codebase; licensing and provenance checks for generated code where the tools or contracts require
-them; a decision record for the team's working agreements on methods and review (Section 25.4.3);
+them; a decision record for the team's working agreements on methods and review (Section 25.4.7);
 and a periodic review of the measures in Section 25.5.2. Organization-wide AI policy, risk
 classification and regulatory obligations belong to governance across systems, covered in the
 *Solutions Architecture Handbook*,
@@ -725,6 +818,8 @@ reference for later changes, including the confirmed-action option the team is n
   messages.
 - Agents run with least privilege, and the team reviews duplication, dependencies and change failure
   rate periodically.
+- Plans are reviewed before agents edit, context is engineered from repeated review comments, and
+  AI review findings are confirmed by people.
 :::
 
 ## 25.7 Further Reading

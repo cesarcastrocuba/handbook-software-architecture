@@ -812,8 +812,8 @@ Decide when performance is verified.
 ## 16.8 The Complete Test Portfolio {#sec-test-portfolio}
 
 The previous sections covered the tests that most shape a component's design. A complete test
-architecture also includes tests aimed at specific risks: failure, attack, visual regression, broken
-deployments and behaviour nobody thought to specify. Choosing among them is a matter of risk, not of
+architecture also includes tests aimed at specific risks: failure, attack, structural erosion,
+visual regression, broken deployments and behaviour nobody thought to specify. Choosing among them is a matter of risk, not of
 completeness for its own sake. Figure 16.8 places each kind of test by the scope it covers and the
 stage at which it runs.
 
@@ -845,7 +845,7 @@ library with many consumers needs compatibility tests more than end-to-end ones.
 | Security tests (static, composition, dynamic, fuzzing, penetration) | Exploitable weaknesses | 16.8.3, 18.7 |
 | Approval, snapshot and visual tests | Unintended changes to output or appearance | 16.8.4 |
 | Accessibility tests | Exclusion of users with disabilities | 13.7 |
-| Architecture fitness functions | Erosion of structure and characteristics | 3.7, 17.4 |
+| Architecture tests and fitness functions | Erosion of structure and characteristics | 3.7, 6.3, 16.8.6, 17.4.2 |
 | Migration and compatibility tests | Failed schema or version upgrades | 10.7, 21.2.4 |
 | Telemetry contract tests | Broken dashboards and alerts; leaked data | 20.5.2 |
 | Smoke and synthetic tests | A broken deployment or a failing journey in production | 16.8.5 |
@@ -949,6 +949,42 @@ places and cancels a test order; in production, a synthetic journey does the sam
 minutes. A two-hour exploratory session on the gift-card feature found that a card could be redeemed
 twice by submitting two tabs at once, which became a property-based test of the balance rules.
 
+### 16.8.6 Architecture Tests
+
+**Definition.** Architecture tests are automated tests that check the structure of the code against
+the architecture's rules: allowed dependencies between layers and modules, absence of cycles, naming
+and placement conventions, and the use of public interfaces only. They are the most common kind of
+architecture fitness function (Section 3.7).
+
+**Purpose.** They make structural decisions part of the test suite, so that a change that breaks a
+boundary fails in the build like a change that breaks a business rule, whoever or whatever wrote it.
+
+**What it includes.** Layer and dependency-rule tests, such as "classes in `domain` do not depend on
+adapters or frameworks" (Section 5.1); module boundary tests that allow access only through each
+module's public interface (Section 6.3); cycle tests between packages and modules (Section 2.5);
+convention tests, such as "every use case has a test" or "repositories are interfaces in the domain
+and implementations in adapters"; dependency allow lists for third-party libraries per module
+(Section 18.6.1); API and event compatibility checks that compare a contract with its previous
+version (Sections 12.4 and 14.5); and characteristic-based fitness functions, such as a latency or
+complexity limit, where they can run in the pipeline (Section 17.5). Architecture tests are written
+with the library for the platform that expresses such rules as ordinary unit tests — ArchUnit for
+Java and its ports for other platforms are labelled examples — or with dependency-analysis tools run
+in the build. They are introduced with a baseline of existing violations that may only shrink
+(Section 17.4.5), and their failure messages name the rule, the violation and the preferred
+alternative, which also guides coding agents (Section 25.5.1).
+
+**Why it is needed.** Architecture erodes through many small, individually reasonable changes that
+reviewers do not notice. Architecture tests run on every change and do not tire, so the structure
+described in the design remains the structure of the code.
+
+**Example.** The Order service has fourteen architecture tests in a dedicated test module. They
+check that the domain packages of each bounded context import nothing from adapters, frameworks or
+other contexts; that modules communicate only through their public interfaces and published events;
+that there are no cycles between modules; that only the Payment module's adapters import the payment
+provider's client library; and that the Order API and event schemas remain backward compatible with
+the last release. When the tests were introduced they found eleven violations, recorded as a
+baseline that reached zero within two quarters (Section 17.7).
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Every test type everywhere. A team adds each new kind of test it reads about to every component, and
 the pipeline grows to two hours. Choose test types by the risks each component carries, record the
@@ -1042,6 +1078,8 @@ shared test week was retired.
 - The suite has a feedback-time budget and a flaky-test policy with owners and time limits.
 - Performance objectives are verified by load, stress, soak and spike tests with realistic workloads and data.
 - The team keeps a catalogue of test types chosen by risk, including fault-injection, security, approval and synthetic tests.
+- Architecture tests check dependency rules, module boundaries, cycles and conventions in every
+  build, with a baseline that only shrinks.
 :::
 
 ## 16.10 Further Reading

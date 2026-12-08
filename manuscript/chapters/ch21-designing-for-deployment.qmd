@@ -581,7 +581,10 @@ branches for stabilizing a version and hotfix branches from `main`; it suits sof
 numbered versions that must be maintained in parallel, such as installed products, libraries and
 mobile apps waiting for store review. Short-lived feature branches, merged to the main line through
 a pull request within a day or two, keep review and continuous integration together and are the
-usual form of trunk-based development in teams that require review. Trunk-based development commits
+usual form of trunk-based development in teams that require review; GitHub Flow, the workflow
+documented by GitHub, is this strategy: one long-lived `main` branch that is always deployable,
+short-lived branches for each change, review in a pull request and deployment after merge. GitLab
+Flow adds environment or release branches to the same model. Trunk-based development commits
 to the main line at least daily and hides incomplete work behind flags (Section 21.5), and it suits
 services deployed continuously from a single running version. A team can combine them: trunk-based
 development for a service and release branches cut from the trunk for a client app that ships
@@ -599,7 +602,17 @@ releases, to trunk-based development with feature branches that live less than a
 review. The mobile app keeps release branches cut from the trunk, because each version waits for
 store review and the previous version must be patchable while the next one is in review; fixes are
 made on the trunk first and cherry-picked to the release branch. The decision record states the
-release model of each component and the strategy that follows from it.
+release model of each component and the strategy that follows from it. Table 21.3 summarizes the
+strategies.
+
+| Strategy | Long-lived branches | Integration frequency | Fits | Main risk |
+| :--- | :--- | :--- | :--- | :--- |
+| GitFlow | `main`, `develop`, release and hotfix branches | When feature branches merge, often days or weeks | Versioned products maintained in parallel: installed software, libraries, store apps | Late integration, large merges, releases become projects |
+| GitHub Flow (short-lived feature branches) | `main` only | Each pull request, within a day or two | Web services and APIs deployed continuously, with mandatory review | Branches that grow old when reviews are slow |
+| GitLab Flow | `main` plus environment or release branches | Each merge request; promotion by merging downstream | Teams that need explicit environment stages or supported versions | Drift between environment branches |
+| Trunk-based development | `main` (trunk) only; optional release branches cut from it | At least daily, directly or through very short branches | Continuous delivery of a single running version; large teams with strong automation | Incomplete work exposed unless hidden behind flags |
+
+: Branching strategies compared
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Continuous integration without integration. A team runs a build server but keeps feature branches for
@@ -641,7 +654,7 @@ disabling expensive or failing features (Section 20.2); and permission flags for
 customers. It also includes evaluation through a flag service or library with targeting rules, defaults
 that are safe if the flag service is unavailable, and audit of flag changes.
 
-Table 21.3 summarizes the kinds of flag and how long each should live.
+Table 21.4 summarizes the kinds of flag and how long each should live.
 
 | Kind | Purpose | Expected lifetime | Owner |
 | :--- | :--- | :--- | :--- |
@@ -668,7 +681,7 @@ permanent debt.
 possible, and passing the decision rather than re-evaluating it; implementing alternatives behind a common
 interface or strategy (Section 7.2) rather than scattered conditionals; testing both states of each flag;
 naming flags clearly, with an owner and an expiry date; and removing release flags promptly after full
-release, tracked like any other debt (Section 17.5).
+release, tracked like any other debt (Section 17.6).
 
 **Why it is needed.** Flags left in code accumulate combinations nobody tests, and old flags are sometimes
 reused by mistake, enabling dead code in production. Disciplined design and removal keep the benefit
@@ -772,7 +785,7 @@ itself took hours. Because releases were painful, teams pushed more changes into
 next release more painful still. Developers waited an average of three weeks to see their work in
 production, and product managers had stopped asking for small experiments.
 
-**Design.** Table 21.4 records the deployment design of the rebuilt Order service.
+**Design.** Table 21.5 records the deployment design of the rebuilt Order service.
 
 | Concern | Decision |
 | :--- | :--- |

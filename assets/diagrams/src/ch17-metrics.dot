@@ -1,0 +1,13 @@
+digraph G {
+ rankdir=LR;
+ m [class="focal", label="Code and design\nmetrics"];
+ c [label="Complexity\ncyclomatic, cognitive, CRAP"];
+ d [label="Dependencies and cohesion\ninstability, abstractness,\ncycles, LCOM"];
+ e [label="Evolution\nchurn, hotspots,\nchange coupling"];
+ t [label="Test effectiveness\ncoverage, mutation score"];
+ u1 [label="What to simplify\nor test first"];
+ u2 [label="Where boundaries\nor interfaces are wrong"];
+ u3 [label="Refactoring priorities"];
+ u4 [label="Where tests are weak"];
+ m->c->u1; m->d->u2; m->e->u3; m->t->u4;
+}
