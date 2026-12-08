@@ -754,6 +754,24 @@ team rated it 7.5 under CVSS, shipped an updated image the next day, and the sec
 that business partners subscribe to listed the issue, its rating and the fixed version on the same
 day.
 
+**Mapping a contractual clause.** Business customers often state their application-security
+requirements as a contract clause, and suppliers must show where each obligation is met. Table 18.1
+maps the obligations of a typical clause to the practices of this chapter and to the evidence that
+a team can provide for each.
+
+| Obligation in the clause | Practice | Where covered | Evidence |
+| :--- | :--- | :--- | :--- |
+| Developers are qualified and trained in secure development | Role-based training, refreshed and based on real findings; security champions | 18.7.4 | Training records per developer; champion roster |
+| Secure coding practices are always applied, such as the OWASP Top 10 or SEI CERT | Adopted secure coding standard, enforced by rules and review | 18.2, 18.3, 18.7.4 | Coding standard in the repository; analyser rule set; review checklist |
+| Threat modeling is applied to applications and systems | Component threat models updated with each change that affects trust boundaries | 18.1 | Threat models in the repository; abuse cases with tests |
+| Static source code analysis is performed | Static analysis in every pipeline run, with blocking rules | 17.4, 18.7.3 | Pipeline results per build; open findings with owners |
+| Penetration tests are performed | Periodic manual testing by people independent of the team | 18.7.3 | Penetration-test reports and remediation records |
+| Third-party software composition analysis is performed | Dependency scanning against advisories, with an SBOM per build | 18.6.1, 18.6.3 | Composition-analysis results; SBOMs per release |
+| Authenticated dynamic web application security scanning is performed | Dynamic scans with test accounts for each role, in pre-production | 18.7.3, 16.8.3 | Scan reports per release |
+| Vulnerabilities are reported immediately, or published with their CVSS rating | Vulnerability handling with CVSS rating, remediation targets and customer disclosure | 18.7.5 | Advisory page or notifications; finding-to-fix records |
+
+: Mapping an application-security clause to practices and evidence
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Compliance spreadsheets disconnected from code. A team fills in a spreadsheet of requirements once a year
 from memory, and nobody can show where each control is implemented. Map requirements to code, tests and
@@ -777,7 +795,7 @@ system had stored partial card data in the order database, logged provider respo
 ownership only in the storefront; a penetration test found that any logged-in customer could list another
 customer's saved cards by changing an identifier.
 
-**Design.** Table 18.1 records the security design of the new feature.
+**Design.** Table 18.2 records the security design of the new feature.
 
 | Concern | Decision |
 | :--- | :--- |

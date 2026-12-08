@@ -60,7 +60,7 @@ The primary readers are software architects and tech leads responsible for the s
 
 : The handbook as a reference for each role and reader
 
-Readers are assumed to program in at least one mainstream language and to have delivered software in a team. No specific language, framework or cloud provider is assumed; where code is needed to make a point, it is described in prose or short neutral sketches. Specialized concepts are explained where they first appear and listed in the glossary (Appendix G).
+Readers are assumed to program in at least one mainstream language and to have delivered software in a team. No specific language, framework or cloud provider is assumed; where code is needed to make a point, it is described in prose or short neutral sketches. Specialized concepts are explained where they first appear and listed in the glossary (Appendix I).
 
 ## Structure of the Handbook
 
@@ -82,9 +82,9 @@ The chapters are grouped in six parts, each answering one question.
 - **Part II (Chapters 4–7)** covers architectural styles, domain-centric architectures such as hexagonal and clean architecture, modularity and design patterns in architectural context.
 - **Part III (Chapters 8–10)** covers strategic domain-driven design, tactical domain modeling and data design inside the system.
 - **Part IV (Chapters 11–15)** covers decomposition and service granularity, API design, client and front-end architecture, messaging and event-driven design, and distributed workflows and resilience.
-- **Part V (Chapters 16–21)** covers testable architecture and the complete test portfolio, code quality, secure software design, performance and concurrency, observability and operability, and designing for deployment.
-- **Part VI (Chapters 22–24)** covers architecture as code and living documentation, evolving architecture and technical debt, socio-technical architecture, and AI in software architecture: model-backed components, AI-assisted development and spec-driven development.
-- **Conclusions** draw the cross-cutting principles together. **Appendices** provide worked cases on the reference scenario, catalogs of patterns, smells and tactics, a design review checklist, templates and the glossary. **References** list the sources cited and recommended for further reading.
+- **Part V (Chapters 16–21)** covers testable architecture and the complete test portfolio, including architecture tests, code quality and code and design metrics, secure software design, performance and concurrency, observability and operability, and designing for deployment.
+- **Part VI (Chapters 22–25)** covers architecture as code and living documentation, evolving architecture and technical debt, socio-technical architecture, and AI in software architecture: model-backed components, AI-assisted development and spec-driven development.
+- **Conclusions** draw the cross-cutting principles together. **Appendices** provide worked cases on the reference scenario, catalogs of patterns, smells and tactics, a design review checklist, templates for the main artifacts, a map of the standards and guidelines the handbook applies, a catalog of software architecture artifacts and, last, the glossary. **References** list the sources cited and recommended for further reading.
 
 Every chapter follows the same anatomy: when to use it, a key takeaway, sections made of units that answer what a concept is, what it is for, what it includes and why it is needed, an example from the reference scenario for each section, a common pitfall, a decision and trade-off table, a worked example, a review checklist and further reading. Each concept is explained in one primary location and referenced elsewhere.
 
@@ -113,12 +113,13 @@ Rows are ordered by the handbook's reading sequence.
 | Diagnose latency, contention or missing observability | Chapters 19 and 20 |
 | Deploy safely and often | Chapter 21 |
 | Keep diagrams and decisions in step with the code | Chapter 22 |
+| Measure code quality and design health | Section 17.5 |
 | Prioritize technical debt or change legacy code | Chapter 23 |
 | Align teams with the architecture | Chapter 24 |
 | Design a model-backed feature or work with coding agents | Chapter 25 |
 | Review a design before building or changing it | Appendix E |
-| Choose or check the standards and guidelines a team follows | Appendix H |
-| Decide which architecture artifacts a system needs | Appendix I |
+| Choose or check the standards and guidelines a team follows | Appendix G |
+| Decide which architecture artifacts a system needs | Appendix H |
 
 : Reading routes by need
 

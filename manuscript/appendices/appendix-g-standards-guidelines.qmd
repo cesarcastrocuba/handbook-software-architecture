@@ -1,12 +1,12 @@
-# Appendix H — Standards, Guidelines and Good Practices
+# Appendix G — Standards, Guidelines and Good Practices
 
 The chapters apply standards, specifications and widely adopted guidelines where they are useful. Each one is cited in the section that applies it. This appendix brings them together in one place, grouped by concern. For each entry it gives the body that maintains it, what it governs in the design and code of one system, and the section where the handbook applies it, in the column *Where covered*. It is a map of what the handbook uses, not a complete list of what exists.
 
 **Using this appendix.** Use it to pick the reference a team should adopt for a concern, such as a description standard, an interface specification language or a security verification standard. Use it also to check that a design or a pull request follows the references the team has already adopted. Adopt only what serves a stated characteristic or obligation (1.3) and record the choice as a decision (22.3). A standard that nobody checks is decoration, so prefer references that can be verified in the build (3.7, 17.4).
 
-**Versions.** Standards and guidelines publish new versions. The version shown is the one this edition was written against. Check the maintainer's current version before relying on specific clauses, and record the version adopted in the decision record. Standards that apply across systems or at organization level, such as enterprise frameworks, assurance schemes and regulations, are covered in the *Solutions Architecture Handbook*, [Chapter 8](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch08-architecture-frameworks-methods-and-standards.html), and its security references in its [Appendix G](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/appendices/appendix-g-security-reference.html).
+**Versions.** Standards and guidelines publish new versions. The version shown is the one this edition was written against. Check the maintainer's current version before relying on specific clauses, and record the version adopted in the decision record. Standards that apply across systems or at organization level, such as enterprise frameworks, assurance schemes and regulations, are covered in the *Solutions Architecture Handbook*, [Chapter 8](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch08-architecture-frameworks-methods-and-standards.html), and its security references in its [Appendix I](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/appendices/appendix-g-security-reference.html).
 
-## H.1 Architecture Description and Quality
+## G.1 Architecture Description and Quality
 
 | Standard or guideline | Maintainer | What it governs here | Where covered |
 | :--- | :--- | :--- | :--- |
@@ -20,7 +20,7 @@ The chapters apply standards, specifications and widely adopted guidelines where
 
 The *Solutions Architecture Handbook* compares 42010, arc42 and C4 as description frameworks across systems in its Sections [8.2.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch08-architecture-frameworks-methods-and-standards.html#sec_8_2_2) to [8.2.4](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch08-architecture-frameworks-methods-and-standards.html#sec_8_2_4).
 
-## H.2 Design and Construction Guidelines
+## G.2 Design and Construction Guidelines
 
 | Standard or guideline | Maintainer | What it governs here | Where covered |
 | :--- | :--- | :--- | :--- |
@@ -33,7 +33,7 @@ The *Solutions Architecture Handbook* compares 42010, arc42 and C4 as descriptio
 
 : Design and construction guidelines
 
-## H.3 Interface and Data Contracts
+## G.3 Interface and Data Contracts
 
 | Standard or guideline | Maintainer | What it governs here | Where covered |
 | :--- | :--- | :--- | :--- |
@@ -44,7 +44,7 @@ The *Solutions Architecture Handbook* compares 42010, arc42 and C4 as descriptio
 
 : Interface and data contract references
 
-## H.4 Security
+## G.4 Security
 
 | Standard or guideline | Maintainer | What it governs here | Where covered |
 | :--- | :--- | :--- | :--- |
@@ -60,7 +60,7 @@ The *Solutions Architecture Handbook* compares 42010, arc42 and C4 as descriptio
 
 Vulnerability management, security requirements and assurance across systems are covered in the *Solutions Architecture Handbook*, [Chapter 13](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html).
 
-## H.5 Client, Observability and Operations
+## G.5 Client, Observability and Operations
 
 | Standard or guideline | Maintainer | What it governs here | Where covered |
 | :--- | :--- | :--- | :--- |
@@ -73,7 +73,7 @@ Vulnerability management, security requirements and assurance across systems are
 
 Telemetry architecture and service-level management across systems are covered in the *Solutions Architecture Handbook*, [Section 14.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch14-observability-reliability-and-sre.html#sec_14_1) and [Section 14.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch14-observability-reliability-and-sre.html#sec_14_2).
 
-## H.6 AI-Enabled Components and AI-Assisted Development
+## G.6 AI-Enabled Components and AI-Assisted Development
 
 | Standard or guideline | Maintainer | What it governs here | Where covered |
 | :--- | :--- | :--- | :--- |

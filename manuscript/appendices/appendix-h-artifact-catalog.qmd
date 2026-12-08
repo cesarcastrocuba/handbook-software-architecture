@@ -1,4 +1,4 @@
-# Appendix I — Software Architecture Artifact Catalog
+# Appendix H — Software Architecture Artifact Catalog
 
 Software architecture work leaves artifacts: documents, models, specifications, rules and records that carry decisions from the people who make them to the code, the tests and the people who change the system later. The chapters introduce each artifact where it is used. This appendix brings them together. It lists every artifact the handbook recommends, shows how they link to each other, and says how much of each a system needs. It also maps them to the solution-level artifacts of the *Solutions Architecture Handbook*.
 
@@ -6,7 +6,7 @@ Software architecture work leaves artifacts: documents, models, specifications, 
 
 **Reading the catalog.** *Form* says whether the artifact is a document, a model or diagram, a specification, or executable. *Owner* is the role accountable for keeping it current (see The Software Architect Role). *Where covered* links to the section that explains the artifact, and *Template (Appendix F)* to its outline in Appendix F where one exists.
 
-## I.1 Catalog by Stage of Work
+## H.1 Catalog by Stage of Work
 
 The stages follow the table of stages in the Conclusions. An artifact usually starts in one stage and is updated in later ones.
 
@@ -70,9 +70,9 @@ The stages follow the table of stages in the Conclusions. An artifact usually st
 
 : Artifacts for evolution, teams and AI-assisted work
 
-## I.2 Traceability Between Artifacts
+## H.2 Traceability Between Artifacts
 
-Artifacts are useful when they link. A characteristic with no scenario cannot be tested; a decision with no fitness function can be undone by the next change; a test with no scenario may test the wrong thing. Table I.6 lists the links that matter most and what goes wrong when one is missing.
+Artifacts are useful when they link. A characteristic with no scenario cannot be tested; a decision with no fitness function can be undone by the next change; a test with no scenario may test the wrong thing. Table H.6 lists the links that matter most and what goes wrong when one is missing.
 
 | From | To | What the link carries | Fails when missing |
 | :--- | :--- | :--- | :--- |
@@ -90,9 +90,9 @@ Artifacts are useful when they link. A characteristic with no scenario cannot be
 
 Links are kept as identifiers and hyperlinks in the repository: a decision record names the scenarios it answers, a test names the scenario it verifies, a fitness function names the decision it protects. A review that follows these links in both directions finds gaps quickly (Appendix E).
 
-## I.3 Right-Sizing and Life Cycle
+## H.3 Right-Sizing and Life Cycle
 
-Not every system needs every artifact. The cost of an artifact is paid every time the system changes, so each one must earn its place by a decision it records or a risk it controls. Table I.7 gives a starting point by the risk and scale of the system.
+Not every system needs every artifact. The cost of an artifact is paid every time the system changes, so each one must earn its place by a decision it records or a risk it controls. Table H.7 gives a starting point by the risk and scale of the system.
 
 | System profile | Minimum set | Add when |
 | :--- | :--- | :--- |
@@ -104,7 +104,7 @@ Not every system needs every artifact. The cost of an artifact is paid every tim
 
 **Life cycle.** Each artifact has an owner, a review trigger and a way to retire it. Executable artifacts are kept current by the build; documents are reviewed when the code they describe changes, in the same pull request (22.1). Decision records are never edited after acceptance but superseded. Artifacts that no reader uses are deleted rather than left to mislead.
 
-## I.4 Correspondence with Solution-Level Artifacts
+## H.4 Correspondence with Solution-Level Artifacts
 
 The *Solutions Architecture Handbook* defines the artifacts of a solution that spans several systems and teams. The artifacts of this appendix refine them for one system, or provide the evidence they rely on.
 

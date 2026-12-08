@@ -38,8 +38,8 @@ appendices:
   - appendices/appendix-d-tactics-catalog.qmd
   - appendices/appendix-e-design-review-checklist.qmd
   - appendices/appendix-f-templates.qmd
-  - appendices/appendix-g-glossary.qmd
-  - appendices/appendix-h-standards-guidelines.qmd
-  - appendices/appendix-i-artifact-catalog.qmd
+  - appendices/appendix-g-standards-guidelines.qmd
+  - appendices/appendix-h-artifact-catalog.qmd
+  - appendices/appendix-i-glossary.qmd
 references:
   - back-matter/references.qmd

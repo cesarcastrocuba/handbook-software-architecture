@@ -19,16 +19,21 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 
 ## Design Principles and Code Quality
 
+- Campbell, G. A. *Cognitive Complexity: A New Way of Measuring Understandability*. SonarSource white paper, 2018.
+- Chidamber, S. R. and Kemerer, C. F. “A Metrics Suite for Object Oriented Design.” *IEEE Transactions on Software Engineering* 20(6), 1994, pp. 476–493.
 - Feathers, M. C. *Working Effectively with Legacy Code*. Prentice Hall, 2005.
 - Fowler, M. *Refactoring: Improving the Design of Existing Code*. Addison-Wesley, 1999.
 - Lemaire, M. *Refactoring at Scale*. O’Reilly, 2021.
 - Martin, R. C. *Agile Software Development: Principles, Patterns, and Practices*. Pearson, first published 2002.
 - Martin, R. C. *Clean Code: A Handbook of Agile Software Craftsmanship*. Prentice Hall, 2008.
 - Martin, R. C. *The Clean Coder: A Code of Conduct for Professional Programmers*. Prentice Hall, 2011.
+- McCabe, T. J. “A Complexity Measure.” *IEEE Transactions on Software Engineering* SE-2(4), 1976, pp. 308–320.
 - Ousterhout, J. *A Philosophy of Software Design*. Yaknyam Press. Recommended acquisition.
 - Parnas, D. L. “On the Criteria to Be Used in Decomposing Systems into Modules.” *Communications of the ACM* 15(12), 1972, pp. 1053–1058.
+- Savoia, A. and Evans, B. *CRAP metric and Crap4j*. 2007.
 - Seemann, M. *Code That Fits in Your Head: Heuristics for Software Engineering*. Addison-Wesley, 2022.
 - Thomas, D. and Hunt, A. *The Pragmatic Programmer: Your Journey to Mastery*, 20th anniversary ed. Pearson, 2019.
+- Tornhill, A. *Your Code as a Crime Scene*, 2nd ed. Pragmatic Bookshelf, 2024. Recommended acquisition.
 - van Deursen, S. and Seemann, M. *Dependency Injection: Principles, Practices, and Patterns*. Manning, 2019.
 - Winters, T., Manshreck, T. and Wright, H. *Software Engineering at Google*. O’Reilly, 2020.
 
