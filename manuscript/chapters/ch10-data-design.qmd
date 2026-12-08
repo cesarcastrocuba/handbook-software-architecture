@@ -35,6 +35,8 @@ common access patterns to data models.
 
 ![Figure 10.1 — Data models chosen from access patterns](../../assets/diagrams/rendered/ch10-data-models.png){#fig-10-1 width="100%"}
 
+The data model of one system implements part of a larger set of shared concepts, such as customer, product and order, that the enterprise defines once. Aligning names and identifiers with that model makes integration and reporting cheaper. The *Enterprise Architecture Handbook* describes the enterprise information model in [Section 10.1](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-enterprise-information-model).
+
 ### 10.1.1 Data Models and Access Patterns
 
 **Definition.** A data model is the abstraction a store presents: relational tables, documents,

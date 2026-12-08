@@ -380,6 +380,8 @@ Figure 14.4 shows a stream with consumers at different positions.
 
 ![Figure 14.4 — A partitioned event log with consumers at independent positions](../../assets/diagrams/rendered/ch14-streams.png){#fig-14-4 width="100%"}
 
+An event stream published by one system often joins a shared enterprise backbone, with its own rules for topic ownership, retention and access. The *Enterprise Architecture Handbook* covers the event and streaming backbone in [Section 12.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch12-enterprise-integration-and-api-strategy.html#sec-event-backbone).
+
 ### 14.4.1 Logs, Partitions and Retention
 
 **Definition.** An event stream, or log, is an append-only, ordered, durable sequence of events that
@@ -496,6 +498,8 @@ Their schemas need the same discipline as APIs, and more. Figure 14.5 shows the 
 registry.
 
 ![Figure 14.5 — Schema registry checking compatibility between producers and consumers](../../assets/diagrams/rendered/ch14-schemas.png){#fig-14-5 width="100%"}
+
+Event schemas shared beyond one team are subject to integration governance: registration, review of breaking changes and ownership of each event. The *Enterprise Architecture Handbook* covers integration governance and enablement in [Section 12.5](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch12-enterprise-integration-and-api-strategy.html#sec-integration-governance).
 
 ### 14.5.1 Schema Design
 

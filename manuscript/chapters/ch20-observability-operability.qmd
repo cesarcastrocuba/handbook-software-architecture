@@ -281,6 +281,8 @@ and error budgets connect the code to alerts and to planning.
 
 ![Figure 20.3 — From service-level indicators in code to objectives, error budgets, alerts and planning](../../assets/diagrams/rendered/ch20-slo.png){#fig-20-3 width="100%"}
 
+Component objectives should support the impact tolerances that the enterprise sets for its important business services, so that a component's error budget is consistent with what the business can tolerate. The *Enterprise Architecture Handbook* covers operational resilience and continuity in [Section 15.6](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.html#sec-operational-resilience).
+
 ### 20.3.1 Service-Level Indicators from the Code
 
 **Definition.** A service-level indicator is a measure of the service a component provides,

@@ -189,6 +189,8 @@ features, and into a plan that reduces the pain where it matters most. Figure 23
 
 ![Figure 23.2 — Managing technical debt: identify, classify, prioritize, pay down and prevent](../../assets/diagrams/rendered/ch23-debt.png){#fig-23-2 width="100%"}
 
+Technical debt in one system adds up, across the portfolio, to a debt that the enterprise must fund and prioritize. A team that classifies its debt in the same terms can make its case in that portfolio. The *Enterprise Architecture Handbook* covers technical debt at portfolio level in [Section 13.6](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch13-technology-architecture-and-standards.html#sec-portfolio-technical-debt).
+
 ### 23.2.1 What Technical Debt Is
 
 **Definition.** Technical debt is the future cost of change created by a design or implementation that is
@@ -330,6 +332,8 @@ first. The techniques are mechanical and low-risk by design, because the code th
 definition, code whose behaviour nobody can fully vouch for. Figure 23.3 shows the legacy code change algorithm.
 
 ![Figure 23.3 — Changing legacy code: identify change points, break dependencies, test, then change](../../assets/diagrams/rendered/ch23-legacy.png){#fig-23-3 width="100%"}
+
+Whether to invest in legacy code depends on the lifecycle position of the application: a system scheduled for retirement deserves less refactoring than one the enterprise will keep for years. The *Enterprise Architecture Handbook* covers application lifecycle and obsolescence in [Section 11.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch11-application-portfolio-management.html#sec-lifecycle-obsolescence).
 
 ### 23.3.1 The Legacy Change Algorithm
 
@@ -563,6 +567,8 @@ estate current; one that cannot accumulates versions, patterns and platforms tha
 keep alive. Figure 23.5 shows a large-scale change and the deprecation that completes it.
 
 ![Figure 23.5 — A large-scale change across teams and the deprecation that completes it](../../assets/diagrams/rendered/ch23-lsc.png){#fig-23-5 width="100%"}
+
+Deprecating a technology across many systems is planned at enterprise level, with dates and support policies for each version. The *Enterprise Architecture Handbook* covers technology lifecycle and obsolescence in [Section 13.3](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch13-technology-architecture-and-standards.html#sec-technology-lifecycle).
 
 ### 23.5.1 Large-Scale Changes
 

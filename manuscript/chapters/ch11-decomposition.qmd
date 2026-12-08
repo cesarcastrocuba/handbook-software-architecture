@@ -481,6 +481,8 @@ shows the strangler fig pattern.
 
 ![Figure 11.5 — Strangler fig: routing capabilities from the legacy system to new services](../../assets/diagrams/rendered/ch11-strangler.png){#fig-11-5 width="100%"}
 
+Incremental migration inside one system produces intermediate states that also appear in the enterprise roadmap, where they are planned as transition architectures. The *Enterprise Architecture Handbook* covers transition architectures in [Section 16.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch16-gap-analysis-roadmaps-and-transition-architectures.html#sec-transition-architectures).
+
 ### 11.5.1 Strangler Fig
 
 **Definition.** The strangler fig pattern replaces a legacy system incrementally by intercepting

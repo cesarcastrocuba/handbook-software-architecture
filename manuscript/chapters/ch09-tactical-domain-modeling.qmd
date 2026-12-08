@@ -567,6 +567,8 @@ and the legacy warehouse system.
 
 ![Figure 9.6 — Anti-corruption layer between a context and a legacy system](../../assets/diagrams/rendered/ch09-acl.png){#fig-9-6 width="100%"}
 
+An anti-corruption layer protects one model from a legacy system, but the legacy system's own future is decided at portfolio level: whether it is retained, replaced or retired, and when. The *Enterprise Architecture Handbook* treats portfolio-level modernization in [Section 19.2](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch19-enterprise-transformation-and-modernization.html#sec-portfolio-modernization).
+
 ### 9.6.1 Designing an Anti-Corruption Layer
 
 **Definition.** An anti-corruption layer is a translation layer owned by a downstream context that

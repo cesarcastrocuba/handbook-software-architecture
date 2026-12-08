@@ -287,6 +287,8 @@ resources around a request and the patterns that manage them.
 
 ![Figure 19.3 — Resource management patterns along a request path](../../assets/diagrams/rendered/ch19-resources.png){#fig-19-3 width="100%"}
 
+Efficient use of resources also lowers energy use and cost across the estate. The *Enterprise Architecture Handbook* covers green IT and software carbon as enterprise goals in [Section 23.2](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch23-sustainable-and-responsible-enterprise-architecture.html#sec-green-it).
+
 ### 19.3.1 Pooling and Bounded Resources
 
 **Definition.** Pooling keeps a set of expensive resources, such as database connections or threads, for
