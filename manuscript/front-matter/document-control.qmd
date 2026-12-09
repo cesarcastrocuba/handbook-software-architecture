@@ -5,7 +5,7 @@
 | Title | Software Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Released |
 | Date | December 2026 |
 | Language | English |
@@ -20,6 +20,7 @@
 
 | Version | Date | Summary of changes |
 | :--- | :--- | :--- |
+| 1.0.1 | December 2026 | GitHub edition: each final release also publishes the book on the repository's `read` branch, one Markdown file per chapter with its figures, readable on github.com (toolkit 0.23.0) |
 | 1.0.0 | December 2026 | First edition: the content of 0.2.0-rc.4, approved by the author and maintainer after review of the pre-releases |
 | 0.2.0-rc.4 | December 2026 | Pre-release for review: the Introduction presents the three companion handbooks, and 28 sections add references to the *Enterprise Architecture Handbook* for the enterprise context of a design choice |
 | 0.2.0-rc.3 | December 2026 | Pre-release for review: architecture tests (16.8.6); new section on code and design metrics (17.5); mapping of an application-security clause to practices and evidence (18.7.5); comparison of branching strategies (21.4.6); further methods for AI-assisted development (25.4.3–25.4.6); glossary moved to the last appendix (Appendix I), with standards as Appendix G and the artifact catalog as Appendix H |
