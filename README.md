@@ -5,6 +5,7 @@ A vendor-neutral guide to the internal structure of a software system: principle
 ## Read the book
 
 - Online: https://cesarcastrocuba.github.io/handbook-software-architecture/
+- On GitHub, as Markdown with its figures: the [`read` branch](https://github.com/cesarcastrocuba/handbook-software-architecture/tree/read) (from edition 1.0.1).
 - PDF, Word, HTML and Markdown editions: the [latest release](https://github.com/cesarcastrocuba/handbook-software-architecture/releases/latest).
 - Companion handbooks: the [*Solutions Architecture Handbook*](https://github.com/cesarcastrocuba/handbook-solutions-architecture) and the
   [*Enterprise Architecture Handbook*](https://github.com/cesarcastrocuba/handbook-enterprise-architecture). The three books link to each other section by section.
