@@ -2,6 +2,19 @@
 
 A vendor-neutral guide to the internal structure of a software system: principles, styles, modularity, domain design, distributed design, quality built in and evolution, from design decisions to code.
 
+## Read the book
+
+- Online: https://cesarcastrocuba.github.io/handbook-software-architecture/
+- PDF, Word, HTML and Markdown editions: the [latest release](https://github.com/cesarcastrocuba/handbook-software-architecture/releases/latest).
+- Companion handbooks: the [*Solutions Architecture Handbook*](https://github.com/cesarcastrocuba/handbook-solutions-architecture) and the
+  [*Enterprise Architecture Handbook*](https://github.com/cesarcastrocuba/handbook-enterprise-architecture). The three books link to each other section by section.
+- Worked software architecture cases built from this book: [docforge-software-architecture](https://github.com/cesarcastrocuba/docforge-software-architecture).
+- All handbooks: the [Handbook Hub](https://cesarcastrocuba.github.io/handbooks-hub/).
+
+The book is built with the [Handbook Hub](https://github.com/cesarcastrocuba/handbooks-hub) toolkit and the standard
+profile at the exact versions pinned in [`book.yaml`](book.yaml); the edition version is in
+[`publishing/metadata.yaml`](publishing/metadata.yaml).
+
 ## Overview
 
 - Contributor rules: [`AGENTS.md`](AGENTS.md).
