@@ -12,7 +12,7 @@ A vendor-neutral guide to the internal structure of a software system: principle
 - Worked software architecture cases built from this book: [docforge-software-architecture](https://github.com/cesarcastrocuba/docforge-software-architecture).
 - All handbooks: the [Handbook Hub](https://cesarcastrocuba.github.io/handbooks-hub/).
 
-The book is built with the [Handbook Hub](https://github.com/cesarcastrocuba/handbooks-hub) toolkit and the standard
+The book is built with the [HandbookForge](https://github.com/cesarcastrocuba/handbookforge) toolkit and the standard
 profile at the exact versions pinned in [`book.yaml`](book.yaml); the edition version is in
 [`publishing/metadata.yaml`](publishing/metadata.yaml).
 
