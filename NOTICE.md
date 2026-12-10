@@ -21,10 +21,10 @@ adaptation under CC BY-SA 4.0. Build configuration copied from the template may 
 Do not import figures, tables, standards or prose without a recorded rights review. Third-party
 material stays under its owner's license and must be attributed in the book itself.
 
-## Hub dependency
+## Toolkit dependency
 
 The book depends on the pinned `handbook-toolkit` package. That package keeps its own MIT license;
-copying this template does not copy hub source code into the book.
+copying this template does not copy HandbookForge source code into the book.
 
 ## Fonts in published editions
 
