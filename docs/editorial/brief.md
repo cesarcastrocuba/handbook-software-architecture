@@ -27,7 +27,7 @@ system evolves.
 
 ## 3. Reader and reader promise
 
-**Primary readers**
+**Primary readers:**
 
 - software architects and tech leads responsible for the structure of one system;
 - senior developers moving into design responsibility;
@@ -36,7 +36,7 @@ system evolves.
 Readers can program in at least one mainstream language. No specific language, framework or cloud
 provider is assumed.
 
-**After reading, the reader can**
+**After reading, the reader can:**
 
 1. identify the architecture characteristics that matter for a system and the tactics that achieve them;
 2. choose and combine architectural styles with explicit trade-offs;
@@ -50,7 +50,7 @@ explain, test and change safely — and how to keep it that way.*
 
 ## 4. Scope
 
-**In scope**
+**In scope:**
 
 - design principles, quality attribute tactics and fitness functions in the codebase;
 - architectural styles, domain-centric architectures, modularity and patterns;
