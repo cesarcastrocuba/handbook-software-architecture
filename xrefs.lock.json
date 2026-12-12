@@ -1,0 +1,65 @@
+{
+  "books": {},
+  "companions": [
+    {
+      "cases": [
+        {
+          "sections": [
+            "19.6"
+          ],
+          "slug": "annual-sale",
+          "title": "The annual sale",
+          "url": "https://cesarcastrocuba.github.io/docforge-software-architecture/site/annual-sale/index.html"
+        },
+        {
+          "sections": [
+            "12.7"
+          ],
+          "slug": "order-api",
+          "title": "The Order API and its events",
+          "url": "https://cesarcastrocuba.github.io/docforge-software-architecture/site/order-api/index.html"
+        },
+        {
+          "sections": [
+            "A.1"
+          ],
+          "slug": "order-service",
+          "title": "The Order service, from prototype to reference design",
+          "url": "https://cesarcastrocuba.github.io/docforge-software-architecture/site/order-service/index.html"
+        },
+        {
+          "sections": [
+            "A.5"
+          ],
+          "slug": "payment-extraction",
+          "title": "Extracting Payment from the core",
+          "url": "https://cesarcastrocuba.github.io/docforge-software-architecture/site/payment-extraction/index.html"
+        },
+        {
+          "sections": [
+            "23.6"
+          ],
+          "slug": "platform-evolution",
+          "title": "Two years of evolution",
+          "url": "https://cesarcastrocuba.github.io/docforge-software-architecture/site/platform-evolution/index.html"
+        },
+        {
+          "sections": [
+            "A.6"
+          ],
+          "slug": "saved-carts",
+          "title": "Saved carts across devices",
+          "url": "https://cesarcastrocuba.github.io/docforge-software-architecture/site/saved-carts/index.html"
+        }
+      ],
+      "index": "https://github.com/cesarcastrocuba/docforge-software-architecture/releases/latest/download/cases-index.json",
+      "index_sha256": "8c2e98eff39badc53db394d90bcc39d2fb1277b7808e4951ebc34747e42ab38b",
+      "release_url": "https://github.com/cesarcastrocuba/docforge-software-architecture/releases/download/v1.0.4/",
+      "repository": "https://github.com/cesarcastrocuba/docforge-software-architecture",
+      "site": "https://cesarcastrocuba.github.io/docforge-software-architecture/",
+      "title": "DocForge software architecture examples"
+    }
+  ],
+  "schema_version": "1.1",
+  "targets": {}
+}
