@@ -28,9 +28,10 @@ build or replace the figure in a copied book.
 ## Book diagrams
 
 Chapter diagrams are Graphviz DOT sources in `assets/diagrams/src/`, rendered to PNG in
-`assets/diagrams/rendered/` by `scripts/render_diagrams.py` with the same house style as the
-*Solutions Architecture Handbook*. Sources carry structure only; mark at most one node
-`class="focal"`. After editing a source, run `python3 scripts/render_diagrams.py` (needs Graphviz
-and Liberation Sans) and commit the source, the PNG and `assets/diagrams/render-manifest.json`.
-`make check` runs `render_diagrams.py --check`, which verifies the hashes without Graphviz.
+`assets/diagrams/rendered/` by `handbookforge diagrams` (DiagramForge's renderer) in the book's
+house style, recorded in `assets/diagrams/render-manifest.json` (this book uses `classic`). Sources
+carry structure only; mark at most one node `class="focal"`. After editing a source, run
+`handbookforge diagrams` (needs Graphviz and Liberation Sans) and commit the source, the PNG and the
+manifest. `make check` runs the `diagrams` step, which verifies the hashes without Graphviz. See
+HandbookForge's [book diagrams guide](https://github.com/cesarcastrocuba/handbookforge/blob/main/docs/book-diagrams.md).
 Reference a figure as `![Figure N.M — Caption](../../assets/diagrams/rendered/name.png){#fig-N-M width="100%"}`.
