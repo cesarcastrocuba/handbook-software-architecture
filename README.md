@@ -36,3 +36,4 @@ make check
 
 `make check` validates the book descriptor, reading order, and cross-references.
 `make full` additionally renders and verifies all editions locally.
+`make context` writes the book card and chapter summaries into `_build/context/` (not committed).
