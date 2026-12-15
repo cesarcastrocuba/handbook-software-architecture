@@ -44,8 +44,8 @@ or this table drift.
 | Python in CI | 3.14 |
 | Quarto | 1.11.9 |
 | Runner | ubuntu-24.04 |
-| CoreForge | v0.18.0 |
-| HandbookForge | v0.34.0 |
+| CoreForge | v0.19.0 |
+| HandbookForge | v0.35.0 |
 <!-- coreforge:stack:end -->
 
 ## Versions, links and tests
@@ -58,8 +58,8 @@ the Documentation check fails when they drift (`PLAT-DEC-008`).
 
 | Product | Version |
 | --- | --- |
-| CoreForge | v0.18.0 |
-| HandbookForge | v0.34.0 |
+| CoreForge | v0.19.0 |
+| HandbookForge | v0.35.0 |
 <!-- coreforge:versions:end -->
 
 <!-- coreforge:links:begin -->
