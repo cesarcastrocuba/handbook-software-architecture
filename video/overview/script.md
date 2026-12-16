@@ -1,14 +1,15 @@
 ---
 book: software-architecture-handbook
 book_commit: 289b629a2ac995b12f2a521128976672148f5616
-kind: trailer
+subject:
+  kind: overview
 language: en
 target_seconds: 120
 voice: owner-clone
 status: approved
 ---
 
-# Software Architecture Handbook: trailer
+# Software Architecture Handbook: overview
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
 text. Only the spoken text is narrated and captioned.
