@@ -845,3 +845,8 @@ reference for later changes, including the confirmed-action option the team is n
   [Chapter 19](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch19-ai-and-machine-learning-architecture.html):
   AI solution architecture across systems, including knowledge platforms, model selection, AI
   security and governance, operations and agentic systems.
+- This chapter in the security trilogy: *Security Architecture Handbook*, [Chapter 20, Security Architecture for AI Systems]({SEC:20}).
+- Section 25.2 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 19, Post-Incident Learning]({DIR:19}) and [Chapter 23, Evolving the Detection and Response Capability]({DIR:23}).
+- Section 25.3 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 10, Securing AI-Assisted Development]({SSD:10}).
+- Section 25.4 in the security trilogy: *Secure Software Delivery Handbook*, [Section 6.3, Reviewing Generated Code]({SSD:6.3}).
+- Section 25.5 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 10, Securing AI-Assisted Development]({SSD:10}).

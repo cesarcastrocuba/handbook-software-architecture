@@ -769,3 +769,5 @@ were delivered without a rewrite.
   source library.
 - *Solutions Architecture Handbook*, [Chapter 18](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html): modernization and migration, architecture economics and
   roadmaps across systems.
+- This chapter in the security trilogy: *Security Architecture Handbook*, [Chapter 23, Measuring and Evolving Security Architecture]({SEC:23}).
+- Section 23.2 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 23, Measuring and Scaling Secure Delivery]({SSD:23}).
