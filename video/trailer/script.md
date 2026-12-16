@@ -90,4 +90,4 @@ day.
 - source: `book.yaml` (licence, repository); Introduction (companion handbooks)
 
 The handbook is free to read online, alongside its companions, the Solutions and the Enterprise
-Architecture Handbooks. This voice was generated with A.I. from my own.
+Architecture Handbooks. This voice was generated with artificial intelligence from my own.
