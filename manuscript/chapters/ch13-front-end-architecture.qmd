@@ -800,3 +800,4 @@ enforced and the build pipeline was split by feature tests.
 - Sam Newman, *Building Microservices*, 2nd edition (2021): the backend-for-frontend pattern and user
   interface decomposition.
 - *Solutions Architecture Handbook*, [Section 11.6](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_6): client application architecture at solution level.
+- This chapter in the security trilogy: *Security Architecture Handbook*, [Chapter 17, Application and API Security Architecture]({SEC:17}).

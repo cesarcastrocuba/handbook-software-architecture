@@ -874,3 +874,8 @@ change fell from hours to minutes, because rollback is redeployment of the previ
 - *Solutions Architecture Handbook*, [Chapter 12](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch12-infrastructure-and-cloud-architecture.html): infrastructure and cloud architecture.
 - *Solutions Architecture Handbook*, [Chapter 15](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch15-deployment-and-operations.html): delivery pipelines, release strategies, safe change and
   production readiness across systems.
+- This chapter in the security trilogy: *Secure Software Delivery Handbook*, [Section 1.2, The Delivery System as an Attack Surface]({SSD:1.2}).
+- Section 21.2 in the security trilogy: *Secure Software Delivery Handbook*, [Section 19.5, Secure Configuration, Environments and Test Data]({SSD:19.5}).
+- Section 21.3 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 13, Build Integrity and Provenance]({SSD:13}).
+- Section 21.4 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 15, Securing the CI/CD System]({SSD:15}).
+- Section 21.5 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 19, Secure Release, Deployment and Runtime Feedback]({SSD:19}).

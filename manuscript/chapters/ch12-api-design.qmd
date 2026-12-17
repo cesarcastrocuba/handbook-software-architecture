@@ -790,3 +790,4 @@ the API fell by two thirds.
 - IETF, RFC 9457, "Problem Details for HTTP APIs" (2023): a standard error format.
 - *Solutions Architecture Handbook*, [Section 10.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html#sec_10_2) and [Chapter 13](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html): integration contracts and security
   across systems.
+- Section 12.6 in the security trilogy: *Security Architecture Handbook*, [Chapter 17, Application and API Security Architecture]({SEC:17}).

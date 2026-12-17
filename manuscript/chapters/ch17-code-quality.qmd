@@ -924,3 +924,4 @@ first week, against three weeks before.
   other metrics from version-control history. Recommended acquisition, not yet in the source library.
 - John Ousterhout, *A Philosophy of Software Design*: deep modules, interface comments and complexity.
   Recommended acquisition, not yet in the source library.
+- Section 17.3 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 6, Secure Code Review]({SSD:6}).

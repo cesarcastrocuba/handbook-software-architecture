@@ -644,4 +644,5 @@ customers, and telemetry costs stayed within the budget agreed with the platform
   budgets and burn-rate alerting. Recommended acquisition.
 - *Solutions Architecture Handbook*, [Chapter 14](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch14-observability-reliability-and-sre.html): telemetry architecture, service-level management,
   incident response and reliability engineering across systems.
-
+- Section 20.1 in the security trilogy: *Detection and Incident Response Handbook*, [Section 5.1, Log Sources and Coverage]({DIR:5.1}) and [Chapter 9, Cloud and SaaS Detection]({DIR:9}).
+- Section 20.4 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 6, Detection Engineering]({DIR:6}) and [Chapter 12, Triage, Investigation and Case Management]({DIR:12}).

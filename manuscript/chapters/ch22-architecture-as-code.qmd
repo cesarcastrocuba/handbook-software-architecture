@@ -776,3 +776,4 @@ reversed without a superseding record.
   documentation and its structure.
 - *Solutions Architecture Handbook*, [Chapter 5](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch05-architecture-documentation.html): architecture views, dynamic views and documentation practice
   across systems.
+- Section 22.1 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 18, Container and Kubernetes Delivery Security]({SSD:18}).
