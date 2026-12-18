@@ -1,4 +1,4 @@
 # Pinned shared toolkit. Direct VCS install from the public HandbookForge repository.
 # No parent checkout, no editable install, no copied toolkit code or schemas.
-# HandbookForge v0.37.0 (d8274d4; HF-DEC-002 renames the package to handbookforge).
-handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@d8274d46430cf9ea29e76a0f16e9e408e53e62c0
+# HandbookForge v0.41.0 (1dbde8b; HF-DEC-002 renames the package to handbookforge).
+handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@1dbde8b61de32b961f412a53f41cd7de19822ed8
