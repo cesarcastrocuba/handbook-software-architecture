@@ -200,6 +200,12 @@ both the fake and the real adapter. The configurator reads configuration, constr
 and passes them to the application; nothing else in the code base imports both the core and an
 adapter.
 
+A language model is a driven dependency like any other provider. Placed behind a port named after
+the task, such as `AnswerOrderQuestion`, with one adapter per provider and a fake adapter that
+returns scripted answers, it keeps prompts and provider client libraries out of the core and lets
+the use cases be tested without calling a model. The shared contract tests then check the structure
+of the output and the behaviour on invalid answers, not the exact wording (Section 25.1.1).
+
 **Why it is needed.** Without a single configurator, wiring is scattered through the code and the
 application quietly constructs its own infrastructure, which defeats the substitution the pattern
 exists for. Without contract tests, fakes drift from the real adapters and tests pass against

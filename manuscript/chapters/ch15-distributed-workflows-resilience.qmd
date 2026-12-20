@@ -492,6 +492,13 @@ simplified path; asynchronous deferral, where work is queued and completed later
 designs that hide or label missing content (Chapter 13); clear limits on how stale a fallback may be;
 and tests that run the system with each optional dependency disabled.
 
+A call to a language model is an optional dependency in almost every journey, and one of the slowest
+and least predictable. Its deadline, fallback and kill switch are designed like those of any other
+optional dependency: the order-support assistant of Section 25.6 falls back to a standard
+order-status message with a link to the order page, and a failure exercise that blocked the model
+provider in pre-production showed the fallback serving every request within the deadline (Section
+25.2.2).
+
 **Why it is needed.** A product page that fails because recommendations are unavailable loses a sale
 for no reason. Deciding fallbacks in advance turns many dependency outages into minor degradations.
 

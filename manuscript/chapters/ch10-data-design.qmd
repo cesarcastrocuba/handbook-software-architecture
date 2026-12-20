@@ -91,6 +91,12 @@ mechanism, typically events or change data capture, with a known delay; rebuild 
 derived store; and monitoring of synchronization lag. Writes go to the system of record only, never to
 two stores in one operation without a reliable mechanism such as an outbox (Chapter 15).
 
+An index of embeddings that a model-backed feature searches is another derived store and follows the
+same rules. The articles or records it is built from remain the system of record; the index is
+updated through the same events as the read models and can be rebuilt; and a change or deletion in
+the source must reach it, because a passage that is no longer valid, or no longer allowed, keeps
+appearing in answers until it does (Section 25.1.3).
+
 **Why it is needed.** Writing to two stores in one request without coordination leaves them
 inconsistent whenever one write fails. Designating a system of record and deriving the rest makes
 inconsistency temporary and recoverable.

@@ -359,6 +359,13 @@ A simple, shared labelling scheme for review comments is shown in Table 17.2.
 
 : Labels for code review comments
 
+Changes produced with coding agents follow the same practice, with two emphases. The person who
+submits a generated change is its author and answers for it like any other change; and generated
+changes are kept as small as hand-written ones, because a reviewer facing a large generated change
+tends to approve its form without checking its design. Section 25.3.3 covers accountability for
+generated code, and Section 25.4.5 the use of AI reviewers, whose findings people confirm before
+they block a merge.
+
 **Why it is needed.** Slow reviews encourage large changes, and large changes get superficial reviews.
 Teams caught in this cycle get both slow delivery and weak review. Small changes and fast turnaround break
 it.

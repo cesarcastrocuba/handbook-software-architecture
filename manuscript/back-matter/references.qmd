@@ -143,5 +143,15 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Berryman, J. and Ziegler, A. *Prompt Engineering for LLMs: The Art and Science of Building Large Language Model–Based Applications*. O’Reilly, 2025.
 - Caelen, O. and Blete, M.-A. *Developing Apps with GPT-4 and ChatGPT*. O’Reilly, 2023.
 - Campesato, O. *Large Language Models for Developers: A Prompt-Based Exploration*. Mercury Learning and Information, 2024.
+- ETSI. *EN 304 223 V2.1.1: Securing Artificial Intelligence (SAI); Baseline Cyber Security Requirements for AI Models and Systems*. ETSI, 2025.
 - GitHub. “Spec-driven development with AI: Get started with a new open source toolkit.” GitHub Blog, 2025.
 - Huyen, C. *AI Engineering: Building Applications with Foundation Models*. O’Reilly, 2025. Recommended acquisition.
+- ISO/IEC 42001:2023. *Information technology — Artificial intelligence — Management system*.
+- ISO/IEC 42005:2025. *Information technology — Artificial intelligence — AI system impact assessment*.
+- MITRE. *ATLAS — Adversarial Threat Landscape for Artificial-Intelligence Systems*. atlas.mitre.org.
+- Model Context Protocol. *Model Context Protocol Specification*. modelcontextprotocol.io.
+- NIST. *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*. NIST AI 100-1, 2023.
+- NIST. *Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile*. NIST SP 800-218A, 2024.
+- OWASP GenAI Security Project. *OWASP Top 10 for Agentic Applications for 2026*. genai.owasp.org, 2025.
+- OWASP GenAI Security Project. *OWASP Top 10 for LLM Applications*, 2026 edition. genai.owasp.org, 2026.
+- Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
