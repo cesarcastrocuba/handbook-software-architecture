@@ -1,28 +1,28 @@
 {
   "books": {
     "DIR": {
-      "edition": "1.0.0",
+      "edition": "1.2.0",
       "reading_url": "https://cesarcastrocuba.github.io/handbook-detection-response/",
       "slug": "detection-response-handbook",
-      "source": "https://github.com/cesarcastrocuba/handbook-detection-response/releases/download/v1.0.0/book-source.zip",
-      "source_sha256": "e5edf9c6ef59fbd319a3890bce94ea5bec574252b0291a7e6b12d6e6ce827518",
-      "tag": "v1.0.0"
+      "source": "https://github.com/cesarcastrocuba/handbook-detection-response/releases/download/v1.2.0/book-source.zip",
+      "source_sha256": "fc15be110380af9dc5f56381895afb7564e7903ae8888b59336a8dba7547b236",
+      "tag": "v1.2.0"
     },
     "SEC": {
-      "edition": "1.0.0",
+      "edition": "1.2.0",
       "reading_url": "https://cesarcastrocuba.github.io/handbook-security-architecture/",
       "slug": "security-architecture-handbook",
-      "source": "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/download/v1.0.0/book-source.zip",
-      "source_sha256": "f1e13c12e3872fba6abe46bd3e28911a0a76aea8e797f8ffeb2b4b32be631056",
-      "tag": "v1.0.0"
+      "source": "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/download/v1.2.0/book-source.zip",
+      "source_sha256": "d0fd59d1d36417f98ed3f0ce4ceae53a617f0699c54a5486707adc8f1d944589",
+      "tag": "v1.2.0"
     },
     "SSD": {
-      "edition": "1.0.0",
+      "edition": "1.2.0",
       "reading_url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/",
       "slug": "secure-software-delivery-handbook",
-      "source": "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/releases/download/v1.0.0/book-source.zip",
-      "source_sha256": "5063a2576b7b1bbb95b33a8c5fcf2c50de79e3ec8282dac31771efaf42a50213",
-      "tag": "v1.0.0"
+      "source": "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/releases/download/v1.2.0/book-source.zip",
+      "source_sha256": "c7c4980be514f147fbeb72c1f6ef7700d94e8bc05340c90b0befdec9b9e569ec",
+      "tag": "v1.2.0"
     }
   },
   "companions": [
