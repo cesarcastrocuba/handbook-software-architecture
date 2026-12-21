@@ -1,5 +1,4 @@
 # Pinned shared toolkit. Direct VCS install from the public HandbookForge repository.
 # No parent checkout, no editable install, no copied toolkit code or schemas.
-# PREVIEW PIN for the chapter-review pilot: HandbookForge pull request 74 (fe8f266, standard
-# profile 1.2.0, HF-DEC-015). Replace with the released tag that carries profile 1.2.0 before merging.
-handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@fe8f266bfe21f7545693a577982fe5ec29808fba
+# HandbookForge v0.43.0 (7c4510f): standard profile 1.2.0 with the chapter review (HF-DEC-015).
+handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@7c4510fe9bb1ed54bf83dec3f597d502d8142370
