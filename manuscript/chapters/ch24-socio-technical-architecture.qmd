@@ -764,8 +764,33 @@ than a hundred, most of them made within teams with advice from others.
 - The team practises architectural decision-making through katas, mentored records and evaluations.
 :::
 
-## 24.7 Further Reading
+## 24.7 Chapter Review
 
+### 24.7.1 Key Takeaways
+
+- Conway's law is a force to work with: systems mirror the communication structure of the
+  organizations that build them, so team and component boundaries should be designed together.
+- A team can own only as much as it can understand; architecture sets that cognitive load through
+  the number of components, technologies and integrations a team owns.
+- Ownership must be explicit; repository strategy, inner source and knowledge sharing decide how
+  code is built, shared and kept understood.
+- Delivery performance depends heavily on a loosely coupled architecture; measure it to find
+  architectural bottlenecks.
+- When many teams build a system, decentralize decisions through an advice process, principles and
+  records, with the architect as facilitator rather than gatekeeper.
+
+### 24.7.2 Review Questions
+
+1. What is the inverse Conway maneuver, and what are its limits (Section 24.1)?
+2. Which options exist to relieve an overloaded team, and how does the platform reduce cognitive
+   load (Section 24.2)?
+3. When would you choose a monorepo over a repository per team or bounded context (Section 24.3)?
+4. How does the advice process keep architecture decisions fast without losing quality, and what
+   does the architect do in it (Section 24.5)?
+5. In Section 24.6, how did the share of changes touching only one team change after the
+   reorganization, and why were layer-based teams not kept?
+
+## 24.8 Further Reading
 - Matthew Skelton and Manuel Pais, *Team Topologies* (2019): team types, interaction modes, cognitive load and
   the inverse Conway maneuver.
 - Nicole Forsgren, Jez Humble and Gene Kim, *Accelerate* (2018): delivery performance measures and the role
@@ -777,5 +802,10 @@ than a hundred, most of them made within teams with advice from others.
   architect.
 - Andrew Harmel-Law, *Facilitating Software Architecture* (2024): the advice process and decentralized
   architecture decisions. Recommended acquisition, not yet in the source library.
+- Matthew Skelton and Manuel Pais, *Team Topologies*, 2nd edition (2025): the revised edition of
+  team types, interaction modes and cognitive load; recommended acquisition, not yet in the source
+  library.
+- Frederick P. Brooks, Jr., *The Mythical Man-Month* (1975): communication overhead, conceptual
+  integrity and the limits of adding people to a late project.
 - *Solutions Architecture Handbook*, [Section 4.10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch04-architecture-governance.html#sec_4_10): teams and architecture, team types and cognitive load at
   organization level.

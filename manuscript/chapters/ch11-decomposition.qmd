@@ -769,8 +769,33 @@ evidence that would justify further splitting.
 - Service boundaries are reviewed periodically, and merging is considered as readily as splitting.
 :::
 
-## 11.8 Further Reading
+## 11.8 Chapter Review
 
+### 11.8.1 Key Takeaways
+
+- Distribution is a means, not an end: it buys independent scaling, release and fault isolation at
+  the cost of latency, partial failure and operational load.
+- A modular monolith is the default alternative; extract a service only when the team is ready to
+  operate it, with tracing, contract tests, its own pipeline and on-call.
+- Cut boundaries by business capability, volatility or team, and accept a candidate only when it
+  holds from more than one angle.
+- Granularity is a weighing of disintegrators against integrators; record the decision and revisit
+  it as the drivers change.
+- A service boundary is real only when its data is split with it; consistency across services then
+  relies on events, sagas and reconciliation.
+- Migrate incrementally with the strangler fig, branch by abstraction and parallel runs, each step
+  with a tested way back; watch for the distributed monolith and chatty services.
+
+### 11.8.2 Review Questions
+
+1. Which readiness conditions should be met before a first service is extracted, and why did the
+   checkout team delay its cut-over by three weeks (Section 11.1 and Section 11.7)?
+2. How would you validate a candidate service boundary before committing to it (Section 11.2)?
+3. What are the options for a service that needs data owned by another service, and what does each
+   cost (Section 11.4)?
+4. Which symptoms reveal a distributed monolith, and how can they be detected early (Section 11.6)?
+
+## 11.9 Further Reading
 - Sam Newman, *Building Microservices*, 2nd edition (2021): service boundaries, data ownership,
   communication and the costs of microservices.
 - Sam Newman, *Monolith to Microservices* (2020): the strangler fig, branch by abstraction, parallel run
@@ -782,5 +807,8 @@ evidence that would justify further splitting.
   subdomain, sagas and the database-per-service pattern.
 - Mark Richards, *Microservices Antipatterns and Pitfalls* (2016): common decomposition mistakes and
   their remedies.
+- Nick Tune and Jean-Georges Perrin, *Architecture Modernization* (2024): aligning the decomposition
+  and incremental modernization of a legacy system with business strategy and team structure;
+  recommended acquisition, not yet in the source library.
 - *Solutions Architecture Handbook*, Sections [11.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_1) and [18.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html#sec_18_1): decomposition and modernization across a
   portfolio of systems.

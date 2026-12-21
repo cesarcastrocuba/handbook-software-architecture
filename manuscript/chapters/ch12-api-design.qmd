@@ -785,8 +785,38 @@ the API fell by two thirds.
 - Long-running work returns a queryable resource with clear terminal states, and bulk operations report per-item results.
 :::
 
-## 12.8 Further Reading
+## 12.8 Chapter Review
 
+### 12.8.1 Key Takeaways
+
+- Choose the API style from the interactions it must serve: resources for stable, cacheable access;
+  RPC for actions; queries for flexible reads; asynchronous APIs for events and long work.
+- Design operations from consumer goals in the domain's language, and keep a style guide so that
+  every API in the system behaves the same way.
+- Most consumer problems come from errors, large results and retries; standardize error formats,
+  page with cursors and make unsafe operations idempotent.
+- Evolve an API without forcing consumers to change at the same time: prefer compatible change,
+  version only for breaking change, and retire old versions on a published schedule.
+- A machine-readable specification sits at the centre of the API lifecycle; consumer-driven contract
+  tests keep the implementation honest.
+- Design security into each operation: coarse controls at the gateway, object-level authorization in
+  the component that owns the data.
+
+### 12.8.2 Review Questions
+
+1. Why should an API be designed from consumer goals rather than from the provider's data model
+   (Section 12.2)?
+2. How does an idempotency key make a retried order creation safe, and what must the provider store
+   to honour it (Section 12.3)?
+3. When would you introduce a new major version, and when is expand and contract within one version
+   enough (Section 12.4)?
+4. Why does object-level authorization belong in the owning component rather than only at the
+   gateway (Section 12.6)?
+5. In Section 12.7, how was "place an order and know its outcome" designed as a long-running
+   operation, and what did consumer prototypes against the mock server reveal before any code was
+   written?
+
+## 12.9 Further Reading
 - Arnaud Lauret, *The Design of Web APIs*, 2nd edition (2025): designing APIs from consumer goals,
   resource modeling, errors and evolution.
 - Neil Madden, *API Security in Action* (2020): authentication, authorization, tokens and
@@ -796,6 +826,9 @@ the API fell by two thirds.
 - Daniel Jacobson, Greg Brail and Dan Woods, *APIs: A Strategy Guide* (2012): APIs as products and
   their business context.
 - IETF, RFC 9457, "Problem Details for HTTP APIs" (2023): a standard error format.
+- Olaf Zimmermann, Mirko Stocker, Daniel Lübke, Uwe Zdun and Cesare Pautasso, *Patterns for API
+  Design* (2023): a pattern language for API roles, message structure, quality and evolution;
+  recommended acquisition, not yet in the source library.
 - *Solutions Architecture Handbook*, [Section 10.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html#sec_10_2) and [Chapter 13](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html): integration contracts and security
   across systems.
 - Section 12.6 in the security trilogy: *Security Architecture Handbook*, [Chapter 17, Application and API Security Architecture]({SEC:17}).

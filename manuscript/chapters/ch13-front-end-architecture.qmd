@@ -787,8 +787,34 @@ enforced and the build pipeline was split by feature tests.
 - Front-end tests follow feature boundaries, with contract tests against the backend for frontend and few browser journeys.
 :::
 
-## 13.9 Further Reading
+## 13.9 Chapter Review
 
+### 13.9.1 Key Takeaways
+
+- Choose the rendering model per route: static or server rendering for fast first visits and search,
+  client rendering for rich interaction after load.
+- Separate the kinds of client state; server data belongs in a fetching cache, interface state as
+  close to its component as possible, shareable state in the URL.
+- A backend for frontend shapes data for the screens of one client and can keep access tokens out of
+  the browser.
+- Components and a design system decide how consistently and how fast features are added;
+  micro-frontends solve an organizational problem and add real technical cost.
+- Offline-capable clients need an explicit synchronization and conflict policy, because installed
+  versions and connectivity are outside the provider's control.
+- Performance and accessibility are architectural qualities: set budgets, check them in the build
+  and watch them in real-user data.
+
+### 13.9.2 Review Questions
+
+1. How would you choose between server-side, static and client-side rendering for a product page and
+   for the checkout (Section 13.1)?
+2. Why did holding prices in a long-lived global store cause inconsistencies, and where should
+   server data live instead (Section 13.2 and Section 13.8)?
+3. What belongs in a backend for frontend, and what must stay in the domain services (Section 13.3)?
+4. When are micro-frontends worth their cost compared with a modular front end in one repository
+   (Section 13.5)?
+
+## 13.10 Further Reading
 - Luca Mezzalira, *Building Micro-Frontends* (2021): principles, composition approaches and
   organizational aspects of micro-frontends.
 - Ilya Grigorik, *High Performance Browser Networking* (2013): networking fundamentals that determine web

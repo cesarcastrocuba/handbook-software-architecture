@@ -773,8 +773,35 @@ released with expand-and-contract without downtime.
 - Hot cache entries are protected against stampedes with coalescing, jittered expiry or early refresh.
 :::
 
-## 10.9 Further Reading
+## 10.9 Chapter Review
 
+### 10.9.1 Key Takeaways
+
+- Choose the data model and storage engine from the context's read and write access patterns, and
+  keep identifiers under the application's control.
+- Object-relational mapping decides how much the store constrains the model; most performance
+  problems hide in its defaults, so measure the queries it issues.
+- Transactions and isolation levels rarely guarantee what a design assumes; protect decisions on
+  current data with version checks, conditional updates or constraints.
+- CQRS and read models pay off when reads and writes have different shapes or loads; event sourcing
+  adds history at the cost of evolving events and projections.
+- A cache trades freshness for latency and load; decide how each cached value is kept fresh and
+  guard against stampedes and hot keys.
+- Evolve schemas with backward-compatible expand-and-contract steps and batched backfills, so old
+  and new code can run against the same data.
+
+### 10.9.2 Review Questions
+
+1. Which access patterns favour a relational model over a document model, and why did the Ordering
+   context keep a relational store (Section 10.1 and Section 10.8)?
+2. Which anomalies, such as lost updates, can occur below serializable isolation, and how would you
+   protect a stock reservation from them (Section 10.3)?
+3. When is full CQRS with separate read stores worth its cost, and when is separate query code over
+   the same tables enough (Section 10.4)?
+4. Why is renaming a column in the same release as the code change a destructive migration, and how
+   would expand and contract avoid it (Section 10.7)?
+
+## 10.10 Further Reading
 - Martin Kleppmann, *Designing Data-Intensive Applications* (2017): data models, storage engines,
   transactions and isolation anomalies, replication, and derived data.
 - Martin Fowler, *Patterns of Enterprise Application Architecture* (2002): data mapper, unit of work,
@@ -784,5 +811,10 @@ released with expand-and-contract without downtime.
   and transition periods; recommended acquisition, not yet in the source library.
 - Greg Young, *Versioning in an Event Sourced System* (Leanpub): techniques for evolving events;
   recommended acquisition, not yet in the source library.
+- Martin Kleppmann and Chris Riccomini, *Designing Data-Intensive Applications*, 2nd edition (2026):
+  the revised edition, covering storage engines, replication, transactions and stream processing;
+  recommended acquisition, not yet in the source library.
+- Alex Petrov, *Database Internals* (2019): how storage engines and distributed databases work,
+  behind the choices of Section 10.1.
 - *Solutions Architecture Handbook*, [Chapter 9](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch09-data-architecture.html): data architecture across systems, including data
   platforms, governance and analytics.

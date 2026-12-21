@@ -7,11 +7,12 @@
 | Version | 0.1 |
 | Date | 2026-12-07 |
 | Depends on | [Editorial brief](brief.md) approval (Gate 1) |
-| Profile | `standard` `1.1.0` |
+| Profile | `standard` `1.2.0` (chapter review, `HF-DEC-015`; `1.1.0` until the 2026-12-21 pilot) |
 | Pilot | Section 5.2 Hexagonal Architecture (Ports and Adapters), in `manuscript/chapters/ch05-domain-centric-architectures.qmd` — **approved, Gate 3, 2026-12-07** (merge of PR #2) |
 
 Every chapter opens with *When to Use This Chapter* and *Key Takeaway* and ends with a *Worked
-Example* (with its *Review Checklist*) and *Further Reading*; those elements are not repeated below.
+Example* (with its *Review Checklist*), a *Chapter Review* (*Key Takeaways* and *Review Questions*,
+profile `1.2.0`) and *Further Reading*; those elements are not repeated below.
 "SA" refers to the *Solutions Architecture Handbook*; a ⚠ marks a topic with a counterpart there,
 treated here at design and code level with a cross-reference.
 

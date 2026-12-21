@@ -769,8 +769,34 @@ formed to own it.
 - The style decision is recorded with its revisit triggers and the expected migration path.
 :::
 
-## 4.9 Further Reading
+## 4.9 Chapter Review
 
+### 4.9.1 Key Takeaways
+
+- Compare styles on two axes, technical or domain partitioning and monolithic or distributed
+  deployment, before comparing their names.
+- Layering is sound inside a domain module or a small application, but as the top-level structure it
+  spreads most features across every layer.
+- A modular monolith or a few coarse-grained services give domain partitioning without the operating
+  cost of fine-grained services; event-driven and space-based styles trade simplicity for decoupling
+  and extreme load.
+- Microservices and serverless functions pay off only when granularity disintegrators outweigh
+  integrators such as shared transactions and team capacity.
+- Most systems need one primary style with local variations; choose it by trade-off analysis against
+  ranked characteristics, record the decision and name the triggers that would reopen it.
+
+### 4.9.2 Review Questions
+
+1. Why does the top-level partitioning, by technical role or by domain, matter more for everyday
+   change than the choice of deployment topology (Section 4.1)?
+2. When is a modular monolith a better choice than service-based architecture, and how does each
+   handle data (Section 4.4)?
+3. Which granularity disintegrators and integrators would you weigh before making a capability its
+   own service (Section 4.6)?
+4. Why did the checkout team reject microservices, and which revisit triggers in its decision record
+   would justify reconsidering them (Section 4.8)?
+
+## 4.10 Further Reading
 - Mark Richards and Neal Ford, *Fundamentals of Software Architecture* (2020): the style taxonomy,
   architecture quanta and the comparison of layered, pipeline, microkernel, service-based,
   event-driven, space-based and microservices styles.
@@ -781,5 +807,8 @@ formed to own it.
 - Frank Buschmann, Regine Meunier, Hans Rohnert, Peter Sommerlad and Michael Stal,
   *Pattern-Oriented Software Architecture, Volume 1: A System of Patterns* (1996): layers, pipes and
   filters, broker and microkernel as architectural patterns.
+- Mark Richards and Neal Ford, *Fundamentals of Software Architecture*, 2nd edition (2025): the
+  style catalogue revised, with updated comparisons against characteristics; recommended
+  acquisition, not yet in the source library.
 - *Solutions Architecture Handbook*, [Section 11.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_1): architectural styles at solution level, and
   [Chapter 17](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch17-platform-architecture.html) on the platforms that distributed styles depend on.

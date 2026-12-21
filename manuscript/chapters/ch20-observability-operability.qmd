@@ -633,8 +633,33 @@ customers, and telemetry costs stayed within the budget agreed with the platform
 - Instrumentation and operational readiness are part of the definition of done for each change.
 :::
 
-## 20.7 Further Reading
+## 20.7 Chapter Review
 
+### 20.7.1 Key Takeaways
+
+- Observability, understanding a system's state from its outputs, depends on instrumentation
+  designed into the code: structured events, metrics and traces through vendor-neutral libraries.
+- Telemetry has a cost; design for useful high-cardinality attributes while controlling volume
+  through sampling.
+- Operability hooks, such as health and readiness signals, access-controlled diagnostics and safe
+  runtime controls, are built by developers, not added by operations.
+- Service-level objectives turn signals into decisions: alert on the burn rate of an error budget,
+  not on CPU or on every dependency error.
+- Treat observability as part of every change: tested telemetry contracts and an operational
+  readiness check in the definition of done.
+
+### 20.7.2 Review Questions
+
+1. Why are wide structured events with traces more useful than free-text logs when a failure was not
+   anticipated (Section 20.1)?
+2. What is the difference between a health signal and a readiness signal, and what can go wrong when
+   they are confused (Section 20.2)?
+3. How does an error budget decide whether a team works on features or on reliability, and how do
+   burn-rate alerts use it (Section 20.3)?
+4. In Section 20.6, which changes reduced alerts from about forty a week to three and the time to
+   diagnosis from two hours to fifteen minutes?
+
+## 20.8 Further Reading
 - Charity Majors, Liz Fong-Jones and George Miranda, *Observability Engineering* (2022):
   observability, structured events, high-cardinality analysis and service-level objectives.
 - Steve Flanders, *Mastering OpenTelemetry and Observability* (2025): vendor-neutral
@@ -642,6 +667,8 @@ customers, and telemetry costs stayed within the budget agreed with the platform
 - Jamie Riedesel, *Software Telemetry* (2021): designing, operating and governing telemetry   pipelines.
 - Alex Hidalgo, *Implementing Service Level Objectives* (2020): indicators, objectives, error
   budgets and burn-rate alerting. Recommended acquisition.
+- David N. Blank-Edelman, *Becoming SRE* (2024): introducing reliability practices, objectives and
+  incident learning in a team.
 - *Solutions Architecture Handbook*, [Chapter 14](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch14-observability-reliability-and-sre.html): telemetry architecture, service-level management,
   incident response and reliability engineering across systems.
 - Section 20.1 in the security trilogy: *Detection and Incident Response Handbook*, [Section 5.1, Log Sources and Coverage]({DIR:5.1}) and [Chapter 9, Cloud and SaaS Detection]({DIR:9}).

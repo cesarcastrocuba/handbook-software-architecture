@@ -749,8 +749,32 @@ longer than code separation and should be planned from the start, not left for t
 - Modules likely to be extracted avoid shared transactions and fine-grained calls.
 :::
 
-## 6.7 Further Reading
+## 6.7 Chapter Review
 
+### 6.7.1 Key Takeaways
+
+- A module boundary decides which changes stay local; draw it around business capabilities or
+  bounded contexts and check it against change history.
+- A good module interface is narrow, deep, stable and expressed in the module's own business terms;
+  shared kernels and common code are exceptions to keep small.
+- Boundaries erode one shortcut at a time unless the build enforces them, through separate build
+  units, architecture tests or both.
+- Modules collaborate through calls, events and owned data; another module's data is read through
+  its owner's interface or a local read model, never by direct table access.
+- Split a module when its parts change for different reasons, merge modules that always change
+  together, and prepare a module for extraction before it becomes a service.
+
+### 6.7.2 Review Questions
+
+1. Which signals tell you that a module boundary is in the wrong place (Section 6.1)?
+2. When is a shared kernel type the right way to represent a concept used by several modules, and
+   when should one module own it (Section 6.2)?
+3. How would you introduce enforced boundaries into an existing code base that already has many
+   violations (Section 6.3)?
+4. In Section 6.6, why were Cart and Pricing merged into one module, and why did Ordering drive
+   Payment through commands on queues even though both run in one deployable?
+
+## 6.8 Further Reading
 - Neal Ford, Mark Richards, Pramod Sadalage and Zhamak Dehghani, *Software Architecture: The Hard
   Parts* (2022): granularity disintegrators and integrators, data ownership and decomposition.
 - Mark Richards and Neal Ford, *Fundamentals of Software Architecture* (2020): modularity, cohesion,

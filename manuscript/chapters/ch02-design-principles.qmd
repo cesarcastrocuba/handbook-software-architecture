@@ -758,14 +758,42 @@ the composition root. The cycle check has since rejected two attempts to import 
 - Extension points exist for known variations, not speculative ones, and variation uses composition rather than deep inheritance.
 :::
 
-## 2.8 Further Reading
+## 2.8 Chapter Review
 
+### 2.8.1 Key Takeaways
+
+- The aim of design is to keep the complexity of the solution close to the complexity of the
+  problem, so that a developer needs to understand less to change the code safely.
+- Prefer deep modules, a simple interface over substantial behaviour, and tolerate duplication until
+  the rule of three shows a real shared concept.
+- Cohesion, coupling and connascence describe structural quality; weaken strong forms of connascence
+  and keep them inside a module, never across a boundary.
+- Each module should hide a design decision that is likely to change; encapsulation and the Law of
+  Demeter limit what callers know about it.
+- SOLID and the component principles apply the same ideas at class and package scale: point
+  dependencies toward what changes least and avoid cycles.
+- A composition root that wires dependencies in one place makes inversion of control practical and
+  keeps third-party libraries at the edge.
+
+### 2.8.2 Review Questions
+
+1. What distinguishes essential from accidental complexity, and which symptoms show that accidental
+   complexity is growing (Section 2.1)?
+2. Why is connascence of meaning across modules, such as raw currency codes passed as strings, more
+   harmful than the same connascence inside one module (Section 2.2)?
+3. When should you add an extension point now, and when should you wait for the second variant
+   (Section 2.4)?
+4. In the pricing case of Section 2.7, which changes reduced the files touched per pricing change
+   from a median of nine to two, and why were two candidate refactorings left alone?
+
+## 2.9 Further Reading
 - Robert C. Martin, *Clean Architecture* (2018): the SOLID principles and the component cohesion and
   coupling principles, including the main sequence.
 - Robert C. Martin, *Agile Software Development: Principles, Patterns, and Practices* (first
   published 2002): the original presentation of the SOLID principles with worked examples.
-- John Ousterhout, *A Philosophy of Software Design*: deep modules, information hiding and the
-  symptoms of complexity (Section 2.1); recommended acquisition, not yet in the source library.
+- John Ousterhout, *A Philosophy of Software Design*, 2nd edition (2021): deep modules, information
+  hiding and the symptoms of complexity (Section 2.1); recommended acquisition, not yet in the
+  source library.
 - Mark Seemann, *Code That Fits in Your Head* (2022): heuristics for keeping code within human
   cognitive limits.
 - Steven van Deursen and Mark Seemann, *Dependency Injection: Principles, Practices, and Patterns*
@@ -774,4 +802,9 @@ the composition root. The cycle check has since rejected two attempts to import 
   cohesion, separation of concerns, abstraction and coupling.
 - Mark Richards and Neal Ford, *Fundamentals of Software Architecture* (2020): connascence and
   modularity metrics.
+- Vlad Khononov, *Balancing Coupling in Software Design* (2024): coupling described by its strength,
+  distance and volatility, and how to balance them across modules and services; recommended
+  acquisition, not yet in the source library.
+- Kent Beck, *Tidy First?* (2023): small structural changes before behaviour changes, and the
+  economics of when to tidy; recommended acquisition, not yet in the source library.
 - *Solutions Architecture Handbook*, [Chapter 2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch02-architecture-principles.html): architecture principles at solution level.

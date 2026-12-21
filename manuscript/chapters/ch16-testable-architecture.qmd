@@ -1082,8 +1082,36 @@ shared test week was retired.
   build, with a baseline that only shrinks.
 :::
 
-## 16.10 Further Reading
+## 16.10 Chapter Review
 
+### 16.10.1 Key Takeaways
+
+- Testability is designed in: seams, ports and a functional core let behaviour be exercised and
+  observed without its infrastructure, and time, randomness and concurrency must be controllable.
+- Good unit tests protect against regressions, resist refactoring and run fast; test behaviour
+  through public interfaces and use doubles mainly for shared and external dependencies.
+- Test-driven and outside-in development use tests to drive design; tests that are hard to write are
+  feedback about the design.
+- Integration tests prove adapters against real infrastructure, component tests prove a component in
+  isolation, and only a few end-to-end tests are needed on top.
+- Consumer-driven contracts catch incompatible changes between teams in the build, without shared
+  end-to-end environments.
+- A complete portfolio adds tests for specific risks, such as performance, failure, attack and
+  structural erosion, each placed where it runs reliably and cheaply.
+
+### 16.10.2 Review Questions
+
+1. Where should the main test boundary of a component lie, and how does a functional core change the
+   answer (Section 16.1)?
+2. What distinguishes the classical and mockist styles of unit testing, and why does excessive
+   mocking make refactoring harder (Section 16.2)?
+3. What can consumer-driven contract tests prove, and what can they not prove (Section 16.5)?
+4. Which kinds of performance test would you run on every change, which on a schedule and which in
+   production (Section 16.7)?
+5. In Section 16.9, what replaced the three-hour nightly browser suite, and which defect did the new
+   component tests reveal?
+
+## 16.11 Further Reading
 - Ian Molyneaux, *The Art of Application Performance Testing* (2009): kinds of performance test and
   workload modeling.
 - Dinesh Rajput, *Hands-On Microservices — Monitoring and Testing* (2018): performance and continuous
@@ -1097,5 +1125,7 @@ shared test week was retired.
   characterization tests.
 - John Ferguson Smart, *BDD in Action* (2015): behaviour-driven development and living documentation.
 - Kamil Nicieja, *Writing Great Specifications* (2018): specification by example and Gherkin style.
+- Lisa Crispin and Janet Gregory, *Agile Testing* (2009): the testing quadrants and the whole-team
+  approach to a test portfolio.
 - *Solutions Architecture Handbook*, [Chapter 16](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch16-testing-and-quality-verification.html): test strategy, environments and quality attribute
   testing across systems.

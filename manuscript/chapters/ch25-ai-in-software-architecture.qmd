@@ -839,8 +839,37 @@ reference for later changes, including the confirmed-action option the team is n
   AI review findings are confirmed by people.
 :::
 
-## 25.7 Further Reading
+## 25.7 Chapter Review
 
+### 25.7.1 Key Takeaways
+
+- Put a model behind a port and treat prompts and outputs as contracts; give a model-backed
+  component only the autonomy and tools its task needs.
+- Correctness of a model-backed component is a measured rate, so evaluation sets become the tests
+  that gate a release.
+- Latency, cost, security, privacy and versioning of model behaviour are quality attributes to
+  design for, with fallbacks and observability.
+- Coding agents make code cheaper to produce, not to review; humans remain accountable for every
+  change they merge.
+- Specifications, tests and plans determine what an agent produces; choose spec-driven, test-driven
+  or plan-then-execute work according to the change.
+- When code is produced faster, the architecture erodes faster unless module boundaries, fitness
+  functions and quality gates check it automatically.
+
+### 25.7.2 Review Questions
+
+1. Why should a model be reached through a port, and what does treating its output as a contract
+   require (Section 25.1)?
+2. How does an evaluation set replace example-based tests for a model-backed component, and what
+   should it gate (Section 25.2)?
+3. How much autonomy should coding agents have in a repository, and what keeps human review
+   meaningful (Section 25.3)?
+4. Which erosion patterns are common in generated code, and which automated rules catch them
+   (Section 25.5)?
+5. In Section 25.6, which evaluation gates had to be met before each widening step of the
+   order-support assistant?
+
+## 25.8 Further Reading
 - John Berryman and Albert Ziegler, *Prompt Engineering for LLMs* (2025): prompt structure, context
   assembly and the design of applications around language models.
 - Olivier Caelen and Marie-Alice Blete, *Developing Apps with GPT-4 and ChatGPT* (2023): integrating
@@ -864,6 +893,10 @@ reference for later changes, including the confirmed-action option the team is n
 - NIST, *Artificial Intelligence Risk Management Framework* (AI RMF 1.0, 2023); ISO/IEC 42001:2023
   and ISO/IEC 42005:2025; Regulation (EU) 2024/1689 (Artificial Intelligence Act), as amended by
   Regulation (EU) 2026/1744: the governance frameworks and regulation behind the team's agreements.
+- DORA, *State of AI-assisted Software Development* (2025): survey research on how AI assistance
+  affects delivery throughput, stability and the practices that make it work.
+- Daniel J. Barrett, *Responsible Software Engineering* (2025): case studies on fairness, safety,
+  privacy and accountability in engineering practice.
 - *Solutions Architecture Handbook*,
   [Chapter 19](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch19-ai-and-machine-learning-architecture.html):
   AI solution architecture across systems, including knowledge platforms, model selection, AI

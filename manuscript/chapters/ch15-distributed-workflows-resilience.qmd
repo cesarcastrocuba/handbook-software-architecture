@@ -807,8 +807,36 @@ unrecorded charges since the rebuild.
 - Saga instances have durable state, step timeouts and age alerts; outbox lag and table size are monitored.
 :::
 
-## 15.8 Further Reading
+## 15.8 Chapter Review
 
+### 15.8.1 Key Takeaways
+
+- Distributed designs fail through partial failure, ambiguous outcomes and cascades; a timeout does
+  not tell the caller whether the work was done.
+- Sagas replace distributed transactions with local transactions and compensations; orchestration
+  keeps the workflow visible, choreography keeps components independent.
+- The transactional outbox and inbox solve the dual-write problem, so a state change and its message
+  are never lost or duplicated in effect.
+- Every synchronous call needs a timeout within the caller's deadline, bounded retries with backoff
+  and jitter, and a circuit breaker with a fallback where degradation is acceptable.
+- Bulkheads, backpressure and load shedding protect capacity, so that one workload or one slow
+  dependency cannot take the whole component down.
+- Resilience logic can live in code, a shared library or a sidecar; place it where it stays
+  consistent across components and languages.
+
+### 15.8.2 Review Questions
+
+1. How should a caller resolve an ambiguous outcome, such as a payment call that timed out after the
+   card may have been charged (Section 15.1)?
+2. When would you coordinate a workflow by orchestration rather than choreography, and how do pivot
+   steps shape the compensations (Section 15.2)?
+3. What is the dual-write problem, and how do the transactional outbox and change data capture solve
+   it (Section 15.3)?
+4. Why can retries make an outage worse, and what limits them (Section 15.4)?
+5. In Section 15.7, what replaced the distributed transaction and the 60-second payment timeout, and
+   which operated processes did the new design create?
+
+## 15.9 Further Reading
 - Chris Richardson, *Microservices Patterns* (2019): sagas, transactional outbox, idempotent consumers
   and service communication patterns.
 - Brendan Burns, *Designing Distributed Systems* (2018): sidecar, ambassador, adapter, sharding and

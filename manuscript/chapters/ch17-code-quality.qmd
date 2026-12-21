@@ -909,8 +909,37 @@ first week, against three weeks before.
   and hotspots, is measured, reviewed where decisions are made and never used as a target.
 :::
 
-## 17.8 Further Reading
+## 17.8 Chapter Review
 
+### 17.8.1 Key Takeaways
+
+- Code is read far more often than written; names from the domain language, deep functions and
+  classes, and one consistent error-handling strategy keep it readable at scale.
+- Refactoring is continuous, small and behaviour-preserving; code smells are triggers, and tests and
+  tools make each step safe.
+- Code review is architecture practice: review small changes for design and boundaries, and leave
+  formatting to tools.
+- Static analysis and quality gates check what tools can check; block on new and changed code and
+  ratchet an existing code base instead of demanding perfection at once.
+- Metrics such as complexity, coupling, churn and hotspots are prompts for attention, never targets
+  in themselves.
+- Quality is sustained by professional practice: ownership, the ability to negotiate scope rather
+  than quality, deliberate learning and a sustainable pace.
+
+### 17.8.2 Review Questions
+
+1. Why is error handling a design decision, and what single strategy did the Order service team
+   adopt (Section 17.1 and Section 17.7)?
+2. When is a planned large-scale refactoring or a rewrite justified instead of continuous
+   refactoring (Section 17.2)?
+3. What should a reviewer look for in a change to protect the architecture, and what should be left
+   to tools (Section 17.3)?
+4. How does a ratchet introduce a quality gate on a code base with many existing violations
+   (Section 17.4)?
+5. Why can a metric used as a target make code worse, and how should churn and hotspots be used
+   instead (Section 17.5)?
+
+## 17.9 Further Reading
 - Martin Fowler, *Refactoring: Improving the Design of Existing Code* (1999): the refactoring catalogue
   and code smells. The second edition (2018) is a recommended acquisition, not yet in the source library.
 - Robert C. Martin, *Clean Code* (2008): naming, functions, comments and formatting.
@@ -929,6 +958,11 @@ first week, against three weeks before.
   Transactions on Software Engineering* 20(6) (1994): coupling, cohesion and inheritance metrics.
 - Adam Tornhill, *Your Code as a Crime Scene*, 2nd edition (2024): hotspots, change coupling and
   other metrics from version-control history. Recommended acquisition, not yet in the source library.
-- John Ousterhout, *A Philosophy of Software Design*: deep modules, interface comments and complexity.
+- John Ousterhout, *A Philosophy of Software Design*, 2nd edition (2021): deep modules, interface
+  comments and complexity.
   Recommended acquisition, not yet in the source library.
+- Gergely Orosz, *The Software Engineer's Guidebook* (2024): code review, ownership and professional
+  practice across career levels.
+- Christian Ciceri et al., *Software Architecture Metrics* (2022): metrics for modularity, coupling
+  and delivery used in architecture reviews; recommended acquisition, not yet in the source library.
 - Section 17.3 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 6, Secure Code Review]({SSD:6}).
