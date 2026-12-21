@@ -7,6 +7,7 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Atchison, L. *Architecting for Scale*, 2nd ed. O’Reilly, 2020.
 - Bass, L., Clements, P. and Kazman, R. *Software Architecture in Practice*, 4th ed. Addison-Wesley, 2022.
 - Brown, S. *Software Architecture for Developers, Volume 2: Visualise, Document and Explore Your Software Architecture*. Leanpub, 2019.
+- Ciceri, C., Farley, D., Ford, N., Harmel-Law, A., Keeling, M., Lilienthal, C., Rosa, J., von Zitzewitz, A., Weiss, R. and Woods, E. *Software Architecture Metrics*. O’Reilly, 2022. Recommended acquisition.
 - Farley, D. *Modern Software Engineering*. Addison-Wesley, 2022.
 - Ford, N., Parsons, R., Kua, P. and Sadalage, P. *Building Evolutionary Architectures*, 2nd ed. O’Reilly, 2022. Recommended acquisition.
 - Ford, N., Richards, M., Sadalage, P. and Dehghani, Z. *Software Architecture: The Hard Parts*. O’Reilly, 2022.
@@ -15,20 +16,25 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - ISO/IEC 25010:2023. *Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model*.
 - ISO/IEC/IEEE 42010:2022. *Software, systems and enterprise — Architecture description*.
 - Poltorak, D. *Architectural Metapatterns: The Pattern Language of Software Architecture*. Self-published, 2025.
+- Richards, M. and Ford, N. *Fundamentals of Software Architecture*, 2nd ed. O’Reilly, 2025. Recommended acquisition.
 - Richards, M. and Ford, N. *Fundamentals of Software Architecture*. O’Reilly, 2020.
 
 ## Design Principles and Code Quality
 
+- Beck, K. *Tidy First?* O’Reilly, 2023. Recommended acquisition.
 - Campbell, G. A. *Cognitive Complexity: A New Way of Measuring Understandability*. SonarSource white paper, 2018.
 - Chidamber, S. R. and Kemerer, C. F. “A Metrics Suite for Object Oriented Design.” *IEEE Transactions on Software Engineering* 20(6), 1994, pp. 476–493.
 - Feathers, M. C. *Working Effectively with Legacy Code*. Prentice Hall, 2005.
+- Fowler, M. *Refactoring: Improving the Design of Existing Code*, 2nd ed. Addison-Wesley, 2018. Recommended acquisition.
 - Fowler, M. *Refactoring: Improving the Design of Existing Code*. Addison-Wesley, 1999.
+- Khononov, V. *Balancing Coupling in Software Design*. Addison-Wesley, 2024. Recommended acquisition.
 - Lemaire, M. *Refactoring at Scale*. O’Reilly, 2021.
 - Martin, R. C. *Agile Software Development: Principles, Patterns, and Practices*. Pearson, first published 2002.
 - Martin, R. C. *Clean Code: A Handbook of Agile Software Craftsmanship*. Prentice Hall, 2008.
 - Martin, R. C. *The Clean Coder: A Code of Conduct for Professional Programmers*. Prentice Hall, 2011.
 - McCabe, T. J. “A Complexity Measure.” *IEEE Transactions on Software Engineering* SE-2(4), 1976, pp. 308–320.
-- Ousterhout, J. *A Philosophy of Software Design*. Yaknyam Press. Recommended acquisition.
+- Orosz, G. *The Software Engineer’s Guidebook*. Pragmatic Engineer, 2024.
+- Ousterhout, J. *A Philosophy of Software Design*, 2nd ed. Yaknyam Press, 2021. Recommended acquisition.
 - Parnas, D. L. “On the Criteria to Be Used in Decomposing Systems into Modules.” *Communications of the ACM* 15(12), 1972, pp. 1053–1058.
 - Savoia, A. and Evans, B. *CRAP metric and Crap4j*. 2007.
 - Seemann, M. *Code That Fits in Your Head: Heuristics for Software Engineering*. Addison-Wesley, 2022.
@@ -58,13 +64,19 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Brandolini, A. *Introducing EventStorming*. Leanpub. Recommended acquisition.
 - Evans, E. *Domain-Driven Design: Tackling Complexity in the Heart of Software*. Addison-Wesley, 2003.
 - Khononov, V. *Learning Domain-Driven Design*. O’Reilly, 2022.
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O’Reilly, 2026. Recommended acquisition.
 - Kleppmann, M. *Designing Data-Intensive Applications*. O’Reilly, 2017.
+- Millett, S. and Tune, N. *Patterns, Principles, and Practices of Domain-Driven Design*. Wiley, 2015.
+- Petrov, A. *Database Internals*. O’Reilly, 2019.
+- Vernon, V. *Domain-Driven Design Distilled*. Addison-Wesley, 2016.
 - Vernon, V. *Implementing Domain-Driven Design*. Addison-Wesley, 2013.
 - Wlaschin, S. *Domain Modeling Made Functional*. Pragmatic Bookshelf, 2018. Recommended acquisition.
 - Young, G. *Versioning in an Event Sourced System*. Leanpub. Recommended acquisition.
 
 ## Distribution, APIs and Messaging
 
+- Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O’Reilly, 2018.
+- Bellemare, A. *Building an Event-Driven Data Mesh*. O’Reilly, 2023.
 - Bellemare, A. *Building Event-Driven Microservices*. O’Reilly, 2020.
 - Burns, B. *Designing Distributed Systems*. O’Reilly, 2018.
 - Hohpe, G. and Woolf, B. *Enterprise Integration Patterns*. Addison-Wesley, 2003.
@@ -80,6 +92,8 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Nygard, M. T. *Release It! Design and Deploy Production-Ready Software*, 2nd ed. Pragmatic Bookshelf, 2018. Recommended acquisition.
 - Richards, M. *Microservices Antipatterns and Pitfalls*. O’Reilly, 2016.
 - Richardson, C. *Microservices Patterns*. Manning, 2019.
+- Tune, N. and Perrin, J.-G. *Architecture Modernization: Socio-Technical Alignment of Software, Strategy, and Structure*. Manning, 2024. Recommended acquisition.
+- Zimmermann, O., Stocker, M., Lübke, D., Zdun, U. and Pautasso, C. *Patterns for API Design: Simplifying Integration with Loosely Coupled Message Exchanges*. Addison-Wesley, 2023. Recommended acquisition.
 
 ## Client and Front-End Architecture
 
@@ -91,6 +105,7 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 ## Testing and Specification
 
 - Beck, K. *Test-Driven Development: By Example*. Addison-Wesley, 2002.
+- Crispin, L. and Gregory, J. *Agile Testing: A Practical Guide for Testers and Agile Teams*. Addison-Wesley, 2009.
 - Freeman, S. and Pryce, N. *Growing Object-Oriented Software, Guided by Tests*. Addison-Wesley, 2010.
 - Khorikov, V. *Unit Testing: Principles, Practices, and Patterns*. Manning, 2020.
 - Nicieja, K. *Writing Great Specifications*. Manning, 2018.
@@ -106,8 +121,11 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - OpenSSF. *Supply-chain Levels for Software Artifacts (SLSA)*. slsa.dev.
 - OWASP. *API Security Top 10*, 2023 edition.
 - OWASP. *Application Security Verification Standard (ASVS)*, version 5.0.0, 2025.
+- OWASP. *OWASP Top 10:2025*. owasp.org, 2025.
 - OWASP. *Web Security Testing Guide (WSTG)*, version 4.2, 2020.
+- Richer, J. and Sanso, A. *OAuth 2 in Action*. Manning, 2017.
 - Siriwardena, P. and Dias, N. *Microservices Security in Action*. Manning, 2020.
+- Siriwardena, P. *OpenID Connect in Action*. Manning, 2023.
 - Software Engineering Institute. *SEI CERT Coding Standards*. Carnegie Mellon University.
 - Stallings, W. *Cryptography and Network Security: Principles and Practice*, 8th ed. Pearson, 2023.
 - Tarandach, I. and Coles, M. J. *Threat Modeling: A Practical Guide for Development Teams*. O’Reilly, 2020.
@@ -115,6 +133,7 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 ## Performance, Observability and Deployment
 
 - Beyer, B., Jones, C., Petoff, J. and Murphy, N. R. (eds.) *Site Reliability Engineering: How Google Runs Production Systems*. O’Reilly, 2016.
+- Blank-Edelman, D. N. *Becoming SRE*. O’Reilly, 2024.
 - Breshears, C. *The Art of Concurrency*. O’Reilly, 2009.
 - Davis, C. *Cloud Native Patterns*. Manning, 2019.
 - Flanders, S. *Mastering OpenTelemetry and Observability*. Wiley, 2025.
@@ -124,25 +143,31 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Ibryam, B. and Huß, R. *Kubernetes Patterns*. O’Reilly, 2019.
 - Majors, C., Fong-Jones, L. and Miranda, G. *Observability Engineering*. O’Reilly, 2022.
 - Molyneaux, I. *The Art of Application Performance Testing*. O’Reilly, 2009.
+- Morris, K. *Infrastructure as Code*, 3rd ed. O’Reilly, 2025.
 - Nickoloff, J. *Docker in Action*. Manning, 2016.
 - OpenTelemetry project. *OpenTelemetry Specification and Semantic Conventions*. opentelemetry.io.
 - Riedesel, J. *Software Telemetry*. Manning, 2021.
 
 ## Documentation, Evolution and Teams
 
+- Brooks, F. P., Jr. *The Mythical Man-Month: Essays on Software Engineering*. Addison-Wesley, 1975.
 - Clements, P. et al. *Documenting Software Architectures: Views and Beyond*. Addison-Wesley, 2002.
 - Conway, M. E. “How Do Committees Invent?” *Datamation* 14(4), 1968, pp. 28–31.
 - Forsgren, N., Humble, J. and Kim, G. *Accelerate*. IT Revolution, 2018.
 - Harmel-Law, A. *Facilitating Software Architecture*. O’Reilly, 2024. Recommended acquisition.
 - Martraire, C. *Living Documentation: Continuous Knowledge Sharing by Design*. Addison-Wesley, 2019.
+- Ray, J. *Policy as Code*. O’Reilly, 2024.
 - Skelton, M. and Pais, M. *Team Topologies*. IT Revolution, 2019.
+- Skelton, M. and Pais, M. *Team Topologies: Organizing Business and Technology for Fast Flow of Value*, 2nd ed. IT Revolution, 2025. Recommended acquisition.
 - Starke, G., Lösch, H., Simons, M., Müller, R. D. and Zörner, S. *arc42 by Example*. Leanpub, 2023.
 
 ## AI in Software Architecture
 
+- Barrett, D. J. *Responsible Software Engineering*. O’Reilly, 2025.
 - Berryman, J. and Ziegler, A. *Prompt Engineering for LLMs: The Art and Science of Building Large Language Model–Based Applications*. O’Reilly, 2025.
 - Caelen, O. and Blete, M.-A. *Developing Apps with GPT-4 and ChatGPT*. O’Reilly, 2023.
 - Campesato, O. *Large Language Models for Developers: A Prompt-Based Exploration*. Mercury Learning and Information, 2024.
+- DORA. *State of AI-assisted Software Development*. Google Cloud, 2025.
 - ETSI. *EN 304 223 V2.1.1: Securing Artificial Intelligence (SAI); Baseline Cyber Security Requirements for AI Models and Systems*. ETSI, 2025.
 - GitHub. “Spec-driven development with AI: Get started with a new open source toolkit.” GitHub Blog, 2025.
 - Huyen, C. *AI Engineering: Building Applications with Foundation Models*. O’Reilly, 2025. Recommended acquisition.

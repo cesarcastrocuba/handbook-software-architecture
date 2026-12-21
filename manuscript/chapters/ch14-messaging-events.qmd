@@ -771,8 +771,35 @@ backlog in twelve minutes after recovery.
 - Message handlers are tested for duplicates, reordering and malformed messages, not only the happy path.
 :::
 
-## 14.8 Further Reading
+## 14.8 Chapter Review
 
+### 14.8.1 Key Takeaways
+
+- The intent of a message decides its ownership: a command has one owning receiver, an event has any
+  number of subscribers, and the schema belongs to whoever owns the intent.
+- Build messaging from a few channel and endpoint patterns, and decide in advance what happens to a
+  message that keeps failing: bounded retries, then a dead-letter channel with an alert.
+- How much state an event carries, a notification, a delta or a full snapshot, decides how consumers
+  depend on the publisher.
+- Queues delete what they deliver; logs retain events for replay and stream processing, which makes
+  repair by reprocessing possible.
+- Event schemas are contracts that outlive their code; give them a compatibility mode, a registry
+  and contract tests.
+- Delivery is at least once and ordering is limited; consumers must be idempotent, for example
+  through natural idempotency or an inbox table.
+
+### 14.8.2 Review Questions
+
+1. When should an asynchronous interaction be a command rather than an event, and who owns its
+   schema in each case (Section 14.1)?
+2. What are the trade-offs between thin notification events and event-carried state transfer
+   (Section 14.3 and Section 14.7)?
+3. Which compatibility mode would you choose for an event retained in a log for thirty days, and why
+   (Section 14.5)?
+4. How does an inbox table make a consumer idempotent, and why is exactly-once delivery not a safe
+   assumption (Section 14.6)?
+
+## 14.9 Further Reading
 - Gregor Hohpe and Bobby Woolf, *Enterprise Integration Patterns* (2003): messaging channels, routing,
   transformation and endpoints.
 - Adam Bellemare, *Building Event-Driven Microservices* (2020): event streams, schemas, data contracts and
@@ -783,5 +810,9 @@ backlog in twelve minutes after recovery.
   watermarks and exactly-once processing.
 - Neha Narkhede, Gwen Shapira and Todd Palino, *Kafka: The Definitive Guide* (2017): a log-based
   platform as a labelled example of partitions, consumer groups and retention.
+- Tyler Akidau, Slava Chernyak and Reuven Lax, *Streaming Systems* (2018): event time, windows,
+  watermarks and the semantics of stream processing.
+- Adam Bellemare, *Building an Event-Driven Data Mesh* (2023): event streams as data products, with
+  schemas, ownership and governance.
 - *Solutions Architecture Handbook*, [Chapter 10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html): integration architecture, reliable delivery and
   ordering across systems.

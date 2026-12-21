@@ -771,8 +771,35 @@ reversed without a superseding record.
 - The documentation build checks links, examples and diagrams, and stale pages are reported to their owners.
 :::
 
-## 22.7 Further Reading
+## 22.7 Chapter Review
 
+### 22.7.1 Key Takeaways
+
+- Put each piece of knowledge where the people who change it work: documentation as code, in the
+  repository, reviewed in pull requests.
+- The C4 model gives diagrams a shared notation; diagrams generated from text or models can be
+  reviewed and kept aligned with the code.
+- Decision records capture why a decision was made and what was rejected, so that it can be
+  respected or deliberately revised.
+- The most reliable documentation is generated from the system or tested against it; hand-written
+  documentation that nothing checks drifts.
+- A lightweight template such as arc42 gives every system's documentation the same shape; tailor it
+  and keep only the sections that stay accurate.
+
+### 22.7.2 Review Questions
+
+1. Which kinds of architectural knowledge belong in the repository, and which belong elsewhere
+   (Section 22.1)?
+2. Why do diagrams drawn in a graphical editor drift from the code, and how do model-based views
+   prevent it (Section 22.2)?
+3. What deserves a decision record, and how are records used when a decision is later revisited
+   (Section 22.3)?
+4. How would you decide whether a piece of documentation is generated, hand-written and tested, or
+   hand-written and reviewed (Section 22.4)?
+5. How did the checkout team measure that its living documentation was accurate, and what result did
+   the sample give (Section 22.6)?
+
+## 22.8 Further Reading
 - Cyrille Martraire, *Living Documentation* (2019): knowledge placement, evergreen content, knowledge
   augmentation and generated documentation.
 - Simon Brown, *Software Architecture for Developers, Volume 2* (2019): the C4 model, diagram notation and
@@ -781,6 +808,8 @@ reversed without a superseding record.
   the arc42 template applied to real systems.
 - Paul Clements et al., *Documenting Software Architectures: Views and Beyond* (2002): view-based
   documentation and its structure.
+- Jimmy Ray, *Policy as Code* (2024): rules expressed, tested and enforced as code, as architecture
+  rules are in Section 22.4.
 - *Solutions Architecture Handbook*, [Chapter 5](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch05-architecture-documentation.html): architecture views, dynamic views and documentation practice
   across systems.
 - Section 22.1 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 18, Container and Kubernetes Delivery Security]({SSD:18}).

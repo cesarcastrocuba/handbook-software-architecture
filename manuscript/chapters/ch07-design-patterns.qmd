@@ -773,8 +773,37 @@ question "which force does this pattern still balance?"
 - Named business conditions are expressed once, as specifications, and reused by queries.
 :::
 
-## 7.8 Further Reading
+## 7.8 Chapter Review
 
+### 7.8.1 Key Takeaways
+
+- A pattern compresses experience into a name, a problem, a solution and consequences; introduce it
+  when its force appears, not up front.
+- Object patterns such as Adapter, Facade, Strategy and Mediator decide how parts are connected,
+  varied and decoupled at architectural boundaries; modern language features often give them simpler
+  forms.
+- The most consequential pattern decision in a business component is how its domain logic is
+  organized: transaction script, table module or domain model, chosen by the complexity of the
+  rules.
+- Data source patterns decide how much the domain knows about persistence, and distribution patterns
+  shape what crosses a remote boundary, usually transfer objects designed for clients.
+- Concurrency patterns such as reactor and half-sync/half-async structure how a component serves
+  many clients; one blocking call on an event loop can stall them all.
+- Review patterns regularly and remove those whose force has gone; an unused abstraction is a cost,
+  not a safeguard.
+
+### 7.8.2 Review Questions
+
+1. What is the difference between a pattern, a pattern language and an anti-pattern, and how can a
+   correct pattern become misuse (Section 7.1)?
+2. Which complexity of business rules justifies a domain model instead of a transaction script
+   (Section 7.3)?
+3. Why should domain objects usually not be serialized directly across a remote boundary
+   (Section 7.5)?
+4. In the pattern review of Section 7.7, which patterns were removed or simplified, and which
+   question did the team adopt for its yearly review?
+
+## 7.9 Further Reading
 - Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides, *Design Patterns: Elements of Reusable
   Object-Oriented Software* (1994): the original catalogue of object design patterns.
 - Martin Fowler, *Patterns of Enterprise Application Architecture* (2002): domain logic, data

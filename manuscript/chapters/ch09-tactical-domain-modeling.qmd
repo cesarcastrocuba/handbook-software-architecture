@@ -769,8 +769,35 @@ paths.
 - Third-party codes and structures are translated into domain outcomes at the adapter.
 :::
 
-## 9.8 Further Reading
+## 9.8 Chapter Review
 
+### 9.8.1 Key Takeaways
+
+- Use tactical patterns only where the rules are complex enough to need them; a transaction script
+  remains the right choice for simple contexts.
+- Entities carry a lasting identity, value objects are defined by their attributes; model as values
+  wherever possible and make invalid states unrepresentable.
+- An aggregate is the unit of consistency: keep it small, protect true invariants inside it,
+  reference other aggregates by identity and change one aggregate per transaction.
+- Rules that belong to no single object go to domain services; factories create aggregates and
+  repositories store them, so the model can be tested without a database.
+- Domain events connect aggregates without coupling them; publish them after commit through an
+  outbox and model business time separately from processing time.
+- Anti-corruption layers translate legacy and third-party models into the context's own language and
+  let the legacy model be strangled step by step.
+
+### 9.8.2 Review Questions
+
+1. Which signals justify a domain model, and when is event sourcing a modeling choice rather than a
+   technical one (Section 9.1)?
+2. How do you decide whether a rule spanning two objects belongs in one aggregate or is enforced
+   with eventual consistency (Section 9.3)?
+3. Why should event handlers usually run after commit through an outbox rather than in the same
+   transaction (Section 9.5)?
+4. In Section 9.7, how did the version check resolve a payment callback and a cancellation arriving
+   together, and why was a larger aggregate holding the customer's open orders rejected?
+
+## 9.9 Further Reading
 - Eric Evans, *Domain-Driven Design: Tackling Complexity in the Heart of Software* (2003): entities,
   value objects, aggregates, services, factories, repositories and the anti-corruption layer.
 - Vaughn Vernon, *Implementing Domain-Driven Design* (2013): aggregate design rules, domain events and
@@ -779,5 +806,7 @@ paths.
   event-sourced domain models.
 - Scott Wlaschin, *Domain Modeling Made Functional* (2018): modeling with types, value objects and
   workflows in a functional style; recommended acquisition, not yet in the source library.
+- Scott Millett and Nick Tune, *Patterns, Principles, and Practices of Domain-Driven Design* (2015):
+  tactical patterns with worked code and their relation to the strategic patterns.
 - *Solutions Architecture Handbook*, [Section 11.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_2): internal structure and domain modeling at solution
   level.

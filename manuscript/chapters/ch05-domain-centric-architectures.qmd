@@ -750,8 +750,34 @@ recorded in a decision record with the provider change as its motivating driver.
 - The choice of domain-centric structure and package layout is recorded per module, with the reason.
 :::
 
-## 5.8 Further Reading
+## 5.8 Chapter Review
 
+### 5.8.1 Key Takeaways
+
+- Every domain-centric architecture applies one rule: source-code dependencies point toward the
+  business rules, never away from them.
+- Hexagonal architecture puts explicit ports between the application and its technologies, so the
+  core can be driven and tested without a database, a broker or a provider.
+- Onion and Clean Architecture refine the hexagon into rings; keep only as many separate models
+  across rings as there are rules to protect.
+- Vertical slices organize code by feature and can sit on a shared domain core; functional core,
+  imperative shell applies the same rule to effects by returning decisions as data.
+- An architecture that lives only in diagrams decays; make it visible in the package structure and
+  verify the mapping in every build.
+
+### 5.8.2 Review Questions
+
+1. What does the dependency rule protect, and where does applying it strictly stop paying for itself
+   (Section 5.1)?
+2. How do driving and driven ports differ, and why should each driven port have a fake that passes
+   the same contract tests as the real adapter (Section 5.2)?
+3. When would you choose vertical slices with a domain core over rings or layers alone
+   (Section 5.4)?
+4. Why was the timeout case, not a successful authorization, the most important line of the payment
+   adapter's contract in Section 5.7, and why were the administrative screens left
+   framework-centric?
+
+## 5.9 Further Reading
 - Alistair Cockburn and Juan Manuel Garrido de Paz, *Hexagonal Architecture Explained* (2025): the
   pattern described by its originator, including driving and driven ports and the configurator.
 - Tom Hombergs, *Get Your Hands Dirty on Clean Architecture*, 2nd edition (2023): an incremental,

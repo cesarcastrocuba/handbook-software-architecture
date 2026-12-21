@@ -760,8 +760,33 @@ were delivered without a rewrite.
 - Replacement is incremental behind stable interfaces, with characterization tests and parallel runs, rather than a big-bang rewrite.
 :::
 
-## 23.7 Further Reading
+## 23.7 Chapter Review
 
+### 23.7.1 Key Takeaways
+
+- An evolutionary architecture does not predict the future; it makes change cheap and uses fitness
+  functions to protect what must not degrade.
+- Technical debt is useful only when it leads to decisions: identify it, classify it, estimate its
+  interest and communicate it in business terms.
+- Legacy code is code without tests; characterize its behaviour, break dependencies at seams, then
+  change it, and prefer incremental replacement to a rewrite.
+- Large refactorings need a case, increments that each leave the system releasable, automation and a
+  definition of finished.
+- Cross-team changes and deprecations need mechanisms of their own, such as central automated
+  changes reviewed by owners and published retirement schedules.
+
+### 23.7.2 Review Questions
+
+1. How do fitness functions and reversibility let an architecture evolve without predicting the
+   future (Section 23.1)?
+2. How would you classify and prioritize forty items in a debt register, and how would you explain
+   the high-interest ones to the business (Section 23.2)?
+3. What is a characterization test, and why does it come before any change to legacy code
+   (Section 23.3)?
+4. When is a rewrite justified instead of refactoring, and why did the team reject a rewrite of the
+   returns module (Section 23.3 and Section 23.6)?
+
+## 23.8 Further Reading
 - Michael C. Feathers, *Working Effectively with Legacy Code* (2005): the legacy change algorithm,
   characterization tests and dependency-breaking techniques.
 - Maude Lemaire, *Refactoring at Scale* (2021): making the case, planning, executing and finishing large
@@ -774,6 +799,10 @@ were delivered without a rewrite.
 - Neal Ford, Rebecca Parsons, Patrick Kua and Pramod Sadalage, *Building Evolutionary Architectures*, 2nd
   edition (2022): guided incremental change and fitness functions. Recommended acquisition, not yet in the
   source library.
+- Kent Beck, *Tidy First?* (2023): small, safe structural changes and when they pay for themselves;
+  recommended acquisition, not yet in the source library.
+- Nick Tune and Jean-Georges Perrin, *Architecture Modernization* (2024): planning and governing a
+  long modernization programme; recommended acquisition, not yet in the source library.
 - *Solutions Architecture Handbook*, [Chapter 18](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html): modernization and migration, architecture economics and
   roadmaps across systems.
 - This chapter in the security trilogy: *Security Architecture Handbook*, [Chapter 23, Measuring and Evolving Security Architecture]({SEC:23}).

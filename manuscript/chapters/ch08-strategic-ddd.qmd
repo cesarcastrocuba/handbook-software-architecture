@@ -775,8 +775,33 @@ revision followed by renaming in code.
 - Context boundaries in existing systems are derived from evidence in language, data and change history.
 :::
 
-## 8.8 Further Reading
+## 8.8 Chapter Review
 
+### 8.8.1 Key Takeaways
+
+- Divide the problem space into subdomains and classify them; invest in a rich in-house model only
+  for the core domain, build supporting subdomains simply and buy generic ones.
+- A ubiquitous language, shared by experts and developers and used in code and tests, keeps the
+  model honest; a term with several meanings usually signals several contexts.
+- A bounded context is the boundary within which one model and its language are consistent; it is
+  the central strategic pattern of domain-driven design.
+- A context map records how contexts relate and who adapts to whom; an anti-corruption layer
+  protects a downstream model from an upstream one it cannot influence.
+- Boundaries come from collaborative modeling such as event storming and from evidence in the
+  existing system; turning them into modules, services, data and teams is a separate decision.
+
+### 8.8.2 Review Questions
+
+1. Why should design effort differ between core, supporting and generic subdomains, and what should
+   trigger a review of that classification (Section 8.1)?
+2. How would you handle a word such as "order" that means different things to sales, warehouse and
+   finance (Section 8.2 and Section 8.3)?
+3. When should a downstream context build an anti-corruption layer rather than conform to the
+   upstream model (Section 8.4)?
+4. In Section 8.7, which evidence from the legacy system shaped the first hypothesis of the
+   boundaries, and why was a single Sales context rejected?
+
+## 8.9 Further Reading
 - Eric Evans, *Domain-Driven Design: Tackling Complexity in the Heart of Software* (2003): the
   original description of ubiquitous language, bounded contexts, context mapping and core domain.
 - Vlad Khononov, *Learning Domain-Driven Design* (2022): subdomain types, bounded contexts,
@@ -785,5 +810,7 @@ revision followed by renaming in code.
   bounded contexts in practice.
 - Alberto Brandolini, *Introducing EventStorming* (Leanpub): the event-storming technique and its
   levels; recommended acquisition, not yet in the source library.
+- Vaughn Vernon, *Domain-Driven Design Distilled* (2016): a short introduction to subdomains,
+  bounded contexts, context mapping and event storming.
 - *Solutions Architecture Handbook*, [Chapter 11](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html): decomposition and domain modeling at solution
   level.

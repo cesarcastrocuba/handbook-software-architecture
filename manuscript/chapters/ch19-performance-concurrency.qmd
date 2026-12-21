@@ -659,8 +659,33 @@ a trace identified it within four minutes, and the runbook's procedure resolved 
 - Optimization starts from a missed objective and a profile, and each gain has a regression guard.
 :::
 
-## 19.7 Further Reading
+## 19.7 Chapter Review
 
+### 19.7.1 Key Takeaways
+
+- Latency is a distribution, not an average; design to percentiles and to budgets split across the
+  components of a request.
+- Throughput, utilization and queueing are linked: waiting grows sharply near full utilization, and
+  contention and coherence limit how far adding capacity helps.
+- Choose the concurrency model, threads, an event loop or actors, from the workload, and keep shared
+  mutable state small.
+- Pools, caches, batching and streaming manage finite resources; in most business components the
+  cost lies in moving data, so fix query shape, payload size and round trips first.
+- Optimize by measurement: profile, change one thing, measure again and guard the result with
+  benchmarks or load-test thresholds.
+
+### 19.7.2 Review Questions
+
+1. Why is a p99 objective more useful than an average, and how is a latency budget divided across
+   components (Section 19.1)?
+2. How does Little's law help size a connection pool, and why did the capacity model in Section 19.6
+   matter on the day of the sale?
+3. When does an asynchronous event loop serve a workload better than threads, and what risk does it
+   bring (Section 19.2)?
+4. What is the N+1 query problem, and how does the design of an interface cause or prevent it
+   (Section 19.4)?
+
+## 19.8 Further Reading
 - Martin Kleppmann, *Designing Data-Intensive Applications* (2017): latency percentiles, tail
   latency, load parameters and encoding formats.
 - Douglas C. Schmidt, Michael Stal, Hans Rohnert and Frank Buschmann, *Pattern-Oriented Software

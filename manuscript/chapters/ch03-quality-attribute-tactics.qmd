@@ -785,8 +785,35 @@ the backlog for the performance work in Chapter 19.
 - Each top characteristic is protected by at least one reliable fitness function with an owner.
 :::
 
-## 3.9 Further Reading
+## 3.9 Chapter Review
 
+### 3.9.1 Key Takeaways
+
+- Select tactics from quality scenarios, not from habit: a scenario names the stimulus, the response
+  and its measure, and the tactic must move that measure.
+- Every tactic has side effects; a side-effect matrix shows when a tactic that helps one
+  characteristic harms another, as a price cache harmed integrity in the case.
+- Modifiability, testability and integrability tactics share one root, separation; the binding time
+  of a variation (code, configuration or run time) is itself a design decision.
+- Performance tactics either reduce demand, add copies or make the work cheaper; availability
+  tactics detect, recover from and prevent faults, and decide whether to fail fast, degrade or mask.
+- Security, deployability and operability are designed in, from where authorization is decided to
+  how a new version and a schema change reach production.
+- Fitness functions protect tactics over time; place each one where it is cheapest to run reliably,
+  in the build, a pipeline stage or production monitoring.
+
+### 3.9.2 Review Questions
+
+1. What are the six parts of a quality scenario, and how does writing them with figures change the
+   choice of tactics (Section 3.1)?
+2. When would you bind a variation at deploy time rather than at run time with a flag, and what does
+   each choice cost (Section 3.2)?
+3. How should a component behave when a dependency fails, and which situations favour failing fast
+   over degrading gracefully (Section 3.4)?
+4. Why did the Order service team reject retrying the payment call inside the request, and what kept
+   orders correct during the twelve-minute outage (Section 3.8)?
+
+## 3.10 Further Reading
 - Len Bass, Paul Clements and Rick Kazman, *Software Architecture in Practice*, 4th edition (2022):
   quality-attribute scenarios and tactic catalogues for each attribute.
 - Mark Richards and Neal Ford, *Software Architecture: The Hard Parts* (2022): trade-off analysis and

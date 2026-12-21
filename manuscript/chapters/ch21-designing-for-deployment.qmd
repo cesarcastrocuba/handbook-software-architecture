@@ -868,8 +868,35 @@ change fell from hours to minutes, because rollback is redeployment of the previ
 - Running instances expose their version, and each deployment has a change log and a recorded rollback or roll-forward plan.
 :::
 
-## 21.7 Further Reading
+## 21.7 Chapter Review
 
+### 21.7.1 Key Takeaways
+
+- Design applications for the platform: stateless instances with externalized state, fast start and
+  graceful shutdown, and explicit backing services.
+- Build one immutable artifact and run it in every environment, with differences confined to
+  configuration and environments kept alike.
+- Deployment becomes routine when changes are small, integrated into trunk immediately and verified
+  by an automated pipeline; the architecture must allow independent deployment.
+- Deploying code and releasing behaviour are different events; feature flags and progressive
+  delivery, such as canaries, limit the impact of a bad change.
+- Schema changes, flags and rollbacks need design too: expand and contract for data, governance and
+  removal for flags, and a tested way to roll back or forward.
+
+### 21.7.2 Review Questions
+
+1. Why does keeping request-spanning state in instance memory fight a cloud platform, and what are
+   the alternatives (Section 21.1)?
+2. What belongs in configuration rather than in the build, and why should the same artifact be
+   promoted through every environment (Section 21.2)?
+3. How do trunk-based development and long-lived feature branches differ in their effect on
+   integration risk (Section 21.4)?
+4. When would you expose a risky change through a canary deployment, and when through a flagged
+   feature with a percentage rollout (Section 21.5)?
+5. In Section 21.6, why were canaries chosen over blue-green deployment, and how did the change
+   failure rate move after monthly releases were retired?
+
+## 21.8 Further Reading
 - Jez Humble and David Farley, *Continuous Delivery* (2010): deployment pipelines, configuration
   management and release strategies.
 - Cornelia Davis, *Cloud Native Patterns* (2019): statelessness, configuration, application lifecycle and
@@ -879,6 +906,8 @@ change fell from hours to minutes, because rollback is redeployment of the previ
 - Bilgin Ibryam and Roland Huß, *Kubernetes Patterns* (2019): workload, configuration and stateful
   patterns on a container platform as a labelled example.
 - Jeff Nickoloff, *Docker in Action* (2016): container images and runtime isolation as a labelled example.
+- Kief Morris, *Infrastructure as Code*, 3rd edition (2025): environments, pipelines and
+  infrastructure defined and tested as code.
 - *Solutions Architecture Handbook*, [Chapter 12](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch12-infrastructure-and-cloud-architecture.html): infrastructure and cloud architecture.
 - *Solutions Architecture Handbook*, [Chapter 15](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch15-deployment-and-operations.html): delivery pipelines, release strategies, safe change and
   production readiness across systems.
