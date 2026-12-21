@@ -46,6 +46,14 @@
         },
         {
           "sections": [
+            "25.6"
+          ],
+          "slug": "order-assistant",
+          "title": "The order-support assistant",
+          "url": "https://cesarcastrocuba.github.io/docforge-software-architecture/site/order-assistant/index.html"
+        },
+        {
+          "sections": [
             "A.1"
           ],
           "slug": "order-service",
@@ -78,8 +86,8 @@
         }
       ],
       "index": "https://github.com/cesarcastrocuba/docforge-software-architecture/releases/latest/download/cases-index.json",
-      "index_sha256": "ff51784f1ef58f1f22566995b090c468caee64d7f94a361312399e267e16fdf7",
-      "release_url": "https://github.com/cesarcastrocuba/docforge-software-architecture/releases/download/v1.0.6/",
+      "index_sha256": "977ad0d8fad27cd2444bf561e009a4909bfa316f4cc7479377614f5635bfb2c1",
+      "release_url": "https://github.com/cesarcastrocuba/docforge-software-architecture/releases/download/v1.1.0/",
       "repository": "https://github.com/cesarcastrocuba/docforge-software-architecture",
       "site": "https://cesarcastrocuba.github.io/docforge-software-architecture/",
       "title": "Software architecture cases"
