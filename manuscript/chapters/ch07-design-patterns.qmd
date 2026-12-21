@@ -181,6 +181,12 @@ additions such as retries, metrics or caching around a port, composed in the com
 (Section 2.6). In languages with first-class functions, strategy and decorator are often plain functions and
 higher-order functions rather than classes.
 
+The same patterns organize model-backed code. A strategy chooses the model for a request, such as
+the smallest model that meets the evaluation thresholds and a larger one only for the cases that
+need it, and decorators around the model port add redaction before the call, caching, deadlines and
+the cost and version telemetry of each call, so that the adapter itself only translates between the
+task and one provider (Sections 25.1.1 and 25.2.2).
+
 **Why it is needed.** Without a structure for variation, each new variant adds a conditional
 branch to existing code, and the code that knows about all variants becomes the most frequently
 changed and most fragile part of the system.

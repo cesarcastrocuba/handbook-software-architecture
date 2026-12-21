@@ -86,6 +86,13 @@ Table 22.1 summarizes the placement.
 
 : Where kinds of architectural knowledge are best placed
 
+Coding agents add a reader with particular needs. Agent instruction files in the repository give
+them the conventions, commands and boundaries of the component; they work best when they point to
+the decision records, the architecture overview and the specifications described here instead of
+repeating them, so that each piece of knowledge keeps one place and one owner (Section 25.3.2). A
+rule that matters is also written as a fitness function, because instructions guide an agent but
+enforce nothing (Section 25.5.1).
+
 **Why it is needed.** A single wiki that tries to hold everything goes stale everywhere at once. Placing
 knowledge deliberately means most of it is maintained as a side effect of normal work.
 

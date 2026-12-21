@@ -113,6 +113,12 @@ request; front-end budgets for page weight and rendering (Chapter 13); and check
 tests and
 in production telemetry.
 
+Calls to language models need budgets of their own, because their latency grows with the number of
+tokens generated and varies with the provider's load. Such a budget usually states the time to the
+first token, which users perceive when the answer is streamed, the total time and a cost per
+request; the order-support assistant of Section 25.6 works to a four-second deadline with streaming
+and falls back when the deadline is missed (Section 25.2.2).
+
 **Why it is needed.** Without budgets, each component is "fast" by its own measure while the end-to-end
 journey is slow. Budgets make the trade-offs between components explicit and assign responsibility for them.
 

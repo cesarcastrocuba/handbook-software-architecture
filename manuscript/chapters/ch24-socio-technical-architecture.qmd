@@ -192,6 +192,13 @@ engine or a recommendation model; and platform teams, which provide internal ser
 load on stream-aligned teams (the *Solutions Architecture Handbook*, [Chapter 17](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch17-platform-architecture.html)). Most teams should be
 stream-aligned; the others exist to support them.
 
+Model-backed features fit the same types. The stream-aligned team that owns a journey owns the
+assistant in it, as the ordering team owns the order-support assistant in Section 25.6; a platform
+team provides model access, evaluation tooling and cost reporting as a service; and an enabling team
+can help other teams adopt evaluation and the agreements on AI coding tools before stepping back
+(Section 25.5.3). A central AI team that builds features for every journey recreates the handoffs
+this topology removes.
+
 **Why it is needed.** Organizations with many team types and unclear purposes create handoffs and
 dependencies. A clear set of types makes it obvious which team should own a new component and how
 other teams should support it.

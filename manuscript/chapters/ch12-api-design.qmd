@@ -531,6 +531,14 @@ where it is generated from code; validation that the implementation matches the 
 generated server stubs or contract tests; linting against the style guide; and breaking-change
 detection between versions.
 
+A machine-readable specification also serves consumers that are programs driven by language models.
+When an operation is offered to a model as a tool, its description, parameters and error responses
+become part of the prompt, so they must state precisely what the operation does and what it refuses.
+Tool descriptions published through open protocols, such as the Model Context Protocol (a labelled
+example), are then generated from or checked against the same specification rather than written by
+hand, and the authorization of each call stays in the API, never in the description (Sections 12.6.1
+and 25.1.4).
+
 **Why it is needed.** Without a specification, the contract exists only in code and in consumers'
 assumptions. Differences between documentation and behavior are found by consumers in production.
 

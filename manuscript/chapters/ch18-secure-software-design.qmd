@@ -76,6 +76,16 @@ levels of trust; and catalogues such as the OWASP Top 10 lists as reminders of f
 (Section 12.6). The *Solutions Architecture Handbook* covers methods and security requirements at system
 level in [Section 13.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html#sec_13_1).
 
+Components that call a language model add threats that general categories do not prompt for:
+instructions hidden in content the model reads, such as an order note or a retrieved article
+(indirect prompt injection); disclosure of other users' data or of the component's own instructions;
+excessive agency, where a tool lets a manipulated model do more than the user could; and model
+output used unchecked as code, a query or HTML. The OWASP Top 10 for LLM Applications, in its 2026
+edition, and the OWASP Top 10 for Agentic Applications (2026), which adds risks such as agent goal
+hijack, tool misuse and memory and context poisoning, are the catalogues to walk through for such
+features; MITRE ATLAS records attack techniques observed against AI systems. Section 25.2.3 places
+the defences in the deterministic code around the model.
+
 **Why it is needed.** Unstructured discussions find the threats people already know about. A method
 prompts the questions nobody thought to ask, such as what happens if a message on an internal topic is
 forged.
@@ -557,6 +567,13 @@ vulnerability databases in the pipeline and continuously for deployed versions; 
 proposals, merged regularly so that updates stay small; removal of unused dependencies; and a policy for
 response times by severity. Vulnerability management across the organization is covered in the *Solutions
 Architecture Handbook*, [Section 13.6](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html#sec_13_6).
+
+Models and datasets are dependencies too. A component that runs an open-weight model or calls a
+hosted one records the model's source, version and licence and the evaluation that approved it, pins
+the version in the release manifest (Section 25.2.4) and follows the provider's deprecation and
+security notices as it follows package advisories. NIST SP 800-218A, the community profile of the
+Secure Software Development Framework for generative AI and dual-use foundation models, lists the
+additional practices for teams that train, fine-tune or adapt models.
 
 **Why it is needed.** Most known exploited vulnerabilities in applications are in dependencies. Teams that
 update rarely face large, risky upgrades when a critical vulnerability is announced; teams that update

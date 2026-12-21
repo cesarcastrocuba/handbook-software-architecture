@@ -190,6 +190,13 @@ low-traffic administration path; architecture quanta (Section 4.1) as the unit o
 characteristics; and checks that the split does not cut through an aggregate or a transaction the
 business requires.
 
+Model-backed capabilities are a frequent test of this strategy. Their prompts, evaluation sets and
+model versions may change every week while the business rules around them change rarely, and their
+latency and cost differ from the rest of the component. That difference usually argues for a
+separate module with its own ports and release manifest, like the Order service's `Support` module
+in Section 25.6, rather than for a separate service: the assistant reads the same orders under the
+same authorization, and moving it out would add remote calls without separating any data.
+
 **Why it is needed.** A boundary that only follows business capability can leave a fast-changing,
 high-scale part and a slow, sensitive part in one service, forcing the most demanding requirements on
 both. Volatility and characteristics show where an extra boundary pays.

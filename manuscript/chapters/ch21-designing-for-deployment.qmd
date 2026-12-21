@@ -705,6 +705,14 @@ users; automated analysis comparing the new and old versions on error rates, lat
 (Section 20.1); automatic halt and rollback on regression; and coordination with schema and contract
 compatibility, since old and new versions run side by side (Section 21.4).
 
+A new prompt version, a different model or a rebuilt retrieval index changes the behaviour of a
+model-backed feature without changing compiled code, so these changes go through the same
+progressive delivery. The release manifest pins their versions together, the evaluation set runs as
+a gate before each widening step, and the automated analysis compares answer validity and fallback
+rates as well as errors and latency (Section 25.2.4). In Section 25.6, the order-support assistant
+was widened from one percent of customers in one market over three weeks, with the evaluation set
+run before each step.
+
 **Why it is needed.** Tests cannot reproduce every production condition. Progressive exposure turns the
 first production users into a small, monitored sample rather than everyone at once.
 

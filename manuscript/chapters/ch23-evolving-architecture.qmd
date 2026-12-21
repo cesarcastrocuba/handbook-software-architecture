@@ -614,6 +614,13 @@ Table 23.3 shows the typical stages of a deprecation.
 
 : Stages of a deprecation
 
+Hosted models are dependencies with an unusually short deprecation cycle: providers retire model
+versions within months, on their own schedule, and the deprecation is compulsory for every consumer.
+Teams that keep the model behind a port, with its version in configuration and an evaluation set
+that can approve a replacement, turn that deprecation into a routine change (Section 25.1.1). In
+Section 25.6, the retirement of the pinned model was handled in two days by changing one
+configuration value, running the evaluation set and adjusting one prompt.
+
 **Why it is needed.** Systems are easier to start than to stop. Without a deprecation process, organizations
 accumulate obsolete libraries and API versions that each cost a little to maintain and together cost a
 lot.
