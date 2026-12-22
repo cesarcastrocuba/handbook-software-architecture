@@ -21,6 +21,7 @@ packt = "packt"
 # Book diagram node ids, author and publisher names.
 wil = "wil"
 technics = "technics"
+gien = "gien"
 
 [files]
 extend-exclude = ["*.lock", "*.svg", "*.json", "*.bundle", "*.dot"]

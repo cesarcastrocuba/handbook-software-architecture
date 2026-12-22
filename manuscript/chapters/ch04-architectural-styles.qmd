@@ -418,6 +418,15 @@ units before replication.
 peaks are too short to justify permanent capacity. Space-based architecture trades consistency,
 cost and complexity for elastic scalability; it is a specialist style, not a default.
 
+Both styles avoid a central bottleneck, but they do so for different reasons and at different costs.
+
+| Aspect | Event-driven | Space-based |
+| :--- | :--- | :--- |
+| Main driver | Decoupled, asynchronous reaction to business events | Extreme and variable load on shared data |
+| Data | Owned by each event processor | Replicated in memory across processing units, written to the database asynchronously |
+| Consistency | Eventual, through events | Eventual between grid and database |
+| Main risk | Hard-to-follow flows and error handling | Data collisions and the cost of the in-memory grid |
+
 **Example.** In the checkout, the Order service publishes `OrderConfirmed`, and Notification,
 Loyalty and Fulfilment subscribe through a broker; none of them is known to the Order service. The
 payment workflow, by contrast, uses a mediator: an orchestrator in the Order service drives reserve
@@ -797,6 +806,7 @@ formed to own it.
    would justify reconsidering them (Section 4.8)?
 
 ## 4.10 Further Reading
+
 - Mark Richards and Neal Ford, *Fundamentals of Software Architecture* (2020): the style taxonomy,
   architecture quanta and the comparison of layered, pipeline, microkernel, service-based,
   event-driven, space-based and microservices styles.

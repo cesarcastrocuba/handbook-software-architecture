@@ -267,6 +267,16 @@ refactoring at the scale of many teams are covered in Chapter 23.
 burned by a "small cleanup" that broke production stop refactoring. Tools, tests and small steps make
 refactoring routine enough to be continuous.
 
+Most refactoring happens in the flow of everyday work; only a small part needs planning.
+
+| Moment | Trigger | Size | Planned? |
+| :--- | :--- | :--- | :--- |
+| Preparatory | A change is hard to make in the current structure | Small | No, part of the change |
+| Comprehension | The code is hard to understand while reading it | Small | No |
+| Litter-pickup | A smell noticed while passing through | Small | No |
+| Planned | Debt that everyday refactoring has not removed | Medium | Yes, in the backlog |
+| Long-term | Structural change across many modules | Large, in many steps | Yes, with a direction agreed by the team |
+
 **Example.** When Ordering added gift orders, the team found that order-status logic was duplicated
 across three application services, a smell of divergent change. They first extracted a status policy
 into the `Order` aggregate in four commits, each passing all tests, and only then added the gift-order
@@ -940,6 +950,7 @@ first week, against three weeks before.
    instead (Section 17.5)?
 
 ## 17.9 Further Reading
+
 - Martin Fowler, *Refactoring: Improving the Design of Existing Code* (1999): the refactoring catalogue
   and code smells. The second edition (2018) is a recommended acquisition, not yet in the source library.
 - Robert C. Martin, *Clean Code* (2008): naming, functions, comments and formatting.

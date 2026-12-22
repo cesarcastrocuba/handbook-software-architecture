@@ -611,6 +611,16 @@ agreements which kind of change uses which method.
 important changes unspecified. Making the choice explicit is a small architecture decision in its
 own right, recorded once and applied to every change.
 
+The methods divide the work between people and tools differently, and suit different changes.
+
+| Method | Primary artifact | Human control point | Fits |
+| :--- | :--- | :--- | :--- |
+| Spec-driven development | Written specification | Approving the specification and the plan | New features with clear intended behaviour |
+| Test-driven development with agents | Failing tests | Writing or approving the tests | Changes to existing behaviour with good test seams |
+| Plan-then-execute | Agent's plan | Approving the plan before execution | Multi-file changes of moderate risk |
+| Exploratory prompting | Running result | Judging the result | Prototypes and throwaway code |
+| Pairing with an agent | Shared working session | Each short turn | Unfamiliar code and design exploration |
+
 **Example.** For a change to how pending payments are explained to customers, the ordering team
 wrote a two-page specification with eight acceptance scenarios and two open questions, which the
 product owner resolved in a short review. The agent produced a plan; the team corrected it to keep
@@ -870,6 +880,7 @@ reference for later changes, including the confirmed-action option the team is n
    order-support assistant?
 
 ## 25.8 Further Reading
+
 - John Berryman and Albert Ziegler, *Prompt Engineering for LLMs* (2025): prompt structure, context
   assembly and the design of applications around language models.
 - Olivier Caelen and Marie-Alice Blete, *Developing Apps with GPT-4 and ChatGPT* (2023): integrating

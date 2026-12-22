@@ -114,6 +114,15 @@ covered in the *Solutions Architecture Handbook*, [Chapter 17](https://cesarcast
 **Why it is needed.** A platform can only manage what it can observe and control. Applications that keep
 the contract are deployed, scaled and healed automatically; those that break it need manual care.
 
+Each cloud-native principle asks something of the application and gives something back to the platform.
+
+| Principle | The application must | The platform can then |
+| :--- | :--- | :--- |
+| Statelessness | Keep state in backing services | Route any request to any instance |
+| Disposability | Start fast and shut down gracefully | Replace and reschedule instances freely |
+| Explicit backing services | Take addresses and credentials from configuration | Swap or move services without code changes |
+| Elasticity | Scale by adding identical instances | Add and remove capacity with load |
+
 **Example.** The Order service keeps no session state: the BFF holds a signed session token and all order
 state lives in Ordering's database. Invoice PDFs are written to object storage. Instances start in four
 seconds and report readiness after connection pools are warm. On termination, an instance stops
@@ -897,6 +906,7 @@ change fell from hours to minutes, because rollback is redeployment of the previ
    failure rate move after monthly releases were retired?
 
 ## 21.8 Further Reading
+
 - Jez Humble and David Farley, *Continuous Delivery* (2010): deployment pipelines, configuration
   management and release strategies.
 - Cornelia Davis, *Cloud Native Patterns* (2019): statelessness, configuration, application lifecycle and

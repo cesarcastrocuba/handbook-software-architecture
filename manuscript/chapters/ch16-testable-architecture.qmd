@@ -455,6 +455,14 @@ production, so that environment differences are explicit (Chapter 21).
 of "works on my machine" failures. Tests that own their data and run in reproducible environments fail
 only when something is actually wrong.
 
+The three kinds of test above unit level differ in scope, speed and what they replace.
+
+| Test | Scope | Real dependencies | Speed | Main use |
+| :--- | :--- | :--- | :--- | :--- |
+| Adapter integration | One adapter | The technology it adapts | Seconds | Mappings, queries, protocol details |
+| Component | One deployable component | Its own infrastructure | Seconds to minutes | Behaviour through public interfaces |
+| End-to-end | Several deployed components | All of them | Minutes | A few critical user journeys |
+
 **Example.** The Order service has about 1,400 unit tests running in eight seconds, 60 adapter tests
 against a containerized database and broker, and 45 component tests that start the service with stub
 servers for Inventory and Payment and assert on API responses, stored orders and outbox messages. Component
@@ -1112,6 +1120,7 @@ shared test week was retired.
    component tests reveal?
 
 ## 16.11 Further Reading
+
 - Ian Molyneaux, *The Art of Application Performance Testing* (2009): kinds of performance test and
   workload modeling.
 - Dinesh Rajput, *Hands-On Microservices — Monitoring and Testing* (2018): performance and continuous

@@ -349,6 +349,14 @@ event schemas by the producing team, reviewed like any public contract.
 rename breaks a consumer somewhere. Publishing nothing forces consumers to call back for every change.
 A small, curated set of integration events gives both autonomy and integration.
 
+The three forms of event differ in what they carry and in the coupling they create.
+
+| Form | Content | Consumer needs the publisher? | Coupling | Main risk |
+| :--- | :--- | :--- | :--- | :--- |
+| Event notification | That something happened, with an identifier | Yes, to fetch details | Low on schema, high at run time | Bursts of callbacks to the publisher |
+| Event-carried state transfer | The data consumers need | No | Higher on schema | Large events and stale copies |
+| Event sourcing | Every change, as the system of record | Not applicable: internal to one context | Internal only | Leaking internal events as integration events |
+
 **Example.** Ordering publishes `order.confirmed.v1` as event-carried state transfer, with lines,
 totals and delivery address, because Fulfilment, Notification and Loyalty each need those details and
 must keep working if Ordering is briefly unavailable. Catalogue publishes `product.changed.v1` as a
@@ -800,10 +808,13 @@ backlog in twelve minutes after recovery.
    assumption (Section 14.6)?
 
 ## 14.9 Further Reading
+
 - Gregor Hohpe and Bobby Woolf, *Enterprise Integration Patterns* (2003): messaging channels, routing,
   transformation and endpoints.
 - Adam Bellemare, *Building Event-Driven Microservices* (2020): event streams, schemas, data contracts and
   event-driven service design.
+- Adam Bellemare, *Building Event-Driven Microservices*, 2nd edition (2025): the revised edition on event streams,
+  data contracts and event-driven services. Recommended acquisition.
 - Jay Kreps, *I Heart Logs* (2015): the log as the unifying abstraction for data integration and stream
   processing.
 - Tyler Akidau, Slava Chernyak and Reuven Lax, *Streaming Systems* (2018): event time, windows,
@@ -814,5 +825,7 @@ backlog in twelve minutes after recovery.
   watermarks and the semantics of stream processing.
 - Adam Bellemare, *Building an Event-Driven Data Mesh* (2023): event streams as data products, with
   schemas, ownership and governance.
+- CNCF Serverless Working Group, *CloudEvents Specification*, version 1.0.2 (2022): a common envelope for event
+  metadata across brokers and platforms.
 - *Solutions Architecture Handbook*, [Chapter 10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html): integration architecture, reliable delivery and
   ordering across systems.

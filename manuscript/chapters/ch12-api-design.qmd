@@ -114,6 +114,15 @@ it was not designed for.
 **Why it is needed.** Treating every API as public slows internal change; treating a public API as
 internal breaks external consumers. Making the audience explicit sets the right level of care.
 
+The four API styles suit different consumers and interactions.
+
+| Style | Interaction | Contract | Fits best when |
+| :--- | :--- | :--- | :--- |
+| Resource-oriented | Synchronous, uniform HTTP methods | OpenAPI description | Public and partner APIs over business resources |
+| RPC | Synchronous, named operations | Interface definition with generated clients | Internal, high-volume calls between services |
+| Query | Synchronous, consumer-shaped queries | Typed schema | Front ends that need varied views of a graph of data |
+| Asynchronous | Messages and events through a broker | AsyncAPI description | Reactions to business events and long-running work |
+
 **Example.** The Order service offers a resource-oriented API to the storefront and partners:
 `POST /orders` to place, `GET /orders/{id}` to read, `POST /orders/{id}/cancellation` to cancel. Payment
 authorization, which may take several seconds, returns `202 Accepted` with a link to the payment
@@ -817,6 +826,7 @@ the API fell by two thirds.
    written?
 
 ## 12.9 Further Reading
+
 - Arnaud Lauret, *The Design of Web APIs*, 2nd edition (2025): designing APIs from consumer goals,
   resource modeling, errors and evolution.
 - Neil Madden, *API Security in Action* (2020): authentication, authorization, tokens and

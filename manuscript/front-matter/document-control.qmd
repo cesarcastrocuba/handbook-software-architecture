@@ -5,7 +5,7 @@
 | Title | Software Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 1.2.0 |
+| Version | 1.3.0 |
 | Status | Released |
 | Date | December 2026 |
 | Language | English |
@@ -27,6 +27,7 @@
 | 1.0.5 | December 2026 | Security trilogy: each chapter's Further Reading lists, section by section, the chapters of the *Security Architecture Handbook*, the *Secure Software Delivery Handbook* and the *Detection and Incident Response Handbook* that develop the topic, with links to them; the content is otherwise unchanged (toolkit 0.37.0) |
 | 1.1.0 | December 2026 | Artificial intelligence across the book: fifteen sections in Chapters 3, 5, 7, 10, 11, 12, 15, 17, 18, 19, 21, 22, 23 and 24 connect their topic to model-backed features and agents; Chapter 25 names the frameworks it applies (NIST AI RMF, ISO/IEC 42001, ISO/IEC 42005, the EU AI Act, the OWASP Top 10 for LLM Applications 2026 and for Agentic Applications, ETSI EN 304 223, NIST SP 800-218A and the Model Context Protocol), with Further Reading and References (toolkit 0.42.0) |
 | 1.1.1 | December 2026 | Section 25.6 links to its worked case, the order-support assistant, on the companion case site (toolkit 0.42.0) |
+| 1.3.0 | December 2026 | Comparison tables and current sources: 25 new comparison tables, one per chapter, such as the domain-centric structures (Section 5.3), context-mapping patterns (Section 8.4), migration patterns (Section 11.5), API styles (Section 12.1), rendering models (Section 13.1), orchestration and choreography (Section 15.2), concurrency models (Section 19.2) and methods for AI-assisted work (Section 25.4); Further Reading and References add the second editions of *Building Event-Driven Microservices* (2025) and *Observability Engineering* (2026), *Architecture for Flow* (2025), *Frictionless* (2025), *Collaborative Software Design* (2024), *Patterns of Distributed Systems* (2023), the CloudEvents specification and the Cyber Resilience Act; every Further Reading list now starts after a blank line |
 | 1.2.0 | December 2026 | Chapter review: every chapter closes with Key Takeaways and three to five Review Questions, each naming the section that answers it, before Further Reading, which moves one number on; References grow from 121 to 146 entries with current editions (*Fundamentals of Software Architecture*, 2nd ed.; *Designing Data-Intensive Applications*, 2nd ed.; *Team Topologies*, 2nd ed.; *A Philosophy of Software Design*, 2nd ed.) and new works on coupling, API patterns, modernization, architecture metrics, the OWASP Top 10:2025 and the DORA 2025 report (standard profile 1.2.0, toolkit 0.43.0) |
 | 1.0.0 | December 2026 | First edition: the content of 0.2.0-rc.4, approved by the author and maintainer after review of the pre-releases |
 | 0.2.0-rc.4 | December 2026 | Pre-release for review: the Introduction presents the three companion handbooks, and 28 sections add references to the *Enterprise Architecture Handbook* for the enterprise context of a design choice |

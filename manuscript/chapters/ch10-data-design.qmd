@@ -101,6 +101,16 @@ appearing in answers until it does (Section 25.1.3).
 inconsistent whenever one write fails. Designating a system of record and deriving the rest makes
 inconsistency temporary and recoverable.
 
+Each data model fits a family of access patterns; none is best for all of them.
+
+| Data model | Strong at | Weak at | Typical example |
+| :--- | :--- | :--- | :--- |
+| Relational | Joins, constraints, transactions | Very large, schema-less volumes | Orders and payments |
+| Document | Aggregates read and written as a whole | Queries across many documents | Product descriptions |
+| Key–value | Very fast lookups by key | Any query other than by key | Sessions and carts |
+| Search index | Full-text and faceted search | Being the system of record | Product search |
+| Graph | Traversing relationships | Bulk aggregation | Recommendations |
+
 **Example.** The Order context stores orders in a relational database: orders have lines,
 constraints and transactional updates, and support needs ad hoc queries. Catalogue stores products as
 documents, because each product is read and written as a whole with variable attributes, and derives a
@@ -802,6 +812,7 @@ released with expand-and-contract without downtime.
    would expand and contract avoid it (Section 10.7)?
 
 ## 10.10 Further Reading
+
 - Martin Kleppmann, *Designing Data-Intensive Applications* (2017): data models, storage engines,
   transactions and isolation anomalies, replication, and derived data.
 - Martin Fowler, *Patterns of Enterprise Application Architecture* (2002): data mapper, unit of work,

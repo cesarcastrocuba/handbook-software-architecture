@@ -262,6 +262,15 @@ parallelizing
 work that is waiting on a database only increases contention. The right model depends on the workload,
 which must be measured.
 
+The concurrency models suit different kinds of work.
+
+| Model | Unit of concurrency | Best for | Main hazard |
+| :--- | :--- | :--- | :--- |
+| Threads and shared memory | Thread per operation | CPU work and simple blocking code | Races and deadlocks on shared state |
+| Asynchronous event loop | Task suspended while waiting | Many concurrent input and output waits | Blocking calls that stall the loop |
+| Actors | Actor processing one message at a time | Independent stateful entities | Mailbox growth and message ordering |
+| Data parallelism | Partition of a large dataset | Large computations on independent data | Skewed partitions and merge cost |
+
 **Example.** Ordering's API uses a thread-per-request model with lightweight threads, because its
 code is
 mostly sequential business logic with a few dependency calls. The web BFF, which fans out to six
@@ -686,6 +695,7 @@ a trace identified it within four minutes, and the runbook's procedure resolved 
    (Section 19.4)?
 
 ## 19.8 Further Reading
+
 - Martin Kleppmann, *Designing Data-Intensive Applications* (2017): latency percentiles, tail
   latency, load parameters and encoding formats.
 - Douglas C. Schmidt, Michael Stal, Hans Rohnert and Frank Buschmann, *Pattern-Oriented Software

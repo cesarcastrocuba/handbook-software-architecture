@@ -94,6 +94,15 @@ is itself a first-class business concern.
 past state. Retrofitting history into a state-based model is difficult; choosing event sourcing for
 those contexts at design time avoids that. For most contexts, its added complexity is not justified.
 
+The business logic patterns form a ladder of complexity; each step pays off only when the rules need it.
+
+| Pattern | Rule complexity | Persistence | Main risk |
+| :--- | :--- | :--- | :--- |
+| Transaction script | Simple, mostly procedural | Direct or table gateway | Duplicated logic as rules grow |
+| Active record | Simple rules on rich data | Object maps to one table | Domain tied to the schema |
+| Domain model | Complex rules and invariants | Repository and data mapper | Over-engineering simple contexts |
+| Event-sourced domain model | Complex rules where history matters | Stream of domain events | Event schema evolution and replay cost |
+
 **Example.** The checkout team assessed its contexts. Catalogue management used transaction scripts:
 its rules were validation of fields and publishing workflow. Customer preferences used active
 records. Ordering and Pricing used domain models: the order's state machine, payment attempts and
@@ -798,6 +807,7 @@ paths.
    together, and why was a larger aggregate holding the customer's open orders rejected?
 
 ## 9.9 Further Reading
+
 - Eric Evans, *Domain-Driven Design: Tackling Complexity in the Heart of Software* (2003): entities,
   value objects, aggregates, services, factories, repositories and the anti-corruption layer.
 - Vaughn Vernon, *Implementing Domain-Driven Design* (2013): aggregate design rules, domain events and

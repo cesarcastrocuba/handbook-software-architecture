@@ -339,6 +339,15 @@ accumulates unrelated operations and dependencies, and it becomes hard to see wh
 or where a rule is enforced. Use cases give the application ring a structure that mirrors the
 product.
 
+The domain-centric structures share one dependency rule and differ in where they draw the boundaries.
+
+| Structure | Main unit | Boundary emphasis | Fits best when |
+| :--- | :--- | :--- | :--- |
+| Hexagonal | Ports and adapters around the application | Inside versus outside | Many delivery channels and external systems |
+| Onion and clean | Concentric rings | Domain at the centre, use cases around it | Rich domain rules and a long life |
+| Vertical slices | One feature end to end | Between features | Many independent features, simple shared rules |
+| Functional core, imperative shell | Pure functions inside, effects outside | Between decisions and side effects | Decision-heavy logic that must be easy to test |
+
 **Example.** In the Order service, the `PlaceOrder` handler receives a `PlaceOrderCommand` with a
 customer identifier, lines and an idempotency key, and returns a `PlaceOrderResult` with the order
 identifier and state. The REST adapter maps its JSON request into the command and the result into a
@@ -778,6 +787,7 @@ recorded in a decision record with the provider change as its motivating driver.
    framework-centric?
 
 ## 5.9 Further Reading
+
 - Alistair Cockburn and Juan Manuel Garrido de Paz, *Hexagonal Architecture Explained* (2025): the
   pattern described by its originator, including driving and driven ports and the configurator.
 - Tom Hombergs, *Get Your Hands Dirty on Clean Architecture*, 2nd edition (2023): an incremental,
