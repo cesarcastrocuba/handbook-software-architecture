@@ -92,6 +92,15 @@ data-fetching rules are documented so that developers know which applies where.
 store hurts first-visit performance and search, a fully server-rendered editor feels sluggish. Choosing
 per route avoids both.
 
+The rendering models trade time to first content, interactivity and hosting cost differently.
+
+| Model | First content | Interactivity | Server cost | Fits |
+| :--- | :--- | :--- | :--- | :--- |
+| Static | Fastest, from a cache | Added by scripts | Lowest | Content that changes rarely |
+| Server-side | Fast, per request | After hydration | Per request | Personalized, indexable pages |
+| Client-side | After the bundle loads | Highest once loaded | Low, but heavier clients | Application-like screens behind sign-in |
+| Hybrid | Chosen per route | Chosen per route | Mixed | Sites with both kinds of page |
+
 **Example.** The checkout's storefront uses static rendering for content pages, regenerated when the
 content changes; server rendering with edge caching for product pages, whose prices are inserted by a
 small client-side request so that cached HTML never shows a stale price; and client rendering for the
@@ -815,6 +824,7 @@ enforced and the build pipeline was split by feature tests.
    (Section 13.5)?
 
 ## 13.10 Further Reading
+
 - Luca Mezzalira, *Building Micro-Frontends* (2021): principles, composition approaches and
   organizational aspects of micro-frontends.
 - Ilya Grigorik, *High Performance Browser Networking* (2013): networking fundamentals that determine web

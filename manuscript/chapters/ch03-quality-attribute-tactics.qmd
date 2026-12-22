@@ -397,6 +397,14 @@ because many failures are caused by deployments.
 **Why it is needed.** Some failure classes are entirely predictable. Preventing them is cheaper than
 recovering, and it reserves recovery mechanisms for the faults that cannot be foreseen.
 
+The three families of tactics act at different moments of a fault's life.
+
+| Family | When it acts | Example tactics | What it costs |
+| :--- | :--- | :--- | :--- |
+| Detect | As the fault appears | Heartbeats, health checks, timeouts, monitoring of error rates | Probes and alerting that must themselves be reliable |
+| Recover | After the fault | Redundant instances, retries, failover, restart and reintroduction | Spare capacity and tested recovery paths |
+| Prevent | Before the fault | Removal from service, transactions, predictive replacement | Lower utilization and more operational work |
+
 **Example.** For the Payments dependency, the Order service uses a 1.5-second timeout (detection), a
 circuit breaker that opens after a burst of failures, and degraded acceptance with orders held in
 `PAYMENT_PENDING` (recovery). Retries are allowed only because each attempt carries the same
@@ -814,6 +822,7 @@ the backlog for the performance work in Chapter 19.
    orders correct during the twelve-minute outage (Section 3.8)?
 
 ## 3.10 Further Reading
+
 - Len Bass, Paul Clements and Rick Kazman, *Software Architecture in Practice*, 4th edition (2022):
   quality-attribute scenarios and tactic catalogues for each attribute.
 - Mark Richards and Neal Ford, *Software Architecture: The Hard Parts* (2022): trade-off analysis and

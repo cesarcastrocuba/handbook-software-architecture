@@ -566,6 +566,15 @@ rollback and verified reconciliation; and rehearsing the rollback at least once 
 day of the switch. Planned coexistence spreads that risk over time and makes the switch a routine
 operation.
 
+The migration patterns work at different levels and offer different safety nets.
+
+| Pattern | Where it acts | Safety net | Main cost |
+| :--- | :--- | :--- | :--- |
+| Strangler fig | At the edge, by routing requests | Route back to the legacy system | A routing layer and two systems for a while |
+| Branch by abstraction | Inside the codebase | Switch the abstraction back | An abstraction that may outlive its use |
+| Parallel run | Both implementations on the same input | Compare results before switching | Double processing and result comparison |
+| Change data capture | At the data layer | Legacy stays the source until the switch | Synchronization and ownership rules |
+
 **Example.** The checkout's migration placed a routing gateway in front of the old system. Catalogue
 browsing moved first: it was read-only, high-traffic and easy to verify. Pricing moved next, behind a
 branch by abstraction inside the monolith, with a four-week parallel run that found two promotion
@@ -796,6 +805,7 @@ evidence that would justify further splitting.
 4. Which symptoms reveal a distributed monolith, and how can they be detected early (Section 11.6)?
 
 ## 11.9 Further Reading
+
 - Sam Newman, *Building Microservices*, 2nd edition (2021): service boundaries, data ownership,
   communication and the costs of microservices.
 - Sam Newman, *Monolith to Microservices* (2020): the strangler fig, branch by abstraction, parallel run

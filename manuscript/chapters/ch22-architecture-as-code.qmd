@@ -423,6 +423,14 @@ longer applies; and records referenced in code comments where code looks surpris
 **Why it is needed.** A folder of a hundred records that nobody reads has little value. Linked, indexed
 records that are consulted at decision time and during onboarding repay the effort many times.
 
+Several record formats are in use; they differ mainly in how much structure they impose.
+
+| Format | Structure | Fits |
+| :--- | :--- | :--- |
+| Nygard's original record | Title, status, context, decision, consequences | Most teams starting with decision records |
+| MADR | Adds considered options with their pros and cons | Decisions where the comparison matters later |
+| Y-statement | One sentence: in the context of, facing, we decided, to achieve, accepting | Small decisions and summaries of larger ones |
+
 **Example.** Ordering's repository holds thirty-two decision records. Record 7 chose an orchestrated saga for
 order placement; record 19 chose change data capture for the outbox relay, superseding record 11, which had
 chosen polling. When a developer proposed moving order confirmation to choreography, the proposal linked
@@ -800,6 +808,7 @@ reversed without a superseding record.
    the sample give (Section 22.6)?
 
 ## 22.8 Further Reading
+
 - Cyrille Martraire, *Living Documentation* (2019): knowledge placement, evergreen content, knowledge
   augmentation and generated documentation.
 - Simon Brown, *Software Architecture for Developers, Volume 2* (2019): the C4 model, diagram notation and

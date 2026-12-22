@@ -462,6 +462,15 @@ correctly and to know when they cause hidden queries.
 midway. Without awareness of lazy loading, a page that lists fifty orders issues fifty-one queries,
 which is a common cause of performance problems in otherwise well-structured systems.
 
+The data source patterns differ in how much they separate domain objects from the database.
+
+| Pattern | Domain and database | Fits | Main cost |
+| :--- | :--- | :--- | :--- |
+| Table data gateway | Separate; logic works on record sets | Transaction scripts over simple tables | Logic spread over scripts |
+| Row data gateway | One object per row, without domain logic | Simple CRUD with some structure | Little room for rich behaviour |
+| Active record | Domain object carries its own persistence | Domain logic close to the table structure | Domain tied to the schema |
+| Data mapper with repository | Fully separate; mapper moves data | Rich domain models | More code and mapping effort |
+
 **Example.** The Order module uses repositories over a data mapper, with `OrderRepository` defined in
 the domain and implemented in the persistence adapter. Each application service runs in one unit of
 work. The order-history page originally loaded orders and then each order's lines lazily, producing
@@ -804,6 +813,7 @@ question "which force does this pattern still balance?"
    question did the team adopt for its yearly review?
 
 ## 7.9 Further Reading
+
 - Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides, *Design Patterns: Elements of Reusable
   Object-Oriented Software* (1994): the original catalogue of object design patterns.
 - Martin Fowler, *Patterns of Enterprise Application Architecture* (2002): domain logic, data

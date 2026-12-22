@@ -437,6 +437,15 @@ those records (Chapter 20).
 Negative tests, which show that others cannot, are the ones that catch vulnerabilities, and they are
 rarely written unless required.
 
+The authorization models differ in what a permission depends on.
+
+| Model | Permission depends on | Strength | Weakness |
+| :--- | :--- | :--- | :--- |
+| Role-based | The roles of the caller | Simple to understand and audit | Role explosion for fine-grained rules |
+| Attribute-based | Attributes of caller, resource and context | Fine-grained and contextual | Policies harder to test and explain |
+| Relationship-based | Relationships between caller and resource | Natural for sharing and hierarchies | Needs a relationship store kept current |
+| Ownership checks | Whether the caller owns the resource | Closes the most common object-level flaws | Covers only one kind of rule |
+
 **Example.** The checkout's identity provider issues tokens to the storefront; the web BFF exchanges them
 for tokens scoped to each API. Ordering maps claims to a `Customer` principal at the adapter, and every
 application service receives it. `GetOrder` loads the order and denies access unless the principal owns it
@@ -924,6 +933,7 @@ new provider features without design changes.
    it give up by not running its own vault (Section 18.8)?
 
 ## 18.10 Further Reading
+
 - Dan Bergh Johnsson, Daniel Deogun and Daniel Sawano, *Secure by Design* (2019): domain primitives,
   secure entities and validation order.
 - Izar Tarandach and Matthew J. Coles, *Threat Modeling: A Practical Guide for Development Teams* (2020):
@@ -944,6 +954,8 @@ new provider features without design changes.
   application consumes from an identity provider.
 - Justin Richer and Antonio Sanso, *OAuth 2 in Action* (2017): delegated authorization, scopes and
   token handling from the client and resource-server side.
+- Regulation (EU) 2024/2847, *Cyber Resilience Act* (2024): essential requirements for products with digital elements,
+  including secure by default configuration and vulnerability handling.
 - *Solutions Architecture Handbook*, [Chapter 13](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html): security architecture across systems, including identity,
   trust boundaries, vulnerability management and privacy engineering.
 - This chapter in the security trilogy: *Security Architecture Handbook*, [Section 1.2, Security at Enterprise, Solution and Software Level]({SEC:1.2}).

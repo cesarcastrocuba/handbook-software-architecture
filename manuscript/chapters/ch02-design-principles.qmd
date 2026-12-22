@@ -240,6 +240,14 @@ relative to the code base and tracked over time rather than treated as absolute 
 noticed only when change becomes painful. A few tracked metrics give early warning and focus effort
 where it pays most.
 
+The three ideas look at the same problem from different angles, and each suggests a different response.
+
+| Concept | Question it answers | Warning sign | Typical response |
+| :--- | :--- | :--- | :--- |
+| Cohesion | Do the elements of this module serve one purpose? | A module changes for many unrelated reasons | Split by reason for change |
+| Coupling | How much does this module depend on others? | A change ripples into several modules | Narrow interfaces, invert dependencies |
+| Connascence | What exactly must change together, and how far apart? | Strong connascence across module boundaries | Weaken it, or bring the elements closer |
+
 **Example.** The Order service and the Notification service both interpreted an integer `status`
 field: `3` meant confirmed. This was connascence of meaning across a service boundary. The team
 replaced the integer with an enumerated value in the event schema, `"CONFIRMED"`, which reduced it to
@@ -787,6 +795,7 @@ the composition root. The cycle check has since rejected two attempts to import 
    from a median of nine to two, and why were two candidate refactorings left alone?
 
 ## 2.9 Further Reading
+
 - Robert C. Martin, *Clean Architecture* (2018): the SOLID principles and the component cohesion and
   coupling principles, including the main sequence.
 - Robert C. Martin, *Agile Software Development: Principles, Patterns, and Practices* (first

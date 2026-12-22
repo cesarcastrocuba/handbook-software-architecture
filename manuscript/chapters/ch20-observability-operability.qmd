@@ -114,6 +114,14 @@ Telemetry architecture across systems is covered in the *Solutions Architecture 
 **Why it is needed.** Instrumentation written against one vendor's agent locks the codebase to that vendor
 and differs between components. A common standard makes instrumentation consistent and portable.
 
+The three signals answer different questions and have different costs.
+
+| Signal | Answers | Cost driver | Typical use |
+| :--- | :--- | :--- | :--- |
+| Structured events and logs | What happened in this operation, in detail? | Volume | Investigating one request or error |
+| Metrics | How much, how often, how fast, over time? | Number of label combinations | Dashboards, objectives and alerts |
+| Traces | Where did this request spend its time, across components? | Sampling rate and span count | Latency and dependency analysis |
+
 **Example.** Every component of the checkout uses the same open instrumentation libraries with automatic
 instrumentation for HTTP, messaging and database calls. Ordering adds manual spans for saga steps
 and a
@@ -660,8 +668,11 @@ customers, and telemetry costs stayed within the budget agreed with the platform
    diagnosis from two hours to fifteen minutes?
 
 ## 20.8 Further Reading
+
 - Charity Majors, Liz Fong-Jones and George Miranda, *Observability Engineering* (2022):
   observability, structured events, high-cardinality analysis and service-level objectives.
+- Charity Majors, Liz Fong-Jones and George Miranda, *Observability Engineering*, 2nd edition (2026): the revised
+  edition, extended to AI-assisted development and AI systems in production. Recommended acquisition.
 - Steve Flanders, *Mastering OpenTelemetry and Observability* (2025): vendor-neutral
   instrumentation, collectors and semantic conventions.
 - Jamie Riedesel, *Software Telemetry* (2021): designing, operating and governing telemetry   pipelines.

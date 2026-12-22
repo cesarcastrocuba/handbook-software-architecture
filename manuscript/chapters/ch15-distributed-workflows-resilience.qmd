@@ -224,6 +224,16 @@ voucher may be the only possible "undo".
 and fails in step four cannot unsend it. Ordering steps around a pivot keeps such actions from
 happening until the outcome is certain.
 
+Orchestration and choreography differ mainly in where the knowledge of the whole flow lives.
+
+| Aspect | Orchestration | Choreography |
+| :--- | :--- | :--- |
+| Flow knowledge | In the orchestrator | Spread across participants |
+| Coupling | Participants depend on the orchestrator's commands | Participants depend on each other's events |
+| Visibility of state | One place to see each saga instance | Reconstructed from events |
+| Adding a step | Change the orchestrator | Change publishers or consumers |
+| Fits | Many steps, compensations and timeouts | Few steps with simple reactions |
+
 **Example.** The checkout's order saga is orchestrated by Ordering. It reserves stock (compensatable:
 release), authorizes payment (compensatable: void), confirms the order (pivot), captures payment and
 requests fulfilment (retriable). Loyalty and Notification react to `OrderConfirmed` by choreography,
@@ -837,6 +847,7 @@ unrecorded charges since the rebuild.
    which operated processes did the new design create?
 
 ## 15.9 Further Reading
+
 - Chris Richardson, *Microservices Patterns* (2019): sagas, transactional outbox, idempotent consumers
   and service communication patterns.
 - Brendan Burns, *Designing Distributed Systems* (2018): sidecar, ambassador, adapter, sharding and
@@ -847,5 +858,7 @@ unrecorded charges since the rebuild.
   and fencing tokens.
 - Betsy Beyer, Chris Jones, Jennifer Petoff and Niall Richard Murphy (eds.), *Site Reliability
   Engineering* (2016): handling overload and addressing cascading failures.
+- Unmesh Joshi, *Patterns of Distributed Systems* (2023): replication, leader election, consensus and clocks as
+  patterns drawn from real systems. Recommended acquisition.
 - *Solutions Architecture Handbook*, [Chapter 10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html): integration reliability, delivery guarantees and
   workflows across systems.

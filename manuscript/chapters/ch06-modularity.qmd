@@ -492,6 +492,15 @@ not database constraints.
 review. They accumulate until no module can be separated from its neighbors, and they hide business
 decisions about what happens when one step fails.
 
+Modules can communicate in several ways, each with a different strength of coupling.
+
+| Mechanism | Coupling | Consistency | Typical use |
+| :--- | :--- | :--- | :--- |
+| In-process call through a public interface | Interface and call time | Immediate, same transaction possible | Most queries and commands between modules |
+| In-process events | Event contract only | Immediate or after commit | Reactions that the sender should not know about |
+| Shared read-only view | Schema of the view | As fresh as the view | Reporting and lookups across modules |
+| Shared tables | Full schema | Immediate | Avoid: it dissolves the boundary |
+
 **Example.** In the checkout, Ordering calls Pricing synchronously through `quotePrice` because it
 needs the price to place an order. Ordering publishes `OrderConfirmed`, to which Notification and
 Loyalty subscribe after commit through the outbox. Customer service screens need order history with
@@ -775,6 +784,7 @@ longer than code separation and should be planned from the start, not left for t
    Payment through commands on queues even though both run in one deployable?
 
 ## 6.8 Further Reading
+
 - Neal Ford, Mark Richards, Pramod Sadalage and Zhamak Dehghani, *Software Architecture: The Hard
   Parts* (2022): granularity disintegrators and integrators, data ownership and decomposition.
 - Mark Richards and Neal Ford, *Fundamentals of Software Architecture* (2020): modularity, cohesion,

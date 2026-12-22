@@ -433,6 +433,18 @@ that they can be addressed rather than hidden.
 **Why it is needed.** Context maps drawn once at the start of a project become fiction within months.
 An outdated map is worse than none, because teams plan against relationships that no longer exist.
 
+The context-mapping patterns can be compared by how much the teams coordinate and how much of one model enters the other.
+
+| Pattern | Team coordination | Model influence | Use when |
+| :--- | :--- | :--- | :--- |
+| Partnership | High, joint planning | Mutual | Two contexts succeed or fail together |
+| Shared kernel | High, shared code | A small shared subset | Overlap is small, stable and jointly owned |
+| Customer–supplier | Planned, upstream serves downstream | Upstream model, shaped by downstream needs | Downstream needs carry weight upstream |
+| Conformist | Low | Downstream adopts upstream model | Upstream will not adapt and its model is good enough |
+| Anti-corruption layer | Low | Translated at the boundary | Upstream model is poor or legacy |
+| Open-host service and published language | Low, through a stable protocol | A documented shared language | Many consumers of one upstream |
+| Separate ways | None | None | Integration costs more than it brings |
+
 **Example.** In the checkout's context map, Ordering and Payment are partners, planning changes
 together. Pricing is a supplier to Ordering, which runs contract tests in Pricing's build. Ordering is
 a conformist to the identity service's user model, which is generic and stable. Ordering protects its
@@ -802,6 +814,7 @@ revision followed by renaming in code.
    boundaries, and why was a single Sales context rejected?
 
 ## 8.9 Further Reading
+
 - Eric Evans, *Domain-Driven Design: Tackling Complexity in the Heart of Software* (2003): the
   original description of ubiquitous language, bounded contexts, context mapping and core domain.
 - Vlad Khononov, *Learning Domain-Driven Design* (2022): subdomain types, bounded contexts,
@@ -812,5 +825,7 @@ revision followed by renaming in code.
   levels; recommended acquisition, not yet in the source library.
 - Vaughn Vernon, *Domain-Driven Design Distilled* (2016): a short introduction to subdomains,
   bounded contexts, context mapping and event storming.
+- Evelyn van Kelle, Gien Verschatse and Kenny Baas-Schwegler, *Collaborative Software Design* (2024): facilitating
+  modelling sessions and the decisions that come out of them. Recommended acquisition.
 - *Solutions Architecture Handbook*, [Chapter 11](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html): decomposition and domain modeling at solution
   level.

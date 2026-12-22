@@ -402,6 +402,14 @@ the old one (Section 11.5 and the *Solutions Architecture Handbook*, [Section 18
 **Why it is needed.** Waiting until legacy code is clean before adding features means waiting forever. New
 code can be good from the start, and over time the proportion of good code grows.
 
+The techniques for adding features to untested code differ in how much of the old code they touch.
+
+| Technique | What it does | Old code touched | Use when |
+| :--- | :--- | :--- | :--- |
+| Sprout method or class | Writes the new behaviour in new, tested code called from the old | One call site | The new behaviour is separable |
+| Wrap method or class | Surrounds an old method with new behaviour before or after it | The method's callers or one delegation | Behaviour must be added around existing behaviour |
+| Characterize, then change | Pins current behaviour with tests, then edits in place | The changed area | The change must go inside the old logic |
+
 **Example.** The legacy returns module, 6,000 lines without tests, needed a new rule for partial refunds. The
 team identified two change points, broke the dependency on a static database helper by wrapping it in an
 instance method, and wrote forty characterization tests using anonymized returns from production. Two
@@ -787,6 +795,7 @@ were delivered without a rewrite.
    returns module (Section 23.3 and Section 23.6)?
 
 ## 23.8 Further Reading
+
 - Michael C. Feathers, *Working Effectively with Legacy Code* (2005): the legacy change algorithm,
   characterization tests and dependency-breaking techniques.
 - Maude Lemaire, *Refactoring at Scale* (2021): making the case, planning, executing and finishing large

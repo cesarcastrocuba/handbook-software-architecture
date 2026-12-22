@@ -379,6 +379,15 @@ why the decisions that assume a ranking are worth knowing in advance.
 growth arrives. Explicit triggers let the architecture evolve in steps that are planned rather than
 forced by incidents.
 
+The scope of a characteristic and the way it is measured go together, as the table shows for four common characteristics.
+
+| Characteristic | Kind | Example measure | Typical scope |
+| :--- | :--- | :--- | :--- |
+| Performance | Operational | 95th-percentile response time under a stated load | One flow or component |
+| Availability | Operational | Share of successful requests over a month | Architecture quantum |
+| Modifiability | Structural | Number of modules touched by a typical change | Whole codebase |
+| Security | Cross-cutting | Verification requirements met at the chosen level | System and each component |
+
 **Example.** The Order service's ranked characteristics are: integrity (no duplicate charge per
 `payment_attempt_id`, checked by an idempotency test suite), availability (99.9% of valid requests
 acknowledged within 2 seconds over 28 days, checked in production), modifiability (a payment
@@ -771,6 +780,7 @@ each part of it answers a question that a named stakeholder asked.
    defer the remaining decisions safely (Section 1.5)?
 
 ## 1.8 Further Reading
+
 - Len Bass, Paul Clements and Rick Kazman, *Software Architecture in Practice*, 4th edition (2022):
   structures, views, quality attributes and architecturally significant requirements.
 - Mark Richards and Neal Ford, *Fundamentals of Software Architecture* (2020): architecture

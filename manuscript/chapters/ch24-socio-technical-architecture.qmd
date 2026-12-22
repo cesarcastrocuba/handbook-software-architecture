@@ -376,6 +376,14 @@ practices such as public backlogs, trusted committers and contributions from con
 **Why it is needed.** Shared code without an owner rots; shared code with an owner who accepts no
 contributions becomes a queue. Inner source spreads the work while keeping accountability.
 
+The ownership models differ in who may change the code and who answers for it.
+
+| Model | Who may change the code | Accountability | Fits |
+| :--- | :--- | :--- | :--- |
+| Strong ownership | The owning team only | Clear, one team | Components with complex or risky internals |
+| Weak ownership | Anyone, with the owner's review | Owning team | Most product components |
+| Collective ownership | Anyone in the group | Shared | Small groups with a common context |
+
 **Example.** The checkout uses one repository per bounded context, plus a platform repository and a shared
 architecture repository. Code-owner files require review by the owning team for every path, and the
 developer portal lists each component's owner, on-call rotation and runbooks. The shared money and logging
@@ -791,6 +799,7 @@ than a hundred, most of them made within teams with advice from others.
    reorganization, and why were layer-based teams not kept?
 
 ## 24.8 Further Reading
+
 - Matthew Skelton and Manuel Pais, *Team Topologies* (2019): team types, interaction modes, cognitive load and
   the inverse Conway maneuver.
 - Nicole Forsgren, Jez Humble and Gene Kim, *Accelerate* (2018): delivery performance measures and the role
@@ -807,5 +816,9 @@ than a hundred, most of them made within teams with advice from others.
   library.
 - Frederick P. Brooks, Jr., *The Mythical Man-Month* (1975): communication overhead, conceptual
   integrity and the limits of adding people to a late project.
+- Susanne Kaiser, *Architecture for Flow* (2025): combining Wardley mapping, domain-driven design and Team Topologies
+  to align architecture with the flow of change. Recommended acquisition.
+- Nicole Forsgren and Abi Noda, *Frictionless* (2025): finding and removing the friction that slows developers,
+  including in AI-assisted work. Recommended acquisition.
 - *Solutions Architecture Handbook*, [Section 4.10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch04-architecture-governance.html#sec_4_10): teams and architecture, team types and cognitive load at
   organization level.
