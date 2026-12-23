@@ -22,9 +22,8 @@ packt = "packt"
 wil = "wil"
 technics = "technics"
 gien = "gien"
+ful = "ful"
+mport = "mport"
 
 [files]
 extend-exclude = ["*.lock", "*.svg", "*.json", "*.bundle", "*.dot"]
-# Graphviz node identifiers named in the video scripts.
-ful = "ful"
-mport = "mport"
