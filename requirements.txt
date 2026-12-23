@@ -1,4 +1,4 @@
 # Pinned shared toolkit. Direct VCS install from the public HandbookForge repository.
 # No parent checkout, no editable install, no copied toolkit code or schemas.
-# HandbookForge v0.44.0 (c2632a9): phone table of contents on the left (DesignForge 0.16.2, DF-DEC-013).
-handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@c2632a983d5564bb22869154f5238d099dbcd8b3
+# HandbookForge v0.45.0 (b69ccc3): reference cards of the book and its chapters (HF-DEC-017), drawn by DiagramForge 0.8.0.
+handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@b69ccc336ff2ba15aa06f00ff64e90abce4a9932
