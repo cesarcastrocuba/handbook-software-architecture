@@ -5,3 +5,13 @@
 cards:
   book: true
   chapters: all
+
+# Learning inside the book (HandbookForge HF-DEC-018): a "Practice this chapter" box after each
+# chapter's Review Questions (with a QR code in the PDF, Word and EPUB editions), a "Study this book"
+# page with Anki and CSV downloads, reading paths by role from the Introduction's profile table, and
+# the answers to the review questions in Appendix J.
+learning:
+  practice: true
+  page: true
+  paths: true
+  answers: appendices/appendix-j-answers-to-the-review-questions.qmd

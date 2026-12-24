@@ -1,0 +1,693 @@
+# Appendix J — Answers to the Review Questions
+
+This appendix gives a short answer to each review question at the end of every chapter. Each
+answer restates what the cited section says and ends with that section, which gives the full
+reasoning, the decision table and the worked example. Try each question before reading its answer.
+
+## J.1 Chapter 1. Software Architecture Foundations
+
+1. A decision is significant when it has a broad effect on structure, qualities, interfaces or
+   operation and reversing it later would be expensive; a local, easy-to-test and cheap-to-undo
+   decision is design, even if it is technically difficult. What matters is what depends on the
+   decision and how quickly that cost of change grows: data and published interfaces are the usual
+   sources of irreversibility, because data and clients persist while code can be rewritten. Rank
+   decisions by what depends on them, not by how large or interesting they are (Section 1.2).
+2. State it as a testable characteristic with a stimulus, a context, a response and a measure, such
+   as "p99 under 2 seconds at 500 orders per second", and choose an operational, structural or
+   process metric for it. Each definition names its source, its threshold and how it is checked,
+   whether by a test, a production metric or a review (Section 1.3).
+3. A trade-off point is a decision that is a sensitivity point for more than one characteristic, so
+   that improving one worsens another. Shortening the payment-call timeout protects the availability
+   of the checkout path but increases the share of unknown payment outcomes that integrity logic
+   must resolve, so the team recorded it with its current value, the reason and the owner who must
+   approve changes, telling operators it must not be changed casually (Section 1.4 and Section 1.6).
+4. Risk-driven design sizes up-front effort by the risks that could make the system fail, such as a
+   provider's rate limit under campaign load, and stops when the remaining risk is acceptable. The
+   rest is deferred to the last responsible moment, kept open by an interface or abstraction with a
+   recorded deadline, while a walking skeleton, time-boxed spikes and a lightweight evaluation turn
+   assumptions into evidence early (Section 1.5).
+
+## J.2 Chapter 2. Design Principles
+
+1. Essential complexity is inherent in the problem, such as the rules of pricing, payments and
+   fulfilment; accidental complexity is introduced by the solution, such as tooling, layering,
+   frameworks and workarounds the problem does not require. Its symptoms are change amplification (a
+   simple change needs edits in many places), cognitive load (many details to hold in mind) and
+   unknown unknowns (it is not obvious what must change or what will break), which is the most
+   dangerous because it causes defects rather than delay (Section 2.1).
+2. Connascence of meaning is a strong form: both sides must agree on what a value such as a currency
+   code or status code means, and nothing checks that agreement. The refactoring rules are to
+   convert strong forms into weaker ones and to keep strong forms local, inside one module, rather
+   than across module or service boundaries, where the degree of the coupling multiplies its cost.
+   Replacing the raw strings with value types such as `Money` and `Currency` weakens it
+   (Section 2.2).
+3. Add an extension point now when two or more variants exist or are committed, which gives
+   open–closed from the start at the cost of an abstraction to maintain. When variation is plausible
+   but not certain, refactor when the second variant arrives, which avoids speculative design; when
+   behaviour is stable with one variant, add none. An unused extension point is accidental
+   complexity (Section 2.4).
+4. A deep `Pricing` module with one operation, `quote(order, market)`, hid discount ordering, tax
+   and rounding; `Money` and `Currency` value types replaced raw strings; a `PriceQuote` interface
+   declared by `orders` broke the cycle; market variations became `MarketPolicy` implementations;
+   the helpers moved out of `common`; and composition replaced the campaign hierarchy. A second
+   rounding function was left alone because it encoded a provider rule, not a pricing rule, and a
+   generic rule engine was rejected under the rule of three, since there was only one kind of
+   campaign rule (Section 2.7).
+
+## J.3 Chapter 3. Quality Attribute Tactics
+
+1. Source, stimulus, artifact, environment, response and response measure. With figures, the
+   scenario names the stressed artifact and what counts as success, so a tactic is judged by whether
+   it moves the response measure, and by how much, before any code is written; without one, a tactic
+   is chosen because it is familiar (Section 3.1).
+2. Bind at deploy or start-up time, through configuration, when the variation differs by environment
+   or market: no code change is needed, but the configuration must be versioned and tested. Bind at
+   run time, with flags or policy data, only when the variation must change without a deployment: it
+   is the most flexible choice, with more states to test and operate. Deferring every binding moves
+   behaviour into untested settings, so defer only for variation that is real (Section 3.2).
+3. Fail fast with an error when the dependency is essential and no partial result is useful, which
+   is simple and honest. Degrade gracefully when a partial or deferred result is acceptable to the
+   business, at the cost of more states and reconciliation, or mask the failure with redundancy when
+   the dependency can be replicated or replaced. In every case, a timeout detects the fault, and
+   retries apply only to idempotent operations with bounded attempts, backoff and jitter
+   (Section 3.4).
+4. At peak, retrying inside the request multiplies load on a provider that is already struggling,
+   and the retry budget could not be met within the request deadline. Orders stayed correct because
+   acceptance continued with the order held in `PAYMENT_PENDING`, a reconciliation job completed the
+   3,100 waiting orders within forty minutes, and each attempt carried the same
+   `payment_attempt_id`, so there was no duplicate charge (Section 3.8).
+
+## J.4 Chapter 4. Architectural Styles
+
+1. Most changes in a business system are driven by a business capability, so domain partitioning
+   keeps them inside one part while technical partitioning spreads them across every layer. Topology
+   decides operational characteristics, not which changes stay local: a system can be well
+   modularized and monolithic, or badly modularized and distributed. Splitting a technically
+   partitioned monolith into layer-shaped services leaves every change crossing all of them, now
+   over the network, so fix the partitioning first (Section 4.1).
+2. A modular monolith fits one or a few teams with uniform characteristics, giving simple operations
+   and local transactions; it deploys and scales as one, with one schema per module and no
+   cross-schema queries. Service-based architecture fits when a few parts need separate deployment
+   or scaling, usually with a shared database or a few databases by domain, which must be governed
+   with table ownership and per-service persistence libraries (Section 4.4).
+3. Disintegrators: different scope and cohesion of function, different rates of change, different
+   scalability and throughput needs, fault tolerance, security boundaries and extensibility.
+   Integrators: an ACID transaction across the functions, a shared workflow with frequent
+   synchronous calls, shared code that changes together and strong data relationships. A split is
+   justified when the disintegrators outweigh the integrators for the highest-ranked characteristics
+   (Section 4.6).
+4. Two teams could not operate eight services with their pipelines, data stores and on-call duties,
+   and order placement needed transactional consistency across Cart, Order and Payment that would
+   have required sagas from day one. The revisit triggers were a third team formed to own one
+   module, a module whose release cadence differed for two consecutive quarters, a regulatory
+   requirement for separate access controls or audit on one module, and core load above 1,500 orders
+   per second (Section 4.8).
+
+## J.5 Chapter 5. Domain-Centric Architectures
+
+1. It protects business policy, the most valuable part that changes for business reasons, from
+   technical detail such as frameworks, drivers and message clients, which change for technical
+   reasons; because dependencies are transitive, a rule that imports a framework inherits all its
+   reasons to change. It stops paying for the standard library, stable foundational libraries such
+   as money types, and cross-cutting mechanisms too costly to invert, which go on a reviewed
+   allow-list. Creating an interface for every class, including stable value types and pure
+   functions, adds indirection without protection; invert only dependencies that cross from policy
+   to a volatile detail (Section 5.1).
+2. A driving port is how an external actor asks the application to do something; the application
+   implements it and is called through it. A driven port is how the application asks something
+   external to do work, such as storing data or calling a provider; the application declares it and
+   an adapter outside the core implements it. Without one contract test suite run against both the
+   fake and the real adapter, fakes drift and tests pass against behaviour that production does not
+   have (Section 5.2).
+3. Choose vertical slices with a domain core when there are many independent features and some
+   shared invariants: changes stay local and rules stay consistent, provided the team is disciplined
+   about what enters the core. Pure slices suit mostly CRUD or query features with few shared rules,
+   and layers or rings alone suit few features with rich, shared domain logic, at the cost of
+   feature changes spreading across layers (Section 5.4).
+4. Before the change, a timeout surfaced as a generic exception that a controller turned into a
+   failed order, which had cancelled orders whose payment had in fact succeeded; the contract states
+   that a timeout returns "unknown outcome", never "declined", and that a later status query with
+   the same `payment_attempt_id` returns the real answer. The administrative screens were simple
+   reads and edits of reference data, so ports would have added interfaces without protecting any
+   rule; the decision was recorded so it would read as deliberate (Section 5.7).
+
+## J.6 Chapter 6. Modularity
+
+1. Low change locality, meaning few changes touch only one module; a public interface that changes
+   as often as the internals; chatty use cases that make many calls between modules; shared types
+   that many modules depend on and that change often; unclear ownership; and, most strongly, cyclic
+   dependencies, which mean the modules cannot be understood or released separately (Section 6.1).
+2. Use a shared kernel type when the concept is general, stable and must be identical, such as
+   money, time, identifiers or error types: there is no duplication, but changes need the agreement
+   of all users. Give each module its own type when the meanings or reasons for change differ,
+   accepting translation at the boundaries; business rules that belong to one capability are never
+   shared (Section 6.2).
+3. Draw the target module map from capabilities and change history, move code into module folders
+   without changing behaviour, record the current violations on an allow-list, and add architecture
+   tests that fail on any new violation. Then reduce the list, starting with the violations that
+   cause the most change coupling, and separate data last. The allow-list may only shrink; growth is
+   a design discussion, not a build fix (Section 6.3).
+4. Cart and Pricing changed together in seventy-one percent of the commits that touched either, so
+   they were merged. Ordering sent `AuthorizePayment` and `CapturePayment` as commands on queues
+   because the payment steps must be ordered, visible and able to survive a restart; Payment and
+   Ordering also run in separate transactions so that Payment could be extracted without redesigning
+   the flow (Section 6.6).
+
+## J.7 Chapter 7. Design Patterns in Architectural Context
+
+1. A pattern describes a recurring problem in a context, the core of a solution and its
+   consequences, including costs; a pattern language is a set of patterns in which applying one
+   creates the context for the next, such as a domain model leading to a data mapper, a repository
+   and a unit of work. An anti-pattern is a common response to a recurring problem that is usually
+   ineffective and has a better alternative. A valid pattern becomes misuse when its problem is
+   absent or its consequences are unacceptable, such as a strategy with one implementation; if no
+   one can name the force it balances, the pattern is decoration (Section 7.1).
+2. Rich, interacting rules in a component with a long life justify a domain model, which puts each
+   rule with the data it governs and enforces invariants in one place, at the cost of more design
+   skill and mapping code. Simple rules with mostly sequential steps suit a transaction script. The
+   signals for migrating are the same rule appearing in several scripts, invariants checked
+   inconsistently, and defects caused by one script forgetting a rule (Section 7.3).
+3. Exposing domain objects remotely couples every client to the internal model and forces many small
+   calls, which dominate latency and failure rates. A remote facade with data transfer objects,
+   which are serializable, versioned and free of behaviour, shapes operations around client tasks
+   and keeps the internal model free to change without breaking remote clients; mapping happens in
+   the adapter layer (Section 7.5).
+4. The abstract factory for repositories, never used, and the generic repository for customer notes
+   were removed, about 600 lines; twelve single-method strategy interfaces became functions, and the
+   repository's eleven `findBy…` methods moved to a query object on the support read model. The
+   inventory became a yearly review item with the question "which force does this pattern still
+   balance?" (Section 7.7).
+
+## J.8 Chapter 8. Strategic Domain-Driven Design
+
+1. The classification directs investment: core subdomains, where the organization competes, get the
+   best people, rich models and in-house development; supporting subdomains get simple, adequate
+   solutions; generic subdomains are usually bought or adopted. Uniform investment makes simple
+   parts heavy and leaves no capacity for the parts that matter. Review it at least yearly and
+   whenever strategy changes, using evidence such as where competitive requests arise, what the
+   market now serves well with products, and where most defects and delays occur (Section 8.1).
+2. Treat the change of meaning as the strongest signal of a context boundary. When the meanings
+   differ in rules and lifecycle, model them as separate concepts in separate contexts, with
+   translation between them; use distinct names within one context only when the meanings are
+   related and used by one team. In the checkout, the one `Order` class became `Order` in Ordering,
+   `Shipment` in Fulfilment and `Invoice` in finance, each defined in its context's glossary
+   (Section 8.2 and Section 8.3).
+3. Build an anti-corruption layer when the downstream context is core and the upstream model is
+   foreign, legacy or unstable: the core model is protected at the cost of translation code. Conform
+   when the upstream model is good, stable and generic, accepting its changes without translation,
+   or agree a customer–supplier relationship with contracts when the teams can coordinate
+   (Section 8.4).
+4. A two-week analysis of the legacy system gave column usage by department, a change-coupling map
+   from five years of history and twenty-three terms used with more than one meaning; event storming
+   then tested that hypothesis. A single Sales context was rejected because it kept the three
+   meanings of "order" together and gave promotions, the fastest-changing rules, the same release
+   rhythm as payment handling, which changes slowly and under audit (Section 8.7).
+
+## J.9 Chapter 9. Tactical Domain Modeling
+
+1. Rules that depend on the state of several related objects, state machines with guarded
+   transitions, invariants with financial, legal or safety consequences, rules that experts discuss
+   in detail and change often, and calculations with many interacting inputs; large data volumes or
+   many screens are weak signals. Event sourcing is a modeling choice when the domain's history is
+   itself a first-class business concern, as in finance, logistics or compliance, where every past
+   state must be explained; for most contexts its added complexity is not justified (Section 9.1).
+2. Put both objects in one aggregate only when a true invariant spans them and must hold at every
+   commit, accepting a larger aggregate and more contention. When a short delay is acceptable to the
+   business, keep separate aggregates and enforce the rule eventually through events and handlers; a
+   multi-step rule with compensation calls for a process or saga. If many users frequently change
+   different parts of one aggregate at once, it is probably too large (Section 9.3).
+3. If reactions are dispatched before commit and the transaction then fails, the system acts on a
+   change that never happened; if they are dispatched after commit without a reliable mechanism,
+   reactions are lost. An outbox after commit makes the reaction reliable and decoupled, at the cost
+   of eventual consistency and idempotent handlers; handlers in the same transaction couple the
+   aggregates' fate and signal a boundary to reconsider (Section 9.5).
+4. The version check made one of the two commands fail; the application service reloaded the order
+   and re-ran it, and the rules treated it as the cancellation of a confirmed order, allowed before
+   shipment, which voids the authorization. The larger aggregate was rejected because the limit on
+   unpaid orders is a soft rule that a query can check and correct afterwards, and the larger
+   aggregate would have made every order of a busy customer contend for the same version
+   (Section 9.7).
+
+## J.10 Chapter 10. Data Design Inside the System
+
+1. Relational models suit structured data with relationships, constraints and ad hoc queries;
+   document models suit aggregates loaded and saved as a whole with little joining across them.
+   Ordering kept a relational store although an order and its lines are read together, because the
+   count of sellable stock and the order had to be written with the outbox in one transaction, and
+   because the team's operational skills and existing backups were relational (Section 10.1 and
+   Section 10.8).
+2. Below serializable, dirty reads, non-repeatable reads, lost updates, write skew and phantoms can
+   occur; read committed prevents only dirty reads. A stock reservation written as check-then-act
+   lets two concurrent requests both pass the check, so protect it with a conditional update that
+   decrements the count only if enough remains, enforced by the store in one statement; alternatives
+   are a constraint, a row lock, an optimistic version check or stronger isolation (Section 10.3).
+3. Full CQRS with separate read stores updated by events is worth it when reads far outnumber writes
+   and need very different shapes, when queries join many aggregates or contexts, when read targets
+   cannot be met from the write model, or when the write model is event-sourced; it brings eventual
+   consistency and rebuilds. Light CQRS, with separate query code over the same tables, captures
+   much of the benefit at little cost and is the sensible default for domain-model contexts,
+   especially with simple screens, a small team or a need for immediate consistency (Section 10.4).
+4. During the rollout, old instances still use the old column name and fail, and rolling back the
+   code does not restore the column. Expand and contract separates expanding changes, code changes
+   and contracting changes into different releases: add the new column, copy the data, switch reads,
+   switch writes and only then drop the old column, so every release can be rolled back
+   (Section 10.7).
+
+## J.11 Chapter 11. Decomposition and Service Granularity
+
+1. A pipeline that builds, tests and deploys each unit independently with rollback; distributed
+   tracing and correlated logs; contract tests between consumer and provider; timeouts, retries with
+   idempotency and circuit breakers in every remote call; on-call ownership with runbooks; and a
+   modular codebase in which the candidate boundary is already enforced. The Catalogue extraction
+   doubled as the readiness exercise, building tracing, contract tests, independent pipelines and an
+   on-call rotation, and the team delayed cut-over until the readiness review passed, so every later
+   step could reuse those capabilities (Section 11.1 and Section 11.7).
+2. Test it before any code moves: take the last twenty significant changes, or the next ones on the
+   roadmap, and count how many services each would touch; trace the main use cases and count remote
+   calls and the data each needs from others; ask what each use case does when a service is
+   unavailable; and confirm that one team can own each service. Keep a boundary where most changes
+   touch one service, use cases need few calls and failures degrade gracefully, and revise the rest
+   (Section 11.2).
+3. A synchronous API call fits fresh data at low volume but adds a runtime dependency and latency. A
+   local copy maintained by events fits high volume or availability independent of the owner, at the
+   cost of eventual consistency and storage. Capturing the data at the time of the operation fits
+   when the value at that moment is the correct one, such as a price, and leaves no later dependency
+   (Section 11.4).
+4. Coordinated releases of several services; shared databases or shared domain libraries that change
+   often; long synchronous call chains; breaking interface changes that need lockstep deployment;
+   and end-to-end environments without which nothing can be released. Detect them early by measuring
+   release coupling, call fan-out from traces, shared dependencies and their version spread, and
+   change coupling across repositories, each with a threshold and an owner that triggers a design
+   review (Section 11.6).
+
+## J.12 Chapter 12. API and Interface Design
+
+1. Consumer goals change more slowly than the provider's internal structure, so an API shaped around
+   them is easier to use and more stable, and each goal is met with few, clear calls. An API
+   designed from the data model exposes tables as resources, forces consumers to understand and
+   orchestrate internal structure, changes whenever the internals change, and generates more support
+   questions than features (Section 12.2).
+2. A consumer that times out cannot know whether its request was processed, so it retries with the
+   same client-provided key, and the provider recognizes the repeat and returns the original outcome
+   instead of creating a second order or charge. The provider must store the key with the result for
+   a defined retention period and reject a repeated key that arrives with a different request body
+   (Section 12.3).
+3. Introduce a new major version alongside the old one for an unavoidable breaking change with
+   external or many consumers, who then migrate at their own pace while two contracts are supported.
+   Expand and contract within one version is enough when the change can be staged as add, migrate
+   and remove, which avoids version proliferation but requires consumers to follow each step.
+   Compatible changes, such as adding optional fields, need no version at all (Section 12.4).
+4. Gateway-level checks confirm that a caller is authenticated, not that it may access a specific
+   object such as order 12345; only the component that owns the data can check that. Broken
+   object-level authorization, where an attacker changes an identifier in the URL, leads the OWASP
+   API Security Top 10 list. The default is coarse controls at the gateway and object-level
+   authorization in the component; gateway only is never acceptable for data-owning operations
+   (Section 12.6).
+5. Order creation returns `202 Accepted` with the order in a pending state, a `Location` header for
+   the order resource and a `Retry-After` polling hint, and the mobile app receives status pushes.
+   Prototypes against the mock server showed the partner team that tracking numbers were missing
+   from the shipped-orders representation, which was added before any code was written
+   (Section 12.7).
+
+## J.13 Chapter 13. Client and Front-End Architecture
+
+1. Choose per route from freshness, personalization, interactivity, search relevance and traffic. A
+   product page needs fresh content that is visible fast and indexable, so it is server-rendered, in
+   the checkout's storefront with edge caching and prices inserted by a small client-side request so
+   that cached HTML never shows a stale price. The checkout is a highly interactive flow, so it is
+   client-rendered, accepting a slower first load; static rendering is kept for content that changes
+   rarely (Section 13.1).
+2. A global store treated server data as client-owned state, so copies held by different pages went
+   stale and prices sometimes differed between pages. Server data belongs in a query cache owned by
+   the server, with stale-while-revalidate, invalidation after mutations and uniform loading states,
+   separate from interface, form and URL state; once no page held prices in a long-lived client
+   store, the inconsistencies disappeared (Section 13.2 and Section 13.8).
+3. A backend for frontend holds aggregation of domain API calls, mapping into screen-friendly
+   representations, client-specific defaults, caching, session handling and token management, owned
+   by the client's team. Pricing rules, order state transitions, authorization decisions on domain
+   objects and writes to domain databases stay in the domain services; otherwise the web and mobile
+   backends each implement a rule and the two clients show different prices (Section 13.3).
+4. Micro-frontends are worth it when several teams, typically more than three or four, contribute to
+   one interface, with release queues and merge conflicts across teams and clear domain boundaries
+   in the interface. With one or two teams, a small application, strong performance constraints on
+   low-end devices or no design system, a modular front end with enforced feature boundaries is the
+   usual and cheaper choice (Section 13.5).
+
+## J.14 Chapter 14. Messaging and Event-Driven Design
+
+1. Use a command when the sender owns the decision and needs a specific action and outcome from a
+   specific receiver, such as an orchestrator asking Payment to authorize; the receiving owner owns
+   the schema and may reject the request. Use an event when the sender announces a fact and does not
+   need to know who reacts; the owner of the fact publishes it and owns its schema, and subscribers
+   cannot reject what has already happened. Events used where commands are meant hide
+   responsibility, because if nobody subscribes the action silently never happens (Section 14.1).
+2. Thin notification events are small and stable and keep data in its owner, but consumers call back
+   and depend at run time on the publisher, and the data they fetch may have changed since the
+   event. Event-carried state transfer removes that dependency at the cost of larger events and
+   replicated data. In the confirmation flow, four consumers calling back would have added 2,000
+   reads per second to Ordering at its busiest, and a replay would have read today's order instead
+   of the order as confirmed, so state transfer was chosen (Section 14.3 and Section 14.7).
+3. Full compatibility, which the book recommends for long-retained events with many consumers and
+   independent deployment. Events in a log are read long after they were written, by consumers that
+   did not exist when they were produced: backward compatibility is needed for replay and forward
+   compatibility when producers deploy first. Full compatibility is the safest and the most
+   restrictive on changes (Section 14.5).
+4. The consumer records each processed message identifier in an inbox table updated in the same
+   transaction as the business change, so both commit or neither does, and a redelivered message is
+   recognized and skipped; deduplication records are kept longer than the maximum redelivery window.
+   Exactly-once processing exists only within some platforms' own boundary and does not extend to
+   external side effects such as database writes in another system or emails, so a consumer that
+   crashes after acting but before acknowledging receives a duplicate (Section 14.6).
+
+## J.15 Chapter 15. Distributed Workflows and Resilience
+
+1. After a timeout the request may never have arrived, may have been processed with the reply lost,
+   or may still be running, so the caller must not treat it as a definite failure or as success. It
+   models an explicit "unknown" state, retries only with idempotency, asks a status query what
+   happened and relies on periodic reconciliation to repair differences; in the checkout, the order
+   stays in `PAYMENT_PENDING` until a status query by `payment_attempt_id` finds the authorization
+   (Section 15.1).
+2. Orchestrate when the workflow has many steps, compensations and timeouts, so the flow lives in
+   one place where each instance's state can be seen; choreograph short flows with few participants
+   and simple reactions. Steps are ordered around a pivot: compensatable steps such as reserving
+   stock and authorizing payment come first, the pivot commits the saga, and the steps after it,
+   such as capture and fulfilment, are retriable and must eventually succeed, so irreversible
+   actions happen only once the outcome is certain (Section 15.2).
+3. A component writes to its database and to a broker in two operations that cannot share a
+   transaction, so either the change commits and the publication fails, or the publication succeeds
+   and the transaction rolls back. The outbox writes the message in the same local transaction as
+   the business change and a relay publishes it afterwards, giving publication if and only if the
+   change committed, with at-least-once delivery. Change data capture can act as that relay, tailing
+   the database log without polling; only its outbox variant keeps the internal schema out of the
+   published contract (Section 15.3).
+4. Retries of non-idempotent operations duplicate effects, retries without limits multiply load on a
+   dependency that is already failing, and retries at every layer multiply (three layers of three
+   attempts make twenty-seven calls), turning a partial outage into a total one. Limit them to
+   idempotent operations and transient errors, with a small maximum of attempts, exponential backoff
+   with jitter, honoured retry hints, a retry budget and retries at one layer only (Section 15.4).
+5. An orchestrated saga in Ordering replaced the distributed transaction, and a `PAYMENT_PENDING`
+   state with a status query every five minutes and a nightly settlement comparison replaced the
+   60-second synchronous wait, within a 3-second request deadline. It created three operated
+   processes, each with an owner: reconciliation of pending payments, dead-letter review, and paging
+   on saga instances older than fifteen minutes (Section 15.7).
+
+## J.16 Chapter 16. Testable Architecture
+
+1. The main boundary lies at the ports: driving ports are exercised directly in place of
+   controllers, and driven ports such as repositories, clocks and gateways are replaced by in-memory
+   fakes kept faithful by shared contract suites. When logic can be expressed as a pure functional
+   core, the boundary moves inward to output-based tests of that core, the fastest and most robust
+   form, with only a few integration tests for the imperative shell; real infrastructure is the
+   boundary only for components with little logic (Section 16.1).
+2. The classical school treats a cluster of classes as a unit and replaces only shared or
+   out-of-process dependencies; the mockist or London school isolates each class and replaces all
+   its collaborators. Mocks that verify calls between internal classes lock in the current
+   implementation, so tests break on every refactoring that moves responsibilities, exactly when
+   they are most needed; communication-based tests belong only at the application boundary
+   (Section 16.2).
+3. They prove that a provider still meets the parts of the interface its consumers actually rely on,
+   so it can change everything else freely and knows exactly which consumer breaks. They verify
+   structure and selected values, not full business behaviour, and they do not check performance,
+   security or availability; semantic changes are caught only if consumers assert on values that
+   reveal them, as Loyalty's gross-total example did (Section 16.5).
+4. On every change, short automated checks of critical operations with thresholds on latency
+   percentiles, such as a five-minute load test of order placement. On a schedule, longer load and
+   soak tests in a production-like environment, nightly or before release, and stress tests before a
+   peak. In production, progressive delivery with performance comparisons, shadow traffic, synthetic
+   transactions and safeguarded load tests at quiet times, for risks test environments cannot
+   reproduce (Section 16.7).
+5. A test architecture with a pure domain core, classical unit tests, adapter tests against real
+   infrastructure in containers, component tests with stub servers, consumer contracts that gate
+   deployment and three end-to-end journeys in pre-production; the full pipeline runs in nine
+   minutes. A component test for the provider timeout showed that the reconciliation job and the
+   saga could both act on the same pending order, and a fencing token was added to the job
+   (Section 16.9).
+
+## J.17 Chapter 17. Code Quality and Craftsmanship
+
+1. Error handling touches almost every function, so without a shared strategy each developer picks a
+   style, domain decisions hide in exception handlers, the same failure is logged five times or not
+   at all, and clients receive internal messages. The Order service team replaced three conflicting
+   styles with one documented strategy: result types for domain outcomes such as `PaymentDeclined`,
+   exceptions translated at adapters for technical faults, and logging once where a failure is
+   handled (Section 17.1 and Section 17.7).
+2. Continuous refactoring within feature work suits most improvements. A planned large-scale
+   refactoring is justified for a structural change across many modules that everyday refactoring
+   has not removed, with coordination and a commitment to completion, as when the money library was
+   replaced behind a wrapper with 340 call sites migrated in batches. A rewrite is justified only
+   when the structure cannot be evolved or the technology is obsolete, at high risk and with a long
+   period of parallel systems (Section 17.2).
+3. The reviewer checks whether a dependency points in the allowed direction, whether the change
+   reaches into another module's internals, whether it puts business rules in an adapter or a
+   controller, whether it introduces a new pattern where an existing one applies, and whether it
+   contradicts a decision record, escalating to a design discussion when the architecture itself
+   must change. Style and mechanical checks are automated so that people review what tools cannot
+   (Section 17.3).
+4. The ratchet records the current level of a measure, such as violations or type errors, per module
+   in the repository, fails the build if a change makes it worse, and lowers the baseline whenever
+   it improves, so decline stops at once and improvement follows normal work. In the Order service,
+   stricter type checking first reported 2,140 errors; the count reached zero in the domain and
+   application packages in four months and in the adapters in seven (Section 17.4).
+5. Metrics imposed as targets are gamed: asked to cut average cyclomatic complexity by twenty
+   percent, developers split functions mechanically into helpers with meaningless names, and the
+   code becomes harder to read. Churn and hotspots, complex code that changes often, show where
+   complexity actually costs the team; use them to choose refactoring targets and find boundaries
+   crossed by most changes, then judge the code itself and measure success by delivery outcomes such
+   as lead time and change failure rate (Section 17.5).
+
+## J.18 Chapter 18. Secure Software Design
+
+1. It answers four questions: what are we working on, what can go wrong, what are we going to do
+   about it, and did we do a good enough job. It stays continuous when triggers such as a new data
+   flow, a new external dependency, a change of trust boundary or a new kind of sensitive data start
+   a short session within design discussions, with the model stored as text and diagrams next to the
+   code, threats tracked as work items or tests, and a periodic review of the whole model for drift
+   (Section 18.1).
+2. Boundary validation alone must be repeated at every new entry point, and a new message handler
+   that skips it becomes the way in. A domain primitive, such as a `Quantity` always between 1 and
+   99, cannot hold an invalid value, so every path that uses the type is protected, including paths
+   added later. Sensitive domains with many entry points use both, for defense in depth at the cost
+   of some duplicated rules (Section 18.2).
+3. Checks at the storefront or gateway confirm that a caller is authenticated, not that it may act
+   on a specific order; broken access control arises from a single forgotten check in one path. The
+   old saved-cards feature checked ownership only in the storefront, so any logged-in customer could
+   list another customer's cards by changing an identifier; the new design enforces an ownership
+   check in every use case, deny by default, with generated negative tests (Section 18.4 and
+   Section 18.8).
+4. It lets a team answer within minutes whether a newly announced vulnerability affects any deployed
+   system, by matching the stored SBOMs of deployed artifacts against the report and then following
+   a response procedure that identifies affected services, owners and fixes. When a vulnerability in
+   a logging library was announced, a query over stored SBOMs found the four affected services
+   within ten minutes, and all were patched the same day (Section 18.6).
+5. The provider's hosted fields collect the card number in the browser and return a token, so no
+   card data enters the system and Payment stays out of scope for card-data storage obligations.
+   Running its own vault of encrypted card numbers would have allowed switching provider without
+   asking customers to re-enter their cards; it was given up because audits, network segmentation
+   and key-management duties far exceeded that benefit (Section 18.8).
+
+## J.19 Chapter 19. Performance and Concurrency by Design
+
+1. An average hides the slow requests that users notice: an average of 80 milliseconds can hide a
+   p99 of four seconds, and objectives stated as averages are met while customers abandon their
+   carts. A budget divides the end-to-end objective among the steps on the request path, each owned
+   by the team that owns the component; the checkout's 800-millisecond objective became 100
+   milliseconds for the backend for frontend, 50 for the API adapter, 150 for the price quote, 250
+   for the order transaction and 250 held back as margin (Section 19.1).
+2. Little's law says the average number of requests in a system equals the arrival rate times the
+   time each spends in it, so 1,500 placements per second at about 25 milliseconds of database time
+   need about 38 busy connections; with twelve instances, each pool was set to six, clear of the
+   database's limit of 150. On the day, the model had already been confirmed within ten percent by
+   the stress test, and instance counts were set to its figure in advance rather than left to
+   autoscaling alone, because scaling up takes minutes and the first minutes were the busiest
+   (Section 19.6).
+3. An event loop serves workloads that spend most of their time waiting on input or output, such as
+   gateways and backends for frontends that call many dependencies, with far fewer threads. Its risk
+   is a programming model that punishes a single blocking call, which stalls every operation on the
+   loop; blocking calls must never run on it, and stack traces and profiles are harder to read
+   without tool support (Section 19.2).
+4. Code loads a list with one query and then each item's details with one query per item, so a page
+   of fifty orders becomes fifty-one queries, each paying network latency. Interfaces prevent it
+   when repositories load a whole aggregate in one or two queries rather than navigating references
+   lazily, screens use purpose-built queries or read models, related data is batch-loaded and
+   returned collections are limited; a check that counts queries per use case fails when the count
+   grows with the input (Section 19.4).
+
+## J.20 Chapter 20. Observability and Operability by Design
+
+1. Free-text logs can be searched but not analysed, and they rarely carry the attributes needed to
+   separate one customer's problem from everyone's. Structured wide events record many attributes of
+   one unit of work, including business attributes such as order identifier, market and payment
+   method, so they can be filtered and aggregated by any attribute to answer questions nobody
+   anticipated; traces add the path of the request across components, including asynchronous hops,
+   so the slow span is visible (Section 20.1).
+2. A health (liveness) signal tells the platform whether the process should be restarted and does
+   not depend on downstream services; a readiness signal tells it whether the instance can serve
+   traffic now, reflecting warm-up of caches and connections or draining at shutdown. Confused
+   signals cause restarts at the worst moment: a liveness check that calls the database restarts
+   every instance when the database is slow, turning a brief slowdown into a full outage, so
+   dependency status is reported separately, for dashboards rather than restarts (Section 20.2).
+3. The error budget is the failure the objective allows, such as one placement in a thousand at 99.9
+   percent over 28 days: while budget remains the team can take risks, and when it is spent
+   reliability work comes first under an agreed policy, as when the team paused a refactoring
+   release after a provider slowdown consumed sixty percent of the budget in a day. Burn-rate alerts
+   fire when the budget is consumed fast enough to threaten the objective, using a short and a long
+   window, such as fourteen times the sustainable rate over an hour, plus a slower ticket-level
+   alert for gradual consumption (Section 20.3).
+4. One wide event per request and per message with business attributes, traces carried through the
+   broker, objectives for placement and confirmation freshness, and burn-rate alerts with runbooks
+   in place of the CPU and dependency alerts, with cause metrics kept on dashboards only. Protected
+   diagnostics for profiling, pool inspection and dynamic log levels completed the design, so that
+   every alert in the following quarter needed action (Section 20.6).
+
+## J.21 Chapter 21. Designing for Deployment
+
+1. The platform adds, removes and replaces instances freely, so instances that hold state turn every
+   restart, scale-in and deployment into a potential loss of data; sticky sessions and local files
+   are the most common reasons that cloud systems cannot scale or deploy without downtime. Keep most
+   session and work state in a shared backing store, at the cost of an extra dependency and latency;
+   put small, non-sensitive session data in signed client-side tokens; and keep state in instance
+   memory only for stateful workloads such as stream processing, with dedicated patterns
+   (Section 21.1).
+2. Everything that varies between deployments of the same code, such as connection details,
+   credentials, resource sizes and environment-specific settings, belongs in configuration supplied
+   at deployment or run time, with secrets in a secret store. Configuration compiled into builds
+   forces a rebuild per environment, so the artifact tested is not the artifact deployed; promoting
+   one immutable artifact through every environment, with only configuration and secrets differing,
+   makes the evidence gathered in one environment valid for the next (Section 21.2).
+3. Trunk-based development integrates small changes into the trunk at least daily, hiding incomplete
+   work behind flags, so conflicts and integration defects are found within hours. Long-lived
+   feature branches defer integration, and its cost grows faster than the branch grows in size:
+   teams with weeks-old branches spend days merging and testing, and releases become projects
+   (Section 21.4).
+4. Use a canary deployment for infrastructure or broad code changes: a small share of traffic goes
+   to the new version, which is compared with the old one, limiting the blast radius. Use a flagged
+   feature with a percentage rollout for user-visible features, which gives fine-grained control at
+   the cost of flag code to maintain and remove (Section 21.5).
+5. Blue-green deployment switches all traffic at once, so a defect affects every customer before it
+   is noticed, and it needs double capacity during the switch at campaign scale; canaries with
+   automated analysis give a small blast radius without extra capacity. After the monthly release
+   window was retired, the change failure rate fell from about one in three to under one in twenty
+   (Section 21.6).
+
+## J.22 Chapter 22. Architecture as Code and Living Documentation
+
+1. Knowledge belongs where it is most likely to stay accurate: structure and responsibilities in
+   code organization and names; decisions and rationale in decision records in the repository;
+   containers and components in diagrams as code from a model; APIs and events in specifications and
+   generated references; and operations in runbooks in the repository. The landscape across systems
+   and organization-wide standards belong to no single repository and go in a shared architecture
+   repository owned by the architecture function (Section 22.1).
+2. Diagrams drawn in graphical editors are binary files that cannot be reviewed or merged, each is
+   updated separately, and the model–code gap widens until they mislead more than they inform. With
+   model-based views, elements and relationships are defined once and several diagrams are rendered
+   as views of the same model in the pipeline, so they change together; mapping model elements to
+   code and a check that fails on any dependency the model does not show keep the model aligned
+   (Section 22.2).
+3. Decisions that affect structure or quality attributes, choices of frameworks, platforms and
+   protocols, decisions that constrain other teams such as event schemas and API styles, decisions
+   that were contested or surprising, and decisions that deliberately accept technical debt. When a
+   decision is revisited, the new proposal links the earlier record, explains what has changed and
+   is discussed in a pull request; accepted records are superseded, never edited, so the history of
+   reasoning survives, and even a rejection is recorded (Section 22.3).
+4. Generate detailed, volatile reference information from its source, such as API references, event
+   catalogues and configuration references, which keeps it always current. Hand-write and test
+   examples and claims that can be checked, such as code samples and documented endpoints, so that
+   the build fails when they disagree with the system. Hand-write and review rationale and
+   explanation, whose accuracy depends on review discipline (Section 22.4).
+5. After six months, the team sampled twenty statements from the documentation and checked them
+   against the system. All twenty were accurate, against seven of twenty in the old document
+   (Section 22.6).
+
+## J.23 Chapter 23. Evolving Architecture and Technical Debt
+
+1. Fitness functions are objective checks of a characteristic, such as no dependency from the domain
+   to adapters or the p99 of order placement within budget under the peak mix, run in the pipeline
+   and in production, so each change is checked against what matters and erosion shows at the change
+   that causes it. Reversibility keeps decisions cheap to undo, or defers irreversible ones to the
+   last responsible moment, through abstractions such as a broker behind a port, spikes, staged
+   commitments such as a modular monolith before services, and records that state when to revisit,
+   which avoids locking in early guesses (Section 23.1).
+2. Classify each item by kind, such as code, design, architecture, test, dependency and platform, or
+   documentation, each with its typical remedy, and by cause and scale. Prioritize by interest, that
+   is, debt in code that changes often, by risk such as security exposure or unsupported platforms,
+   and by alignment with upcoming features, not by aesthetics. Explain the high-interest items in
+   business terms: the features they slow, the incidents they cause and the costs they add,
+   quantified with ranges and offered as bounded investments with expected effects, then report the
+   results afterwards (Section 23.2).
+3. A characterization test records what the code actually does, rather than what it should do, by
+   calling it with representative inputs and asserting whatever it produces, so that any change in
+   behaviour is detected. It comes first because legacy code embodies business rules nobody
+   remembers; pinning current behaviour before refactoring preserves them, including those that
+   would otherwise be "fixed" by mistake (Section 23.3).
+4. Replacing a part is favoured when the technology is unsupported or cannot meet a requirement, the
+   design is fundamentally misaligned with the domain, or understanding the code costs more than
+   re-specifying it, and even then incremental replacement is preferred to a full rewrite. A rewrite
+   of the returns module was estimated at five months with a freeze on returns features that
+   marketplace sellers were waiting for, and risked losing rules known only to the old code;
+   incremental replacement behind the same interface, with characterization tests and parallel runs,
+   was chosen instead (Section 23.3 and Section 23.6).
+
+## J.24 Chapter 24. Socio-Technical Architecture
+
+1. It is the deliberate shaping of team structure to encourage the architecture the organization
+   wants: teams are aligned with the target boundaries, such as bounded contexts, and communication
+   between teams is designed to match the intended interactions between components, avoiding teams
+   by technical layer. Its limits are that reorganization has costs and should follow stable
+   boundaries, not tentative ones; the checkout's transition produced less than the old structure
+   for the first two months while teams learned unfamiliar layers (Section 24.1).
+2. Improve the platform when the load is extraneous, such as deployment, operations and tooling,
+   which benefits all teams; move components to another team when ownership has grown beyond one
+   stream; or simplify or merge components when many small ones carry high coordination cost. A
+   platform team provides internal services, such as the deployment platform, observability stack
+   and messaging, consumed as a service, which removes extraneous load so that teams spend their
+   capacity on the domain (Section 24.2).
+3. Choose a monorepo when many components change together and strong build tooling is available: it
+   gives one atomic change across components and a single version of each internal dependency, at
+   the cost of build systems and access controls that scale. A repository per team or bounded
+   context fits teams aligned to contexts, making boundaries match ownership while cross-cutting
+   changes become harder (Section 24.3).
+4. Anyone may make a decision after seeking advice from everyone meaningfully affected and from
+   people with relevant expertise, often by sharing a draft decision record as a pull request,
+   without needing their approval; the decision is then recorded, and an open forum shares proposals
+   and advice without deciding. The architect shifts from making decisions to enabling them:
+   maintaining principles, guardrails and fitness functions, coaching on trade-offs, facilitating
+   cross-team decisions, staying close to the code and making the few decisions that genuinely need
+   a single decider (Section 24.5).
+5. The share of changes touching only one team rose from fifteen to ninety percent in a year.
+   Keeping the layer-based teams would have avoided the transition cost but preserved the shared
+   schema and the three-team changes that caused the six-week lead time (Section 24.6).
+
+## J.25 Chapter 25. AI in Software Architecture
+
+1. The port, named after the task with typed inputs and outputs, keeps the component independent of
+   a fast-changing market of models, interfaces and pricing, lets the model be replaced, upgraded or
+   faked in tests, and gives one place for timeouts, retries, caching, telemetry and cost controls;
+   without it, a deprecated model version means finding and changing every call site at once.
+   Treating output as a contract requires versioned prompt templates in the repository, a structured
+   output format validated by the adapter before anything else sees it, a defined behaviour for
+   every validation failure, and the prompt version recorded with every output (Section 25.1).
+2. Instead of a few hand-picked examples, an evaluation measures output quality over a set of
+   representative inputs with known expectations, including difficult and adversarial cases, scored
+   by exact checks where possible and by spot-checked rubrics where not; deterministic unit tests
+   with a fake model and adapter contract tests remain underneath. Thresholds per metric gate every
+   change to the prompt, the model or the retrieval in the pipeline, with results stored per version
+   so that regressions are visible (Section 25.2).
+3. For most product code with good tests and rules, agents open pull requests for human review;
+   suggestions only suit regulated or security-critical code and teams new to the tools, and merging
+   within narrow automated limits suits only mechanical changes such as dependency updates with full
+   test coverage. Review stays meaningful when a named author owns and can explain every change,
+   pull requests are small, review focuses on boundaries, error handling, concurrency, security and
+   tests, sensitive code gets a second reviewer and every change passes the same gates
+   (Section 25.3).
+4. Near-duplicate functions, several styles for the same task, wrappers and interfaces with a single
+   trivial implementation, new libraries for problems the platform already solves, tests that mock
+   everything and assert little, comments that restate code and dead code. Automated rules run on
+   every change catch them: dependency and boundary rules, a dependency allow list with decision
+   records for new entries, contract and schema compatibility checks, static analysis with
+   thresholds and duplicated-code detection, with messages that name the preferred alternative
+   (Section 25.5).
+5. Before each widening step, the pipeline ran the evaluation set of 320 cases, 40 of them
+   adversarial, with gates on correctness, citation validity and zero data leaks: correctness above
+   90 percent, citation validity above 98 percent and no adversarial case leaking data. Correctness
+   rose from 84 to 93 percent over four prompt versions, citation validity stayed above 98 percent,
+   and no adversarial case produced another customer's data (Sections 25.2 and 25.6).
