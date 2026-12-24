@@ -114,7 +114,7 @@ messages push every consumer into synchronous callbacks. Sensitive data copied i
 event spreads to every subscriber and every retained log segment, where it is hard to erase.
 
 **Example.** In the checkout, the payment orchestrator in Ordering sends the command
-`AuthorizePayment` to Payment, which replies with the event `PaymentAuthorized` or `PaymentRejected`.
+`AuthorizePayment` to Payment, which replies with the event `PaymentAuthorized` or `PaymentFailed`.
 Ordering publishes `OrderConfirmed` as an event for any subscriber. Every message carries a message
 identifier, correlation identifier set when the customer clicked "place order", causation identifier
 and trace context, so a single trace shows the order's whole journey across six components.

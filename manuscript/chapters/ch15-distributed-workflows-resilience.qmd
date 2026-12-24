@@ -269,7 +269,7 @@ strand them.
 
 **Example.** The order-placement saga has a five-second timeout on stock reservation, after which it
 retries once and then rejects the order with a customer message; and a payment step that, on
-timeout, moves the order to `PAYMENT_PENDING` and queries the provider by idempotency key. A
+timeout, keeps the order in `PAYMENT_PENDING` and queries the provider by idempotency key. A
 dashboard shows sagas by state and age, and an alert fires when any instance has been in a
 non-terminal state for more than fifteen minutes.
 
@@ -801,7 +801,7 @@ target of handling each message within one working day. Saga instances older tha
 page the ordering team's on-call engineer. The readiness review before go-live checked that each
 process had a runbook that someone other than its author had followed.
 
-**Result.** During the next provider slowdown, orders moved to `PAYMENT_PENDING` and were resolved by
+**Result.** During the next provider slowdown, orders waited in `PAYMENT_PENDING` and were resolved by
 status queries within minutes; the storefront remained available. Reconciliation has reported no
 unrecorded charges since the rebuild.
 

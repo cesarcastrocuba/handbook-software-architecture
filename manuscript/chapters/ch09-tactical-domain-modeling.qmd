@@ -463,7 +463,7 @@ Figure 9.5 shows events flowing from an aggregate to handlers inside and outside
 ### 9.5.1 Modeling Domain Events
 
 **Definition.** A domain event is an immutable record of a business fact that has occurred, named in
-the past tense, such as `OrderConfirmed` or `PaymentRejected`, with the data needed to understand it.
+the past tense, such as `OrderConfirmed` or `PaymentFailed`, with the data needed to understand it.
 
 **Purpose.** It makes significant state changes explicit in the model and in the language, and it lets
 other parts of the system react without the source knowing them.
@@ -722,8 +722,8 @@ idempotent.
 
 **Concurrency.** During the campaign load test, a payment callback and a customer cancellation
 occasionally arrived within milliseconds of each other. The version check made one of them fail; the
-application service reloaded the order and re-ran the command, and the rules then rejected the
-cancellation because the order was already confirmed. The conflict rate stayed below one in ten
+application service reloaded the order and re-ran the command. The rules then treated it as the cancellation of
+a confirmed order, which is allowed before shipment and voids the authorization. The conflict rate stayed below one in ten
 thousand commands, which the team recorded as evidence that the aggregate was small enough.
 
 **Time and providers.** Two refinements followed the first months of operation. A delayed
