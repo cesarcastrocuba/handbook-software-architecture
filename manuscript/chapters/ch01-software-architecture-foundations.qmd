@@ -711,11 +711,11 @@ decision record, and one — the support-screen query — was redesigned before 
 
 **Starting figures.** The team wrote down the figures it was given before drawing anything, so that
 every later view and decision could be checked against them. The reference scenario fixed the peak
-at 500 order submissions per second, about five times an ordinary day's 100, with p99 acknowledgment
+at 500 order submissions per second, about five times the 100 of an ordinary day's busiest minute, with p99 acknowledgment
 within 2 seconds and no duplicate charge per `payment_attempt_id`. The business added three facts:
 two campaigns a year produce most of the margin, the three logistics partners would start sending
 orders through the new channel within six months, and the payment provider allows 600 authorization
-calls per second per merchant. The team had six developers, one product owner and an operations
+calls per second per merchant. The team that inherited the prototype had six developers, one product owner and an operations
 engineer shared with another service. Figures the team could not confirm, such as the inventory
 call's capacity, were listed as assumptions with an owner and a date by which each would be
 measured, rather than written into the description as facts.

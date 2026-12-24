@@ -394,10 +394,11 @@ so that the two never disagree.
 connections, fails at gateway timeouts and leaves clients unable to tell whether the work happened.
 Modeling the work as a resource turns an ambiguous failure into a state the client can query.
 
-**Example.** `POST /v1/orders` returns `202 Accepted` with the order resource in `PAYMENT_PENDING`,
+**Example.** `POST /v1/orders` returns `202 Accepted` with the order resource in `ACCEPTED`,
 a `Location` header and `Retry-After: 2`. The storefront polls with backoff; the mobile app
 subscribes to order status pushes through its backend for frontend. Both read the same order status,
-which moves to `CONFIRMED` or `REJECTED` when the saga completes (Section 15.7).
+which moves to `PAYMENT_PENDING` while the payment is authorized and to `CONFIRMED` or `REJECTED`
+when the saga completes (Section 15.7).
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Returning `200 OK` with an error in the body. The API reports failures inside successful responses, so
@@ -725,7 +726,7 @@ orders since a time". Each goal was mapped to operations, with the number of cal
 | Concern | Decision |
 | :--- | :--- |
 | Style | Resource-oriented for storefront and partners; query API for mobile account screens; events for changes |
-| Actions | Action resources for cancellation and payment retry |
+| Actions | Action resources for cancellation and for retrying a payment that failed for a technical reason; a decline is final |
 | Errors | Problem details with stable types; no internal codes |
 | Pagination | Cursor-based, maximum 100 items |
 | Idempotency | `Idempotency-Key` required on all `POST` requests; stored 24 hours |
@@ -756,7 +757,7 @@ that every consumer saw the same shape. The storefront's backend for frontend se
 /v1/orders` with the cart identifier, the delivery address and the payment-method token, an
 `Idempotency-Key` header and the customer's token. The API answers `202 Accepted` with a `Location`
 header pointing to `/v1/orders/{orderId}`, a body containing the order identifier, the
-customer-facing order number, the status `PAYMENT_PENDING` and a `Retry-After` hint of two seconds.
+customer-facing order number, the status `ACCEPTED` and a `Retry-After` hint of two seconds.
 A repeated request with the same key returns the same response without creating a second order; the
 same key with a different body returns `422` with a problem details type for a key conflict. When
 the stock for a line is no longer available, the API returns `409` with a problem type for

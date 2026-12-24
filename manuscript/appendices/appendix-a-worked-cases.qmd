@@ -43,10 +43,10 @@ This case follows one order through the layers of the design and names the decis
 | 2 | The web backend for frontend adds the customer's token server-side and calls `POST /v1/orders` with a fresh `Idempotency-Key` | Tokens kept out of the browser; idempotent creation | 13.3, 12.3 |
 | 3 | The HTTP adapter validates the request shape and the token, maps it to a `PlaceOrder` command and sets a 3-second deadline | Adapters translate, use cases decide; propagated deadlines | 5.2, 15.4 |
 | 4 | `PlaceOrder` checks object-level authorization, asks Pricing for a final quote and creates an `Order` in `ACCEPTED` through `Cart.checkout()` | Authorization in the owning component; factory creates valid aggregates | 18.4, 9.4 |
-| 5 | The repository saves the order and an `OrderAccepted` row in the outbox in one transaction | One transaction per aggregate; transactional outbox | 10.3, 15.3 |
-| 6 | The API returns `202 Accepted` with the order resource and its status; the client shows "We are confirming your payment" | Asynchronous confirmation exposed as a resource state | 12.1, 13.2 |
+| 5 | The repository reduces the count of sellable stock and saves the order and an `OrderAccepted` row in the outbox in one transaction | One transaction per use case; transactional outbox | 10.3, 10.8, 15.3 |
+| 6 | The API returns `202 Accepted` with the order resource in `ACCEPTED`; the client shows "We are confirming your payment" | Asynchronous confirmation exposed as a resource state | 12.1, 13.2 |
 | 7 | The outbox relay publishes `OrderAccepted`; the saga orchestrator in Ordering sends `ReserveStock` and then `AuthorizePayment` with the `payment_attempt_id` | Orchestrated saga; commands on queues | 15.2, 14.1 |
-| 8 | Payment calls the provider through an ambassador with one retry layer; on timeout the order moves to `PAYMENT_PENDING` and a status query resolves it | Ambiguous outcomes modelled, not guessed | 15.1, 15.4 |
+| 8 | Payment calls the provider through an ambassador with one retry layer; the order is in `PAYMENT_PENDING` meanwhile, and after a timeout a status query resolves it | Ambiguous outcomes modelled, not guessed | 15.1, 15.4 |
 | 9 | On `PaymentAuthorized`, the inbox discards duplicates and `ConfirmPayment` moves the order to `CONFIRMED` — the pivot of the saga | Idempotent consumers; pivot step | 14.6, 15.2 |
 | 10 | `OrderConfirmed` is published; Notification, Loyalty and Fulfilment react independently; the history read model updates | Event-carried state transfer; read models | 14.3, 10.4 |
 | 11 | The client polls the order resource with backoff, or receives a push, and shows the confirmation | Freshness handled by the query cache | 13.2 |
@@ -85,7 +85,7 @@ Each boundary crossed in this path has a test that pins its behaviour: unit test
 
 **Diagnosis.** Traces showed the same `OrderConfirmed` message delivered several times after consumer rebalancing, which at-least-once delivery permits (Section 14.6). Loyalty was unaffected because it kept an inbox; Notification had been written before the inbox convention and sent an email for every delivery.
 
-**Timeline.** The maintenance window ended at 02:10, and the consumer group rebalanced three times in the following twenty minutes. The first customer complaint reached the contact centre at 07:45, and an alert on the email provider's sending volume, which had fired at 02:30 as a warning, was linked to it at 08:20. The team stopped the Notification consumer at 08:35, which paused confirmations without affecting orders, and restarted it at 11:05 with the fix deployed. The 2,100 affected customers received an apology the same day, and the 640 confirmations held during the pause were sent within ten minutes of the restart. Detection took six hours because the sending-volume warning had no runbook and nobody owned it; the review gave it an owner and made it a page.
+**Timeline.** The maintenance window ended at 02:10, and the consumer group rebalanced three times in the following twenty minutes. The first customer complaint reached the contact centre at 07:45, and an alert on the email provider's sending volume, which had fired at 02:30 as a warning, was linked to it at 08:20. The team stopped the Notification consumer of the two partitions that still repeated messages at 08:35, which paused their confirmations without affecting orders, and restarted it at 11:05 with the fix deployed. The 2,100 affected customers received an apology the same day, and the 640 confirmations held during the pause were sent within ten minutes of the restart. Detection took six hours because the sending-volume warning had no runbook and nobody owned it; the review gave it an owner and made it a page.
 
 **Fix.** The team applied the idempotent consumer pattern: Notification records the message identifier with the notification in one transaction and ignores a repeated identifier. Because an email cannot be unsent, the record is written before the send and marked complete after it; a crash between the two can at worst lose one email, which the team judged preferable to duplicates and recorded as a decision.
 
@@ -132,7 +132,7 @@ The chapters use one set of figures for the checkout so that a number in one cha
 
 | Figure | Value | Where it is used |
 | :--- | :--- | :--- |
-| Design peak | 500 order submissions per second; about 100 on an ordinary day | 1.6, 3.8, 4.8, 10.8 |
+| Design peak | 500 order submissions per second; about 100 in the busiest minute of an ordinary day and about one on average | 1.6, 3.8, 4.8, 10.8 |
 | Acknowledgment objective | p99 within 2 seconds at the design peak; 99.9% of valid requests over 28 days | 1.3.4, 3.1.3, 12.7 |
 | Request deadline and payment timeout | 3 seconds per order request; 1.5 seconds per authorization call | 3.8, 15.7, A.2 |
 | Annual sale target | Three times last year's peak of 500, about 1,500 placements per second; p99 of 800 ms | 19.1.5, 19.6 |

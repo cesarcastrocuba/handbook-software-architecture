@@ -754,8 +754,10 @@ team could test. For availability, the source is the Payment component, the stim
 for up to fifteen minutes, the environment is campaign peak at 500 order submissions per second, the
 artifact is the order-acceptance path, the response is acceptance with the order held in
 `PAYMENT_PENDING`, and the measure is p99 acknowledgment within 2 seconds with every pending order
-reaching a final state within one hour of recovery. For performance, normal load was measured at
-about 100 submissions per second, so five times normal load is the 500 per second of the reference
+reaching a final state within one hour of recovery. That hour assumes that no more than 300 new
+orders arrive per second after the recovery, because the provider accepts 600 calls per second
+(Section 1.6). For performance, normal load was measured at
+about 100 submissions per second in the busiest minute of an ordinary day, so five times normal load is the 500 per second of the reference
 scenario. For modifiability, the measure is that a new provider changes one adapter and its contract
 fixtures, and nothing in the domain or application packages.
 

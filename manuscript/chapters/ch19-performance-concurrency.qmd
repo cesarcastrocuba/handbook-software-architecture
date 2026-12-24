@@ -626,7 +626,10 @@ order placement. Shedding of order history started at the designed threshold, an
 eight hours without memory growth.
 
 **Targets and budgets.** Last year's sale had peaked at about 500 placements per second, the design
-peak of the reference scenario, and the business planned for three times that, 1,500 per second. The
+peak of the reference scenario, and the business planned for three times that, 1,500 per second. The payment provider's limit of 600
+calls per second (Section 1.6) does not hold back placement, because payment follows it in the saga,
+but it would lengthen the wait for confirmation. The team therefore agreed a higher limit with the
+provider for the sale. The
 800-millisecond objective for order placement was divided into budgets along the request path, each
 owned by the team that owns the component: 100 milliseconds for the backend for frontend, 50 for the
 API adapter and validation, 150 for the final price quote, 250 for the order transaction with its
