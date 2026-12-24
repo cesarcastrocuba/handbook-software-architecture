@@ -41,5 +41,6 @@ appendices:
   - appendices/appendix-g-standards-guidelines.qmd
   - appendices/appendix-h-artifact-catalog.qmd
   - appendices/appendix-i-glossary.qmd
+  - appendices/appendix-j-answers-to-the-review-questions.qmd
 references:
   - back-matter/references.qmd
