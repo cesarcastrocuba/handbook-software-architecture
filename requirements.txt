@@ -1,4 +1,4 @@
 # Pinned shared toolkit. Direct VCS install from the public HandbookForge repository.
 # No parent checkout, no editable install, no copied toolkit code or schemas.
-# HandbookForge v0.48.0 (a008e03): reference cards upright with their boxes as text, drawn in Word with native shapes and text boxes as in the PDF (HF-DEC-017) on DiagramForge 0.9.0.
-handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@a008e03a5f0b8361802b30d05d9c9c967cc1d37b
+# HandbookForge v0.49.0 (40cc252): learning inside the book, a mind-map control bar and per-chapter downloads on the study pages, paths by role that read named parts (HF-DEC-018, HF-DEC-020).
+handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@40cc25225ae6515daf0938ff9e0a4d9de459c4fb
