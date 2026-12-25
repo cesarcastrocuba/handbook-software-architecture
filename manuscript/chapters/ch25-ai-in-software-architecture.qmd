@@ -21,6 +21,11 @@ governance and agentic systems, in its
 [Chapter 19](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch19-ai-and-machine-learning-architecture.html).
 This chapter covers what changes inside a component and inside a team's codebase.
 
+The AI trilogy develops the subject of this chapter in three books. The *Enterprise AI Governance
+Handbook* covers the enterprise level from {AIG:1.1}. The *AI Systems Architecture Handbook* covers
+the design of one AI system from {AIS:1.1}. The *AI Software Engineering Handbook* covers the
+software and the work with coding agents from {AIE:1.1}.
+
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - A feature will call a language model or another learned model, and the team must decide where that
   call lives in the code.
@@ -917,3 +922,8 @@ reference for later changes, including the confirmed-action option the team is n
 - Section 25.3 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 10, Securing AI-Assisted Development]({SSD:10}).
 - Section 25.4 in the security trilogy: *Secure Software Delivery Handbook*, [Section 6.3, Reviewing Generated Code]({SSD:6.3}).
 - Section 25.5 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 10, Securing AI-Assisted Development]({SSD:10}).
+- Section 25.1 in the AI trilogy: *AI Software Engineering Handbook*, [Section 5.2, Ports, Adapters and Anti-Corruption Layers]({AIE:5.2}) and [Section 5.4, Deterministic Shells Around Probabilistic Cores]({AIE:5.4}); *AI Systems Architecture Handbook*, [Section 1.1, What an AI System Is Made Of]({AIS:1.1}).
+- Section 25.2 in the AI trilogy: *AI Software Engineering Handbook*, [Section 9.1, Latency and Streaming Tactics]({AIE:9.1}) and [Section 9.3, Availability and Fallback Tactics]({AIE:9.3}); *AI Systems Architecture Handbook*, [Section 17.1, Latency Budgets for AI Systems]({AIS:17.1}).
+- Section 25.3 in the AI trilogy: *AI Software Engineering Handbook*, [Section 11.2, Choosing the Mode for the Task]({AIE:11.2}) and [Section 13.1, Repository Instructions]({AIE:13.1}) and [Section 15.2, What Reviewers Must Check]({AIE:15.2}).
+- Section 25.4 in the AI trilogy: *AI Software Engineering Handbook*, [Section 12.1, The Specification as Source]({AIE:12.1}) and [Section 12.4, Keeping Specification and Code Aligned]({AIE:12.4}) and [Section 14.1, Tests Before Generation]({AIE:14.1}).
+- Section 25.5 in the AI trilogy: *AI Software Engineering Handbook*, [Section 17.1, How Generated Code Erodes Architecture]({AIE:17.1}) and [Section 17.2, Executable Dependency Rules]({AIE:17.2}) and [Section 17.4, Architecture Checks in the Pipeline]({AIE:17.4}).
