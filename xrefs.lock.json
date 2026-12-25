@@ -1,28 +1,52 @@
 {
   "books": {
+    "AIE": {
+      "edition": "1.1.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-ai-software-engineering/",
+      "slug": "ai-software-engineering-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/releases/download/v1.1.0/book-source.zip",
+      "source_sha256": "511c025a758419efc2e65dbdd1d27540249d9747a722fd4006f9b15646745f1b",
+      "tag": "v1.1.0"
+    },
+    "AIG": {
+      "edition": "1.1.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-enterprise-ai-governance/",
+      "slug": "enterprise-ai-governance-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-enterprise-ai-governance/releases/download/v1.1.0/book-source.zip",
+      "source_sha256": "54472f8d2267b4d898f1d3910f3a4627dade2da41e020f75d605d53b719208cc",
+      "tag": "v1.1.0"
+    },
+    "AIS": {
+      "edition": "1.1.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/",
+      "slug": "ai-systems-architecture-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-ai-systems-architecture/releases/download/v1.1.0/book-source.zip",
+      "source_sha256": "21cbbdbf54b39fd75666156f67a5418bb27c80962a66492bf67c77e1b0fb6c9f",
+      "tag": "v1.1.0"
+    },
     "DIR": {
-      "edition": "1.2.0",
+      "edition": "1.8.0",
       "reading_url": "https://cesarcastrocuba.github.io/handbook-detection-response/",
       "slug": "detection-response-handbook",
-      "source": "https://github.com/cesarcastrocuba/handbook-detection-response/releases/download/v1.2.0/book-source.zip",
-      "source_sha256": "fc15be110380af9dc5f56381895afb7564e7903ae8888b59336a8dba7547b236",
-      "tag": "v1.2.0"
+      "source": "https://github.com/cesarcastrocuba/handbook-detection-response/releases/download/v1.8.0/book-source.zip",
+      "source_sha256": "b439dbe0822f2a1db930f52f5add995de14ce0555224d2e6bd188e2b178eb54f",
+      "tag": "v1.8.0"
     },
     "SEC": {
-      "edition": "1.2.0",
+      "edition": "1.8.0",
       "reading_url": "https://cesarcastrocuba.github.io/handbook-security-architecture/",
       "slug": "security-architecture-handbook",
-      "source": "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/download/v1.2.0/book-source.zip",
-      "source_sha256": "d0fd59d1d36417f98ed3f0ce4ceae53a617f0699c54a5486707adc8f1d944589",
-      "tag": "v1.2.0"
+      "source": "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/download/v1.8.0/book-source.zip",
+      "source_sha256": "9f3cd65fd9b3b82c068d3f163ea6e5e6ebf49de0bf84f2165bdcfefa0525d55b",
+      "tag": "v1.8.0"
     },
     "SSD": {
-      "edition": "1.2.0",
+      "edition": "1.8.0",
       "reading_url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/",
       "slug": "secure-software-delivery-handbook",
-      "source": "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/releases/download/v1.2.0/book-source.zip",
-      "source_sha256": "c7c4980be514f147fbeb72c1f6ef7700d94e8bc05340c90b0befdec9b9e569ec",
-      "tag": "v1.2.0"
+      "source": "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/releases/download/v1.8.0/book-source.zip",
+      "source_sha256": "6eb5863e8a95624591638431c1a419e98497022b4864645d88266f5c54809d78",
+      "tag": "v1.8.0"
     }
   },
   "companions": [
@@ -86,8 +110,8 @@
         }
       ],
       "index": "https://github.com/cesarcastrocuba/docforge-software-architecture/releases/latest/download/cases-index.json",
-      "index_sha256": "977ad0d8fad27cd2444bf561e009a4909bfa316f4cc7479377614f5635bfb2c1",
-      "release_url": "https://github.com/cesarcastrocuba/docforge-software-architecture/releases/download/v1.1.0/",
+      "index_sha256": "c7347310ab2c0fce0c25e00ba24a73987b32674d3e94ebc7ca4b7289da988b77",
+      "release_url": "https://github.com/cesarcastrocuba/docforge-software-architecture/releases/download/v1.2.0/",
       "repository": "https://github.com/cesarcastrocuba/docforge-software-architecture",
       "site": "https://cesarcastrocuba.github.io/docforge-software-architecture/",
       "title": "Software architecture cases"
@@ -95,6 +119,91 @@
   ],
   "schema_version": "1.1",
   "targets": {
+    "AIE:1.1": {
+      "number": "1.1",
+      "title": "1.1 Software with Models and Software by Agents",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-software-engineering/manuscript/chapters/ch01-ai-software-engineering-foundations.html#sec-with-models-by-agents"
+    },
+    "AIE:11.2": {
+      "number": "11.2",
+      "title": "11.2 Choosing the Mode for the Task",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-software-engineering/manuscript/chapters/ch11-from-assistance-to-delegation.html#sec-choosing-mode"
+    },
+    "AIE:12.1": {
+      "number": "12.1",
+      "title": "12.1 The Specification as Source",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-software-engineering/manuscript/chapters/ch12-specification-driven-development.html#sec-specification-as-source"
+    },
+    "AIE:12.4": {
+      "number": "12.4",
+      "title": "12.4 Keeping Specification and Code Aligned",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-software-engineering/manuscript/chapters/ch12-specification-driven-development.html#sec-spec-code-aligned"
+    },
+    "AIE:13.1": {
+      "number": "13.1",
+      "title": "13.1 Repository Instructions",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-software-engineering/manuscript/chapters/ch13-context-engineering-for-codebases.html#sec-repository-instructions"
+    },
+    "AIE:14.1": {
+      "number": "14.1",
+      "title": "14.1 Tests Before Generation",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-software-engineering/manuscript/chapters/ch14-verification-first-development.html#sec-tests-before-generation"
+    },
+    "AIE:15.2": {
+      "number": "15.2",
+      "title": "15.2 What Reviewers Must Check",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-software-engineering/manuscript/chapters/ch15-code-review-and-ownership-of-generated-code.html#sec-what-reviewers-check"
+    },
+    "AIE:17.1": {
+      "number": "17.1",
+      "title": "17.1 How Generated Code Erodes Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-software-engineering/manuscript/chapters/ch17-guarding-the-architecture-against-generated-code.html#sec-generated-code-erosion"
+    },
+    "AIE:17.2": {
+      "number": "17.2",
+      "title": "17.2 Executable Dependency Rules",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-software-engineering/manuscript/chapters/ch17-guarding-the-architecture-against-generated-code.html#sec-executable-dependency-rules"
+    },
+    "AIE:17.4": {
+      "number": "17.4",
+      "title": "17.4 Architecture Checks in the Pipeline",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-software-engineering/manuscript/chapters/ch17-guarding-the-architecture-against-generated-code.html#sec-architecture-checks-pipeline"
+    },
+    "AIE:5.2": {
+      "number": "5.2",
+      "title": "5.2 Ports, Adapters and Anti-Corruption Layers",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-software-engineering/manuscript/chapters/ch05-model-backed-components-and-boundaries.html#sec-ports-adapters-models"
+    },
+    "AIE:5.4": {
+      "number": "5.4",
+      "title": "5.4 Deterministic Shells Around Probabilistic Cores",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-software-engineering/manuscript/chapters/ch05-model-backed-components-and-boundaries.html#sec-deterministic-shells"
+    },
+    "AIE:9.1": {
+      "number": "9.1",
+      "title": "9.1 Latency and Streaming Tactics",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-software-engineering/manuscript/chapters/ch09-quality-attributes-of-model-backed-components.html#sec-latency-streaming"
+    },
+    "AIE:9.3": {
+      "number": "9.3",
+      "title": "9.3 Availability and Fallback Tactics",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-software-engineering/manuscript/chapters/ch09-quality-attributes-of-model-backed-components.html#sec-availability-fallback"
+    },
+    "AIG:1.1": {
+      "number": "1.1",
+      "title": "1.1 What Enterprise AI Governance Covers",
+      "url": "https://cesarcastrocuba.github.io/handbook-enterprise-ai-governance/manuscript/chapters/ch01-enterprise-ai-foundations.html#sec-what-enterprise-ai-governance-covers"
+    },
+    "AIS:1.1": {
+      "number": "1.1",
+      "title": "1.1 What an AI System Is Made Of",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch01-ai-systems-architecture-foundations.html#sec-what-ai-system-is-made-of"
+    },
+    "AIS:17.1": {
+      "number": "17.1",
+      "title": "17.1 Latency Budgets for AI Systems",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch17-performance-latency-and-capacity.html#sec-latency-budgets"
+    },
     "DIR:12": {
       "number": "12",
       "title": "12. Triage, Investigation and Case Management",
