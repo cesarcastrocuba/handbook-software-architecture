@@ -5,7 +5,7 @@
 | Title | Software Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 1.9.0 |
+| Version | 1.10.0 |
 | Status | Released |
 | Date | December 2026 |
 | Language | English |
@@ -27,6 +27,7 @@
 | 1.0.5 | December 2026 | Security trilogy: each chapter's Further Reading lists, section by section, the chapters of the *Security Architecture Handbook*, the *Secure Software Delivery Handbook* and the *Detection and Incident Response Handbook* that develop the topic, with links to them; the content is otherwise unchanged (toolkit 0.37.0) |
 | 1.1.0 | December 2026 | Artificial intelligence across the book: fifteen sections in Chapters 3, 5, 7, 10, 11, 12, 15, 17, 18, 19, 21, 22, 23 and 24 connect their topic to model-backed features and agents; Chapter 25 names the frameworks it applies (NIST AI RMF, ISO/IEC 42001, ISO/IEC 42005, the EU AI Act, the OWASP Top 10 for LLM Applications 2026 and for Agentic Applications, ETSI EN 304 223, NIST SP 800-218A and the Model Context Protocol), with Further Reading and References (toolkit 0.42.0) |
 | 1.1.1 | December 2026 | Section 25.6 links to its worked case, the order-support assistant, on the companion case site (toolkit 0.42.0) |
+| 1.10.0 | December 2026 | New subjects and market examples: Chapter 15 adds durable execution for long-running workflows; Chapter 10 adds data design for many tenants; Chapter 24 adds work methods (Scrum, Kanban, Scrumban, Extreme Programming, Shape Up, scaled frameworks), how they differ from engineering practices such as pair programming, and tracking tools. Chapter 13 adds the European Accessibility Act, local-first software with conflict-free replicated data types, WebAssembly 3.0 and front-end frameworks; Chapter 14 compares message brokers and event streaming platforms; Chapter 12 lists specification formats including OpenAPI 3.2 and Arazzo. Each table comes with an explanation, and products are named only in dated tables, as examples and not recommendations. Appendices E, G and I and the references follow. |
 | 1.9.0 | December 2026 | On the web, Reference Cards listed right after the Overview in Study this book, with a box on the Overview, a link to each chapter's card from the study pages, an index and a full-screen button under each card (toolkit 0.51.0) |
 | 1.8.0 | December 2026 | Links to the AI trilogy: Chapter 25 opens with a paragraph on the three AI handbooks, and its Further Reading lists the sections of the *Enterprise AI Governance Handbook*, the *AI Systems Architecture Handbook* and the *AI Software Engineering Handbook* that develop its subject. |
 | 1.7.0 | December 2026 | Reference cards gathered on one Reference Cards page at the end of the book (on the web, under Study this book), no longer inside the Introduction and each chapter, and without the boxes that repeated the chapter's text (toolkit 0.50.0) |

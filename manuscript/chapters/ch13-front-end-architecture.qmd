@@ -88,6 +88,27 @@ components or islands of interactivity that ship client code only for interactiv
 slow sections; and edge rendering for latency-sensitive personalized content. Each model's caching and
 data-fetching rules are documented so that developers know which applies where.
 
+**Market examples (as of December 2026).** Front-end frameworks and their meta-frameworks:
+
+| Library | Meta-frameworks with server rendering | Notes |
+| :--- | :--- | :--- |
+| Angular | Angular with server-side rendering | Complete framework with routing, forms and dependency injection |
+| React | Next.js, React Router (formerly Remix) | Server components in recent versions |
+| Solid | SolidStart | Fine-grained reactivity |
+| Svelte | SvelteKit | Compiler-based |
+| Vue | Nuxt | Progressive adoption from single components |
+| Several libraries | Astro | Static pages with islands of interactivity |
+
+Examples, not recommendations; names and offers change, so check the provider's current documentation.
+
+The libraries differ in how they update the page: some re-render component trees and compare them,
+others track fine-grained dependencies, and Svelte compiles components to direct updates. The
+meta-frameworks add what this section is about: routing, server and static rendering, and the choice
+per route. Most support all the rendering models of Section 13.1, so the decision is less about
+capability than about the team's skills, the ecosystem of components and the hosting model. A
+framework is a long-term dependency; its release policy and migration path matter as much as its
+features.
+
 **Why it is needed.** One model for the whole application forces compromises: a fully client-rendered
 store hurts first-visit performance and search, a fully server-rendered editor feels sluggish. Choosing
 per route avoids both.
@@ -588,6 +609,25 @@ queued mutations with client-generated identifiers and idempotency keys, so that
 field-level merge or user resolution, chosen per data type; background synchronization; visible sync
 status; and, for collaborative data, conflict-free replicated data types where the domain allows.
 
+**Market examples (as of December 2026).** Building blocks for offline and local-first clients:
+
+| Kind | Examples |
+| :--- | :--- |
+| Libraries of conflict-free replicated data types | Automerge, Yjs |
+| Sync engines between a local and a server database | ElectricSQL, PowerSync |
+| Local databases with synchronization on mobile | Couchbase Lite, Realm and its successors, SQLite with a sync layer |
+
+Examples, not recommendations; names and offers change, so check the provider's current documentation.
+
+Local-first software goes a step further than offline support: the copy on the device is the primary
+one, and the server helps with synchronization, backup and sharing. Conflict-free replicated data
+types (CRDTs) make this possible for collaborative data, because concurrent changes merge
+automatically and in the same way on every device. They suit text, lists and shared documents. They
+do not suit invariants that need one authority, such as stock levels or payments, which stay on the
+server. Sync engines keep a subset of a server database on the device and send changes back through
+the server's rules. The choice depends on the data: collaborative content points to CRDTs, business
+records with server-side rules to a sync engine.
+
 **Why it is needed.** Clients that assume connectivity fail at the worst moments, in warehouses, on
 trains or in the field. Offline support designed in from the start is far cheaper than retrofitted
 synchronization.
@@ -610,6 +650,13 @@ the experience should feel native.
 **Why it is needed.** Building every client separately multiplies effort and lets behavior diverge;
 forcing one approach everywhere can sacrifice the experience users expect. A deliberate choice balances
 the two.
+
+WebAssembly adds another option. It runs compiled code from languages such as Rust, C++ or C# in the
+browser at near-native speed, and since version 3.0, completed in September 2025, it also supports
+garbage-collected languages and 64-bit memory better. Teams use it to share one implementation of
+demanding logic, such as pricing rules or image processing, between browser, server and edge. The same
+modules can run outside the browser through the WebAssembly System Interface. It complements, rather
+than replaces, the interface framework.
 
 **Example.** The retailer's warehouse staff use a mobile picking application that works offline: pick
 lists are synchronized at the start of a shift, confirmations are queued with idempotency keys and sent
@@ -679,6 +726,15 @@ testing with keyboards and screen readers for the rest. The current version of t
 
 **Why it is needed.** Accessibility retrofitted screen by screen is expensive and incomplete.
 Accessibility built into components and checked continuously is cheap and durable.
+
+In the European Union, accessibility has become a legal requirement for many consumer services. The
+European Accessibility Act, Directive (EU) 2019/882, applies since 28 June 2025 to e-commerce, banking
+services, electronic books, passenger transport services and other areas, whether or not the provider
+is based in the Union. Microenterprises that provide services are exempt. The harmonized standard EN
+301 549 refers to WCAG for web content. National authorities can enforce the rules, and consumers can
+complain. For an online shop, the whole path from search to payment is in scope, including the
+components that the shop takes from suppliers, such as payment forms and chat widgets. The design
+system is therefore the most effective place to meet the obligation.
 
 ### 13.7.3 Internationalization and Front-End Observability
 
@@ -837,3 +893,8 @@ enforced and the build pipeline was split by feature tests.
   interface decomposition.
 - *Solutions Architecture Handbook*, [Section 11.6](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_6): client application architecture at solution level.
 - This chapter in the security trilogy: *Security Architecture Handbook*, [Chapter 17, Application and API Security Architecture]({SEC:17}).
+- Directive (EU) 2019/882 on the accessibility requirements for products and services (European
+  Accessibility Act). Applies from 28 June 2025.
+- Kleppmann, M., Wiggins, A., van Hardenberg, P. and McGranaghan, M. "Local-First Software: You Own
+  Your Data, in Spite of the Cloud". Onward! 2019.
+- WebAssembly Community Group. "Wasm 3.0 Completed". webassembly.org, 17 September 2025.

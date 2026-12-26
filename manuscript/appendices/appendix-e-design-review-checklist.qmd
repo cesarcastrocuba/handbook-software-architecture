@@ -46,6 +46,8 @@ This checklist consolidates the review checklists at the end of each chapter int
 
 ☐  Schema changes are backward compatible and staged with expand and contract (10.7).
 
+☐  In a multi-tenant product, every query carries the tenant, the tenancy model is chosen per tenant class, and a test tries to read across tenants (10.1.5).
+
 **Contracts and distribution**
 
 ☐  Every process boundary is justified by a measured driver, not by preference (11.1, 11.3).
@@ -61,6 +63,8 @@ This checklist consolidates the review checklists at the end of each chapter int
 ☐  State changes and messages are published through an outbox; no dual writes (15.3).
 
 ☐  Multi-step operations use sagas with defined compensations and a pivot step (15.2).
+
+☐  Long-running workflows on a durable execution engine have deterministic workflow code and a versioning rule for running instances (15.2.6).
 
 ☐  Every remote call has a timeout and a single retry layer with backoff; ambiguous outcomes are modelled (15.1, 15.4).
 

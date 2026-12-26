@@ -77,6 +77,10 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 
 ## Distribution, APIs and Messaging
 
+- OpenAPI Initiative. *OpenAPI Specification 3.2.0*. September 2025.
+- OpenAPI Initiative. *Arazzo Specification 1.0*. 2024.
+- Temporal Technologies. *Temporal Documentation: Workflows and Activities*. docs.temporal.io.
+- Microsoft. *Durable Functions Overview*. Microsoft Learn.
 - Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O’Reilly, 2018.
 - AsyncAPI Initiative. *AsyncAPI Specification*. asyncapi.com.
 - Bellemare, A. *Building an Event-Driven Data Mesh*. O’Reilly, 2023.
@@ -102,6 +106,11 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 
 ## Client and Front-End Architecture
 
+- Directive (EU) 2019/882 on the accessibility requirements for products and services (European
+  Accessibility Act). Applies from 28 June 2025.
+- Kleppmann, M., Wiggins, A., van Hardenberg, P. and McGranaghan, M. "Local-First Software: You Own
+  Your Data, in Spite of the Cloud". Onward! 2019.
+- WebAssembly Community Group. "Wasm 3.0 Completed". webassembly.org, 17 September 2025.
 - Grigorik, I. *High Performance Browser Networking*. O’Reilly, 2013.
 - Mezzalira, L. *Building Micro-Frontends*. O’Reilly, 2021.
 - Tidwell, J. *Designing Interfaces*, 2nd ed. O’Reilly, 2011.
@@ -159,6 +168,11 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 
 ## Documentation, Evolution and Teams
 
+- Schwaber, K. and Sutherland, J. *The Scrum Guide*. 2020.
+- Anderson, D. J. *Kanban: Successful Evolutionary Change for Your Technology Business*. Blue Hole
+  Press, 2010.
+- Beck, K. and Andres, C. *Extreme Programming Explained: Embrace Change*, 2nd ed. Addison-Wesley, 2004.
+- Singer, R. *Shape Up: Stop Running in Circles and Ship Work that Matters*. Basecamp, 2019.
 - Brooks, F. P., Jr. *The Mythical Man-Month: Essays on Software Engineering*. Addison-Wesley, 1975.
 - Clements, P. et al. *Documenting Software Architectures: Views and Beyond*. Addison-Wesley, 2002.
 - Conway, M. E. “How Do Committees Invent?” *Datamation* 14(4), 1968, pp. 28–31.
@@ -193,3 +207,21 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - OWASP GenAI Security Project. *OWASP Top 10 for Agentic Applications for 2026*. genai.owasp.org, 2025.
 - OWASP GenAI Security Project. *OWASP Top 10 for LLM Applications*, 2026 edition. genai.owasp.org, 2026.
 - Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
+
+## Documentation for the Market Examples
+
+The tables marked "Market examples (as of December 2026)" name products as examples, not as
+recommendations. Their documentation is updated continuously and is cited without a date.
+
+- Messaging, from the projects' and providers' documentation: ActiveMQ Artemis, Amazon Kinesis Data
+  Streams, Amazon MSK, Amazon SQS and SNS, Apache Kafka, Apache Pulsar, Azure Event Hubs, Azure
+  Service Bus, Confluent Cloud, Google Cloud Managed Service for Apache Kafka, Google Cloud Pub/Sub,
+  NATS and JetStream, RabbitMQ, Redpanda.
+- Workflow engines: AWS Step Functions, Azure Durable Functions and the Durable Task framework,
+  Cadence, Camunda, DBOS, Flowable, Google Cloud Workflows, Inngest, Restate, Temporal.
+- Front-end frameworks: Angular, Astro, Next.js, Nuxt, React, React Router, Solid and SolidStart,
+  Svelte and SvelteKit, Vue.
+- Offline and local-first: Automerge, Couchbase Lite, ElectricSQL, PowerSync, Realm, SQLite, Yjs.
+- Specification languages: Smithy, TypeSpec.
+- Tracking tools: Azure Boards, GitHub Issues and Projects, GitLab, Jira, Linear, OpenProject, Plane,
+  Redmine, Taiga, YouTrack.

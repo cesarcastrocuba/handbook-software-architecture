@@ -405,6 +405,28 @@ parallelism; retention by time or size, or compaction that keeps the latest even
 groups that divide partitions among instances; and offset management, committed after processing to
 avoid loss.
 
+**Market examples (as of December 2026).** Message brokers and event streaming platforms by kind:
+
+| Kind | Open source | Cloud services |
+| :--- | :--- | :--- |
+| Queue brokers | ActiveMQ Artemis, RabbitMQ | Amazon SQS and SNS, Azure Service Bus, Google Cloud Pub/Sub |
+| Log-based event streaming | Apache Kafka, Apache Pulsar, Redpanda (source-available) | Amazon Kinesis Data Streams, Amazon MSK, Azure Event Hubs, Confluent Cloud, Google Cloud Managed Service for Apache Kafka |
+| Lightweight messaging with optional persistence | NATS with JetStream | Hosted NATS offerings |
+
+Examples, not recommendations; names and offers change, so check the provider's current documentation.
+
+The kinds follow the distinction of this section. Queue brokers deliver each message to one
+consumer and delete it after acknowledgement; they offer routing, priorities, delayed delivery and
+dead-letter queues, and suit commands and work distribution (Section 14.2). Log-based platforms keep
+events for a retention period, let many consumer groups read at their own pace and allow replay;
+they suit integration events, stream processing and history (Section 14.4.2). Kafka set the model
+for this kind, and several services offer its protocol. Pulsar separates storage from brokers and
+combines queue and stream semantics. NATS is small and fast for request and publish-subscribe
+traffic, and JetStream adds persistence and replay. Cloud services remove operations at the price of
+provider-specific limits on message size, retention and ordering. The choice follows the needs of
+the messages, not the popularity of the tool: replay and many readers point to a log, per-message
+routing and dead letters to a queue.
+
 **Why it is needed.** Treating a log as a queue wastes its main benefits: replay, independent consumers
 and history. Treating a queue as a log loses messages that a new consumer would need. The choice of
 infrastructure follows from these needs.

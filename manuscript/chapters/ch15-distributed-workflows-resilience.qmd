@@ -273,6 +273,53 @@ timeout, keeps the order in `PAYMENT_PENDING` and queries the provider by idempo
 dashboard shows sagas by state and age, and an alert fires when any instance has been in a
 non-terminal state for more than fifteen minutes.
 
+### 15.2.6 Durable Execution
+
+**Definition.** Durable execution is a way of running workflow code so that its progress is
+recorded step by step, and the code continues from the last completed step after a crash, a
+deployment or a wait of days.
+
+**Purpose.** It lets developers write a long-running saga as ordinary sequential code, while the
+platform supplies persistence, retries, timers and history.
+
+**What it includes.** A workflow function that calls activities, the steps with side effects; a
+history of completed steps that the engine replays to restore state; durable timers and waits for
+external signals; retries per activity with backoff; versioning rules, because a running workflow
+must still replay after the code changes; and visibility of each instance for support. The
+participants still need idempotent operations (Section 14.6.3), because an activity can run again
+after a timeout.
+
+**Market examples (as of December 2026).**
+
+| Kind | Open source or self-hosted | Cloud services |
+| :--- | :--- | :--- |
+| Code-first durable execution engines | Cadence, DBOS, Restate, Temporal | Restate Cloud, Temporal Cloud |
+| State machines defined as configuration | — | AWS Step Functions, Google Cloud Workflows |
+| Durable functions on a serverless platform | Azure Durable Functions (Durable Task framework), Inngest | Azure Durable Functions, hosted Inngest |
+| Business process engines with diagrams | Camunda (BPMN), Flowable | Camunda SaaS |
+
+Examples, not recommendations; names and offers change, so check the provider's current documentation.
+
+The kinds differ in where the workflow is written. Code-first engines keep the workflow in the
+application's language and replay its history; developers must keep workflow code deterministic and
+version it carefully. State machines defined as configuration are visible and need no replay rules,
+but the logic moves out of the code into a provider format. Durable functions bring the same model to
+serverless platforms. Process engines suit flows that business people read and change as diagrams.
+Durable execution has also become common for AI agents, whose long runs of model and tool calls must
+survive failures and wait for human approval.
+
+**Why it is needed.** Hand-written orchestrators repeat the same machinery in every team: state
+tables, retry loops, timers and recovery after a crash. The machinery is hard to get right and easy to
+get almost right. A durable execution engine takes it over, and the team writes the business steps.
+The cost is a platform dependency and new rules for changing running workflows.
+
+**Example.** The returns team ran its refund saga on a hand-written orchestrator with a state table
+and a scheduler for timeouts. Two incidents in a year left refunds stuck after a deployment. The team
+moved the saga to a durable execution engine: a workflow function of about 120 lines replaced roughly
+900 lines of state handling. Stuck refunds now resume after deployments, and support sees each refund's
+history in the engine's interface. A versioning rule was added to the review checklist after the first
+change broke the replay of running workflows in a test.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Choreography without a map. Ten services react to each other's events, and nobody can say what happens
 when payment fails after stock is reserved. Use orchestration for flows with compensation logic, and
@@ -862,3 +909,5 @@ unrecorded charges since the rebuild.
   patterns drawn from real systems. Recommended acquisition.
 - *Solutions Architecture Handbook*, [Chapter 10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html): integration reliability, delivery guarantees and
   workflows across systems.
+- Temporal Technologies. *Temporal Documentation: Workflows and Activities*. docs.temporal.io.
+- Microsoft. *Durable Functions Overview*. Microsoft Learn.
