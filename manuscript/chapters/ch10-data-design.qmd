@@ -175,7 +175,7 @@ that try to read another tenant's data.
 **Why it is needed.** A missing tenant filter is one of the most damaging defects in software sold to
 many customers: one query shows one customer another's data. Choosing the model late is also costly,
 because moving tenants between models means migrating live data. Many products mix models: pool for
-small tenants, silo for the few that pay for it. {SA:11.7} covers the solution view, including tenant
+small tenants, silo for the few that pay for it. The *Solutions Architecture Handbook* ({SA:11.7}) covers the solution view, including tenant
 onboarding and cost per tenant.
 
 **Example.** The retailer's marketplace stores the catalogues and orders of about 400 sellers. All
