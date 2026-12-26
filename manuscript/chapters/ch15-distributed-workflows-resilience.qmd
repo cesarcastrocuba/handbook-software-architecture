@@ -293,7 +293,7 @@ after a timeout.
 
 | Kind | Open source or self-hosted | Cloud services |
 | :--- | :--- | :--- |
-| Code-first durable execution engines | Cadence, DBOS, Restate, Temporal | Temporal Cloud, Restate Cloud |
+| Code-first durable execution engines | Cadence, DBOS, Restate, Temporal | Restate Cloud, Temporal Cloud |
 | State machines defined as configuration | — | AWS Step Functions, Google Cloud Workflows |
 | Durable functions on a serverless platform | Azure Durable Functions (Durable Task framework), Inngest | Azure Durable Functions, hosted Inngest |
 | Business process engines with diagrams | Camunda (BPMN), Flowable | Camunda SaaS |
