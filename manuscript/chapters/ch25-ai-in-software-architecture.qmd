@@ -470,7 +470,8 @@ plan into small, independently verifiable steps, each with its tests. The agent 
 at a time; people review the specification and plan before implementation and each task's change
 after it. When the code and the specification disagree, the specification is corrected first.
 Open-source toolkits and agent-based development environments implement this flow with commands for
-each step; GitHub's Spec Kit is a labelled example.
+each step; GitHub's Spec Kit is a labelled example, and the *AI Software Engineering Handbook*
+compares such tools in {AIE:12.2}.
 
 **Why it is needed.** Without a specification, an agent fills every gap in a request with its own
 assumptions, and reviewers discover them only in the code, where they are expensive to change. SDD

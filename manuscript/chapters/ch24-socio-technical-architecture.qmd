@@ -537,6 +537,68 @@ contract tests, the Ordering team deploys about fifteen times a week with lead t
 change failure rate under one in twenty. The remaining bottleneck, a shared customer database, is the
 subject of the current architecture roadmap.
 
+### 24.4.5 Work Methods and Tracking Tools
+
+**Definition.** Work methods are the rules by which a team plans, limits and reviews its work.
+Tracking tools hold the items, boards and reports that make the method visible.
+
+**Purpose.** Choosing both deliberately lets the method serve the architecture and the flow of
+changes, instead of the tool dictating the method.
+
+**What it includes.** The method's cadence, limits on work in progress and review points; how
+items map to components and teams; the link between items, branches, pull requests and deployments;
+and the measures of Section 24.4.1 taken from the same data.
+
+| Method | Core idea | Fits when |
+| :--- | :--- | :--- |
+| Scrum | Fixed sprints with planning, review and retrospective; a product owner orders the backlog | A product team can commit to goals for two to four weeks |
+| Kanban | Visualized flow with explicit limits on work in progress; no fixed iterations | Work arrives continuously, such as platform, operations or maintenance work |
+| Scrumban | Sprints for planning, Kanban limits for flow | Teams moving from Scrum to flow, or mixing planned and incoming work |
+| Extreme Programming (XP) | Short iterations plus engineering practices: pair programming, test-driven development, continuous integration, small releases | A team wants its method to set how code is written, not only how work is planned |
+| Shape Up | Six-week cycles of shaped work, a cool-down and a betting table | A small product organization that shapes problems before building |
+| Scaled frameworks (LeSS, SAFe) | Coordination of many teams on one product | Many teams must plan together; they add roles and events |
+
+**Market examples (as of December 2026).** Tracking tools:
+
+| Kind | Examples |
+| :--- | :--- |
+| Built into code hosting | Azure Boards (Azure DevOps), GitHub Issues and Projects, GitLab issues and boards |
+| Standalone, commercial | Jira, Linear, YouTrack |
+| Open source | OpenProject, Plane, Redmine, Taiga |
+
+Examples, not recommendations; names and offers change, so check the provider's current documentation.
+
+The methods are not rival products but different answers to different work. Scrum suits work that
+can be planned in short iterations. Kanban suits work that arrives unpredictably and is measured as
+flow. Many teams combine them. Scaled frameworks help when many teams must align, and they add
+overhead that small organizations do not need. Architecture influences the choice: loosely coupled
+components let teams use their own cadence (Section 24.4.2), while tightly coupled ones force shared
+plans.
+
+Methods and engineering practices sit at different levels. Scrum, Kanban and Shape Up decide how work
+is planned, limited and reviewed; they say nothing about how a change is written. Pair programming,
+ensemble programming and test-driven development decide that, and they fit inside any of the methods
+(Section 17.3.4 compares pairing with review after the fact). Extreme Programming is the exception
+that joins both levels: it prescribes iterations and the practices together. A team can therefore run
+Kanban and pair on risky changes, or run Scrum without any pairing; comparing Scrum with pair
+programming compares a planning rhythm with a way of writing code.
+
+Tools built into code hosting keep items next to the code, pull requests and pipelines, which makes
+the link from item to deployment automatic. Standalone tools offer richer planning, reporting and
+workflows across many repositories. Open-source tools can be run on the organization's own
+infrastructure. The tool should support the chosen method and expose its data for measurement; a
+method bent to fit a tool's defaults usually loses its point.
+
+**Why it is needed.** Teams often inherit a method and a tool from another part of the organization.
+A platform team forced into sprints, or a product team without any planning rhythm, shows the
+mismatch in its delivery measures long before anyone names it.
+
+**Example.** The retailer's platform team ran two-week sprints, but more than half of its work came
+from requests during the sprint. Commitments were missed in eight of ten sprints. The team moved to
+Kanban with a limit of six items in progress and a weekly replenishment meeting, in the same tracking
+tool. Lead time for requests fell from 11 to 5 days over a quarter, and the product teams kept their
+sprints.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Measuring to rank teams. Management publishes deployment counts per team and rewards the highest. Teams
 split deployments to raise their numbers, and nothing improves. Use delivery measures within teams to find
@@ -822,3 +884,7 @@ than a hundred, most of them made within teams with advice from others.
   including in AI-assisted work. Recommended acquisition.
 - *Solutions Architecture Handbook*, [Section 4.10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch04-architecture-governance.html#sec_4_10): teams and architecture, team types and cognitive load at
   organization level.
+- Schwaber, K. and Sutherland, J. *The Scrum Guide*. 2020.
+- Anderson, D. J. *Kanban: Successful Evolutionary Change for Your Technology Business*. Blue Hole
+  Press, 2010.
+- Singer, R. *Shape Up: Stop Running in Circles and Ship Work that Matters*. Basecamp, 2019.
