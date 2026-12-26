@@ -142,6 +142,11 @@
       "title": "12.1 The Specification as Source",
       "url": "https://cesarcastrocuba.github.io/handbook-ai-software-engineering/manuscript/chapters/ch12-specification-driven-development.html#sec-specification-as-source"
     },
+    "AIE:12.2": {
+      "number": "12.2",
+      "title": "12.2 From Specification to Plan and Tasks",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-software-engineering/manuscript/chapters/ch12-specification-driven-development.html#sec-spec-to-plan"
+    },
     "AIE:12.4": {
       "number": "12.4",
       "title": "12.4 Keeping Specification and Code Aligned",
