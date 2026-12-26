@@ -10,7 +10,7 @@ voice: owner-clone
 status: approved
 ---
 
-# Software Architecture Handbook: chapter 19, Performance and Concurrency by Design {#sec-performance-concurrency}
+# Software Architecture Handbook: chapter 19, Performance and Concurrency by Design
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
 text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference

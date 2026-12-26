@@ -10,7 +10,7 @@ voice: owner-clone
 status: approved
 ---
 
-# Software Architecture Handbook: chapter 22, Architecture as Code and Living Documentation {#sec-architecture-as-code}
+# Software Architecture Handbook: chapter 22, Architecture as Code and Living Documentation
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
 text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
