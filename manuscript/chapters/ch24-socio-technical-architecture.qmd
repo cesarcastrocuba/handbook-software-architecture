@@ -537,22 +537,6 @@ contract tests, the Ordering team deploys about fifteen times a week with lead t
 change failure rate under one in twenty. The remaining bottleneck, a shared customer database, is the
 subject of the current architecture roadmap.
 
-::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
-Measuring to rank teams. Management publishes deployment counts per team and rewards the highest. Teams
-split deployments to raise their numbers, and nothing improves. Use delivery measures within teams to find
-bottlenecks and track improvement, not to compare unlike teams.
-:::
-
-::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
-Decide where to invest to improve delivery performance.
-
-| Option | Choose when | Consequences |
-| :--- | :--- | :--- |
-| Decouple architectural bottlenecks | Work waits on shared components or releases | Largest gains; architectural effort |
-| Improve pipelines and platforms | Builds, tests or deployments are slow | Broad benefit; platform investment |
-| Change practices | Waits are in review, batching or approvals | Quick wins; needs habit change |
-:::
-
 ### 24.4.5 Work Methods and Tracking Tools
 
 **Definition.** Work methods are the rules by which a team plans, limits and reviews its work.
@@ -605,6 +589,22 @@ from requests during the sprint. Commitments were missed in eight of ten sprints
 Kanban with a limit of six items in progress and a weekly replenishment meeting, in the same tracking
 tool. Lead time for requests fell from 11 to 5 days over a quarter, and the product teams kept their
 sprints.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Measuring to rank teams. Management publishes deployment counts per team and rewards the highest. Teams
+split deployments to raise their numbers, and nothing improves. Use delivery measures within teams to find
+bottlenecks and track improvement, not to compare unlike teams.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide where to invest to improve delivery performance.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Decouple architectural bottlenecks | Work waits on shared components or releases | Largest gains; architectural effort |
+| Improve pipelines and platforms | Builds, tests or deployments are slow | Broad benefit; platform investment |
+| Change practices | Waits are in review, batching or approvals | Quick wins; needs habit change |
+:::
 
 ## 24.5 Facilitating Architecture Decisions in Teams {#sec-facilitating-decisions}
 

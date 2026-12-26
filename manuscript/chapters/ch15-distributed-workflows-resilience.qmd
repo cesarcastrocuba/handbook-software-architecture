@@ -273,22 +273,6 @@ timeout, keeps the order in `PAYMENT_PENDING` and queries the provider by idempo
 dashboard shows sagas by state and age, and an alert fires when any instance has been in a
 non-terminal state for more than fifteen minutes.
 
-::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
-Choreography without a map. Ten services react to each other's events, and nobody can say what happens
-when payment fails after stock is reserved. Use orchestration for flows with compensation logic, and
-document every choreographed flow with its events and owners.
-:::
-
-::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
-Decide how to coordinate a multi-component workflow.
-
-| Option | Choose when | Consequences |
-| :--- | :--- | :--- |
-| Orchestration | Many steps, branches or compensations | Explicit and observable; orchestrator coupled to participants |
-| Choreography | Few participants reacting independently to facts | Loose coupling; flow is implicit and harder to trace |
-| Single component and transaction | The data can live in one component | Simplest and strongly consistent; revisits the decomposition |
-:::
-
 ### 15.2.6 Durable Execution
 
 **Definition.** Durable execution is a way of running workflow code so that its progress is
@@ -335,6 +319,22 @@ moved the saga to a durable execution engine: a workflow function of about 120 l
 900 lines of state handling. Stuck refunds now resume after deployments, and support sees each refund's
 history in the engine's interface. A versioning rule was added to the review checklist after the first
 change broke the replay of running workflows in a test.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Choreography without a map. Ten services react to each other's events, and nobody can say what happens
+when payment fails after stock is reserved. Use orchestration for flows with compensation logic, and
+document every choreographed flow with its events and owners.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide how to coordinate a multi-component workflow.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Orchestration | Many steps, branches or compensations | Explicit and observable; orchestrator coupled to participants |
+| Choreography | Few participants reacting independently to facts | Loose coupling; flow is implicit and harder to trace |
+| Single component and transaction | The data can live in one component | Simplest and strongly consistent; revisits the decomposition |
+:::
 
 ## 15.3 Transactional Outbox and Inbox {#sec-outbox-inbox}
 

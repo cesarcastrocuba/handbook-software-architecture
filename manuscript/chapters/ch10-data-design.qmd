@@ -152,22 +152,6 @@ numbers without gaps. The team recorded the price of that choice: the numbers re
 guessed, so every read checks who owns the order, and the sequence is a point of contention at
 high load. It was replaced before the annual sale for that reason (Section 19.6).
 
-::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
-Choosing a store for the résumé. A team adopts a new database type for a context whose access
-patterns a relational store would serve well. It gains operational effort and loses constraints and ad
-hoc queries. Start from access patterns, and add an engine only when one is clearly served badly.
-:::
-
-::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
-Decide the primary data model of a context.
-
-| Option | Choose when | Consequences |
-| :--- | :--- | :--- |
-| Relational | Structured data, relationships, constraints, ad hoc queries | Strong consistency and flexibility; mapping effort for rich objects |
-| Document | Aggregates read and written whole, variable structure | Natural fit for aggregates; weak cross-document queries and constraints |
-| Key–value or wide-column | Very high volume lookups by key | Scale and speed; limited queries and transactions |
-:::
-
 ### 10.1.5 Data for Many Tenants
 
 **Definition.** Multi-tenant data design decides how the data of several customers, or tenants, of
@@ -199,6 +183,22 @@ sellers share tables with a seller identifier, protected by row-level security t
 sets per request. Three large sellers asked for their own keys and separate restores, and moved to
 separate databases on the same cluster. A nightly test signs in as one seller and tries to read
 another's orders through every public query; it has failed once, on a new report, before release.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Choosing a store for the résumé. A team adopts a new database type for a context whose access
+patterns a relational store would serve well. It gains operational effort and loses constraints and ad
+hoc queries. Start from access patterns, and add an engine only when one is clearly served badly.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Decide the primary data model of a context.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| Relational | Structured data, relationships, constraints, ad hoc queries | Strong consistency and flexibility; mapping effort for rich objects |
+| Document | Aggregates read and written whole, variable structure | Natural fit for aggregates; weak cross-document queries and constraints |
+| Key–value or wide-column | Very high volume lookups by key | Scale and speed; limited queries and transactions |
+:::
 
 ## 10.2 Persistence and Object-Relational Mapping {#sec-persistence-orm}
 
