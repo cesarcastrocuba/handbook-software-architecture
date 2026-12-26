@@ -554,6 +554,7 @@ and the measures of Section 24.4.1 taken from the same data.
 | Scrum | Fixed sprints with planning, review and retrospective; a product owner orders the backlog | A product team can commit to goals for two to four weeks |
 | Kanban | Visualized flow with explicit limits on work in progress; no fixed iterations | Work arrives continuously, such as platform, operations or maintenance work |
 | Scrumban | Sprints for planning, Kanban limits for flow | Teams moving from Scrum to flow, or mixing planned and incoming work |
+| Extreme Programming (XP) | Short iterations plus engineering practices: pair programming, test-driven development, continuous integration, small releases | A team wants its method to set how code is written, not only how work is planned |
 | Shape Up | Six-week cycles of shaped work, a cool-down and a betting table | A small product organization that shapes problems before building |
 | Scaled frameworks (LeSS, SAFe) | Coordination of many teams on one product | Many teams must plan together; they add roles and events |
 
@@ -573,6 +574,14 @@ flow. Many teams combine them. Scaled frameworks help when many teams must align
 overhead that small organizations do not need. Architecture influences the choice: loosely coupled
 components let teams use their own cadence (Section 24.4.2), while tightly coupled ones force shared
 plans.
+
+Methods and engineering practices sit at different levels. Scrum, Kanban and Shape Up decide how work
+is planned, limited and reviewed; they say nothing about how a change is written. Pair programming,
+ensemble programming and test-driven development decide that, and they fit inside any of the methods
+(Section 17.3.4 compares pairing with review after the fact). Extreme Programming is the exception
+that joins both levels: it prescribes iterations and the practices together. A team can therefore run
+Kanban and pair on risky changes, or run Scrum without any pairing; comparing Scrum with pair
+programming compares a planning rhythm with a way of writing code.
 
 Tools built into code hosting keep items next to the code, pull requests and pipelines, which makes
 the link from item to deployment automatic. Standalone tools offer richer planning, reporting and

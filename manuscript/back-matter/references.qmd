@@ -171,6 +171,7 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Schwaber, K. and Sutherland, J. *The Scrum Guide*. 2020.
 - Anderson, D. J. *Kanban: Successful Evolutionary Change for Your Technology Business*. Blue Hole
   Press, 2010.
+- Beck, K. and Andres, C. *Extreme Programming Explained: Embrace Change*, 2nd ed. Addison-Wesley, 2004.
 - Singer, R. *Shape Up: Stop Running in Circles and Ship Work that Matters*. Basecamp, 2019.
 - Brooks, F. P., Jr. *The Mythical Man-Month: Essays on Software Engineering*. Addison-Wesley, 1975.
 - Clements, P. et al. *Documenting Software Architectures: Views and Beyond*. Addison-Wesley, 2002.
