@@ -32,9 +32,9 @@ change it safely, and whether it stays that way a year later.
 - screen: Decisions @decisions | Modules @modules | Domain models @domain | Interfaces @interfaces |
   Code @code
 
-The Software Architecture Handbook is a practitioner reference for giving one software system that
-kind of structure, and for keeping it. It goes from architectural decisions down to modules, domain
-models, interfaces and code.
+From architectural decisions down to modules, domain models, interfaces and code, the Software
+Architecture Handbook is a practitioner reference for giving one software system that kind of
+structure, and for keeping it.
 
 ## 3. Three disciplines
 
