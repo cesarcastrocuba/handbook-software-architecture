@@ -168,6 +168,38 @@ Decide the primary data model of a context.
 | Key–value or wide-column | Very high volume lookups by key | Scale and speed; limited queries and transactions |
 :::
 
+### 10.1.5 Data for Many Tenants
+
+**Definition.** Multi-tenant data design decides how the data of several customers, or tenants, of
+one software product are stored and separated: in shared tables, in separate schemas or databases,
+or in separate deployments.
+
+**Purpose.** It balances cost and simplicity against isolation, performance guarantees and the
+promises made to tenants about where and how their data live.
+
+**What it includes.** A tenant identifier on every record and in every query, enforced by the data
+access layer or by row-level security in the database. A model per tenant class, as the table shows.
+Limits per tenant against noisy neighbours. Keys, backups, restores and deletion per tenant. Tests
+that try to read another tenant's data.
+
+| Model | Separation | Fits when |
+| :--- | :--- | :--- |
+| Pool | Shared tables with a tenant identifier | Many small tenants; lowest cost; isolation by code and database policies |
+| Bridge | One schema or database per tenant in shared infrastructure | Tenants need separate restore, retention or keys |
+| Silo | Separate deployment per tenant | Large tenants with contractual isolation, residency or performance needs |
+
+**Why it is needed.** A missing tenant filter is one of the most damaging defects in software sold to
+many customers: one query shows one customer another's data. Choosing the model late is also costly,
+because moving tenants between models means migrating live data. Many products mix models: pool for
+small tenants, silo for the few that pay for it. {SA:11.7} covers the solution view, including tenant
+onboarding and cost per tenant.
+
+**Example.** The retailer's marketplace stores the catalogues and orders of about 400 sellers. All
+sellers share tables with a seller identifier, protected by row-level security that the application
+sets per request. Three large sellers asked for their own keys and separate restores, and moved to
+separate databases on the same cluster. A nightly test signs in as one seller and tries to read
+another's orders through every public query; it has failed once, on a new report, before release.
+
 ## 10.2 Persistence and Object-Relational Mapping {#sec-persistence-orm}
 
 When a domain model meets a relational store, objects must be mapped to tables. The mapping choices

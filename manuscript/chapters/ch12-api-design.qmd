@@ -549,6 +549,26 @@ example), are then generated from or checked against the same specification rath
 hand, and the authorization of each call stays in the API, never in the description (Sections 12.6.1
 and 25.1.4).
 
+**Specification formats (as of December 2026).**
+
+| Format | Describes | Current version |
+| :--- | :--- | :--- |
+| OpenAPI | HTTP APIs | 3.2, published in September 2025 |
+| AsyncAPI | Message-driven and event APIs | 3.0 |
+| Arazzo | Sequences of calls across one or more OpenAPI descriptions | 1.0 |
+| GraphQL schema definition language | Query APIs | Part of the GraphQL specification |
+| Protocol Buffers with gRPC service definitions | RPC APIs and messages | Editions in recent versions |
+| JSON Schema | Data structures, used inside OpenAPI and AsyncAPI | Draft 2020-12 |
+| TypeSpec, Smithy | Higher-level languages that generate OpenAPI and other formats | Open source |
+
+The formats are standards, not products, and most organizations use several. OpenAPI covers
+request-response APIs over HTTP; AsyncAPI does the same for channels and messages (Chapter 14).
+Arazzo describes workflows across several operations, which helps both human developers and agents
+that must call APIs in the right order. GraphQL and Protocol Buffers carry their own schema languages.
+TypeSpec and Smithy let teams write a compact description once and generate the others. The choice
+follows the API style of Section 12.1, and the specification lives in the repository with linting and
+breaking-change checks in the pipeline.
+
 **Why it is needed.** Without a specification, the contract exists only in code and in consumers'
 assumptions. Differences between documentation and behavior are found by consumers in production.
 
@@ -843,3 +863,5 @@ the API fell by two thirds.
 - *Solutions Architecture Handbook*, [Section 10.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html#sec_10_2) and [Chapter 13](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html): integration contracts and security
   across systems.
 - Section 12.6 in the security trilogy: *Security Architecture Handbook*, [Chapter 17, Application and API Security Architecture]({SEC:17}).
+- OpenAPI Initiative. *OpenAPI Specification 3.2.0*. September 2025.
+- OpenAPI Initiative. *Arazzo Specification 1.0*. 2024.

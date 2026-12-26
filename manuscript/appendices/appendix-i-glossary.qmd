@@ -97,6 +97,7 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | DORA metrics | Delivery performance measures: deployment frequency, lead time for changes, change failure rate and time to restore service. | 24.4.1 |
 | DRY | Don't repeat yourself: each piece of knowledge should have one authoritative representation. | 2.1.4 |
 | Dual write | Writing to two systems, such as a database and a broker, without a shared transaction; a source of inconsistency. | 15.3.1 |
+| Durable execution | Running workflow code so that its progress is recorded step by step and it resumes from the last completed step after a failure or a long wait. | 15.2.6 |
 | Dynamic application security testing | Testing a running application by sending it crafted requests, ideally authenticated, to find exploitable weaknesses. | 18.7.3 |
 | Efferent coupling | The number of modules that a given module depends on. | 17.5.2 |
 | Encapsulation | Bundling data with the operations on it and restricting direct access to the data. | 2.3.2 |
@@ -144,6 +145,7 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | Interface segregation principle | Clients should not depend on operations they do not use. | 2.4.2 |
 | Invariant | A business rule that must always hold for a consistency boundary. | 9.3.1 |
 | Inverse Conway maneuver | Shaping team structure deliberately so that the desired architecture emerges. | 24.1.2 |
+| Kanban | A work method that visualizes flow and limits work in progress, without fixed iterations. | 24.4.5 |
 | Kill switch | A flag that disables a feature or dependency at run time without a deployment. | 21.5.5 |
 | Lack of cohesion in methods (LCOM) | A class-level metric of how far the methods of a class use different data. | 17.5.2 |
 | Law of Demeter | A guideline that an object should talk only to its immediate collaborators. | 2.3.4 |
@@ -156,6 +158,7 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | Living documentation | Documentation that evolves with the code, generated or checked automatically where possible. | 22.1.3 |
 | Load shedding | Rejecting low-priority work under overload to protect high-priority work. | 15.5.3 |
 | Load test | A performance test that applies the expected production load to check response times and resource use against objectives. | 16.7.1 |
+| Local-first software | Software in which the copy on the device is primary and the server helps with synchronization, backup and sharing. | 13.6.2 |
 | Long-running operation | A request whose work outlasts one connection; the API returns a reference to the work and the outcome is retrieved later. | 12.3.5 |
 | Mediator | A pattern that centralizes interaction among objects; also an event-driven topology with a central coordinator. | 7.2.3, 4.5.1 |
 | Micro-frontends | A user interface composed of parts that are built and deployed independently by different teams. | 13.5 |
@@ -166,6 +169,7 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | Modular monolith | A single deployment unit internally divided into enforced, domain-aligned modules. | 4.4.1 |
 | Module | A unit of code with an interface that hides its implementation. | 6.1.1 |
 | Monorepo | A single repository holding the code of many components or teams. | 24.3.3 |
+| Multi-tenancy | Serving several customers (tenants) from one product, with their data and load separated by a chosen model: pool, bridge or silo. | 10.1.5 |
 | Mutation testing | Measuring test-suite strength by injecting small faults into the code and checking that some test fails. | 16.2.5 |
 | N+1 query problem | Issuing one query for a list and then one more for each item. | 10.2.2 |
 | Observability | The ability to understand a system's internal state from its external outputs. | 20.1 |
@@ -213,6 +217,7 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | Saga | A sequence of local transactions with compensating actions that implements a business transaction across boundaries. | 15.2 |
 | SBOM | Software bill of materials: an inventory of the components and dependencies in a software artifact. | 18.6.3 |
 | Schema registry | A service that stores message schemas and checks the compatibility of new versions. | 14.5.3 |
+| Scrum | A work method with fixed sprints, a product owner who orders the backlog, and planning, review and retrospective events. | 24.4.5 |
 | Seam | A place where behaviour can be changed without editing the code at that place. | 16.1.1 |
 | Secure by design | Building security into the design of the domain and code rather than adding it afterwards. | 18.2.1 |
 | Secure coding standard | A named, versioned set of rules for writing code that resists known classes of attack, such as the SEI CERT standards. | 18.7.4 |

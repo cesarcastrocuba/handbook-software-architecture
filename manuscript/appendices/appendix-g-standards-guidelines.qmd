@@ -39,6 +39,7 @@ The *Solutions Architecture Handbook* compares 42010, arc42 and C4 as descriptio
 | :--- | :--- | :--- | :--- |
 | OpenAPI Specification | OpenAPI Initiative | Machine-readable description of HTTP APIs, used for contract-first design, generation and checks | 12.5 |
 | AsyncAPI Specification | AsyncAPI Initiative | Description of message-driven interfaces: channels, messages and their schemas | 12.5.1 |
+| Arazzo Specification 1.0 | OpenAPI Initiative | Description of sequences of API calls across one or more OpenAPI descriptions | 12.5.1 |
 | RFC 9457, Problem Details for HTTP APIs | IETF | Standard error format for HTTP APIs | 12.3.1 |
 | JSON Schema, Apache Avro and Protocol Buffers | JSON Schema project, Apache Software Foundation, Protocol Buffers project | Schema languages for events and messages, with compatibility rules for evolution | 14.5 |
 
@@ -65,6 +66,7 @@ Vulnerability management, security requirements and assurance across systems are
 | Standard or guideline | Maintainer | What it governs here | Where covered |
 | :--- | :--- | :--- | :--- |
 | Web Content Accessibility Guidelines (WCAG) 2.2 | W3C | Accessibility requirements for web clients, checked in the build and in review | 13.7.2 |
+| European Accessibility Act, Directive (EU) 2019/882 | European Union | Accessibility of consumer services such as e-commerce and banking in the EU, from 28 June 2025 | 13.7.2 |
 | Core Web Vitals | Web performance community, published by Google | User-centric performance metrics and budgets for web clients | 13.7.1 |
 | OpenTelemetry | OpenTelemetry project (Cloud Native Computing Foundation) | Vendor-neutral instrumentation API, data model and semantic conventions | 20.1.4 |
 | Service-level indicators, objectives and error budgets | Site reliability engineering practice (Beyer et al.) | Measuring a component against what its users experience | 20.3 |
