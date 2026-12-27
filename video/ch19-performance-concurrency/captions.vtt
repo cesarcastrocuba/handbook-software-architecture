@@ -1,0 +1,89 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.600
+Performance and concurrency by design.
+
+00:00:03.700 --> 00:00:06.380
+Measure before optimizing, and
+optimize where time is actually
+
+00:00:06.380 --> 00:00:09.520
+spent: usually waiting and
+moving data, not computing.
+
+00:00:10.310 --> 00:00:12.290
+Here is the chapter at a glance.
+
+00:00:12.510 --> 00:00:16.290
+At its center, the parts of the
+chapter: latency, throughput and
+
+00:00:16.290 --> 00:00:19.910
+contention, concurrency models,
+resource management patterns,
+
+00:00:19.910 --> 00:00:23.630
+data access, capacity, and a
+worked example for a sale day.
+
+00:00:23.870 --> 00:00:28.430
+In short, performance is cheaper to
+design in than to tune before launch.
+
+00:00:29.110 --> 00:00:31.970
+The key ideas: latency
+is a distribution, not an
+
+00:00:31.970 --> 00:00:35.350
+average, and waiting grows
+sharply near full utilization.
+
+00:00:36.183 --> 00:00:39.243
+A question from the chapter
+review: why is a ninety-ninth
+
+00:00:39.243 --> 00:00:41.943
+percentile objective more
+useful than an average?
+
+00:00:42.163 --> 00:00:43.183
+Think about it.
+
+00:00:43.303 --> 00:00:46.503
+An average hides the slow requests
+that users notice: an average
+
+00:00:46.503 --> 00:00:49.423
+of eighty milliseconds can
+hide four seconds at the tail.
+
+00:00:49.623 --> 00:00:52.763
+A budget then divides the objective
+among the steps of the request.
+
+00:00:53.023 --> 00:00:56.783
+The chapter review has more
+questions, answered in Appendix J.
+
+00:00:57.295 --> 00:01:00.535
+To see it applied, the worked
+example keeps order placement
+
+00:01:00.535 --> 00:01:04.035
+under eight hundred milliseconds
+at three times last year's peak.
+
+00:01:04.155 --> 00:01:06.855
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:06.855 --> 00:01:09.795
+mind map and guided tour,
+then Study this book.
+
+00:01:10.546 --> 00:01:12.866
+The full chapter, with its tables and its
+
+00:01:12.866 --> 00:01:16.286
+sources, is in the Software
+Architecture Handbook.

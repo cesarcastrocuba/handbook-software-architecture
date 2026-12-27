@@ -1,0 +1,101 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:04.020
+Artificial intelligence
+in software architecture.
+
+00:00:04.340 --> 00:00:08.240
+Treat a model as an unreliable,
+expensive, external dependency:
+
+00:00:08.320 --> 00:00:11.800
+put it behind a port, and design
+fallbacks for when it fails.
+
+00:00:12.660 --> 00:00:14.840
+Here is the chapter at a glance.
+
+00:00:14.840 --> 00:00:18.060
+At its center, an order
+support assistant built with
+
+00:00:18.060 --> 00:00:21.660
+specifications: the decisions
+the team took, and the hosted
+
+00:00:21.660 --> 00:00:24.960
+widget it rejected because it
+needed broad access to orders.
+
+00:00:25.280 --> 00:00:27.880
+In short, artificial
+intelligence reaches a
+
+00:00:27.880 --> 00:00:30.260
+system in the product
+and in how it is built.
+
+00:00:30.360 --> 00:00:34.260
+The key ideas: correctness of a
+model-backed component is a measured
+
+00:00:34.260 --> 00:00:38.060
+rate, so evaluation sets become
+the tests that gate a release.
+
+00:00:38.180 --> 00:00:39.700
+Six sections cover it.
+
+00:00:40.190 --> 00:00:43.410
+A question from the chapter
+review: how does an evaluation
+
+00:00:43.410 --> 00:00:47.530
+set replace example-based tests
+for a model-backed component?
+
+00:00:47.870 --> 00:00:49.070
+Think about it.
+
+00:00:49.070 --> 00:00:51.570
+It measures output quality
+over representative
+
+00:00:51.570 --> 00:00:55.170
+inputs with known expectations,
+including adversarial
+
+00:00:55.170 --> 00:00:58.750
+cases, and thresholds per
+metric gate every change.
+
+00:00:58.890 --> 00:01:01.350
+Unit tests with a fake
+model remain underneath.
+
+00:01:01.670 --> 00:01:05.490
+The chapter review has more
+questions, answered in Appendix J.
+
+00:01:06.012 --> 00:01:09.752
+To see it applied, the worked example
+gives an order support assistant
+
+00:01:09.752 --> 00:01:14.672
+two read-only tools, and forty
+adversarial cases gate every change.
+
+00:01:14.932 --> 00:01:17.612
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:17.612 --> 00:01:20.592
+mind map and guided tour,
+then Study this book.
+
+00:01:21.333 --> 00:01:23.653
+The full chapter, with its tables and its
+
+00:01:23.653 --> 00:01:27.073
+sources, is in the Software
+Architecture Handbook.

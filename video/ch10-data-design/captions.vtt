@@ -1,0 +1,92 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.160
+Data design inside the system.
+
+00:00:03.160 --> 00:00:05.300
+Choose the data model
+from the access patterns
+
+00:00:05.300 --> 00:00:08.300
+and consistency the context
+needs, not from habit.
+
+00:00:09.610 --> 00:00:11.710
+Here is the chapter at a glance.
+
+00:00:11.830 --> 00:00:17.010
+At its center, a review checklist:
+access patterns with targets, one system
+
+00:00:17.010 --> 00:00:21.670
+of record for each piece of data, and
+short transactions with no remote calls.
+
+00:00:22.030 --> 00:00:25.950
+In short, data outlives code,
+and the data model shapes
+
+00:00:25.950 --> 00:00:29.830
+performance, consistency and
+the cost of every later change.
+
+00:00:30.090 --> 00:00:33.930
+The key ideas: measure the
+queries the mapper issues, and
+
+00:00:33.930 --> 00:00:37.030
+protect decisions on current
+data with version checks.
+
+00:00:37.250 --> 00:00:38.890
+Eight sections cover it.
+
+00:00:39.363 --> 00:00:42.923
+A question from the chapter
+review: why is renaming a
+
+00:00:42.923 --> 00:00:45.603
+column in the same release as
+the code change destructive?
+
+00:00:45.883 --> 00:00:46.763
+Think about it.
+
+00:00:46.763 --> 00:00:50.843
+During the rollout, old instances
+still use the old name and fail.
+
+00:00:51.743 --> 00:00:55.643
+Expand and contract adds the
+new column, copies the data,
+
+00:00:55.643 --> 00:00:58.823
+switches reads and writes, and
+only then drops the old one.
+
+00:00:58.823 --> 00:01:03.083
+The chapter review has more
+questions, answered in Appendix J.
+
+00:01:03.673 --> 00:01:07.393
+To see it applied, the worked example
+keeps ordering in one relational
+
+00:01:07.393 --> 00:01:11.693
+schema with its outbox, and
+event-sources only the payment ledger.
+
+00:01:11.973 --> 00:01:15.393
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:15.393 --> 00:01:18.453
+mind map and guided tour,
+then Study this book.
+
+00:01:19.226 --> 00:01:21.546
+The full chapter, with its tables and its
+
+00:01:21.546 --> 00:01:24.966
+sources, is in the Software
+Architecture Handbook.

@@ -780,5 +780,9 @@
       },
       "published": "2026-12-27T00:45:38+00:00"
     }
-  ]
+  ],
+  "links": {
+    "feed": "https://raw.githubusercontent.com/cesarcastrocuba/handbook-software-architecture/HEAD/podcast/en.xml",
+    "spotify": "https://open.spotify.com/show/4PD5iFF97dgFaL6RM2HF3y"
+  }
 }

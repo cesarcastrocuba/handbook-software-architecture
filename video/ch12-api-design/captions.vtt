@@ -1,0 +1,95 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.980
+Application programming interface design.
+
+00:00:04.440 --> 00:00:08.720
+Design the interface from the consumer's
+goals, not from the provider's tables.
+
+00:00:09.520 --> 00:00:11.660
+Here is the chapter at a glance.
+
+00:00:12.060 --> 00:00:15.560
+At its center, the style of
+a component's main interface:
+
+00:00:15.560 --> 00:00:19.580
+resource-oriented for public
+entities, remote procedure
+
+00:00:19.580 --> 00:00:23.240
+calls for internal actions,
+queries for clients with varied
+
+00:00:23.240 --> 00:00:27.440
+views, and asynchronous messages
+for events and long work.
+
+00:00:27.740 --> 00:00:30.980
+In short, an interface is the
+part of a component others
+
+00:00:30.980 --> 00:00:34.600
+may depend on, and once
+published it is hard to change.
+
+00:00:34.780 --> 00:00:37.160
+The key ideas: design operations in the
+
+00:00:37.160 --> 00:00:40.000
+domain's language, and
+keep one style guide.
+
+00:00:40.460 --> 00:00:42.140
+Seven sections cover it.
+
+00:00:42.680 --> 00:00:46.420
+A question from the chapter
+review: why design an interface
+
+00:00:46.420 --> 00:00:50.100
+from consumer goals rather than
+from the provider's data model?
+
+00:00:50.160 --> 00:00:51.300
+Think about it.
+
+00:00:51.480 --> 00:00:54.620
+Consumer goals change more
+slowly than internal structure,
+
+00:00:54.680 --> 00:00:57.940
+so the interface is easier
+to use and more stable.
+
+00:00:58.180 --> 00:01:01.680
+One shaped like the tables changes
+whenever the internals change.
+
+00:01:02.020 --> 00:01:05.860
+The chapter review has more
+questions, answered in Appendix J.
+
+00:01:06.332 --> 00:01:11.032
+To see it applied, the worked example
+maps nine consumer goals to operations,
+
+00:01:11.152 --> 00:01:15.232
+and placing an order returns at once,
+pending until payment completes.
+
+00:01:15.232 --> 00:01:17.972
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:17.972 --> 00:01:20.932
+mind map and guided tour,
+then Study this book.
+
+00:01:21.673 --> 00:01:23.993
+The full chapter, with its tables and its
+
+00:01:23.993 --> 00:01:27.413
+sources, is in the Software
+Architecture Handbook.

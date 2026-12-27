@@ -1,0 +1,96 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.140
+Domain-centric architectures.
+
+00:00:03.480 --> 00:00:06.940
+Decide the direction of dependencies
+before the folder structure:
+
+00:00:07.220 --> 00:00:10.740
+dependencies point toward the
+business rules, never away from them.
+
+00:00:11.490 --> 00:00:13.550
+Here is the chapter at a glance.
+
+00:00:13.710 --> 00:00:17.290
+At its center, a review
+checklist: ports named in domain
+
+00:00:17.290 --> 00:00:20.810
+terms, adapters that make no
+business decision, a fake for
+
+00:00:20.810 --> 00:00:24.330
+each driven port, and core tests
+that run without a database.
+
+00:00:24.750 --> 00:00:27.350
+In short, these architectures
+put the business rules
+
+00:00:27.350 --> 00:00:30.830
+at the center and make every
+technology depend on them.
+
+00:00:30.890 --> 00:00:34.590
+The key ideas: ports let the
+core be tested alone, and
+
+00:00:34.590 --> 00:00:37.850
+an architecture that lives
+only in diagrams decays.
+
+00:00:37.950 --> 00:00:39.830
+Seven sections cover it.
+
+00:00:40.353 --> 00:00:42.413
+A question from the chapter
+review: what does the
+
+00:00:42.413 --> 00:00:45.393
+dependency rule protect, and
+where does it stop paying?
+
+00:00:45.493 --> 00:00:46.113
+Think about it.
+
+00:00:46.113 --> 00:00:50.053
+It protects business policy from technical
+detail such as frameworks and drivers.
+
+00:00:50.333 --> 00:00:53.953
+It stops paying for the standard
+library and stable foundations,
+
+00:00:54.053 --> 00:00:56.853
+where an interface adds
+indirection without protection.
+
+00:00:56.853 --> 00:01:01.173
+The chapter review has more
+questions, answered in Appendix J.
+
+00:01:01.713 --> 00:01:05.153
+To see it applied, the worked
+example puts payment authorization
+
+00:01:05.153 --> 00:01:09.793
+behind a port, so a later provider
+change touches one adapter.
+
+00:01:10.093 --> 00:01:12.833
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:12.833 --> 00:01:15.773
+mind map and guided tour,
+then Study this book.
+
+00:01:16.523 --> 00:01:18.843
+The full chapter, with its tables and its
+
+00:01:18.843 --> 00:01:22.263
+sources, is in the Software
+Architecture Handbook.

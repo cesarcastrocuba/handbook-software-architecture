@@ -1,0 +1,95 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.360
+Messaging and event-driven design.
+
+00:00:03.460 --> 00:00:05.620
+Decide what each message
+means before deciding
+
+00:00:05.620 --> 00:00:09.180
+how it travels: a command
+asks, an event tells.
+
+00:00:10.010 --> 00:00:12.130
+Here is the chapter at a glance.
+
+00:00:12.430 --> 00:00:16.370
+At its center, the parts of the
+chapter: messages, commands and
+
+00:00:16.370 --> 00:00:20.130
+events, messaging patterns, how
+much state an event carries, schemas
+
+00:00:20.130 --> 00:00:23.770
+and compatibility, delivery
+guarantees, and a worked example.
+
+00:00:24.110 --> 00:00:26.230
+In short, messaging lets components
+
+00:00:26.230 --> 00:00:28.790
+communicate without
+waiting for each other.
+
+00:00:29.010 --> 00:00:32.510
+The key ideas: the intent of
+a message decides who owns
+
+00:00:32.510 --> 00:00:35.770
+it, and a message that keeps
+failing is retried a bounded
+
+00:00:35.770 --> 00:00:39.290
+number of times, then a
+dead-letter channel with an alert.
+
+00:00:40.100 --> 00:00:42.480
+A question from the
+chapter review: how does
+
+00:00:42.480 --> 00:00:45.240
+an inbox table make a consumer idempotent?
+
+00:00:45.240 --> 00:00:46.280
+Think about it.
+
+00:00:46.300 --> 00:00:50.260
+The consumer records each message
+identifier in the same transaction as
+
+00:00:50.260 --> 00:00:54.060
+the business change, so a redelivered
+message is recognized and skipped.
+
+00:00:54.060 --> 00:00:57.540
+Exactly-once ends at
+the platform boundary.
+
+00:00:57.760 --> 00:01:01.560
+The chapter review has more
+questions, answered in Appendix J.
+
+00:01:02.042 --> 00:01:05.982
+To see it applied, the worked example
+replaces a synchronous chain with
+
+00:01:05.982 --> 00:01:10.362
+a payment command and a confirmation
+event, delivered twice in tests.
+
+00:01:10.702 --> 00:01:13.462
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:13.462 --> 00:01:16.402
+mind map and guided tour,
+then Study this book.
+
+00:01:17.143 --> 00:01:19.463
+The full chapter, with its tables and its
+
+00:01:19.463 --> 00:01:22.883
+sources, is in the Software
+Architecture Handbook.

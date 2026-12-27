@@ -1,0 +1,95 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:02.860
+Designing for deployment.
+
+00:00:02.920 --> 00:00:05.600
+Design applications to
+be disposable, stateless
+
+00:00:05.600 --> 00:00:08.300
+where possible, and configured
+by their environment.
+
+00:00:09.010 --> 00:00:11.150
+Here is the chapter at a glance.
+
+00:00:11.410 --> 00:00:16.370
+At its center, a review checklist:
+stateless, disposable instances with fast
+
+00:00:16.370 --> 00:00:20.550
+startup and graceful shutdown, explicit
+backing services, and one immutable
+
+00:00:20.550 --> 00:00:24.590
+artifact per commit, promoted
+unchanged with injected configuration.
+
+00:00:24.890 --> 00:00:27.290
+In short, a system that cannot be deployed
+
+00:00:27.290 --> 00:00:29.950
+safely and often cannot
+be improved quickly.
+
+00:00:29.950 --> 00:00:33.090
+The key ideas: run the same
+artifact in every environment,
+
+00:00:33.090 --> 00:00:36.250
+and deployment becomes routine
+when changes are small.
+
+00:00:36.430 --> 00:00:38.070
+Six sections cover it.
+
+00:00:38.560 --> 00:00:42.100
+A question from the chapter review:
+when would you expose a risky
+
+00:00:42.100 --> 00:00:45.380
+change through a canary, and
+when through a flagged rollout?
+
+00:00:45.420 --> 00:00:46.400
+Think about it.
+
+00:00:46.440 --> 00:00:49.420
+A canary for infrastructure
+or broad code changes,
+
+00:00:49.420 --> 00:00:52.780
+compared with the old version
+on a small share of traffic.
+
+00:00:53.060 --> 00:00:56.960
+A flagged feature with a percentage
+rollout for user-visible features.
+
+00:00:57.140 --> 00:01:00.920
+The chapter review has more
+questions, answered in Appendix J.
+
+00:01:01.462 --> 00:01:05.262
+To see it applied, the worked
+example builds one image per commit,
+
+00:01:05.262 --> 00:01:09.242
+and an automatic canary rolls
+each release back on regression.
+
+00:01:09.702 --> 00:01:13.122
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:13.162 --> 00:01:16.222
+mind map and guided tour,
+then Study this book.
+
+00:01:16.965 --> 00:01:19.285
+The full chapter, with its tables and its
+
+00:01:19.285 --> 00:01:22.705
+sources, is in the Software
+Architecture Handbook.

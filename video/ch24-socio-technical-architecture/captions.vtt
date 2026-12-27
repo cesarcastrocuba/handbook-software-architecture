@@ -1,0 +1,92 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.300
+Socio-technical architecture.
+
+00:00:03.520 --> 00:00:06.800
+Design team boundaries and system
+boundaries together, so that
+
+00:00:06.800 --> 00:00:10.600
+each team owns components it can
+understand and change on its own.
+
+00:00:11.270 --> 00:00:13.270
+Here is the chapter at a glance.
+
+00:00:13.530 --> 00:00:18.030
+At its center, the socio-technical design
+for the checkout: five stream-aligned
+
+00:00:18.030 --> 00:00:23.030
+teams by bounded context, supported
+by a platform team and a pricing team.
+
+00:00:23.350 --> 00:00:27.270
+In short, the shape of the teams
+leaves its mark on the software.
+
+00:00:27.510 --> 00:00:30.730
+The key ideas: systems mirror
+the organizations that build
+
+00:00:30.730 --> 00:00:34.470
+them, and a team can own only
+as much as it can understand.
+
+00:00:34.670 --> 00:00:36.030
+Six sections cover it.
+
+00:00:36.512 --> 00:00:38.452
+A question from the
+chapter review: what is the
+
+00:00:38.452 --> 00:00:41.052
+inverse Conway maneuver,
+and what are its limits?
+
+00:00:41.112 --> 00:00:41.912
+Think about it.
+
+00:00:41.912 --> 00:00:44.232
+It shapes team structure
+on purpose, aligning teams
+
+00:00:44.232 --> 00:00:46.912
+with the target boundaries
+such as bounded contexts.
+
+00:00:46.912 --> 00:00:50.332
+Its limit: reorganization
+has costs, so it should
+
+00:00:50.332 --> 00:00:52.812
+follow stable boundaries,
+not tentative ones.
+
+00:00:52.892 --> 00:00:56.372
+The chapter review has more
+questions, answered in Appendix J.
+
+00:00:56.922 --> 00:01:01.622
+To see it applied, the worked example
+turns three layer-based teams into five
+
+00:01:01.622 --> 00:01:06.502
+stream-aligned teams, and changes
+touching one team rise to ninety percent.
+
+00:01:06.502 --> 00:01:10.182
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:10.182 --> 00:01:13.282
+mind map and guided tour,
+then Study this book.
+
+00:01:14.045 --> 00:01:16.365
+The full chapter, with its tables and its
+
+00:01:16.365 --> 00:01:19.785
+sources, is in the Software
+Architecture Handbook.

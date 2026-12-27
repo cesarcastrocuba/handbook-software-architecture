@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.180
+Code quality and craftsmanship.
+
+00:00:03.460 --> 00:00:06.240
+Write code for the next reader:
+name things in the domain's
+
+00:00:06.240 --> 00:00:09.940
+language, keep units small and
+deep, and make the design visible.
+
+00:00:10.720 --> 00:00:12.700
+Here is the chapter at a glance.
+
+00:00:12.880 --> 00:00:16.300
+At its center, how to keep a
+codebase readable: a community
+
+00:00:16.300 --> 00:00:19.720
+style guide with automatic
+formatting for most teams, custom
+
+00:00:19.720 --> 00:00:23.800
+conventions for specific needs,
+or conventions team by team.
+
+00:00:24.100 --> 00:00:28.500
+In short, architecture is realized
+in code, and it decays in code.
+
+00:00:28.640 --> 00:00:32.080
+The key ideas: refactoring
+is continuous, small and
+
+00:00:32.080 --> 00:00:35.620
+behavior-preserving, and code
+review is architecture practice.
+
+00:00:35.820 --> 00:00:37.500
+Seven sections cover it.
+
+00:00:38.802 --> 00:00:42.362
+A question from the chapter review:
+how does a ratchet introduce
+
+00:00:42.362 --> 00:00:45.962
+a quality gate on a code base
+with many existing violations?
+
+00:00:46.362 --> 00:00:47.342
+Think about it.
+
+00:00:47.342 --> 00:00:51.082
+It records the current level of
+violations, fails the build if a
+
+00:00:51.082 --> 00:00:54.742
+change makes it worse, and lowers
+the baseline whenever it improves.
+
+00:00:55.022 --> 00:00:58.502
+The chapter review has more
+questions, answered in Appendix J.
+
+00:00:59.262 --> 00:01:04.062
+To see it applied, the worked example
+agrees one error-handling convention,
+
+00:01:04.262 --> 00:01:07.862
+and splits the largest service into
+five through small refactorings.
+
+00:01:08.082 --> 00:01:10.842
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:10.842 --> 00:01:13.802
+mind map and guided tour,
+then Study this book.
+
+00:01:14.553 --> 00:01:16.873
+The full chapter, with its tables and its
+
+00:01:16.873 --> 00:01:20.293
+sources, is in the Software
+Architecture Handbook.

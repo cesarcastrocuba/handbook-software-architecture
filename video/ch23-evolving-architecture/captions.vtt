@@ -1,0 +1,95 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.340
+Evolving architecture and technical debt.
+
+00:00:03.340 --> 00:00:06.580
+Design for change by protecting
+the characteristics that matter
+
+00:00:06.580 --> 00:00:09.980
+with fitness functions, and by
+keeping decisions reversible.
+
+00:00:10.910 --> 00:00:13.030
+Here is the chapter at a glance.
+
+00:00:13.310 --> 00:00:17.210
+At its center, the key takeaway:
+protect what matters with fitness
+
+00:00:17.210 --> 00:00:21.090
+functions, make technical debt
+visible, pay it down in the code that
+
+00:00:21.090 --> 00:00:24.990
+changes most, and get legacy code
+under test before changing it.
+
+00:00:25.070 --> 00:00:28.950
+In short, no architecture survives
+years of change unchanged.
+
+00:00:29.490 --> 00:00:32.530
+The key ideas: an evolutionary
+architecture makes change
+
+00:00:32.530 --> 00:00:36.110
+cheap, and debt is useful only
+when it leads to decisions.
+
+00:00:36.470 --> 00:00:37.850
+Six sections cover it.
+
+00:00:38.323 --> 00:00:41.463
+A question from the chapter
+review: what is a characterization
+
+00:00:41.463 --> 00:00:45.043
+test, and why does it come
+first with legacy code?
+
+00:00:45.103 --> 00:00:46.043
+Think about it.
+
+00:00:46.043 --> 00:00:48.763
+It records what the code
+actually does, not what it
+
+00:00:48.763 --> 00:00:52.323
+should do, so that any change
+in behavior is detected.
+
+00:00:52.723 --> 00:00:55.403
+Legacy code embodies
+rules nobody remembers,
+
+00:00:55.403 --> 00:00:57.603
+and the test pins them before refactoring.
+
+00:00:57.603 --> 00:01:02.043
+The chapter review has more
+questions, answered in Appendix J.
+
+00:01:02.526 --> 00:01:06.526
+To see it applied, the worked example
+guards dependencies and budgets with
+
+00:01:06.526 --> 00:01:11.086
+fitness functions, and replaces the
+legacy returns module step by step.
+
+00:01:11.166 --> 00:01:13.886
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:13.886 --> 00:01:16.846
+mind map and guided tour,
+then Study this book.
+
+00:01:17.596 --> 00:01:19.916
+The full chapter, with its tables and its
+
+00:01:19.916 --> 00:01:23.336
+sources, is in the Software
+Architecture Handbook.

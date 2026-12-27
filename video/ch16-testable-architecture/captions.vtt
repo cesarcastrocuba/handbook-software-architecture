@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:02.740
+Testable architecture.
+
+00:00:02.820 --> 00:00:07.360
+Design so that the most important behavior
+can be tested without infrastructure:
+
+00:00:07.660 --> 00:00:12.120
+keep domain logic free of side effects,
+and reach infrastructure through ports.
+
+00:00:12.710 --> 00:00:14.830
+Here is the chapter at a glance.
+
+00:00:15.110 --> 00:00:18.670
+At its center, the key takeaway
+in five parts: test without
+
+00:00:18.670 --> 00:00:22.310
+infrastructure, test observable
+behavior, use real infrastructure
+
+00:00:22.310 --> 00:00:26.090
+where integration is the risk,
+replace end-to-end tests between teams
+
+00:00:26.090 --> 00:00:30.030
+with consumer contracts, and express
+key characteristics as tests.
+
+00:00:30.410 --> 00:00:34.190
+In short, testability is decided
+by where dependencies point.
+
+00:00:34.350 --> 00:00:36.730
+The key idea: seams,
+ports and a functional
+
+00:00:36.730 --> 00:00:39.250
+core let behavior be tested alone.
+
+00:00:39.450 --> 00:00:41.030
+Nine sections cover it.
+
+00:00:41.523 --> 00:00:43.823
+A question from the
+chapter review: what can
+
+00:00:43.823 --> 00:00:47.223
+consumer-driven contract tests
+prove, and what can they not?
+
+00:00:47.223 --> 00:00:48.023
+Think about it.
+
+00:00:48.023 --> 00:00:49.803
+They prove that a provider still meets the
+
+00:00:49.803 --> 00:00:52.503
+parts of the interface
+its consumers rely on.
+
+00:00:52.603 --> 00:00:57.103
+They do not check full business behavior,
+performance, security or availability.
+
+00:00:57.863 --> 00:01:01.423
+The chapter review has more
+questions, answered in Appendix J.
+
+00:01:01.993 --> 00:01:05.373
+To see it applied, the worked
+example replaces a three-hour
+
+00:01:05.373 --> 00:01:09.593
+nightly browser suite with component
+tests and consumer contracts.
+
+00:01:09.593 --> 00:01:12.313
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:12.313 --> 00:01:15.253
+mind map and guided tour,
+then Study this book.
+
+00:01:16.003 --> 00:01:18.323
+The full chapter, with its tables and its
+
+00:01:18.323 --> 00:01:21.743
+sources, is in the Software
+Architecture Handbook.
