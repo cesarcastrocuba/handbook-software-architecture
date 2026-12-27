@@ -1,0 +1,784 @@
+{
+  "schema": "mediaforge.media-lock/1",
+  "videos": [
+    {
+      "id": "en/ch01-software-architecture-foundations",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch01-software-architecture-foundations.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 1, Software Architecture Foundations",
+      "seconds": 83.3,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch01-software-architecture-foundations.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch01-software-architecture-foundations.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch01-software-architecture-foundations.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch01-software-architecture-foundations.mp3"
+      },
+      "sha256": {
+        "mp4": "e49460c62e0445981221aa7697e8201a07a4b3e4547fb2a632eb9d5237846975",
+        "poster": "9f05899a1cadf61be61be2c867adbfb015de8b65ebe47322af37d6567b834ddd",
+        "vtt": "42ce5fa3ac8a137b338a1482d7910d6f3a872821c391570d09e7f8e21d492cd6",
+        "mp3": "977f02b51bbb5def1034cd03b3c54676053eda2ccc178ce5d15a93a7860c107b"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 7248942,
+        "poster": 107101,
+        "vtt": 2194,
+        "mp3": 967910
+      },
+      "published": "2026-12-27T00:40:55+00:00"
+    },
+    {
+      "id": "en/ch02-design-principles",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch02-design-principles.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 2, Design Principles",
+      "seconds": 85.6,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch02-design-principles.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch02-design-principles.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch02-design-principles.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch02-design-principles.mp3"
+      },
+      "sha256": {
+        "mp4": "d8b9f22204a13a989cdb0cc2793a243f1dcbc75aca043890b9f1cca7046c7e5c",
+        "poster": "be303b9a726560d4495060c17efa887c3fd9a363632304c01e60903e8650900a",
+        "vtt": "6179e202302d9d613ca1590877f90f574aca6753641d3208fc9e72ba58eb92e3",
+        "mp3": "bfe5721a57c59f9e622c362cc59ff0d4282847f65bc4e1605f115a77d1130f3d"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 6953867,
+        "poster": 89965,
+        "vtt": 2140,
+        "mp3": 996106
+      },
+      "published": "2026-12-27T00:41:02+00:00"
+    },
+    {
+      "id": "en/ch03-quality-attribute-tactics",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch03-quality-attribute-tactics.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 3, Quality Attribute Tactics",
+      "seconds": 82.4,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch03-quality-attribute-tactics.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch03-quality-attribute-tactics.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch03-quality-attribute-tactics.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch03-quality-attribute-tactics.mp3"
+      },
+      "sha256": {
+        "mp4": "f4d9b015afa85b6fe57f24cf24909f486c30fc83cd32f61802a586781c636066",
+        "poster": "f4edde5dbf8c33c1fb1917814a6fbbaae8a3fc8bde02277506aaafa6a9ecf1e0",
+        "vtt": "d322de2fa167533c38098a85c07213d520e7875d736e78634132e7d1396877a6",
+        "mp3": "ac79cecfeae8570ce173c7ea11f14d66ed0607e2024b8ffbe1a835a8c9434384"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 6365776,
+        "poster": 96645,
+        "vtt": 2167,
+        "mp3": 957557
+      },
+      "published": "2026-12-27T00:41:09+00:00"
+    },
+    {
+      "id": "en/ch04-architectural-styles",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch04-architectural-styles.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 4, Architectural Styles",
+      "seconds": 84.8,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch04-architectural-styles.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch04-architectural-styles.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch04-architectural-styles.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch04-architectural-styles.mp3"
+      },
+      "sha256": {
+        "mp4": "e1d36fb72b38c38af93e3304ef26c0c27130dd81b431629866bd942d729817e1",
+        "poster": "9f747c2019bc8650bf42ffd22328206004e42eea24e6f5c4bb38551b0ba005fa",
+        "vtt": "799486d15e4003620852309e16ab99f1d284c03a0c40390d5d98034390a61fa7",
+        "mp3": "ff8eb59933e22f12822b2c2509924b7e9587204951e7a2f8724ea7bba0319b5c"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 8578456,
+        "poster": 91930,
+        "vtt": 2089,
+        "mp3": 986391
+      },
+      "published": "2026-12-27T00:41:16+00:00"
+    },
+    {
+      "id": "en/ch05-domain-centric-architectures",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch05-domain-centric-architectures.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 5, Domain-Centric Architectures",
+      "seconds": 83.7,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch05-domain-centric-architectures.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch05-domain-centric-architectures.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch05-domain-centric-architectures.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch05-domain-centric-architectures.mp3"
+      },
+      "sha256": {
+        "mp4": "acb0a2779622aa71603b7cbc7fabb33b1e6b5114b97c6a3e91bcd15577d56c85",
+        "poster": "05c1279589be7da65a14363cd67c5ffa655317c93ba03797af8ea8f7a95aef32",
+        "vtt": "e6af5ebfd889d22c6697df6413831463d8ecaf46f1f5a5b134d2f7cd5d3f7210",
+        "mp3": "8f7137314a51e37fa59fa5b67e1945dd5394519ff817b47da76303dd05f1a452"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 7271469,
+        "poster": 102088,
+        "vtt": 2204,
+        "mp3": 972607
+      },
+      "published": "2026-12-27T00:41:23+00:00"
+    },
+    {
+      "id": "en/ch06-modularity",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch06-modularity.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 6, Modularity",
+      "seconds": 81.6,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch06-modularity.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch06-modularity.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch06-modularity.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch06-modularity.mp3"
+      },
+      "sha256": {
+        "mp4": "23f1f0201d4614924fb3a2d95a8cc686ec7fc28169a80f6984508f0379e48f9d",
+        "poster": "403d64efbd4de42acdd3dc2a2f5b7ca7f82ec7cb5ef5270df8c3f7e42ea25a3c",
+        "vtt": "3b7d23342149b10824f770193885db65976d25be8cb61897cd3fa98137412b85",
+        "mp3": "aaccd4a8c66529eb43294ad1b88537c84eeb5940c508ff8d780ca369c1240149"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 6903287,
+        "poster": 78717,
+        "vtt": 2098,
+        "mp3": 947511
+      },
+      "published": "2026-12-27T00:41:30+00:00"
+    },
+    {
+      "id": "en/ch07-design-patterns",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch07-design-patterns.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 7, Design Patterns in Architectural Context",
+      "seconds": 80.4,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch07-design-patterns.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch07-design-patterns.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch07-design-patterns.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch07-design-patterns.mp3"
+      },
+      "sha256": {
+        "mp4": "8d8b6663404b0a91c26a172c3cd0fc315ab6dd1e2cd2b26c6e472b18db80bf25",
+        "poster": "8d7791a470b24d4e27fa435106bc4d08ccfb1674bc64cc64e8ccca5cf818ba5e",
+        "vtt": "db990412bdfc11054d98de2590737642d1172e58c57d6fa8caaf7cb68eac2b47",
+        "mp3": "4f0a7e364d202d545724f29b068887d146cd082ce64711645e0d5e341aaa4708"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 7650225,
+        "poster": 108448,
+        "vtt": 2101,
+        "mp3": 933748
+      },
+      "published": "2026-12-27T00:41:38+00:00"
+    },
+    {
+      "id": "en/ch08-strategic-ddd",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch08-strategic-ddd.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 8, Strategic Domain-Driven Design",
+      "seconds": 81.7,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch08-strategic-ddd.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch08-strategic-ddd.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch08-strategic-ddd.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch08-strategic-ddd.mp3"
+      },
+      "sha256": {
+        "mp4": "783399954ff4ce35c5e88e7a2fc55895515d7bef1fe536b98b667c757f61c4e0",
+        "poster": "79922d3856aa79c6172b25fbe02b9380bcfbc4580f5996140d6d6098c50bfa5c",
+        "vtt": "19d28a9273a2e6439c0efa2b9b472022dd524ddd514ccb52f1a73daf61a8ecaf",
+        "mp3": "c208125fb8e3c88e67a0f13b605380a865ae9b5a7b9ac332a03723e07c593268"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 7545186,
+        "poster": 105187,
+        "vtt": 2109,
+        "mp3": 948785
+      },
+      "published": "2026-12-27T00:41:46+00:00"
+    },
+    {
+      "id": "en/ch09-tactical-domain-modeling",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch09-tactical-domain-modeling.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 9, Tactical Domain Modeling",
+      "seconds": 80.9,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch09-tactical-domain-modeling.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch09-tactical-domain-modeling.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch09-tactical-domain-modeling.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch09-tactical-domain-modeling.mp3"
+      },
+      "sha256": {
+        "mp4": "8962c6e88346b495d13c4a4557a30d9e9c9d757a55aa153c14bce103c0328218",
+        "poster": "3837d33b0b73e84ceb412b6fcbde93867899d2d72dc0a186943802e354b2073f",
+        "vtt": "e7349fd0381fad39d76e8b2e4e7801b2f594b00e83f369ff6aaad35fbe20858e",
+        "mp3": "3c8d12293367bff463a96791d682ae385d12ea6c0786bf23987f502224c444ba"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 7388719,
+        "poster": 100571,
+        "vtt": 2094,
+        "mp3": 939061
+      },
+      "published": "2026-12-27T00:41:53+00:00"
+    },
+    {
+      "id": "en/ch10-data-design",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch10-data-design.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 10, Data Design Inside the System",
+      "seconds": 86.4,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch10-data-design.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch10-data-design.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch10-data-design.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch10-data-design.mp3"
+      },
+      "sha256": {
+        "mp4": "3438609223b181c6777c91405c9c47e86b4e77241296020b032d3583795b06cc",
+        "poster": "eb14bf03f2d3efb71166ea1251491490e4ca1cc03057a5a4373c489f3a8d12dd",
+        "vtt": "9a87d3e7057cee7ca0f091d7862e8d42f42a68bf677ae595264e4cb4c83409de",
+        "mp3": "4cf145903e6eb7bebfe638eb6317bcf85a004a66367a2766c1e2341ebbbb0b21"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 7920920,
+        "poster": 102765,
+        "vtt": 2124,
+        "mp3": 1004896
+      },
+      "published": "2026-12-27T00:41:59+00:00"
+    },
+    {
+      "id": "en/ch11-decomposition",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch11-decomposition.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 11, Decomposition and Service Granularity",
+      "seconds": 84.7,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch11-decomposition.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch11-decomposition.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch11-decomposition.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch11-decomposition.mp3"
+      },
+      "sha256": {
+        "mp4": "439c011daeb521bc34875f546e613ef558f405fdc18f673175cc766766c296d0",
+        "poster": "082e8fc33c64b1cd908fa9fdca832cf971b80a0b73988580b06312e9b16fb825",
+        "vtt": "52db5ea96a7d2950af684421668b48a58552428695f0494757de38a0b37f9021",
+        "mp3": "dc1ddd4478f4d426f8af5a62fb8058e7a3973ad69674b6058730a76669320a46"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 7221834,
+        "poster": 109650,
+        "vtt": 2160,
+        "mp3": 984842
+      },
+      "published": "2026-12-27T00:42:06+00:00"
+    },
+    {
+      "id": "en/ch12-api-design",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch12-api-design.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 12, API and Interface Design",
+      "seconds": 88.8,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch12-api-design.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch12-api-design.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch12-api-design.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch12-api-design.mp3"
+      },
+      "sha256": {
+        "mp4": "67ee8ed4ee496a5afaa20b9cf65742a9f1fe5a81d1ec529268b9cb9c1980e36c",
+        "poster": "6c97b6be1fb53aaa18d67026e2093efdab3e674dbd383a7e95651192e17a4140",
+        "vtt": "fd8b54278efb1f67b4298a564d0552abb72bbc8e7f2096d5d7e4f28ae2d3d75d",
+        "mp3": "cf86acf1c2acb5c164e79eee2151fefb5001d26240beef1ed3515ec1d47e566f"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 7819566,
+        "poster": 94582,
+        "vtt": 2210,
+        "mp3": 1034357
+      },
+      "published": "2026-12-27T00:42:23+00:00"
+    },
+    {
+      "id": "en/ch13-front-end-architecture",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch13-front-end-architecture.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 13, Client and Front-End Architecture",
+      "seconds": 82.1,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch13-front-end-architecture.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch13-front-end-architecture.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch13-front-end-architecture.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch13-front-end-architecture.mp3"
+      },
+      "sha256": {
+        "mp4": "3cbd4bc903ce975665a674b502fa7283ef3eeff298f9939ba22a15e3ae6554b6",
+        "poster": "b1bfd3c685d4839bd4aec7057a6a694ba50caaeaffdac77718b1e4086b277017",
+        "vtt": "51f127110eaebece104c80c7e1c69717672da70dfa1d210287f3091a296f0f72",
+        "mp3": "9cc588f568d3e4d420fbf7138fd12b8f6007699e50891b91092e289df24ac9b6"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 7835796,
+        "poster": 103365,
+        "vtt": 2183,
+        "mp3": 954431
+      },
+      "published": "2026-12-27T00:42:30+00:00"
+    },
+    {
+      "id": "en/ch14-messaging-events",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch14-messaging-events.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 14, Messaging and Event-Driven Design",
+      "seconds": 84.3,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch14-messaging-events.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch14-messaging-events.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch14-messaging-events.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch14-messaging-events.mp3"
+      },
+      "sha256": {
+        "mp4": "996247f179573f4b88e649c4ffdd3f783ed133fafcc5bae98fc35cfbd13a4dd5",
+        "poster": "d111f9d6d404a6483057350b389bde048479efc4aad877a2b5597d37882c3293",
+        "vtt": "76c1b6a5a2bbb3b0b128e896a5a248e298582424de2fcccd96c6f9ec18a8a543",
+        "mp3": "f75837d3ac3b5aabe5950e5ee16f21c8c9e1d774bddc7495151b2a4d481e8270"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 8368673,
+        "poster": 107667,
+        "vtt": 2180,
+        "mp3": 980136
+      },
+      "published": "2026-12-27T00:43:02+00:00"
+    },
+    {
+      "id": "en/ch15-distributed-workflows-resilience",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch15-distributed-workflows-resilience.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 15, Distributed Workflows and Resilience",
+      "seconds": 87.2,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch15-distributed-workflows-resilience.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch15-distributed-workflows-resilience.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch15-distributed-workflows-resilience.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch15-distributed-workflows-resilience.mp3"
+      },
+      "sha256": {
+        "mp4": "4dd9d16c45366e46e580507d704ab9f524873aa165e7ca10a67b9bce84706273",
+        "poster": "490dd85a00c689694d82f5d7a9d60ccbb01e2a8332a877e8b776bf74788177b3",
+        "vtt": "0508da237395649f0b62ddf0b254b022ab2aa0f7495b0e49097e217c687011a7",
+        "mp3": "5dc2815440016c488d47f7b79cdc6ed4fb46b5e77661295adb24111850c0e9a4"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 7995327,
+        "poster": 109964,
+        "vtt": 2252,
+        "mp3": 1015561
+      },
+      "published": "2026-12-27T00:43:15+00:00"
+    },
+    {
+      "id": "en/ch16-testable-architecture",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch16-testable-architecture.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 16, Testable Architecture",
+      "seconds": 83.1,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch16-testable-architecture.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch16-testable-architecture.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch16-testable-architecture.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch16-testable-architecture.mp3"
+      },
+      "sha256": {
+        "mp4": "96dbb2d73704e7c242c3e823aea73ba9f3b920f846c760e74ed4471eb92cffb8",
+        "poster": "17629c49a7f967f854b359ae30c67bd7ebf27f6901f0cfb5807816d49672660d",
+        "vtt": "96afb072dcdc96f7ec3f76b9772f14d45e04b3b06953e80098ad0f0a90b115c5",
+        "mp3": "4cd7e53dea82c584ea6cee58962608608d4a3ce98a93279c191a6987e27b8b6d"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 7265204,
+        "poster": 99259,
+        "vtt": 2197,
+        "mp3": 966331
+      },
+      "published": "2026-12-27T00:43:31+00:00"
+    },
+    {
+      "id": "en/ch17-code-quality",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch17-code-quality.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 17, Code Quality and Craftsmanship",
+      "seconds": 81.7,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch17-code-quality.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch17-code-quality.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch17-code-quality.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch17-code-quality.mp3"
+      },
+      "sha256": {
+        "mp4": "971c8151aa5b7b9f0508ec2d3e1e9e5e61c018f28e3b0c426b9581b2243cae34",
+        "poster": "0b28581ab68fd6bfdd5fbe8ecf725a72d3f9b3ce33f3dcb3a14f7fa3d9ab64ca",
+        "vtt": "3afb6650cc87e215be14e2224d292304926f4e2588ad129ebb30167b75d04fd8",
+        "mp3": "50233d079a529d97021b123c7b468d404b2b915da9bfecce2b4241603b98ed7f"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 7777158,
+        "poster": 103918,
+        "vtt": 2066,
+        "mp3": 948786
+      },
+      "published": "2026-12-27T00:44:08+00:00"
+    },
+    {
+      "id": "en/ch18-secure-software-design",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch18-secure-software-design.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 18, Secure Software Design",
+      "seconds": 83.3,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch18-secure-software-design.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch18-secure-software-design.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch18-secure-software-design.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch18-secure-software-design.mp3"
+      },
+      "sha256": {
+        "mp4": "fa7080f4794a196f462e815a9a5355d6609bf2a8bdc613296618d2230b113bf9",
+        "poster": "2d912a91d17ff1fb9cc1faa1b6e8861bfa5be8396edc1c03a58546dd63a8a857",
+        "vtt": "4353eb44c392397db35e850e94548a65a696e22b9046b5b8a6f0ac0e462ae65f",
+        "mp3": "af4ccb767ef3fdcda103e145e21f08cc73fd7af61c799043d5e04a5b9e98bc47"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 7469412,
+        "poster": 96040,
+        "vtt": 2095,
+        "mp3": 967586
+      },
+      "published": "2026-12-27T00:44:15+00:00"
+    },
+    {
+      "id": "en/ch19-performance-concurrency",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch19-performance-concurrency.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 19, Performance and Concurrency by Design",
+      "seconds": 77.7,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch19-performance-concurrency.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch19-performance-concurrency.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch19-performance-concurrency.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch19-performance-concurrency.mp3"
+      },
+      "sha256": {
+        "mp4": "af3470aee6647c814b79041114ab04b8750c8635859dfc9accabf2a243c21616",
+        "poster": "ea4371a6cbef4358ba941f21e4efd2179697fe4864facb5248787db285e08352",
+        "vtt": "920400c61bb64f8276b3f36384d3be7b0ccc7955d5380e745f49715f510218ef",
+        "mp3": "0c93c2113be575ec21150ec092834cc336e1d72d9605d3f98591baa9d68ace8e"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 7368430,
+        "poster": 111167,
+        "vtt": 2065,
+        "mp3": 900832
+      },
+      "published": "2026-12-27T00:44:22+00:00"
+    },
+    {
+      "id": "en/ch20-observability-operability",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch20-observability-operability.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 20, Observability and Operability by Design",
+      "seconds": 85.1,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch20-observability-operability.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch20-observability-operability.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch20-observability-operability.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch20-observability-operability.mp3"
+      },
+      "sha256": {
+        "mp4": "a1181709e92698831195804c601d1845cc0f75c34320ff2b90a12d4c69cfc4ee",
+        "poster": "c2cf25ecdaecf0c8cac7083c194122e1e2ebbcde3c64844b85e09db11b549fce",
+        "vtt": "557cc6c8b4ca7d332badfebcdafa654c4a536678404cfda949c8c60efabfe656",
+        "mp3": "e8da239149977f8a0c6f794e5685c1e890cef97e1dd6e326c89acedc66e25f2f"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 8088603,
+        "poster": 116947,
+        "vtt": 2184,
+        "mp3": 990173
+      },
+      "published": "2026-12-27T00:44:43+00:00"
+    },
+    {
+      "id": "en/ch21-designing-for-deployment",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch21-designing-for-deployment.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 21, Designing for Deployment",
+      "seconds": 84.1,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch21-designing-for-deployment.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch21-designing-for-deployment.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch21-designing-for-deployment.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch21-designing-for-deployment.mp3"
+      },
+      "sha256": {
+        "mp4": "e0cf62f3fbfd3d979d7fc886acd4d2e24dfb38fe899d6c140eb2ac7359d3fe23",
+        "poster": "cf45190620467fa3e494e73db2f5ef270bcc8869d1ff5eed7152e7a916f6af49",
+        "vtt": "fee485604fdefd820eb2a6ecc507c0d90c039b9d9fd3ebdde3e3382749a6d488",
+        "mp3": "a03843e79f6f47154dd683f8648e147f90237f47a5a02e3671f37ffe2c9e53be"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 8494938,
+        "poster": 105201,
+        "vtt": 2195,
+        "mp3": 977933
+      },
+      "published": "2026-12-27T00:44:51+00:00"
+    },
+    {
+      "id": "en/ch22-architecture-as-code",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch22-architecture-as-code.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 22, Architecture as Code and Living Documentation",
+      "seconds": 80.9,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch22-architecture-as-code.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch22-architecture-as-code.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch22-architecture-as-code.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch22-architecture-as-code.mp3"
+      },
+      "sha256": {
+        "mp4": "246fdd4ccc9662553cb4f694ea1d7534ca3f2871767dc40d5541ec601df791f7",
+        "poster": "7cdee334da99a8cfa4d1ab33aa50ad829ae4cea653779decafcdb53ad614dbe9",
+        "vtt": "6d9bbdc6809cc50ff15a8298a8a16d511e4c3a803bcec1ecc34dd976a14aa7dc",
+        "mp3": "614ccf8e6b25efbb4058a64a63e7f7162e81f4bab180868a30ebef742dc7836d"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 7879300,
+        "poster": 119639,
+        "vtt": 2015,
+        "mp3": 939710
+      },
+      "published": "2026-12-27T00:45:00+00:00"
+    },
+    {
+      "id": "en/ch23-evolving-architecture",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch23-evolving-architecture.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 23, Evolving Architecture and Technical Debt",
+      "seconds": 84.7,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch23-evolving-architecture.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch23-evolving-architecture.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch23-evolving-architecture.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch23-evolving-architecture.mp3"
+      },
+      "sha256": {
+        "mp4": "1ae7f5370c5df4f1efaba1a9c61132be6d3262267a0cda1e27fac52b537a9a76",
+        "poster": "1ab16ca107ed331be9e0c27cadb0486a74721083d5fc579b358b3732e82970b8",
+        "vtt": "49e78af99b3596c1c2abb243fa27e4fbbc6652fa5bea04b6b92c07dc5a3f21c3",
+        "mp3": "1bb727f2ce523af28f6c5b52ee8475b19aff11e4f0c33692022631818032ff7f"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 7634513,
+        "poster": 115419,
+        "vtt": 2208,
+        "mp3": 985472
+      },
+      "published": "2026-12-27T00:45:07+00:00"
+    },
+    {
+      "id": "en/ch24-socio-technical-architecture",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch24-socio-technical-architecture.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 24, Socio-Technical Architecture",
+      "seconds": 81.2,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch24-socio-technical-architecture.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch24-socio-technical-architecture.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch24-socio-technical-architecture.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch24-socio-technical-architecture.mp3"
+      },
+      "sha256": {
+        "mp4": "a0b801cc3c06848a28c408a935aaaf17db9a9030e92281e3886a366e5381971e",
+        "poster": "23fe80cdcb0f58cdd54f8f96161a7f583e16a939ae8ca80e57201ff2e4d43d95",
+        "vtt": "c10fa90e280e3266f6fa284340689a2e6b5dd678e6366f5bf3d76d3cc66dbdd5",
+        "mp3": "0bc628c4cd21a1163a1af810edeed5268547cea5658a48b9c2b7b7cba5d3438f"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 7701374,
+        "poster": 101933,
+        "vtt": 2125,
+        "mp3": 942828
+      },
+      "published": "2026-12-27T00:45:17+00:00"
+    },
+    {
+      "id": "en/ch25-ai-in-software-architecture",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch25-ai-in-software-architecture.qmd"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: chapter 25, AI in Software Architecture",
+      "seconds": 88.5,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch25-ai-in-software-architecture.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch25-ai-in-software-architecture.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch25-ai-in-software-architecture.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-ch25-ai-in-software-architecture.mp3"
+      },
+      "sha256": {
+        "mp4": "fa4b9e3a00f1f92958f2c3f19c04a8f89def2830b631c104d4750cf7b61a849c",
+        "poster": "37a1a8151a51fa1ce71e46b1b679b5e24e75efcdcbc51f41f87ed86f4f1d0e7b",
+        "vtt": "c8ede2255dd887881977285072d03395174d7aa6e372a5b2a985dc2cfbfe18b8",
+        "mp3": "243646ee85abcbdeb31d65f0fb9ec5dbc3a84321ea2c31f5f4f3fc8e1a3c41e7"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 8657754,
+        "poster": 101546,
+        "vtt": 2276,
+        "mp3": 1030285
+      },
+      "published": "2026-12-27T00:45:25+00:00"
+    },
+    {
+      "id": "en/overview",
+      "subject": {
+        "kind": "overview"
+      },
+      "language": "en",
+      "title": "Software Architecture Handbook: overview",
+      "seconds": 101.4,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-overview.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-overview.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-overview.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/en-overview.mp3"
+      },
+      "sha256": {
+        "mp4": "60842d15efcad6ae2c548bf249c4fad8b439034986f89ec927162cccbbcd219e",
+        "poster": "0274e582f75dbb847c9edff9338573eff937fe5b4a407556c9d47e3b54f2519c",
+        "vtt": "729e979015f5df7f1b28d52954043f6e361ef5e3a1067d61b2ac03668adc0871",
+        "mp3": "5633352987384476894100f28ba2e9bff360b00606db68f0dff86ad65d42ea95"
+      },
+      "script_commit": "0fc6d0cb6b3f471dbf138a03c9d614fcb8d2a50e",
+      "bytes": {
+        "mp4": 4717871,
+        "poster": 140448,
+        "vtt": 2586,
+        "mp3": 1185108
+      },
+      "published": "2026-12-27T00:45:38+00:00"
+    }
+  ]
+}
