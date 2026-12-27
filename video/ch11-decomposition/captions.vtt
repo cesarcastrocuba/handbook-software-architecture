@@ -1,0 +1,96 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.700
+Decomposition and service granularity.
+
+00:00:03.780 --> 00:00:05.780
+Distribute only for a
+characteristic that a
+
+00:00:05.780 --> 00:00:08.360
+well-built modular
+monolith cannot provide.
+
+00:00:09.130 --> 00:00:11.150
+Here is the chapter at a glance.
+
+00:00:11.470 --> 00:00:14.690
+At its center, the key takeaway:
+draw service boundaries
+
+00:00:14.690 --> 00:00:18.110
+along bounded contexts, split
+the data with the code, and
+
+00:00:18.110 --> 00:00:21.490
+decompose incrementally with
+a way back at every step.
+
+00:00:21.590 --> 00:00:25.490
+A service that cannot be deployed
+on its own is not a service.
+
+00:00:25.750 --> 00:00:29.290
+In short, decomposition divides
+a system into independently
+
+00:00:29.290 --> 00:00:32.730
+deployable services, one of
+the least reversible decisions.
+
+00:00:32.730 --> 00:00:37.850
+The key idea: distribution
+is a means, not an end.
+
+00:00:38.030 --> 00:00:39.650
+Seven sections cover it.
+
+00:00:40.133 --> 00:00:42.453
+A question from the chapter
+review: how would you validate
+
+00:00:42.453 --> 00:00:45.293
+a candidate service boundary
+before committing to it?
+
+00:00:45.333 --> 00:00:46.373
+Think about it.
+
+00:00:46.833 --> 00:00:51.333
+Test it before any code moves:
+take the last twenty significant
+
+00:00:51.333 --> 00:00:54.933
+changes, and count how many
+services each would touch.
+
+00:00:55.133 --> 00:00:58.173
+A good boundary keeps most
+changes inside one service.
+
+00:00:58.173 --> 00:01:02.633
+The chapter review has more
+questions, answered in Appendix J.
+
+00:01:03.156 --> 00:01:07.216
+To see it applied, the worked
+example extracts the catalog first,
+
+00:01:07.216 --> 00:01:10.816
+then pricing, whose lead time falls
+from three weeks to four days.
+
+00:01:11.096 --> 00:01:13.836
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:13.836 --> 00:01:16.796
+mind map and guided tour,
+then Study this book.
+
+00:01:17.546 --> 00:01:19.866
+The full chapter, with its tables and its
+
+00:01:19.866 --> 00:01:23.286
+sources, is in the Software
+Architecture Handbook.

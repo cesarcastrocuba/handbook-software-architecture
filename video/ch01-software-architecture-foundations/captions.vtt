@@ -1,0 +1,96 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.300
+Software architecture foundations.
+
+00:00:03.580 --> 00:00:06.060
+Architecture is the subset
+of design that is costly
+
+00:00:06.060 --> 00:00:09.320
+to reverse, and that decides
+the system's qualities.
+
+00:00:10.150 --> 00:00:12.290
+Here is the chapter at a glance.
+
+00:00:12.590 --> 00:00:16.930
+At its center, which structures to
+document first: the module view when
+
+00:00:16.930 --> 00:00:20.710
+the main risks are change and
+ownership, the runtime view for latency
+
+00:00:20.710 --> 00:00:24.570
+and availability, or the allocation
+view for cost and deployment.
+
+00:00:24.850 --> 00:00:27.670
+In short, architecture
+is the set of decisions
+
+00:00:27.670 --> 00:00:30.310
+about structure that
+are expensive to change.
+
+00:00:30.690 --> 00:00:34.290
+The key ideas: reversibility is
+the test of significance, and
+
+00:00:34.290 --> 00:00:37.690
+every option improves some
+characteristics and degrades others.
+
+00:00:38.010 --> 00:00:39.650
+Six sections cover it.
+
+00:00:40.130 --> 00:00:43.510
+A question from the chapter
+review: why does reversibility,
+
+00:00:43.510 --> 00:00:46.890
+rather than size, decide whether
+a decision is architectural?
+
+00:00:47.090 --> 00:00:48.010
+Think about it.
+
+00:00:48.050 --> 00:00:50.430
+Because what matters
+is what depends on the
+
+00:00:50.430 --> 00:00:53.570
+decision, and how fast the
+cost of changing it grows.
+
+00:00:53.670 --> 00:00:57.390
+Data and published interfaces are
+the usual sources of irreversibility.
+
+00:00:57.390 --> 00:01:01.890
+The chapter review has more
+questions, answered in Appendix J.
+
+00:01:02.362 --> 00:01:05.922
+To see it applied, the worked
+example puts five decisions through
+
+00:01:05.922 --> 00:01:09.582
+the test, and defers the choice
+of order store behind a port.
+
+00:01:09.722 --> 00:01:12.442
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:12.442 --> 00:01:15.382
+mind map and guided tour,
+then Study this book.
+
+00:01:16.133 --> 00:01:18.453
+The full chapter, with its tables and its
+
+00:01:18.453 --> 00:01:21.873
+sources, is in the Software
+Architecture Handbook.

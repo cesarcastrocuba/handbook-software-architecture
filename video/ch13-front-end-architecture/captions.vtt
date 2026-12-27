@@ -1,0 +1,93 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.200
+Client and front-end architecture.
+
+00:00:03.460 --> 00:00:06.740
+Choose the rendering model per
+route, keep server data and local
+
+00:00:06.740 --> 00:00:10.660
+interface state separate, and share
+components through a design system.
+
+00:00:11.350 --> 00:00:13.490
+Here is the chapter at a glance.
+
+00:00:13.730 --> 00:00:17.970
+At its center, the decisions for the
+storefront rebuild: static content,
+
+00:00:17.970 --> 00:00:22.350
+server-rendered product pages and a
+client-rendered checkout, a query cache
+
+00:00:22.350 --> 00:00:27.010
+for server data, a state machine for
+checkout, and a backend for each client.
+
+00:00:27.210 --> 00:00:32.470
+In short, clients hold a large share of
+a product's code, state and behavior.
+
+00:00:32.810 --> 00:00:35.670
+The key ideas: separate
+the kinds of client state,
+
+00:00:35.670 --> 00:00:38.850
+and shape data for each
+client in its own backend.
+
+00:00:38.930 --> 00:00:40.410
+Eight sections cover it.
+
+00:00:41.763 --> 00:00:43.643
+A question from the chapter review: where
+
+00:00:43.643 --> 00:00:45.943
+should server data live
+in a client application?
+
+00:00:46.143 --> 00:00:47.023
+Think about it.
+
+00:00:47.023 --> 00:00:49.163
+In a query cache owned by the server, with
+
+00:00:49.163 --> 00:00:51.723
+revalidation and
+invalidation after changes.
+
+00:00:52.103 --> 00:00:54.363
+A long-lived global
+store treats server data
+
+00:00:54.363 --> 00:00:57.263
+as client-owned, so its copies go stale.
+
+00:00:57.443 --> 00:01:00.923
+The chapter review has more
+questions, answered in Appendix J.
+
+00:01:01.513 --> 00:01:05.073
+To see it applied, the worked
+example renders only the checkout in
+
+00:01:05.073 --> 00:01:08.553
+the browser, with a state machine
+for its pending payment states.
+
+00:01:08.553 --> 00:01:11.293
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:11.293 --> 00:01:14.253
+mind map and guided tour,
+then Study this book.
+
+00:01:15.003 --> 00:01:17.323
+The full chapter, with its tables and its
+
+00:01:17.323 --> 00:01:20.743
+sources, is in the Software
+Architecture Handbook.

@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:02.940
+Secure software design.
+
+00:00:03.000 --> 00:00:06.840
+Make security a property of the
+design, not a layer added later.
+
+00:00:07.630 --> 00:00:09.510
+Here is the chapter at a glance.
+
+00:00:09.710 --> 00:00:13.710
+At its center, the security design
+for saved payment methods: a
+
+00:00:13.710 --> 00:00:17.890
+threat model with eleven threats,
+domain primitives for card tokens,
+
+00:00:18.050 --> 00:00:22.030
+signed provider callbacks, and an
+ownership check in every use case.
+
+00:00:22.450 --> 00:00:25.370
+In short, most security
+failures are design and
+
+00:00:25.370 --> 00:00:28.790
+coding defects, such as a
+missing authorization check.
+
+00:00:29.050 --> 00:00:32.270
+The key ideas: model threats
+regularly, make dangerous
+
+00:00:32.270 --> 00:00:35.370
+states unrepresentable, and
+treat all input as untrusted.
+
+00:00:35.370 --> 00:00:37.850
+Eight sections cover it.
+
+00:00:38.321 --> 00:00:41.901
+A question from the chapter
+review: why must ownership of an
+
+00:00:41.901 --> 00:00:45.121
+order be checked in the application,
+not only at the gateway?
+
+00:00:45.161 --> 00:00:46.121
+Think about it.
+
+00:00:46.121 --> 00:00:48.621
+Because the gateway
+confirms that a caller is
+
+00:00:48.621 --> 00:00:52.181
+authenticated, not that it
+may act on a specific order.
+
+00:00:52.321 --> 00:00:54.921
+One forgotten check in one path is enough.
+
+00:00:55.321 --> 00:00:59.121
+The chapter review has more
+questions, answered in Appendix J.
+
+00:00:59.670 --> 00:01:03.670
+To see it applied, the worked example
+keeps card data out of the system
+
+00:01:03.670 --> 00:01:08.490
+entirely, and a penetration test finds
+no way to another customer's cards.
+
+00:01:08.850 --> 00:01:12.290
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:12.310 --> 00:01:15.370
+mind map and guided tour,
+then Study this book.
+
+00:01:16.113 --> 00:01:18.433
+The full chapter, with its tables and its
+
+00:01:18.433 --> 00:01:21.853
+sources, is in the Software
+Architecture Handbook.

@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:02.580
+Design principles.
+
+00:00:02.780 --> 00:00:07.580
+Good design reduces the amount a developer
+must understand to make a change safely.
+
+00:00:08.260 --> 00:00:10.440
+Here is the chapter at a glance.
+
+00:00:10.760 --> 00:00:15.260
+At its center, the key takeaway: keep
+related things together, hide decisions
+
+00:00:15.260 --> 00:00:20.060
+behind stable interfaces, and point
+dependencies toward what changes least.
+
+00:00:20.320 --> 00:00:23.580
+Every principle applies that
+idea at a different scale.
+
+00:00:23.860 --> 00:00:26.420
+In short, design principles
+are the reasoning
+
+00:00:26.420 --> 00:00:29.520
+tools that make a structure
+easy or hard to change.
+
+00:00:29.720 --> 00:00:33.740
+The key ideas: prefer deep modules
+with simple interfaces, and
+
+00:00:33.740 --> 00:00:37.280
+keep strong coupling inside a
+module, never across a boundary.
+
+00:00:37.280 --> 00:00:39.400
+Seven sections cover it.
+
+00:00:40.053 --> 00:00:42.473
+A question from the chapter review: what
+
+00:00:42.473 --> 00:00:45.333
+distinguishes essential
+from accidental complexity?
+
+00:00:45.793 --> 00:00:46.773
+Think about it.
+
+00:00:46.773 --> 00:00:50.653
+Essential complexity comes from the
+problem, such as the rules of pricing.
+
+00:00:51.013 --> 00:00:54.093
+Accidental complexity comes
+from the solution, and it shows
+
+00:00:54.093 --> 00:00:58.513
+as change amplification, cognitive
+load and unknown unknowns.
+
+00:00:58.513 --> 00:01:02.573
+The chapter review has more
+questions, answered in Appendix J.
+
+00:01:03.123 --> 00:01:06.883
+To see it applied, the worked
+example turns a pricing change that
+
+00:01:06.883 --> 00:01:11.763
+touched eleven files into a deep
+pricing module with one quote operation.
+
+00:01:12.043 --> 00:01:14.763
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:14.763 --> 00:01:17.743
+mind map and guided tour,
+then Study this book.
+
+00:01:18.473 --> 00:01:20.793
+The full chapter, with its tables and its
+
+00:01:20.793 --> 00:01:24.213
+sources, is in the Software
+Architecture Handbook.

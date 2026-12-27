@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.620
+Distributed workflows and resilience.
+
+00:00:04.000 --> 00:00:06.220
+Assume that every remote
+interaction can be
+
+00:00:06.220 --> 00:00:09.420
+slow, fail, or succeed
+without telling you.
+
+00:00:10.050 --> 00:00:12.190
+Here is the chapter at a glance.
+
+00:00:12.430 --> 00:00:17.430
+At its center, a review checklist:
+timeouts from measured latency, ambiguous
+
+00:00:17.430 --> 00:00:21.890
+outcomes resolved by idempotent
+retry or reconciliation, sagas with
+
+00:00:21.890 --> 00:00:25.770
+compensations and a pivot step, and
+messages published through an outbox.
+
+00:00:25.950 --> 00:00:29.230
+In short, once an operation
+spans several components,
+
+00:00:29.230 --> 00:00:31.550
+it must stay correct
+without one transaction.
+
+00:00:31.970 --> 00:00:34.550
+The key ideas: a timeout
+does not tell the caller
+
+00:00:34.550 --> 00:00:37.610
+whether the work was done,
+and every retry needs a limit.
+
+00:00:37.610 --> 00:00:40.090
+Seven sections cover it.
+
+00:00:40.620 --> 00:00:43.360
+A question from the
+chapter review: how should
+
+00:00:43.360 --> 00:00:46.260
+a caller resolve a payment
+call that timed out?
+
+00:00:46.300 --> 00:00:47.360
+Think about it.
+
+00:00:47.360 --> 00:00:50.420
+It must not treat the timeout
+as failure or success.
+
+00:00:50.720 --> 00:00:55.160
+It models an unknown state, tries
+again only with idempotency, asks
+
+00:00:55.160 --> 00:00:58.860
+a status query, and relies on
+reconciliation to repair differences.
+
+00:00:58.860 --> 00:01:03.200
+The chapter review has more
+questions, answered in Appendix J.
+
+00:01:03.849 --> 00:01:07.129
+To see it applied, the worked
+example replaces a distributed
+
+00:01:07.129 --> 00:01:10.329
+transaction with an orchestrated
+saga, and an unclear
+
+00:01:10.329 --> 00:01:13.669
+payment stays pending until
+a status query resolves it.
+
+00:01:13.689 --> 00:01:16.389
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:16.389 --> 00:01:19.349
+mind map and guided tour,
+then Study this book.
+
+00:01:20.100 --> 00:01:22.420
+The full chapter, with its tables and its
+
+00:01:22.420 --> 00:01:25.840
+sources, is in the Software
+Architecture Handbook.

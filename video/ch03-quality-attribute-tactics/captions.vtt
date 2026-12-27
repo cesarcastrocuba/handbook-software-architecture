@@ -1,0 +1,96 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:02.960
+Quality attribute tactics.
+
+00:00:03.420 --> 00:00:06.020
+Choose tactics from the
+scenario, not from habit:
+
+00:00:06.080 --> 00:00:08.380
+the tactic must move
+the scenario's measure.
+
+00:00:09.190 --> 00:00:11.310
+Here is the chapter at a glance.
+
+00:00:11.630 --> 00:00:15.490
+At its center, the tactics
+selected for the order service: an
+
+00:00:15.490 --> 00:00:19.550
+idempotency key against duplicate
+authorization, a timeout and
+
+00:00:19.550 --> 00:00:22.810
+a circuit breaker when payments
+are unavailable, and a port with
+
+00:00:22.810 --> 00:00:26.910
+contract tests for a new provider,
+each with its cost and its test.
+
+00:00:27.130 --> 00:00:29.870
+In short, a tactic is a
+single design decision
+
+00:00:29.870 --> 00:00:32.650
+that shapes how a system
+responds to a stimulus.
+
+00:00:32.850 --> 00:00:35.810
+The key idea: every
+tactic has side effects.
+
+00:00:35.810 --> 00:00:37.270
+Eight sections cover it.
+
+00:00:37.743 --> 00:00:39.923
+A question from the
+chapter review: how should
+
+00:00:39.923 --> 00:00:42.503
+a component behave when
+a dependency fails?
+
+00:00:42.943 --> 00:00:43.903
+Think about it.
+
+00:00:44.063 --> 00:00:48.343
+Fail fast when the dependency is
+essential and no partial result is useful.
+
+00:00:48.783 --> 00:00:52.243
+Degrade gracefully when a
+deferred result is acceptable to
+
+00:00:52.243 --> 00:00:55.663
+the business, at the cost of
+more states and reconciliation.
+
+00:00:55.883 --> 00:00:59.863
+The chapter review has more
+questions, answered in Appendix J.
+
+00:01:00.563 --> 00:01:04.463
+To see it applied, the worked example
+rejects a price cache that could price
+
+00:01:04.463 --> 00:01:08.583
+an order with a stale promotion, and
+precomputes the price list instead.
+
+00:01:08.843 --> 00:01:11.583
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:11.583 --> 00:01:14.543
+mind map and guided tour,
+then Study this book.
+
+00:01:15.283 --> 00:01:17.603
+The full chapter, with its tables and its
+
+00:01:17.603 --> 00:01:21.023
+sources, is in the Software
+Architecture Handbook.

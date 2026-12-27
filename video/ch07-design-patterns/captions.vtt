@@ -1,0 +1,92 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.800
+Design patterns in architectural context.
+
+00:00:04.040 --> 00:00:06.360
+Use a pattern when its
+problem is present and its
+
+00:00:06.360 --> 00:00:09.580
+consequences are acceptable,
+and name it in the code.
+
+00:00:11.290 --> 00:00:13.270
+Here is the chapter at a glance.
+
+00:00:13.590 --> 00:00:16.830
+At its center, when to introduce
+a pattern: up front when the
+
+00:00:16.830 --> 00:00:20.170
+force is known and costly to
+retrofit, when the force appears
+
+00:00:20.170 --> 00:00:23.650
+if the code is young, or never
+when simple code meets the need.
+
+00:00:23.810 --> 00:00:26.470
+In short, a design pattern
+is a named solution
+
+00:00:26.470 --> 00:00:29.450
+to a recurring problem,
+with known consequences.
+
+00:00:29.810 --> 00:00:32.110
+The key ideas: introduce
+a pattern when its force
+
+00:00:32.110 --> 00:00:35.110
+appears, and organize
+domain logic deliberately.
+
+00:00:35.670 --> 00:00:37.290
+Seven sections cover it.
+
+00:00:37.772 --> 00:00:42.252
+A question from the chapter review: how
+can a correct pattern become misuse?
+
+00:00:42.632 --> 00:00:43.552
+Think about it.
+
+00:00:43.552 --> 00:00:46.112
+When its problem is absent
+or its consequences are
+
+00:00:46.112 --> 00:00:49.412
+unacceptable, such as a strategy
+with one implementation.
+
+00:00:49.872 --> 00:00:53.792
+If no one can name the force it
+balances, the pattern is decoration.
+
+00:00:54.172 --> 00:00:57.792
+The chapter review has more
+questions, answered in Appendix J.
+
+00:00:58.362 --> 00:01:02.222
+To see it applied, the worked example
+removes the patterns that balanced
+
+00:01:02.222 --> 00:01:06.442
+no force, and about nine hundred
+lines go with no change in behavior.
+
+00:01:06.862 --> 00:01:09.582
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:09.582 --> 00:01:12.542
+mind map and guided tour,
+then Study this book.
+
+00:01:13.293 --> 00:01:15.613
+The full chapter, with its tables and its
+
+00:01:15.613 --> 00:01:19.033
+sources, is in the Software
+Architecture Handbook.

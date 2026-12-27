@@ -1,0 +1,96 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:04.180
+Observability and operability by design.
+
+00:00:04.280 --> 00:00:07.300
+Instrument code with structured
+events, metrics and traces
+
+00:00:07.300 --> 00:00:10.660
+that share context, through
+a vendor-neutral standard.
+
+00:00:12.130 --> 00:00:14.250
+Here is the chapter at a glance.
+
+00:00:14.510 --> 00:00:18.210
+At its center, making order
+placement observable: the design
+
+00:00:18.210 --> 00:00:21.490
+the team adopted, and the
+alternatives it rejected, such as more
+
+00:00:21.490 --> 00:00:24.590
+log lines, which could not follow
+a request across the broker.
+
+00:00:24.910 --> 00:00:27.810
+In short, a component
+that cannot be understood
+
+00:00:27.810 --> 00:00:30.710
+in production cannot
+be run with confidence.
+
+00:00:31.350 --> 00:00:34.550
+The key ideas: telemetry
+has a cost, so keep
+
+00:00:34.550 --> 00:00:37.450
+useful attributes and
+control volume by sampling.
+
+00:00:37.730 --> 00:00:39.350
+Six sections cover it.
+
+00:00:39.883 --> 00:00:42.603
+A question from the
+chapter review: what is the
+
+00:00:42.603 --> 00:00:45.343
+difference between a health
+signal and a readiness signal?
+
+00:00:45.583 --> 00:00:46.123
+Think about it.
+
+00:00:46.123 --> 00:00:49.863
+Health tells the platform
+whether to restart the process,
+
+00:00:49.943 --> 00:00:53.143
+and readiness whether the
+instance can serve traffic now.
+
+00:00:53.223 --> 00:00:57.783
+A health check that calls the database
+restarts every instance when it is slow.
+
+00:00:58.063 --> 00:01:01.803
+The chapter review has more
+questions, answered in Appendix J.
+
+00:01:02.326 --> 00:01:06.886
+To see it applied, the worked example
+emits one wide event per request,
+
+00:01:06.906 --> 00:01:11.306
+and a game day diagnoses each injected
+fault in under twenty minutes.
+
+00:01:11.566 --> 00:01:14.286
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:14.286 --> 00:01:17.246
+mind map and guided tour,
+then Study this book.
+
+00:01:17.996 --> 00:01:20.316
+The full chapter, with its tables and its
+
+00:01:20.316 --> 00:01:23.736
+sources, is in the Software
+Architecture Handbook.
