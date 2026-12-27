@@ -1,4 +1,4 @@
 # Pinned shared toolkit. Direct VCS install from the public HandbookForge repository.
 # No parent checkout, no editable install, no copied toolkit code or schemas.
-# HandbookForge v0.51.1 (d45f3ad): reference cards after the Overview, linked from the study pages, with an index and full screen (HF-DEC-017).
-handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@d45f3adc5656a543d51774e3fe61acf0e8e9eab7
+# HandbookForge v0.52.0 (32b36c8): reference cards after the Overview, linked from the study pages, with an index and full screen (HF-DEC-017).
+handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@32b36c80cf36196567f45013b47fdbaf93550776
