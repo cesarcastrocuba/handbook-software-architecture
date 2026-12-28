@@ -851,3 +851,5 @@ backlog in twelve minutes after recovery.
   metadata across brokers and platforms.
 - *Solutions Architecture Handbook*, [Chapter 10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html): integration architecture, reliable delivery and
   ordering across systems.
+- Section 14.4 in the data trilogy: *Data Architecture Handbook*, [Section 14.4, Stream Processing Architecture]({DA:14.4}); *Data Engineering Handbook*, [Section 8.3, Windows, Time and Watermarks]({DE:8.3}).
+- Section 14.5 in the data trilogy: *Data Engineering Handbook*, [Section 2.5, Schemas and Registries]({DE:2.5}).
