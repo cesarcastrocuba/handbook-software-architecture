@@ -815,7 +815,7 @@ paths.
 - Vlad Khononov, *Learning Domain-Driven Design* (2022): choosing business logic patterns, including
   event-sourced domain models.
 - Scott Wlaschin, *Domain Modeling Made Functional* (2018): modeling with types, value objects and
-  workflows in a functional style; recommended acquisition, not yet in the source library.
+  workflows in a functional style.
 - Scott Millett and Nick Tune, *Patterns, Principles, and Practices of Domain-Driven Design* (2015):
   tactical patterns with worked code and their relation to the strategic patterns.
 - *Solutions Architecture Handbook*, [Section 11.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_2): internal structure and domain modeling at solution

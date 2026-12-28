@@ -900,13 +900,13 @@ unrecorded charges since the rebuild.
 - Brendan Burns, *Designing Distributed Systems* (2018): sidecar, ambassador, adapter, sharding and
   leader election patterns.
 - Michael T. Nygard, *Release It!* (2nd ed., 2018): stability patterns and antipatterns, including
-  timeouts, circuit breakers and bulkheads. Recommended acquisition, not yet in the source library.
+  timeouts, circuit breakers and bulkheads.
 - Martin Kleppmann, *Designing Data-Intensive Applications* (2017): faults, unreliable clocks, leases
   and fencing tokens.
 - Betsy Beyer, Chris Jones, Jennifer Petoff and Niall Richard Murphy (eds.), *Site Reliability
   Engineering* (2016): handling overload and addressing cascading failures.
 - Unmesh Joshi, *Patterns of Distributed Systems* (2023): replication, leader election, consensus and clocks as
-  patterns drawn from real systems. Recommended acquisition.
+  patterns drawn from real systems.
 - *Solutions Architecture Handbook*, [Chapter 10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html): integration reliability, delivery guarantees and
   workflows across systems.
 - Temporal Technologies. *Temporal Documentation: Workflows and Activities*. docs.temporal.io.

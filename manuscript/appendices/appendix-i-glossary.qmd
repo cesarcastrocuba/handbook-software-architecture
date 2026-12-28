@@ -94,7 +94,7 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | Domain event | A record of a business fact that happened in the domain, named in the past tense. | 9.5.1 |
 | Domain model | A domain logic pattern that expresses business rules in objects of the domain with behaviour and data. | 7.3.2 |
 | Domain service | A stateless operation of domain logic that does not belong to a single entity or value object. | 9.4.1 |
-| DORA metrics | Delivery performance measures: deployment frequency, lead time for changes, change failure rate and time to restore service. | 24.4.1 |
+| DORA metrics | Delivery performance measures in DORA's current model: change lead time, deployment frequency and failed deployment recovery time (throughput); change fail rate and deployment rework rate (instability). | 24.4.1 |
 | DRY | Don't repeat yourself: each piece of knowledge should have one authoritative representation. | 2.1.4 |
 | Dual write | Writing to two systems, such as a database and a broker, without a shared transaction; a source of inconsistency. | 15.3.1 |
 | Durable execution | Running workflow code so that its progress is recorded step by step and it resumes from the last completed step after a failure or a long wait. | 15.2.6 |

@@ -822,10 +822,10 @@ revision followed by renaming in code.
 - Vaughn Vernon, *Implementing Domain-Driven Design* (2013): context mapping and integration of
   bounded contexts in practice.
 - Alberto Brandolini, *Introducing EventStorming* (Leanpub): the event-storming technique and its
-  levels; recommended acquisition, not yet in the source library.
+  levels.
 - Vaughn Vernon, *Domain-Driven Design Distilled* (2016): a short introduction to subdomains,
   bounded contexts, context mapping and event storming.
 - Evelyn van Kelle, Gien Verschatse and Kenny Baas-Schwegler, *Collaborative Software Design* (2024): facilitating
-  modelling sessions and the decisions that come out of them. Recommended acquisition.
+  modelling sessions and the decisions that come out of them.
 - *Solutions Architecture Handbook*, [Chapter 11](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html): decomposition and domain modeling at solution
   level.

@@ -503,12 +503,13 @@ Handbook* treats constraints at solution level in its [Section 1.4](https://cesa
 finished. Stated early, they narrow the design space and make the remaining trade-offs smaller and
 easier to decide.
 
-**Example.** For order status updates to the storefront, the team compared client polling,
-server-sent events and a push channel through a broker. Polling scored best on simplicity and
+**Example.** For live tracking of dispatched orders in the storefront, where updates arrive over
+hours, the team compared client polling, server-sent events and a push channel through a broker. Polling scored best on simplicity and
 availability but cost load at peak; server-sent events cut load but required sticky connections;
 the broker channel scaled best but added an operational dependency. The team chose server-sent
 events, with polling as a fallback, and recorded that the decision should be revisited if mobile
-clients exceed half of traffic.
+clients exceed half of traffic. The order confirmation screen, where payment resolves in seconds, keeps
+plain polling (Section 13.2.4).
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Comparing a favored option against straw men. The alternatives are chosen to lose, so the analysis
@@ -792,11 +793,9 @@ each part of it answers a question that a named stakeholder asked.
 - Gregor Hohpe, *The Software Architect Elevator* (2020): architecture as decisions and options,
   and the cost of change.
 - Mark Richards and Neal Ford, *Fundamentals of Software Architecture*, 2nd edition (2025): the
-  updated edition of the characteristics, trade-off and style catalogue used in this chapter;
-  recommended acquisition, not yet in the source library.
+  updated edition of the characteristics, trade-off and style catalogue used in this chapter.
 - Christian Ciceri, Dave Farley, Neal Ford, Andrew Harmel-Law, Michael Keeling, Carola Lilienthal,
   João Rosa, Alexander von Zitzewitz, René Weiss and Eoin Woods, *Software Architecture Metrics*
-  (2022): case studies of measuring architecture characteristics and their drift; recommended
-  acquisition, not yet in the source library.
+  (2022): case studies of measuring architecture characteristics and their drift.
 - *Solutions Architecture Handbook*, Chapters [1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch01-architecture-requirements.html) and [3](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch03-architecture-decisions.html): requirements, quality-attribute scenarios and
   architecture decisions at solution level.

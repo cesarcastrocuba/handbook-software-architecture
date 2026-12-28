@@ -133,7 +133,7 @@ Rows are ordered by the handbook's reading sequence.
 
 **Cross-references.** References such as "Section 6.3", "Figure 6.1" or "Table 6.1" point within this handbook and, in the digital editions, are links to that place. References to the companion books name them explicitly, as in "the *Solutions Architecture Handbook*, [Section 10.3](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html#sec_10_3)"; in the digital editions they link to the published companion books.
 
-**Sources.** Each chapter's further reading lists the sources it draws on. Books that are recommended but not yet in the author's source library are marked as recommended acquisitions.
+**Sources.** Each chapter's further reading lists the sources it draws on. The references mark as *recommended reading* the books suggested for further depth that this edition was not written from.
 
 ## Reference Scenario
 

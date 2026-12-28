@@ -503,8 +503,8 @@ from idea to feedback.
 pipeline; deployment strategies such as rolling, blue–green and canary deployments (the *Solutions
 Architecture Handbook*, [Section 15.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch15-deployment-and-operations.html#sec_15_1)); automatic rollback on failed health or objective checks; change
 approval integrated into the pipeline as evidence rather than meetings, where regulation allows (the
-*Solutions Architecture Handbook*, [Section 15.4](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch15-deployment-and-operations.html#sec_15_4)); and measures such as deployment frequency, lead time for
-changes, change failure rate and time to restore service (Forsgren, Humble and Kim).
+*Solutions Architecture Handbook*, [Section 15.4](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch15-deployment-and-operations.html#sec_15_4)); and measures such as deployment frequency, change lead time,
+change fail rate, failed deployment recovery time and deployment rework rate (DORA; Section 24.4.1).
 
 The deployment strategies compared in Table 21.2 differ in how they expose a new version and how quickly
 they can reverse it.

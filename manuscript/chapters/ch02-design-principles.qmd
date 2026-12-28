@@ -801,8 +801,7 @@ the composition root. The cycle check has since rejected two attempts to import 
 - Robert C. Martin, *Agile Software Development: Principles, Patterns, and Practices* (first
   published 2002): the original presentation of the SOLID principles with worked examples.
 - John Ousterhout, *A Philosophy of Software Design*, 2nd edition (2021): deep modules, information
-  hiding and the symptoms of complexity (Section 2.1); recommended acquisition, not yet in the
-  source library.
+  hiding and the symptoms of complexity (Section 2.1).
 - Mark Seemann, *Code That Fits in Your Head* (2022): heuristics for keeping code within human
   cognitive limits.
 - Steven van Deursen and Mark Seemann, *Dependency Injection: Principles, Practices, and Patterns*
@@ -812,8 +811,7 @@ the composition root. The cycle check has since rejected two attempts to import 
 - Mark Richards and Neal Ford, *Fundamentals of Software Architecture* (2020): connascence and
   modularity metrics.
 - Vlad Khononov, *Balancing Coupling in Software Design* (2024): coupling described by its strength,
-  distance and volatility, and how to balance them across modules and services; recommended
-  acquisition, not yet in the source library.
+  distance and volatility, and how to balance them across modules and services.
 - Kent Beck, *Tidy First?* (2023): small structural changes before behaviour changes, and the
-  economics of when to tidy; recommended acquisition, not yet in the source library.
+  economics of when to tidy.
 - *Solutions Architecture Handbook*, [Chapter 2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch02-architecture-principles.html): architecture principles at solution level.

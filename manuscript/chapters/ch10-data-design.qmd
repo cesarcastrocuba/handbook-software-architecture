@@ -857,12 +857,10 @@ released with expand-and-contract without downtime.
   identity map, lazy load and offline concurrency.
 - Vlad Khononov, *Learning Domain-Driven Design* (2022): event-sourced domain models and CQRS.
 - Scott W. Ambler and Pramod J. Sadalage, *Refactoring Databases* (2006): evolutionary schema changes
-  and transition periods; recommended acquisition, not yet in the source library.
-- Greg Young, *Versioning in an Event Sourced System* (Leanpub): techniques for evolving events;
-  recommended acquisition, not yet in the source library.
+  and transition periods.
+- Greg Young, *Versioning in an Event Sourced System* (Leanpub): techniques for evolving events.
 - Martin Kleppmann and Chris Riccomini, *Designing Data-Intensive Applications*, 2nd edition (2026):
-  the revised edition, covering storage engines, replication, transactions and stream processing;
-  recommended acquisition, not yet in the source library.
+  the revised edition, covering storage engines, replication, transactions and stream processing.
 - Alex Petrov, *Database Internals* (2019): how storage engines and distributed databases work,
   behind the choices of Section 10.1.
 - *Solutions Architecture Handbook*, [Chapter 9](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch09-data-architecture.html): data architecture across systems, including data

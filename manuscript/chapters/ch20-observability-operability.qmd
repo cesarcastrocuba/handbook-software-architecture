@@ -672,12 +672,12 @@ customers, and telemetry costs stayed within the budget agreed with the platform
 - Charity Majors, Liz Fong-Jones and George Miranda, *Observability Engineering* (2022):
   observability, structured events, high-cardinality analysis and service-level objectives.
 - Charity Majors, Liz Fong-Jones and George Miranda, *Observability Engineering*, 2nd edition (2026): the revised
-  edition, extended to AI-assisted development and AI systems in production. Recommended acquisition.
+  edition, extended to AI-assisted development and AI systems in production.
 - Steve Flanders, *Mastering OpenTelemetry and Observability* (2025): vendor-neutral
   instrumentation, collectors and semantic conventions.
 - Jamie Riedesel, *Software Telemetry* (2021): designing, operating and governing telemetry   pipelines.
 - Alex Hidalgo, *Implementing Service Level Objectives* (2020): indicators, objectives, error
-  budgets and burn-rate alerting. Recommended acquisition.
+  budgets and burn-rate alerting.
 - David N. Blank-Edelman, *Becoming SRE* (2024): introducing reliability practices, objectives and
   incident learning in a team.
 - *Solutions Architecture Handbook*, [Chapter 14](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch14-observability-reliability-and-sre.html): telemetry architecture, service-level management,
