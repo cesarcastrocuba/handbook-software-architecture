@@ -818,7 +818,6 @@ formed to own it.
   *Pattern-Oriented Software Architecture, Volume 1: A System of Patterns* (1996): layers, pipes and
   filters, broker and microkernel as architectural patterns.
 - Mark Richards and Neal Ford, *Fundamentals of Software Architecture*, 2nd edition (2025): the
-  style catalogue revised, with updated comparisons against characteristics; recommended
-  acquisition, not yet in the source library.
+  style catalogue revised, with updated comparisons against characteristics.
 - *Solutions Architecture Handbook*, [Section 11.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_1): architectural styles at solution level, and
   [Chapter 17](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch17-platform-architecture.html) on the platforms that distributed styles depend on.

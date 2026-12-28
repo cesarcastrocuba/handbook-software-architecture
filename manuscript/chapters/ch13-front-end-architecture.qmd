@@ -242,8 +242,9 @@ affordable.
 **Example.** The storefront's order confirmation screen polls the order resource with backoff for up
 to two minutes, honouring `Retry-After`, because most payments resolve within seconds. The mobile
 app registers for a push notification on status change instead, because it may be closed while
-payment completes; on opening, it re-fetches the order. No part of the storefront uses bidirectional
-connections.
+payment completes; on opening, it re-fetches the order. Live tracking of dispatched orders, which
+lasts hours, uses server-sent events instead (Section 1.4.3). No part of the storefront uses
+bidirectional connections.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Copying server data into a global store. API responses are written into an application-wide store and
@@ -801,7 +802,7 @@ product pages, using the strangler approach of Section 11.5 at the edge.
 
 **Live status and tests.** Two further decisions completed the design. The confirmation page polls
 the order resource with backoff while payment is pending, and the mobile app relies on push
-notifications, so that no part of the client needed long-lived connections (Section 13.2.4). The
+notifications, so that the checkout needed no long-lived connections (Section 13.2.4). The
 test architecture followed the feature boundaries: unit tests for the checkout state machine,
 component and feature tests against a mock of the backend for frontend, contract tests with the
 backend for frontend, and three browser journeys (Section 13.4.4). The full front-end suite ran in

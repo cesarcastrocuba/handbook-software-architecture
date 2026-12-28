@@ -818,7 +818,6 @@ evidence that would justify further splitting.
 - Mark Richards, *Microservices Antipatterns and Pitfalls* (2016): common decomposition mistakes and
   their remedies.
 - Nick Tune and Jean-Georges Perrin, *Architecture Modernization* (2024): aligning the decomposition
-  and incremental modernization of a legacy system with business strategy and team structure;
-  recommended acquisition, not yet in the source library.
+  and incremental modernization of a legacy system with business strategy and team structure.
 - *Solutions Architecture Handbook*, Sections [11.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_1) and [18.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html#sec_18_1): decomposition and modernization across a
   portfolio of systems.

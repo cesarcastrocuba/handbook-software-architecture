@@ -709,5 +709,5 @@ a trace identified it within four minutes, and the runbook's procedure resolved 
 - Ilya Grigorik, *High Performance Browser Networking* (2013): round trips, latency and protocol
   costs on the network.
 - Brendan Gregg, *Systems Performance*, 2nd edition (2020): methodologies, profiling and flame
-  graphs. Recommended acquisition.
+  graphs.
 - *Solutions Architecture Handbook*, [Chapter 14](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch14-observability-reliability-and-sre.html): capacity, scalability and reliability across   systems.

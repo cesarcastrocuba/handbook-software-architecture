@@ -895,7 +895,7 @@ reference for later changes, including the confirmed-action option the team is n
 - Oswald Campesato, *Large Language Models for Developers* (2024): a prompt-based exploration of
   language models and their use by developers.
 - Chip Huyen, *AI Engineering* (2025): evaluation, retrieval, agents and the engineering of
-  applications built on foundation models. Recommended acquisition.
+  applications built on foundation models.
 - GitHub, "Spec-driven development with AI: Get started with a new open source toolkit" (GitHub
   Blog, 2025): the specify, plan, tasks and implement flow, with Spec Kit as a labelled example.
 - Kent Beck, *Test-Driven Development: By Example* (2002): the test-first cycle that test-driven

@@ -836,7 +836,7 @@ backlog in twelve minutes after recovery.
 - Adam Bellemare, *Building Event-Driven Microservices* (2020): event streams, schemas, data contracts and
   event-driven service design.
 - Adam Bellemare, *Building Event-Driven Microservices*, 2nd edition (2025): the revised edition on event streams,
-  data contracts and event-driven services. Recommended acquisition.
+  data contracts and event-driven services.
 - Jay Kreps, *I Heart Logs* (2015): the log as the unifying abstraction for data integration and stream
   processing.
 - Tyler Akidau, Slava Chernyak and Reuven Lax, *Streaming Systems* (2018): event time, windows,

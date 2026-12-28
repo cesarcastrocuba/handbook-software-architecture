@@ -73,8 +73,7 @@ modules (Section 17.4); holistic ones that check several together, such as laten
 (Section 16.7); triggered checks in the pipeline and continuous checks in production; thresholds derived from
 quality scenarios (Chapter 1); and review of fitness functions when priorities change, since the
 characteristics that matter evolve too. Building evolutionary architectures around fitness functions is
-described by Ford, Parsons and Kua; the second edition of their book is a recommended acquisition, not yet
-in the source library.
+described by Ford, Parsons, Kua and Sadalage in the second edition of their book (2022).
 
 Table 23.1 gives examples of fitness functions for common characteristics.
 
@@ -144,8 +143,8 @@ risk — so that a decline is noticed before it becomes a crisis.
 evolvability make that trend visible, connect it to specific parts of the system and give evidence
 for investing in structural work before delivery slows to a crawl.
 
-**What it includes.** Delivery measures that reflect the cost of change: lead time for changes,
-deployment frequency and change failure rate, tracked per component where possible (Section 24.4.1).
+**What it includes.** Delivery measures that reflect the cost of change: change lead time,
+deployment frequency and change fail rate, tracked per component where possible (Section 24.4.1).
 Change-scope measures: the number of files, modules or teams touched by a typical change, and the
 share of changes confined to one module (Section 6.6). Coupling and hotspot measures from version
 history: files that change together across boundaries, and files that are both complex and
@@ -806,12 +805,10 @@ were delivered without a rewrite.
 - Mark Richards and Neal Ford, *Fundamentals of Software Architecture* (2020): architecture characteristics
   and fitness functions.
 - Neal Ford, Rebecca Parsons, Patrick Kua and Pramod Sadalage, *Building Evolutionary Architectures*, 2nd
-  edition (2022): guided incremental change and fitness functions. Recommended acquisition, not yet in the
-  source library.
-- Kent Beck, *Tidy First?* (2023): small, safe structural changes and when they pay for themselves;
-  recommended acquisition, not yet in the source library.
+  edition (2022): guided incremental change and fitness functions.
+- Kent Beck, *Tidy First?* (2023): small, safe structural changes and when they pay for themselves.
 - Nick Tune and Jean-Georges Perrin, *Architecture Modernization* (2024): planning and governing a
-  long modernization programme; recommended acquisition, not yet in the source library.
+  long modernization programme.
 - *Solutions Architecture Handbook*, [Chapter 18](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html): modernization and migration, architecture economics and
   roadmaps across systems.
 - This chapter in the security trilogy: *Security Architecture Handbook*, [Chapter 23, Measuring and Evolving Security Architecture]({SEC:23}).

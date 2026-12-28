@@ -451,16 +451,19 @@ Delivery measures for one system are also inputs to enterprise measures of flow 
 
 ### 24.4.1 Measuring Delivery Performance
 
-**Definition.** Delivery performance is measured by throughput, through deployment frequency and lead time
-for changes, and by stability, through change failure rate and time to restore service (Forsgren, Humble
-and Kim).
+**Definition.** Delivery performance is measured by throughput and instability. DORA's current model has
+five measures: change lead time, deployment frequency and failed deployment recovery time for throughput;
+change fail rate and deployment rework rate for instability (DORA, *Software delivery performance
+metrics*). The model grew out of the four key measures of Forsgren, Humble and Kim.
 
 **Purpose.** These measures give an objective view of how well a team's architecture and practices support
 delivery, and show that speed and stability improve together rather than trading off.
 
-**What it includes.** Deployment frequency, how often a team deploys to production; lead time for changes,
-from commit to running in production; change failure rate, the share of deployments causing failures that
-need remediation; time to restore service after a failure; measurement per team or component, not as a
+**What it includes.** Change lead time, from commit to running in production; deployment frequency, how
+often a team deploys to production; failed deployment recovery time, how long it takes to recover from a
+deployment that needs immediate intervention; change fail rate, the share of deployments that need such
+intervention, often a rollback or a hotfix; deployment rework rate, the share of deployments that were
+unplanned and made to fix an incident in production; measurement per team or component, not as a
 single organizational number; trends over time rather than comparisons between unlike teams; and care that
 the measures are used for learning, not for ranking teams (Section 17.4).
 
@@ -656,8 +659,7 @@ architecture forum is a regular, open meeting where decisions and advice are sha
 from affected teams and experts, often by sharing a draft decision record as a pull request (Section 22.3);
 a regular architecture forum where proposals are presented and advice is given, without the forum
 deciding; architecture principles that guide decisions; and a technology radar or similar summary of
-recommended and discouraged technologies. The approach is described in depth by Harmel-Law, whose book is a
-recommended acquisition, not yet in the source library.
+recommended and discouraged technologies. The approach is described in depth by Harmel-Law (2024).
 
 **Why it is needed.** Without a structured way to seek advice, decentralized decisions repeat mistakes and
 diverge. The advice process gives every decider access to the organization's experience while leaving the
@@ -864,24 +866,26 @@ than a hundred, most of them made within teams with advice from others.
 
 - Matthew Skelton and Manuel Pais, *Team Topologies* (2019): team types, interaction modes, cognitive load and
   the inverse Conway maneuver.
-- Nicole Forsgren, Jez Humble and Gene Kim, *Accelerate* (2018): delivery performance measures and the role
-  of loosely coupled architecture.
+- Nicole Forsgren, Jez Humble and Gene Kim, *Accelerate* (2018): the research behind the delivery
+  performance measures and the role of loosely coupled architecture.
+- DORA, *Software delivery performance metrics* (dora.dev guide, updated January 2026): the current five
+  measures; the history page explains the rename of time to restore service (2023) and the addition of
+  deployment rework rate (2024).
 - Melvin E. Conway, "How Do Committees Invent?", *Datamation* (1968): the original statement of Conway's law.
 - Titus Winters, Tom Manshreck and Hyrum Wright, *Software Engineering at Google* (2020): ownership, code
   review and monorepo practices at scale.
 - Mark Richards and Neal Ford, *Fundamentals of Software Architecture* (2020): the role and soft skills of the
   architect.
 - Andrew Harmel-Law, *Facilitating Software Architecture* (2024): the advice process and decentralized
-  architecture decisions. Recommended acquisition, not yet in the source library.
+  architecture decisions.
 - Matthew Skelton and Manuel Pais, *Team Topologies*, 2nd edition (2025): the revised edition of
-  team types, interaction modes and cognitive load; recommended acquisition, not yet in the source
-  library.
+  team types, interaction modes and cognitive load.
 - Frederick P. Brooks, Jr., *The Mythical Man-Month* (1975): communication overhead, conceptual
   integrity and the limits of adding people to a late project.
 - Susanne Kaiser, *Architecture for Flow* (2025): combining Wardley mapping, domain-driven design and Team Topologies
-  to align architecture with the flow of change. Recommended acquisition.
+  to align architecture with the flow of change.
 - Nicole Forsgren and Abi Noda, *Frictionless* (2025): finding and removing the friction that slows developers,
-  including in AI-assisted work. Recommended acquisition.
+  including in AI-assisted work.
 - *Solutions Architecture Handbook*, [Section 4.10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch04-architecture-governance.html#sec_4_10): teams and architecture, team types and cognitive load at
   organization level.
 - Schwaber, K. and Sutherland, J. *The Scrum Guide*. 2020.
