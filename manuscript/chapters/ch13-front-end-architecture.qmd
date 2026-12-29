@@ -243,7 +243,7 @@ affordable.
 to two minutes, honouring `Retry-After`, because most payments resolve within seconds. The mobile
 app registers for a push notification on status change instead, because it may be closed while
 payment completes; on opening, it re-fetches the order. Live tracking of dispatched orders, which
-lasts hours, uses server-sent events instead (Section 1.4.3). No part of the storefront uses
+lasts hours, uses server-sent events instead (Section 1.4.4). No part of the storefront uses
 bidirectional connections.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
@@ -344,8 +344,8 @@ privileges. Chapter 18 develops secure design further.
 in a bundle, a hidden button whose operation the server never checked. Clear boundaries make these
 attacks fail.
 
-**Example.** The storefront has a web backend for frontend and a mobile one, each owned by its client
-team. The product page call composes Catalogue, Pricing and stock availability in parallel, with a
+**Example.** The storefront has a web backend for frontend and a mobile one, both owned by the storefront
+team (Section 24.6). The product page call composes Catalogue, Pricing and stock availability in parallel, with a
 300-millisecond budget for recommendations, which are omitted if late. The web backend for frontend
 keeps session tokens in a secure, HTTP-only cookie session, so that the browser never holds access
 tokens. Neither backend for frontend contains pricing logic; both call Pricing.
@@ -461,7 +461,7 @@ and the backend contract catch most defects in seconds and let teams change shar
 confidence.
 
 **Example.** The storefront's checkout feature has unit tests for its state machine, covering every
-transition including `payment_pending` and timeout; component tests for each step, including
+transition including `PAYMENT_PENDING` and timeout; component tests for each step, including
 keyboard navigation; feature tests against a mock server built from the BFF's specification; and
 contract tests with the BFF. Three browser journeys — guest checkout, returning customer and failed
 payment — run on every merge to the main branch.
@@ -548,7 +548,7 @@ slower interface for no organizational gain. Applied to the right problem, they 
 
 **Example.** The storefront is built by two teams, and the team decided against micro-frontends: a
 modular front end with enforced feature boundaries met its needs. The retailer's back-office portal,
-built by six teams for warehouse, finance, customer service and marketing, uses route-based
+built by six teams across warehouse, finance, customer service and marketing, uses route-based
 micro-frontends in a shell, each deployed independently, with the shared design system and a single
 sign-on handled by the shell.
 
@@ -616,9 +616,10 @@ status; and, for collaborative data, conflict-free replicated data types where t
 | :--- | :--- |
 | Libraries of conflict-free replicated data types | [Automerge]{product=automerge}, [Yjs]{product=yjs} |
 | Sync engines between a local and a server database | [ElectricSQL]{product=electricsql}, [PowerSync]{product=powersync} |
-| Local databases with synchronization on mobile | [Couchbase Lite]{product=couchbase-lite}, [Realm]{product=realm} and its successors, [SQLite]{product=sqlite} with a sync layer |
+| Local databases with synchronization on mobile | [Couchbase Lite]{product=couchbase-lite}, [SQLite]{product=sqlite} with a sync layer |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
+[Realm]{product=realm}'s hosted sync ended in September 2025; the local database remains open source.
 
 Local-first software goes a step further than offline support: the copy on the device is the primary
 one, and the server helps with synchronization, backup and sharing. Conflict-free replicated data
@@ -731,8 +732,9 @@ Accessibility built into components and checked continuously is cheap and durabl
 In the European Union, accessibility has become a legal requirement for many consumer services. The
 [European Accessibility Act]{source=eu-directive-2019-882}, Directive (EU) 2019/882, applies since 28 June 2025 to e-commerce, banking
 services, electronic books, passenger transport services and other areas, whether or not the provider
-is based in the Union. Microenterprises that provide services are exempt. The harmonized standard EN
-301 549 refers to WCAG for web content. National authorities can enforce the rules, and consumers can
+is based in the Union. Microenterprises that provide services are exempt. [EN 301 549]{source=etsi-2026-en-301-549}
+version 4.1.1, published in September 2026, adopts WCAG 2.2 level AA. It gives presumption of
+conformity under the Act once it is cited in the Official Journal. National authorities can enforce the rules, and consumers can
 complain. For an online shop, the whole path from search to payment is in scope, including the
 components that the shop takes from suppliers, such as payment forms and chat widgets. The design
 system is therefore the most effective place to meet the obligation.
@@ -790,7 +792,7 @@ differed between pages, and two teams queued their releases behind each other.
 | :--- | :--- | :--- |
 | Rendering | Static for content, server-rendered product pages, client-rendered checkout | First-visit performance and search; interaction where needed |
 | State | Query cache for server data; state machine for checkout; URL for filters | Fresh data; explicit pending-payment states |
-| Composition | Web and mobile backends for frontends, owned by client teams | Few calls per screen; tokens kept out of the browser |
+| Composition | Web and mobile backends for frontends, owned by the storefront team | Few calls per screen; tokens kept out of the browser |
 | Components | Design-system package; feature folders with lint-enforced boundaries | Consistency and accessibility; local change |
 | Team structure | Modular front end, no micro-frontends | Two teams; release queue solved by trunk-based delivery |
 | Quality | Script budgets in the build; real-user Core Web Vitals; accessibility checks | Regressions caught at the change that causes them |
@@ -809,7 +811,7 @@ backend for frontend, and three browser journeys (Section 13.4.4). The full fron
 under six minutes, which made trunk-based delivery practical for both teams.
 
 **Who builds the client.** Two teams work in the storefront's code: the storefront team owns the
-checkout, the account pages and the web backend for frontend, and the catalogue team owns the
+checkout, the account pages, the mobile app and both backends for frontend, and the catalogue team owns the
 product listing and product pages, close to the Catalogue service it also runs (Section 24.6).
 Before the rebuild, both teams released one bundle and queued behind each other. The feature folders
 follow the same split, and the lint rules that enforce feature boundaries also define which team
@@ -832,14 +834,14 @@ interaction to next paint under 200 milliseconds at the 75th percentile on mobil
 real users. Every page must pass the automated accessibility checks at the standard's AA level, with
 a manual keyboard and screen-reader review before each new route goes live. A build that breaks a
 script budget fails; a real-user measure that breaks its budget for three days opens an issue for
-the owning team. The checkout's state machine, with its `submitting`, `pending payment`, `confirmed`
-and `failed` states, is shown in the component library with an example of each, so that designers
+the owning team. The checkout's state machine, with its address, delivery, payment, `PAYMENT_PENDING`,
+confirmed and failed states, is shown in the component library with an example of each, so that designers
 and developers review the same states.
 
 **Result.** Largest contentful paint at the 75th percentile on mobile fell from 6.1 to 2.2 seconds. Price
-inconsistencies disappeared because no page held prices in a long-lived client store. The two teams
-released independently several times a day, without micro-frontends, once feature boundaries were
-enforced and the build pipeline was split by feature tests.
+inconsistencies disappeared because no page held prices in a long-lived client store. Once feature boundaries were
+enforced and the build pipeline was split by feature tests, both teams merged to trunk. They released
+the shared bundle several times a day, so neither team queued behind the other.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Client and Front-End Architecture"}
 - The rendering model is chosen per route from freshness, personalization, interactivity and search needs.

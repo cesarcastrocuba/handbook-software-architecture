@@ -148,6 +148,8 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 ## Client and Front-End Architecture
 
 <!-- library:references client-and-front-end-architecture -->
+- ETSI, CEN and CENELEC. *EN 301 549 V4.1.1: Accessibility Requirements for ICT Products and
+  Services*. 2026.
 - Directive (EU) 2019/882 on the accessibility requirements for products and services (European
   Accessibility Act).
 - Kleppmann, M., Wiggins, A., van Hardenberg, P. and McGranaghan, M. "Local-First Software: You Own
@@ -235,6 +237,7 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Brooks, F. P., Jr. *The Mythical Man-Month: Essays on Software Engineering*. Addison-Wesley, 1975.
 - Clements, P. et al. *Documenting Software Architectures: Views and Beyond*. Addison-Wesley, 2002.
 - Conway, M. "How Do Committees Invent?". *Datamation*, 14(4), 1968.
+- DORA. *Accelerate State of DevOps Report*. Google Cloud, 2024.
 - DORA. *DORA Research Program and Software Delivery Performance Metrics*. Consulted December 2026.
 - Forsgren, N. and Noda, A. *Frictionless: 7 Steps to Remove Barriers, Unlock Value, and Outpace
   Your Competition in the AI Era*. Shift Key Press, 2025. Recommended acquisition.

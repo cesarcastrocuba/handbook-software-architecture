@@ -1,5 +1,5 @@
 {
-  "commit": "6c0b6f8018f26a82b03870501b30748abb1b9211",
+  "commit": "0da3835b790206ed7b9d73185fda000716e40091",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "activemq-artemis": {
@@ -686,6 +686,12 @@
       "title": "Cloud Native Patterns",
       "year": 2019
     },
+    "dora-2024-accelerate-state-devops": {
+      "citation": "DORA. *Accelerate State of DevOps Report*. Google Cloud, 2024.",
+      "kind": "report",
+      "title": "Accelerate State of DevOps Report",
+      "year": 2024
+    },
     "dora-2025-state-ai-assisted": {
       "citation": "DORA. *State of AI-assisted Software Development*. Google Cloud, 2025.",
       "kind": "web",
@@ -698,6 +704,16 @@
       "label": "DORA",
       "title": "DORA Research Program and Software Delivery Performance Metrics",
       "url": "https://dora.dev/",
+      "year": 2026
+    },
+    "etsi-2026-en-301-549": {
+      "aliases": [
+        "EN 301 549 V4.1.1"
+      ],
+      "citation": "ETSI, CEN and CENELEC. *EN 301 549 V4.1.1: Accessibility Requirements for ICT Products and Services*. 2026.",
+      "kind": "standard",
+      "label": "EN 301 549",
+      "title": "EN 301 549 V4.1.1: Accessibility Requirements for ICT Products and Services",
       "year": 2026
     },
     "etsi-en-304-223": {
@@ -935,7 +951,7 @@
       "label": "ISO/IEC/IEEE 42010",
       "title": "Software, Systems and Enterprise — Architecture Description",
       "url": "https://www.iso.org/standard/74393.html",
-      "year": 2010
+      "year": 2022
     },
     "jacobson-2012-apis-strategy": {
       "citation": "Jacobson, D., Brail, G. and Woods, D. *APIs: A Strategy Guide*. O’Reilly, 2012.",
@@ -1977,6 +1993,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "DE": "A signal that slows producers when consumers cannot keep up."
+      },
       "definition": "A mechanism by which a consumer signals a producer to slow down when it cannot keep up.",
       "note": "A slow consumer signals or forces the producer to slow down, rather than letting queues grow without limit.",
       "reviewed": "2026-12-29",
@@ -2136,6 +2155,7 @@
         "architecture"
       ],
       "book_definitions": {
+        "DA": "A pattern in which the application reads the cache first and loads from the database on a miss.",
         "SW": "A caching strategy in which the application reads from the cache and loads from the store on a miss."
       },
       "definition": "A pattern in which the application reads the cache, loads from the store on a miss and fills the cache.",
@@ -2230,6 +2250,8 @@
         "data"
       ],
       "book_definitions": {
+        "DA": "Change data capture",
+        "DE": "Change data capture",
         "SW": "Change data capture: reading committed changes from a database's log to publish them elsewhere."
       },
       "definition": "Change data capture: publishing row-level changes from a database as a stream that downstream consumers can follow.",
@@ -2288,6 +2310,7 @@
         "ai"
       ],
       "book_definitions": {
+        "DE": "A check that stops publication when data fails a critical rule.",
         "SA": "A runtime control that stops calls to a failing dependency for a period, so callers fail fast instead of exhausting their own capacity.",
         "SW": "A mechanism that stops calls to a failing dependency for a period and fails fast instead."
       },
@@ -2372,6 +2395,7 @@
         "architecture"
       ],
       "book_definitions": {
+        "EA": "The amount of information and responsibility a team must hold to work effectively, used to size team scope.",
         "SW": "The amount of information a team must hold to deliver and operate its software."
       },
       "definition": "The amount of domain, technology and operational knowledge a team must hold to work effectively.",
@@ -2534,6 +2558,7 @@
         "architecture"
       ],
       "book_definitions": {
+        "EA": "The observation that the structure of a system tends to mirror the communication structure of the organization that builds it.",
         "SW": "The observation that systems tend to mirror the communication structures of the organizations that design them."
       },
       "definition": "The observation that a system’s structure tends to mirror the communication structure of the organization that designs it.",
@@ -2946,6 +2971,7 @@
         "architecture"
       ],
       "book_definitions": {
+        "DE": "Execution that records each step so a workflow resumes after failure.",
         "SW": "Running workflow code so that its progress is recorded step by step and it resumes from the last completed step after a failure or a long wait."
       },
       "definition": "Processing that stores the state of a task after each step, so that it can continue elsewhere.",
@@ -3048,6 +3074,7 @@
       ],
       "book_definitions": {
         "AIS": "The amount of failure or wrong results that a service level permits within a period.",
+        "DA": "The amount of failure that a service level objective allows in a period.",
         "SA": "The unreliability a service-level objective permits over its window, whether that objective is availability, latency or quality.",
         "SW": "The amount of unreliability that a service-level objective allows over its window, used to balance change against stability."
       },
@@ -3176,6 +3203,9 @@
         "architecture",
         "data"
       ],
+      "book_definitions": {
+        "DA": "A promise that replicas converge if writes stop, with no bound on when."
+      },
       "definition": "A guarantee that replicas or derived data converge to the same state if no new updates occur.",
       "note": "Replicas or derived views converge after writes stop; the design states how long and what readers see meanwhile.",
       "reviewed": "2026-12-29",
@@ -4117,6 +4147,9 @@
         "architecture",
         "data"
       ],
+      "book_definitions": {
+        "DE": "Object-relational mapper"
+      },
       "definition": "Object-relational mapping: translating between objects and relational tables.",
       "note": "Maps objects to relational tables; convenient, but lazy loading and generated queries need watching.",
       "reviewed": "2026-12-29",
@@ -4154,6 +4187,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "DE": "An ordered log that holds part of a topic."
+      },
       "definition": "A subset of a log or data set; ordering is guaranteed within a partition, not across partitions.",
       "example": {
         "source": "book:SW:14.4.1",
@@ -4445,6 +4481,9 @@
       ],
       "book_definitions": {
         "AIS": "Retrieval-augmented generation",
+        "DA": "Retrieval-augmented generation",
+        "DE": "Retrieval-augmented generation",
+        "DG": "Retrieval-augmented generation",
         "SEC": "Supplying an AI model with documents retrieved at query time, which makes retrieval a security boundary.",
         "SW": "Supplying a model with information retrieved at request time so that its answers are grounded in the system's own data."
       },
@@ -4572,6 +4611,7 @@
         "architecture"
       ],
       "book_definitions": {
+        "DA": "A sequence of local transactions with compensating steps instead of one distributed transaction.",
         "SW": "A sequence of local transactions with compensating actions that implements a business transaction across boundaries."
       },
       "definition": "A saga coordinates a business workflow across independently committed local transactions, using compensating actions instead of distributed transactions.",
@@ -4599,6 +4639,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "DE": "A service that stores schemas and checks compatibility of new versions."
+      },
       "definition": "A service that stores message schemas and checks the compatibility of new versions.",
       "example": {
         "source": "book:SW:14.5.3",
@@ -4707,6 +4750,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "DA": "A measured quantity, such as freshness, used to judge a service level."
+      },
       "definition": "A measured quantity of the service as its users experience it, such as the share of successful requests.",
       "example": {
         "source": "book:SW:20.3.1",
@@ -4724,6 +4770,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "DA": "A target value for a service level indicator over a period."
+      },
       "definition": "A target value or range for a service-level indicator over a time window.",
       "example": {
         "source": "book:SW:20.3.2",
@@ -4863,6 +4912,7 @@
         "architecture"
       ],
       "book_definitions": {
+        "EA": "Replacing a system incrementally by routing functions to new components until the old system can be switched off.",
         "SW": "Replacing a system incrementally by routing functionality to a new implementation piece by piece."
       },
       "definition": "The Strangler Fig pattern places a routing façade in front of the legacy system and moves capabilities to a new implementation one slice at a time while both coexist, with an anti-corruption layer translating between the legacy model and the new domain model.",
@@ -4875,6 +4925,10 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "DA": "Continuous computation over events as they arrive.",
+        "DE": "Processing records continuously as they arrive."
+      },
       "definition": "Continuous computation over unbounded streams of events.",
       "example": {
         "source": "book:SW:14.4.2",
@@ -4964,6 +5018,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "EA": "An approach to organization design based on four team types and three interaction modes."
+      },
       "definition": "A model of four team types and three interaction modes for designing teams around flow.",
       "example": {
         "source": "book:SW:24.2.1",
@@ -4979,6 +5036,7 @@
         "architecture"
       ],
       "book_definitions": {
+        "EA": "The future cost created by choices that speed delivery now but make later change harder.",
         "SW": "The future cost of change caused by design or code choices that were expedient at the time."
       },
       "definition": "The future cost or constraint created by a design choice.",

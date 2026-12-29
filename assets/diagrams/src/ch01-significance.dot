@@ -7,7 +7,7 @@ digraph G {
  sig [class="focal", label="Architecturally significant\nrecord, review, trace"];
  des [label="Design decision\nleft to the team, no record"];
  d->q1;
- q1->sig [label="yes"]; q1->q2 [label="no"];
- q2->sig [label="yes"]; q2->q3 [label="no"];
+ q1->q3 [label="yes"]; q1->q2 [label="no"];
+ q2->q3 [label="yes"]; q2->des [label="no"];
  q3->sig [label="yes"]; q3->des [label="no"];
 }

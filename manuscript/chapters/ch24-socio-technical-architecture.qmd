@@ -468,7 +468,10 @@ single organizational number; trends over time rather than comparisons between u
 the measures are used for learning, not for ranking teams (Section 17.4).
 
 **Why it is needed.** Without measures, debates about architecture and process are opinions. With them,
-teams can see whether a change in architecture actually helped delivery.
+teams can see whether a change in architecture actually helped delivery. DORA's 2024 research found that
+higher adoption of AI coding tools went with lower delivery stability
+([Accelerate State of DevOps Report]{source=dora-2024-accelerate-state-devops}). Small batches and strong
+tests matter more, not less, when code is generated faster.
 
 ### 24.4.2 Loosely Coupled Architecture
 
@@ -533,8 +536,9 @@ Handbook*, [Section 4.10](https://cesarcastrocuba.github.io/handbook-solutions-a
 **Why it is needed.** Slow feedback and high friction compound across every change and every developer. An
 architecture that is easy to work in delivers faster and retains the people who know it.
 
-**Example.** Before the rebuild, the checkout deployed monthly, with lead times of three weeks and a change
-failure rate near one in three. Value-stream mapping showed that changes spent most of their time waiting
+**Example.** Before the rebuild, the checkout deployed monthly, with a change failure rate near one in
+three. Change lead times, from commit to production, were three weeks. Value-stream mapping showed
+that changes spent most of their time waiting
 for a shared staging environment and a joint release. After the rebuild, with independent pipelines and
 contract tests, the Ordering team deploys about fifteen times a week with lead times under an hour and a
 change failure rate under one in twenty. The remaining bottleneck, a shared customer database, is the
@@ -689,8 +693,8 @@ decisions draw on everyone's knowledge and reach a clear outcome.
 **Purpose.** They make architecture discussions productive, inclusive and time-bounded.
 
 **What it includes.** Collaborative modeling sessions such as event storming for discovering domains and
-boundaries (Section 8.5); quality attribute workshops that elicit scenarios (Chapter 1); structured
-trade-off analysis comparing options against agreed criteria (Chapter 3); time-boxed design reviews with a
+boundaries (Section 8.5); quality attribute workshops that elicit scenarios (Section 1.3.2); structured
+trade-off analysis comparing options against agreed criteria (Section 1.4.2); time-boxed design reviews with a
 clear question; techniques that give quieter participants a voice, such as silent writing before
 discussion; and a clear decision rule stated before the discussion, such as advice process or consent.
 
@@ -755,8 +759,8 @@ Decide how architecture decisions are made across teams.
 *In practice:* Before the rebuild, the checkout was built by three layer-based teams, with a central
 architecture board approving designs monthly. Most features required all three teams, the database team was
 a permanent bottleneck, and the board reviewed designs it had little time to understand. Lead time for a
-typical feature was six weeks. Developers described their work as waiting: for the database team to change a
-schema, for the board to meet, for the joint release. Several experienced developers had left, citing the
+typical feature, from request to release, was six weeks. Developers described their work as waiting: for
+the database team to change a schema, for the board to meet, for the joint release. Several experienced developers had left, citing the
 pace of change, and the remaining team members knew only their own layer of the system.
 
 **Design.** Table 24.4 records the socio-technical design adopted with the rebuild.
@@ -769,7 +773,7 @@ pace of change, and the remaining team members knew only their own layer of the 
 | Cognitive load | Ownership sized per team; quarterly survey; platform removes deployment load |
 | Ownership | Code-owner files; ownership in the developer portal; checks for orphans |
 | Repositories | One per bounded context, plus platform and shared architecture repositories |
-| Delivery | Four delivery measures per team, reviewed monthly; bottlenecks on the roadmap |
+| Delivery | Five delivery measures per team (Section 24.4.1), reviewed monthly; bottlenecks on the roadmap |
 | Decisions | Advice process with decision records and a fortnightly architecture forum |
 
 : Socio-technical design for the checkout
@@ -865,8 +869,6 @@ than a hundred, most of them made within teams with advice from others.
 ## 24.8 Further Reading
 
 <!-- library:further-reading ch24 -->
-- Skelton, M. and Pais, M. *Team Topologies*. IT Revolution, 2019. Team types, interaction modes,
-  cognitive load and the inverse Conway maneuver.
 - Forsgren, N., Humble, J. and Kim, G. *Accelerate: The Science of Lean Software and DevOps*. IT
   Revolution, 2018. The research behind the delivery performance measures and the role of loosely
   coupled architecture.
@@ -877,8 +879,8 @@ than a hundred, most of them made within teams with advice from others.
   Conway's law.
 - Winters, T., Manshreck, T. and Wright, H. *Software Engineering at Google*. O'Reilly Media, 2020.
   Ownership, code review and monorepo practices at scale.
-- Richards, M. and Ford, N. *Fundamentals of Software Architecture*. O’Reilly, 2020. The role and
-  soft skills of the architect.
+- Richards, M. and Ford, N. *Fundamentals of Software Architecture*, 2nd ed. O'Reilly Media, 2025.
+  The role and soft skills of the architect.
 - Harmel-Law, A. *Facilitating Software Architecture*. O’Reilly, 2024. The advice process and
   decentralized architecture decisions.
 - Skelton, M. and Pais, M. *Team Topologies: Organizing Business and Technology Teams for Fast

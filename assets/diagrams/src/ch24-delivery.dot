@@ -6,7 +6,7 @@ digraph G {
   plat [label="Platform and\ndeveloper experience"];
  }
  subgraph cluster_perf { label="Delivery performance"; labeljust="l";
-  thr [label="Throughput\ndeployment frequency,\nlead time"]; stab [label="Stability\nchange failure rate,\ntime to restore"];
+  thr [label="Throughput\nlead time, deployment frequency,\nfailed deployment recovery time"]; stab [label="Instability\nchange fail rate,\ndeployment rework rate"];
  }
  out [label="Organizational\noutcomes"];
  arch->thr; arch->stab; prac->thr; prac->stab; plat->thr; thr->out; stab->out;
