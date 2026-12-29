@@ -93,6 +93,7 @@ references:
     - tune-2024-architecture-modernization-socio
     - zimmermann-2023-patterns-api-design
     client-and-front-end-architecture:
+    - etsi-2026-en-301-549
     - eu-directive-2019-882
     - kleppmann-2019-local-first-software
     - webassembly-community-group-2025-wasm-3-0
@@ -150,6 +151,7 @@ references:
     - brooks-1975-mythical-man-month
     - clements-2002-documenting-software-architectures
     - conway-1968-how-do-committees
+    - dora-2024-accelerate-state-devops
     - dora-research-program
     - forsgren-2025-frictionless-7-steps
     - forsgren-2018-accelerate-science-lean
@@ -459,8 +461,6 @@ further_reading:
     ch01:
     - bass-2021-software-architecture-practice: Structures, views, quality attributes and architecturally
         significant requirements.
-    - richards-2020-fundamentals-software-architecture: Architecture characteristics, their identification
-        and the view that everything is a trade-off.
     - gandhi-2023-head-first-software: An accessible introduction to characteristics, decisions and trade-offs.
     - brown-2019-software-architecture-developers: Just enough up-front design and lightweight architecture
         practice in delivery teams.
@@ -724,15 +724,13 @@ further_reading:
     - beck-2023-tidy-first: Small, safe structural changes and when they pay for themselves.
     - tune-2024-architecture-modernization-socio: Planning and governing a long modernization programme.
     ch24:
-    - skelton-2019-team-topologies: Team types, interaction modes, cognitive load and the inverse Conway
-        maneuver.
     - forsgren-2018-accelerate-science-lean: The research behind the delivery performance measures and
         the role of loosely coupled architecture.
     - dora-research-program: The current five measures; the history page explains the rename of time to
         restore service (2023) and the addition of deployment rework rate (2024).
     - conway-1968-how-do-committees: The original statement of Conway's law.
     - winters-2020-software-engineering-google: Ownership, code review and monorepo practices at scale.
-    - richards-2020-fundamentals-software-architecture: The role and soft skills of the architect.
+    - richards-2025-fundamentals-software-architecture: The role and soft skills of the architect.
     - harmel-law-2024-facilitating-software-architecture: The advice process and decentralized architecture
         decisions.
     - skelton-2025-team-topologies-organizing: The revised edition of team types, interaction modes and

@@ -785,7 +785,7 @@ out-of-stock items and the affected line identifiers, so that the client can off
 choice.
 
 **Alternatives considered.** Three styles were evaluated for the API as a whole. A single query API
-for all consumers was attractive for the mobile team, but partners needed stable, cacheable
+for all consumers was attractive for the storefront team, but partners needed stable, cacheable
 resources and simple authorization per operation, and the team did not want query cost limits on the
 order-placement path. A remote-procedure style with operations such as `placeOrder` and
 `cancelOrder` matched the use cases closely but gave partners no standard way to page or cache, and

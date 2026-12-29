@@ -339,7 +339,7 @@ architecture quantum is an independently deployable part of the system with high
 cohesion and its own set of characteristics.
 
 **Purpose.** Not every part of a system needs the same characteristics. Scoping them prevents the
-strictest requirement of one part, such as five-nines availability for checkout, from being imposed
+strictest requirement of one part, such as 99.9% availability for checkout, from being imposed
 on everything, such as the monthly sales report.
 
 **What it includes.** A map from each driving characteristic to the parts that need it: the
@@ -712,9 +712,9 @@ decision record, and one — the support-screen query — was redesigned before 
 
 **Starting figures.** The team wrote down the figures it was given before drawing anything, so that
 every later view and decision could be checked against them. The reference scenario fixed the peak
-at 500 order submissions per second, about five times the 100 of an ordinary day's busiest minute, with p99 acknowledgment
-within 2 seconds and no duplicate charge per `payment_attempt_id`. The business added three facts:
-two campaigns a year produce most of the margin, the three logistics partners would start sending
+at 500 order submissions per second, about five times the 100 per second of an ordinary day's busiest
+minute, with p99 acknowledgment within 2 seconds and no duplicate charge per `payment_attempt_id`.
+The business added three facts: two campaigns a year produce most of the margin, the three logistics partners would start sending
 orders through the new channel within six months, and the payment provider allows 600 authorization
 calls per second per merchant. The team that inherited the prototype had six developers, one product owner and an operations
 engineer shared with another service. Figures the team could not confirm, such as the inventory
@@ -785,8 +785,6 @@ each part of it answers a question that a named stakeholder asked.
 <!-- library:further-reading ch01 -->
 - Bass, L., Clements, P. and Kazman, R. *Software Architecture in Practice*, 4th ed. Addison-Wesley,
   2021. Structures, views, quality attributes and architecturally significant requirements.
-- Richards, M. and Ford, N. *Fundamentals of Software Architecture*. O’Reilly, 2020. Architecture
-  characteristics, their identification and the view that everything is a trade-off.
 - Gandhi, R., Richards, M. and Ford, N. *Head First Software Architecture*. O’Reilly, 2023. An
   accessible introduction to characteristics, decisions and trade-offs.
 - Brown, S. *Software Architecture for Developers, Volume 2: Visualise, Document and Explore Your
