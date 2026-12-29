@@ -678,8 +678,8 @@ customers, and telemetry costs stayed within the budget agreed with the platform
   instrumentation, collectors and semantic conventions.
 - Riedesel, J. *Software Telemetry*. Manning, 2021. Designing, operating and governing telemetry
   pipelines.
-- Hidalgo, A. *Implementing Service Level Objectives*. O’Reilly, 2020. Recommended reading.
-  Indicators, objectives, error budgets and burn-rate alerting.
+- Hidalgo, A. *Implementing Service Level Objectives*. O’Reilly, 2020. Indicators, objectives, error
+  budgets and burn-rate alerting.
 - Blank-Edelman, D. N. *Becoming SRE*. O’Reilly, 2024. Introducing reliability practices, objectives
   and incident learning in a team.
 

@@ -865,8 +865,7 @@ released with expand-and-contract without downtime.
   CQRS.
 - Ambler, S. and Sadalage, P. *Refactoring Databases: Evolutionary Database Design*. Addison-Wesley,
   2006. Evolutionary schema changes and transition periods.
-- Young, G. *Versioning in an Event Sourced System*. Leanpub. Recommended reading. Techniques for
-  evolving events.
+- Young, G. *Versioning in an Event Sourced System*. Leanpub. Techniques for evolving events.
 - Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
   2026. The revised edition, covering storage engines, replication, transactions and stream
   processing.

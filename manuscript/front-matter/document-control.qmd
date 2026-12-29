@@ -5,7 +5,7 @@
 | Title | Software Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 1.11.1 |
+| Version | 1.11.2 |
 | Status | Released |
 | Date | December 2026 |
 | Language | English |
@@ -20,6 +20,7 @@
 
 | Version | Date | Summary of changes |
 | :--- | :--- | :--- |
+| 1.11.2 | December 2026 | Shared library refreshed after the review of 2026-12-29: corrected source records (titles, editions, years and citations) and glossary definitions are taken into the references, the further reading and the glossary. |
 | 1.0.1 | December 2026 | GitHub edition: each final release also publishes the book on the repository's `read` branch, one Markdown file per chapter with its figures, readable on github.com (toolkit 0.23.0) |
 | 1.0.2 | December 2026 | Contents of the GitHub edition as a bulleted list, since chapter titles carry their own numbers (toolkit 0.23.1) |
 | 1.0.3 | December 2026 | Worked cases: each worked example developed as a case on the companion DocForge site ends with a link to it, Table A.6 links each case, and the cover and header link the site; all generated from `xrefs.lock.json` (toolkit 0.31.0) |

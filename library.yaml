@@ -99,7 +99,7 @@ references:
     - webassembly-community-group-2025-wasm-3-0
     - grigorik-2013-high-performance-browser
     - mezzalira-2021-building-micro-frontends
-    - tidwell-2011-designing-interfaces
+    - tidwell-2020-designing-interfaces
     - w3c-2023-web-content-accessibility
     testing-and-specification:
     - beck-2002-test-driven-development
@@ -592,7 +592,7 @@ further_reading:
     - mezzalira-2021-building-micro-frontends: Principles, composition approaches and organizational aspects
         of micro-frontends.
     - grigorik-2013-high-performance-browser: Networking fundamentals that determine web performance.
-    - tidwell-2011-designing-interfaces: Interaction design patterns; complementary to the architectural
+    - tidwell-2020-designing-interfaces: Interaction design patterns; complementary to the architectural
         view of this chapter.
     - w3c-2023-web-content-accessibility: The accessibility success criteria and conformance levels.
     - newman-2021-building-microservices: The backend-for-frontend pattern and user interface decomposition.

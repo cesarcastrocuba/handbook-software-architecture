@@ -808,8 +808,8 @@ were delivered without a rewrite.
   characteristics and fitness functions.
 - Ford, N., Parsons, R., Kua, P. and Sadalage, P. *Building Evolutionary Architectures*. O'Reilly
   Media, 2nd edition, 2022. Guided incremental change and fitness functions.
-- Beck, K. *Tidy First?* O’Reilly, 2023. Recommended reading. Small, safe structural changes and
-  when they pay for themselves.
+- Beck, K. *Tidy First?* O’Reilly, 2023. Small, safe structural changes and when they pay for
+  themselves.
 - Tune, N. and Perrin, J.-G. *Architecture Modernization: Socio-Technical Alignment of Software,
   Strategy, and Structure*. Manning, 2024. Planning and governing a long modernization programme.
 

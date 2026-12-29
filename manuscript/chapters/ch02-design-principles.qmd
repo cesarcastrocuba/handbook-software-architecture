@@ -813,8 +813,8 @@ the composition root. The cycle check has since rejected two attempts to import 
   modularity metrics.
 - Khononov, V. *Balancing Coupling in Software Design*. Addison-Wesley, 2024. Coupling described by
   its strength, distance and volatility, and how to balance them across modules and services.
-- Beck, K. *Tidy First?* O’Reilly, 2023. Recommended reading. Small structural changes before
-  behaviour changes, and the economics of when to tidy.
+- Beck, K. *Tidy First?* O’Reilly, 2023. Small structural changes before behaviour changes, and the
+  economics of when to tidy.
 
 <!-- /library -->
 

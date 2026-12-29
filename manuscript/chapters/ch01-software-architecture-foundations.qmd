@@ -785,7 +785,7 @@ each part of it answers a question that a named stakeholder asked.
 <!-- library:further-reading ch01 -->
 - Bass, L., Clements, P. and Kazman, R. *Software Architecture in Practice*, 4th ed. Addison-Wesley,
   2021. Structures, views, quality attributes and architecturally significant requirements.
-- Gandhi, R., Richards, M. and Ford, N. *Head First Software Architecture*. O’Reilly, 2023. An
+- Gandhi, R., Richards, M. and Ford, N. *Head First Software Architecture*. O’Reilly, 2024. An
   accessible introduction to characteristics, decisions and trade-offs.
 - Brown, S. *Software Architecture for Developers, Volume 2: Visualise, Document and Explore Your
   Software Architecture*. Leanpub, 2019. Just enough up-front design and lightweight architecture

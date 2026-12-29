@@ -1,5 +1,5 @@
 {
-  "commit": "0da3835b790206ed7b9d73185fda000716e40091",
+  "commit": "9468ad211aaad7e2451ce6bd080dac7d683b9a6b",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "activemq-artemis": {
@@ -513,7 +513,7 @@
       "year": 2004
     },
     "beck-2023-tidy-first": {
-      "citation": "Beck, K. *Tidy First?* O’Reilly, 2023. Recommended reading.",
+      "citation": "Beck, K. *Tidy First?* O’Reilly, 2023.",
       "kind": "book",
       "title": "Tidy First?",
       "year": 2023
@@ -531,7 +531,7 @@
       "year": 2023
     },
     "bellemare-2025-building-event-driven": {
-      "citation": "Bellemare, A. *Building Event-Driven Microservices*, 2nd ed. O’Reilly, 2025. Recommended reading.",
+      "citation": "Bellemare, A. *Building Event-Driven Microservices*, 2nd ed. O’Reilly, 2025.",
       "kind": "book",
       "title": "Building Event-Driven Microservices",
       "year": 2025
@@ -800,7 +800,7 @@
       "year": 2018
     },
     "forsgren-2025-frictionless-7-steps": {
-      "citation": "Forsgren, N. and Noda, A. *Frictionless: 7 Steps to Remove Barriers, Unlock Value, and Outpace Your Competition in the AI Era*. Shift Key Press, 2025. Recommended acquisition.",
+      "citation": "Forsgren, N. and Noda, A. *Frictionless: 7 Steps to Remove Barriers, Unlock Value, and Outpace Your Competition in the AI Era*. Shift Key Press, 2025.",
       "kind": "book",
       "title": "Frictionless: 7 Steps to Remove Barriers, Unlock Value, and Outpace Your Competition in the AI Era",
       "year": 2025
@@ -836,10 +836,10 @@
       "year": 1994
     },
     "gandhi-2023-head-first-software": {
-      "citation": "Gandhi, R., Richards, M. and Ford, N. *Head First Software Architecture*. O’Reilly, 2023.",
+      "citation": "Gandhi, R., Richards, M. and Ford, N. *Head First Software Architecture*. O’Reilly, 2024.",
       "kind": "book",
       "title": "Head First Software Architecture",
-      "year": 2023
+      "year": 2024
     },
     "github-2025-spec-driven-development": {
       "citation": "GitHub. \"Spec-driven development with AI: Get started with a new open source toolkit\". 2025.",
@@ -866,7 +866,7 @@
       "year": 2024
     },
     "hidalgo-2020-implementing-service-level": {
-      "citation": "Hidalgo, A. *Implementing Service Level Objectives*. O’Reilly, 2020. Recommended reading.",
+      "citation": "Hidalgo, A. *Implementing Service Level Objectives*. O’Reilly, 2020.",
       "kind": "book",
       "title": "Implementing Service Level Objectives",
       "year": 2020
@@ -972,13 +972,13 @@
       "year": 2019
     },
     "joshi-2023-patterns-distributed-systems": {
-      "citation": "Joshi, U. *Patterns of Distributed Systems*. Addison-Wesley, 2023. Recommended reading.",
+      "citation": "Joshi, U. *Patterns of Distributed Systems*. Addison-Wesley, 2023.",
       "kind": "book",
       "title": "Patterns of Distributed Systems",
       "year": 2023
     },
     "kaiser-2025-architecture-flow-adaptive": {
-      "citation": "Kaiser, S. *Architecture for Flow: Adaptive Systems with Domain-Driven Design, Wardley Mapping, and Team Topologies*. Addison-Wesley, 2025. Recommended reading.",
+      "citation": "Kaiser, S. *Architecture for Flow: Adaptive Systems with Domain-Driven Design, Wardley Mapping, and Team Topologies*. Addison-Wesley, 2025.",
       "kind": "book",
       "title": "Architecture for Flow: Adaptive Systems with Domain-Driven Design, Wardley Mapping, and Team Topologies",
       "year": 2025
@@ -1501,11 +1501,11 @@
       "title": "The Pragmatic Programmer",
       "year": 2019
     },
-    "tidwell-2011-designing-interfaces": {
-      "citation": "Tidwell, J. *Designing Interfaces*, 2nd ed. O’Reilly, 2011.",
+    "tidwell-2020-designing-interfaces": {
+      "citation": "Tidwell, J., Brewer, C. and Valencia, A. *Designing Interfaces*, 3rd ed. O’Reilly, 2020.",
       "kind": "book",
       "title": "Designing Interfaces",
-      "year": 2011
+      "year": 2020
     },
     "tornhill-2024-your-code-as": {
       "citation": "Tornhill, A. *Your Code as a Crime Scene*, 2nd ed. Pragmatic Bookshelf, 2024.",
@@ -1526,7 +1526,7 @@
       "year": 2019
     },
     "van-kelle-2024-collaborative-software-design": {
-      "citation": "van Kelle, E., Verschatse, G. and Baas-Schwegler, K. *Collaborative Software Design: How to Facilitate Domain Modeling Decisions*. Manning, 2024. Recommended reading.",
+      "citation": "van Kelle, E., Verschatse, G. and Baas-Schwegler, K. *Collaborative Software Design: How to Facilitate Domain Modeling Decisions*. Manning, 2024.",
       "kind": "book",
       "title": "Collaborative Software Design: How to Facilitate Domain Modeling Decisions",
       "year": 2024
@@ -1568,13 +1568,13 @@
       "year": 2020
     },
     "wlaschin-2018-domain-modeling-made": {
-      "citation": "Wlaschin, S. *Domain Modeling Made Functional*. Pragmatic Bookshelf, 2018. Recommended reading.",
+      "citation": "Wlaschin, S. *Domain Modeling Made Functional*. Pragmatic Bookshelf, 2018.",
       "kind": "book",
       "title": "Domain Modeling Made Functional",
       "year": 2018
     },
     "young-versioning-event-sourced-system": {
-      "citation": "Young, G. *Versioning in an Event Sourced System*. Leanpub. Recommended reading.",
+      "citation": "Young, G. *Versioning in an Event Sourced System*. Leanpub.",
       "kind": "web",
       "title": "Versioning in an Event Sourced System"
     },

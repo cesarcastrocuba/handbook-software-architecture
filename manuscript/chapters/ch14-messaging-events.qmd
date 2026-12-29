@@ -836,8 +836,8 @@ backlog in twelve minutes after recovery.
   channels, routing, transformation and endpoints.
 - Bellemare, A. *Building Event-Driven Microservices*. O’Reilly, 2020. Event streams, schemas, data
   contracts and event-driven service design.
-- Bellemare, A. *Building Event-Driven Microservices*, 2nd ed. O’Reilly, 2025. Recommended reading.
-  The revised edition on event streams, data contracts and event-driven services.
+- Bellemare, A. *Building Event-Driven Microservices*, 2nd ed. O’Reilly, 2025. The revised edition
+  on event streams, data contracts and event-driven services.
 - Kreps, J. *I Heart Logs: Event Data, Stream Processing, and Data Integration*. O’Reilly, 2015. The
   log as the unifying abstraction for data integration and stream processing.
 - Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O’Reilly, 2018. Event time, windows,

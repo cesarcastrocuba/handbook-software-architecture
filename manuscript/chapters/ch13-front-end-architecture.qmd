@@ -889,8 +889,8 @@ the shared bundle several times a day, so neither team queued behind the other.
   organizational aspects of micro-frontends.
 - Grigorik, I. *High Performance Browser Networking*. O’Reilly, 2013. Networking fundamentals that
   determine web performance.
-- Tidwell, J. *Designing Interfaces*, 2nd ed. O’Reilly, 2011. Interaction design patterns;
-  complementary to the architectural view of this chapter.
+- Tidwell, J., Brewer, C. and Valencia, A. *Designing Interfaces*, 3rd ed. O’Reilly, 2020.
+  Interaction design patterns; complementary to the architectural view of this chapter.
 - W3C. *Web Content Accessibility Guidelines (WCAG) 2.2*. 2023. The accessibility success criteria
   and conformance levels.
 - Newman, S. *Building Microservices*, 2nd ed. O'Reilly Media, 2021. The backend-for-frontend

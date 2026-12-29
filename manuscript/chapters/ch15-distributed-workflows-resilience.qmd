@@ -908,8 +908,8 @@ unrecorded charges since the rebuild.
 - Betsy Beyer, Chris Jones, Jennifer Petoff and Niall Richard Murphy (eds.). *Site Reliability
   Engineering: How Google Runs Production Systems*. O'Reilly Media, 2016. Handling overload and
   addressing cascading failures.
-- Joshi, U. *Patterns of Distributed Systems*. Addison-Wesley, 2023. Recommended reading.
-  Replication, leader election, consensus and clocks as patterns drawn from real systems.
+- Joshi, U. *Patterns of Distributed Systems*. Addison-Wesley, 2023. Replication, leader election,
+  consensus and clocks as patterns drawn from real systems.
 - Temporal Technologies. *Temporal Documentation: Workflows and Activities*. docs.temporal.io.
 - Microsoft. *Durable Functions Overview*. Microsoft Learn.
 
