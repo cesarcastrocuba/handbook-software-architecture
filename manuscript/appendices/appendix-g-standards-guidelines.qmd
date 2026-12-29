@@ -39,7 +39,7 @@ The *Solutions Architecture Handbook* compares 42010, arc42 and C4 as descriptio
 | :--- | :--- | :--- | :--- |
 | [OpenAPI Specification]{source=openapi-initiative-openapi-specification} | OpenAPI Initiative | Machine-readable description of HTTP APIs, used for contract-first design, generation and checks | 12.5 |
 | [AsyncAPI Specification]{source=asyncapi-spec} | AsyncAPI Initiative | Description of message-driven interfaces: channels, messages and their schemas | 12.5.1 |
-| [Arazzo]{source=arazzo-1-0} Specification 1.0 | OpenAPI Initiative | Description of sequences of API calls across one or more OpenAPI descriptions | 12.5.1 |
+| [Arazzo]{source=arazzo-1-1} Specification 1.1 | OpenAPI Initiative | Description of sequences of API calls across OpenAPI and AsyncAPI descriptions | 12.5.1 |
 | [RFC 9457]{source=rfc-9457}, Problem Details for HTTP APIs | IETF | Standard error format for HTTP APIs | 12.3.1 |
 | JSON Schema, Apache Avro and Protocol Buffers | JSON Schema project, Apache Software Foundation, Protocol Buffers project | Schema languages for events and messages, with compatibility rules for evolution | 14.5 |
 

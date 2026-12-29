@@ -554,8 +554,8 @@ and 25.1.4).
 | Format | Describes | Current version |
 | :--- | :--- | :--- |
 | OpenAPI | HTTP APIs | 3.2, published in September 2025 |
-| AsyncAPI | Message-driven and event APIs | 3.0 |
-| [Arazzo]{source=arazzo-1-0} | Sequences of calls across one or more OpenAPI descriptions | 1.0 |
+| AsyncAPI | Message-driven and event APIs | 3.1 |
+| [Arazzo]{source=arazzo-1-1} | Sequences of calls across OpenAPI and AsyncAPI descriptions | 1.1, published in May 2026 |
 | GraphQL schema definition language | Query APIs | Part of the GraphQL specification |
 | Protocol Buffers with gRPC service definitions | RPC APIs and messages | Editions in recent versions |
 | JSON Schema | Data structures, used inside OpenAPI and AsyncAPI | Draft 2020-12 |
@@ -854,7 +854,7 @@ the API fell by two thirds.
 - Madden, N. *API Security in Action*. Manning, 2020. Authentication, authorization, tokens and
   capability-based security for APIs.
 - OWASP Foundation. *OWASP API Security Top 10 2023*. OWASP, 2023. The most critical API security
-  risks; the source library holds the 2019 edition.
+  risks.
 - Jacobson, D., Brail, G. and Woods, D. *APIs: A Strategy Guide*. O’Reilly, 2012. APIs as products
   and their business context.
 - IETF. RFC 9457, *Problem Details for HTTP APIs*, 2023. A standard error format.
@@ -862,7 +862,7 @@ the API fell by two thirds.
   Simplifying Integration with Loosely Coupled Message Exchanges*. Addison-Wesley, 2023. A pattern
   language for API roles, message structure, quality and evolution.
 - OpenAPI Initiative. *OpenAPI Specification 3.2.0*. September 2025.
-- OpenAPI Initiative. *Arazzo Specification 1.0*. 2024.
+- OpenAPI Initiative. *Arazzo Specification 1.1.0*. 2026.
 
 <!-- /library -->
 

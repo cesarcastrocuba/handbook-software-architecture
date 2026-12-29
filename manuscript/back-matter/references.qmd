@@ -115,7 +115,7 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 
 <!-- library:references distribution-apis-and-messaging -->
 - OpenAPI Initiative. *OpenAPI Specification 3.2.0*. September 2025.
-- OpenAPI Initiative. *Arazzo Specification 1.0*. 2024.
+- OpenAPI Initiative. *Arazzo Specification 1.1.0*. 2026.
 - Temporal Technologies. *Temporal Documentation: Workflows and Activities*. docs.temporal.io.
 - Microsoft. *Durable Functions Overview*. Microsoft Learn.
 - AsyncAPI Initiative. *AsyncAPI Specification*. asyncapi.com.

@@ -68,7 +68,7 @@ references:
     - young-versioning-event-sourced-system
     distribution-apis-and-messaging:
     - openapi-3-2
-    - arazzo-1-0
+    - arazzo-1-1
     - temporal-technologies-temporal-documentation-workflows
     - microsoft-durable-functions-overview
     - asyncapi-spec
@@ -581,14 +581,13 @@ further_reading:
     - lauret-2025-design-web-apis: Designing APIs from consumer goals, resource modeling, errors and evolution.
     - madden-2020-api-security-action: Authentication, authorization, tokens and capability-based security
         for APIs.
-    - owasp-api-security-top-10-2023: The most critical API security risks; the source library holds the
-        2019 edition.
+    - owasp-api-security-top-10-2023: The most critical API security risks.
     - jacobson-2012-apis-strategy: APIs as products and their business context.
     - rfc-9457: A standard error format.
     - zimmermann-2023-patterns-api-design: A pattern language for API roles, message structure, quality
         and evolution.
     - openapi-3-2
-    - arazzo-1-0
+    - arazzo-1-1
     ch13:
     - mezzalira-2021-building-micro-frontends: Principles, composition approaches and organizational aspects
         of micro-frontends.

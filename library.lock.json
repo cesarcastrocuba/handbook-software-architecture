@@ -1,5 +1,5 @@
 {
-  "commit": "ed373fe17ccab725bb27aa0ce92ef203a2e66832",
+  "commit": "26de6b43b912cc26ac3c6f41066c9d0e83aefdc3",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "activemq-artemis": {
@@ -318,7 +318,7 @@
       "category": "local-first",
       "licence": "Apache-2.0",
       "name": "Realm",
-      "status": "active",
+      "status": "archived",
       "url": "https://github.com/realm/realm-core"
     },
     "redmine": {
@@ -463,15 +463,15 @@
       "title": "Kanban: Successful Evolutionary Change for Your Technology Business",
       "year": 2010
     },
-    "arazzo-1-0": {
+    "arazzo-1-1": {
       "aliases": [
         "Arazzo"
       ],
-      "citation": "OpenAPI Initiative. *Arazzo Specification 1.0*. 2024.",
+      "citation": "OpenAPI Initiative. *Arazzo Specification 1.1.0*. 2026.",
       "kind": "standard",
-      "label": "Arazzo 1.0",
-      "title": "Arazzo Specification 1.0",
-      "year": 2024
+      "label": "Arazzo 1.1",
+      "title": "Arazzo Specification 1.1.0",
+      "year": 2026
     },
     "asyncapi-spec": {
       "aliases": [
@@ -1575,6 +1575,12 @@
         "architecture"
       ],
       "definition": "A simplified view of an entity that omits details irrelevant to a given purpose.",
+      "example": {
+        "source": "book:SW:2.3.3",
+        "text": "The Order service replaced a PaymentGatewayClient that mirrored the provider API, status codes included, with a port that speaks only of authorization outcomes."
+      },
+      "note": "A good abstraction names what callers need and hides how it is done; a wrapper that mirrors the API underneath abstracts nothing.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.3.3",
       "term": "Abstraction"
     },
@@ -1604,6 +1610,8 @@
         "architecture"
       ],
       "definition": "Complexity introduced by the chosen tools, structure or code rather than by the problem itself.",
+      "note": "Complexity added by the solution, such as needless classes or configuration, as opposed to the complexity of the problem itself.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.1.1",
       "term": "Accidental complexity"
     },
@@ -1612,6 +1620,11 @@
         "architecture"
       ],
       "definition": "A data source pattern in which an object carries both its data and the logic to persist it.",
+      "not_confused_with": [
+        "data-mapper"
+      ],
+      "note": "The object carries its own persistence methods; it suits simple tables and becomes awkward when domain rules grow.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:7.4.1",
       "term": "Active record"
     },
@@ -1620,6 +1633,8 @@
         "architecture"
       ],
       "definition": "A concurrency model in which isolated actors hold private state and communicate only by messages.",
+      "note": "Concurrency through isolated actors that exchange messages and never share state; one of several concurrency models, chosen per component.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:19.2.3",
       "term": "Actor model"
     },
@@ -1660,6 +1675,12 @@
         "architecture"
       ],
       "definition": "A decentralized decision practice in which anyone may decide after seeking advice from those affected and those with expertise.",
+      "example": {
+        "source": "book:SW:24.5.2",
+        "text": "The checkout teams decide architecture within their bounded contexts using the advice process, consulting those affected before they decide."
+      },
+      "note": "Anyone may decide after seeking advice from those affected and from experts; the decider remains accountable.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:24.5.2",
       "term": "Advice process"
     },
@@ -1668,6 +1689,11 @@
         "architecture"
       ],
       "definition": "The number of modules that depend on a given module.",
+      "not_confused_with": [
+        "efferent-coupling"
+      ],
+      "note": "Counts incoming dependencies (Ca); a module many others depend on is costly to change.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:17.5.2",
       "term": "Afferent coupling"
     },
@@ -1701,6 +1727,12 @@
         "ai"
       ],
       "definition": "A file in the repository that gives AI coding assistants the system's structure, rules, commands and conventions before they act.",
+      "example": {
+        "source": "book:SW:25.3.2",
+        "text": "The checkout repository has an agent instruction file of about sixty lines, and agent pull requests are limited to about 400 changed lines."
+      },
+      "note": "Short, versioned with the code and limited to rules an agent cannot infer; long files dilute the rules that matter.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:25.3.2",
       "term": "Agent instruction file"
     },
@@ -1709,6 +1741,12 @@
         "architecture"
       ],
       "definition": "A cluster of domain objects treated as one consistency boundary, changed only through its root.",
+      "example": {
+        "source": "book:SW:9.3.1",
+        "text": "The redesigned Order aggregate contains the order, its lines and its payment attempts; the customer and the cart became separate aggregates."
+      },
+      "note": "Draw the boundary around true invariants; large aggregates cause contention under load.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:9.3.1",
       "term": "Aggregate"
     },
@@ -1718,6 +1756,8 @@
         "ai"
       ],
       "definition": "Using a model to comment on a change before or alongside human review, with findings confirmed by people.",
+      "note": "The model's comments add to human review; they never replace the reviewer who approves the change.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:25.4.5",
       "term": "AI-assisted code review"
     },
@@ -1726,6 +1766,11 @@
         "architecture"
       ],
       "definition": "A helper process that handles outbound connectivity concerns, such as retries and routing, on behalf of an application.",
+      "not_confused_with": [
+        "sidecar"
+      ],
+      "note": "An out-of-process helper that handles outbound calls for one service, such as retries or routing to a remote dependency.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:15.6.2",
       "term": "Ambassador"
     },
@@ -1734,6 +1779,12 @@
         "architecture"
       ],
       "definition": "A translation layer that protects a model from the concepts of a foreign or legacy model.",
+      "example": {
+        "source": "book:SW:9.6.1",
+        "text": "The Fulfilment context translates new shipments into legacy records and turns status changes polled every minute into ShipmentDispatched and ShipmentDelivered events."
+      },
+      "note": "Translates a foreign or legacy model at the boundary so that it does not leak into the domain.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:9.6.1",
       "term": "Anti-corruption layer"
     },
@@ -1742,6 +1793,12 @@
         "architecture"
       ],
       "definition": "A commonly used structure that looks like a solution but produces more problems than it solves in its context.",
+      "example": {
+        "source": "book:SW:7.1.3",
+        "text": "A review found a PaymentStrategyFactory that created the only payment strategy and a generic IRepository exposing arbitrary queries on every entity."
+      },
+      "note": "A recurring solution that looks reasonable but produces more problems than it solves.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:7.1.3",
       "term": "Anti-pattern"
     },
@@ -1762,6 +1819,8 @@
         "architecture"
       ],
       "definition": "Assembling one response from several services in a composing component.",
+      "note": "A composer, often a backend for frontend, calls several services in parallel and joins the results; it needs timeouts and partial answers.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:13.3.2",
       "term": "API composition"
     },
@@ -1770,6 +1829,12 @@
         "architecture"
       ],
       "definition": "Testing output by comparing it with a previously reviewed and approved version, also called snapshot testing.",
+      "example": {
+        "source": "book:SW:16.8.4",
+        "text": "Approval tests protect the order confirmation email and the finance export."
+      },
+      "note": "A reviewed output is stored and later runs are compared with it; any difference needs a human decision.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:16.8.4",
       "term": "Approval testing"
     },
@@ -1791,6 +1856,8 @@
         "architecture"
       ],
       "definition": "The existing structure and infrastructure needed to implement near-term features without excessive redesign.",
+      "note": "Just enough structure built ahead to support near-term features; it is extended as the features arrive.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:1.5.2",
       "term": "Architectural runway"
     },
@@ -1799,6 +1866,12 @@
         "architecture"
       ],
       "definition": "A decision about structure that is expensive to reverse or that strongly affects a priority characteristic.",
+      "example": {
+        "source": "book:SW:1.2.1",
+        "text": "The format of the order identifier is architecturally significant because it appears in emails, partner APIs and analytics; the choice of web framework, wrapped by adapters, is not."
+      },
+      "note": "Significance comes from cost of change and reach, not from the size of the topic.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:1.2.1",
       "term": "Architecturally significant decision"
     },
@@ -1807,6 +1880,12 @@
         "architecture"
       ],
       "definition": "A quality the system must exhibit, such as performance or modifiability, defined with a measure.",
+      "example": {
+        "source": "book:SW:1.3",
+        "text": "The Order service ranks integrity, availability, modifiability and performance, each with a measure and a check, such as an idempotency test suite for integrity."
+      },
+      "note": "Ranked and measurable; a characteristic without a check is a wish.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:1.3",
       "term": "Architecture characteristic"
     },
@@ -1832,6 +1911,12 @@
         "architecture"
       ],
       "definition": "A short practice exercise in which a small group designs a system for a brief and presents its trade-offs for critique.",
+      "example": {
+        "source": "book:SW:24.5.5",
+        "text": "The checkout architecture forum runs a kata every two months, using a brief drawn from a real upcoming change."
+      },
+      "note": "A practice exercise; its value is in comparing designs and the reasoning behind them.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:24.5.5",
       "term": "Architecture kata"
     },
@@ -1840,6 +1925,8 @@
         "architecture"
       ],
       "definition": "An independently deployable unit with high functional cohesion and its own characteristics.",
+      "note": "An independently deployable part with high functional cohesion; characteristics are set per quantum.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:1.3.3",
       "term": "Architecture quantum"
     },
@@ -1877,6 +1964,12 @@
         "architecture"
       ],
       "definition": "A delivery guarantee under which a message may be delivered more than once but is not lost.",
+      "example": {
+        "source": "book:SW:14.6.1",
+        "text": "Loyalty records each processed message identifier, so a redelivery after a crash finds the identifier and is acknowledged without effect."
+      },
+      "note": "Messages may arrive more than once, so consumers must be idempotent.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:14.6.1",
       "term": "At-least-once delivery"
     },
@@ -1885,6 +1978,8 @@
         "architecture"
       ],
       "definition": "A mechanism by which a consumer signals a producer to slow down when it cannot keep up.",
+      "note": "A slow consumer signals or forces the producer to slow down, rather than letting queues grow without limit.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:15.5.2",
       "term": "Backpressure"
     },
@@ -1906,6 +2001,15 @@
         "architecture"
       ],
       "definition": "A repeatable measurement of the performance of a small piece of code under controlled conditions.",
+      "example": {
+        "source": "book:SW:19.5.2",
+        "text": "A macrobenchmark on recorded baskets showed the price quote p99 falling from 210 to 60 milliseconds and now runs in the pipeline with a tolerance of fifteen percent."
+      },
+      "not_confused_with": [
+        "load-test"
+      ],
+      "note": "Measures one piece of code under controlled conditions; it does not replace a load test of the whole path.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:19.5.2",
       "term": "Benchmark"
     },
@@ -1934,6 +2038,15 @@
         "architecture"
       ],
       "definition": "An explicit boundary within which a domain model and its language are consistent.",
+      "example": {
+        "source": "book:SW:8.3.1",
+        "text": "The checkout team drew five bounded contexts in its core: Catalogue, Pricing, Ordering, Payment and Fulfilment, each keyed by a shared product identifier."
+      },
+      "not_confused_with": [
+        "subdomain"
+      ],
+      "note": "A boundary of a model and its language; a term means one thing inside it.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:8.3.1",
       "term": "Bounded context"
     },
@@ -1942,6 +2055,12 @@
         "architecture"
       ],
       "definition": "Replacing a component on the main branch by introducing an abstraction, building the new implementation behind it and switching over.",
+      "example": {
+        "source": "book:SW:11.5.2",
+        "text": "Pricing moved behind a branch by abstraction inside the monolith, with a four-week parallel run that found two promotion rules handled differently."
+      },
+      "note": "Replaces a component in place behind an abstraction, without a long-lived branch.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:11.5.2",
       "term": "Branch by abstraction"
     },
@@ -1950,6 +2069,12 @@
         "architecture"
       ],
       "definition": "Isolation of resources so that a failure or overload in one part cannot exhaust the resources of another.",
+      "example": {
+        "source": "book:SW:15.5.1",
+        "text": "The Order service splits its database pool between checkout writes and reporting queries, so that a slow report cannot exhaust checkout connections."
+      },
+      "note": "Isolates resources per kind of work so that one failure does not consume all of them.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:15.5.1",
       "term": "Bulkhead"
     },
@@ -1974,6 +2099,12 @@
         "architecture"
       ],
       "definition": "The number of people who would have to leave before a component could no longer be maintained safely.",
+      "example": {
+        "source": "book:SW:24.3.5",
+        "text": "The payment reconciliation job had been changed by one developer for two years, so the next three changes went to two other developers."
+      },
+      "note": "The number of people whose absence would stall a part of the system; one is a risk.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:24.3.5",
       "term": "Bus factor"
     },
@@ -1982,6 +2113,8 @@
         "architecture"
       ],
       "definition": "The time at which something happened or takes effect in the domain, as distinct from the time the system recorded it.",
+      "note": "The time an event happened in the business, as opposed to when the system recorded it.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:9.5.4",
       "term": "Business time"
     },
@@ -2055,6 +2188,12 @@
         "architecture"
       ],
       "definition": "A quantitative description of how much work a component can do with given resources, derived from measured service times.",
+      "example": {
+        "source": "book:SW:19.1.5",
+        "text": "At 1,500 placements per second and 25 milliseconds of database time each, the model gave about 38 busy connections, so twelve instances got pools of six."
+      },
+      "note": "Derived from measured service times and Little's law, then validated against a load test.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:19.1.5",
       "term": "Capacity model"
     },
@@ -2063,6 +2202,12 @@
         "architecture"
       ],
       "definition": "The number of distinct label combinations of a metric; each combination becomes a separate time series.",
+      "example": {
+        "source": "book:SW:20.1.5",
+        "text": "A promotion_code label with thousands of values was removed from the placement metric and kept as a trace attribute."
+      },
+      "note": "The number of distinct label values; high cardinality multiplies metric series and cost.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:20.1.5",
       "term": "Cardinality"
     },
@@ -2098,6 +2243,12 @@
         "architecture"
       ],
       "definition": "The tendency of files or modules to be changed together in the same commits, also called temporal coupling.",
+      "example": {
+        "source": "book:SW:17.5.3",
+        "text": "The pricing rules engine was the module most often changed together with Ordering, which led to the Pricing port refactoring."
+      },
+      "note": "Found in version history, not in code; files changed together across a boundary suggest the boundary is misplaced.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:17.5.3",
       "term": "Change coupling"
     },
@@ -2106,6 +2257,12 @@
         "architecture"
       ],
       "definition": "A test that records the current behaviour of existing code so that it can be changed safely.",
+      "example": {
+        "source": "book:SW:23.3.2",
+        "text": "Before changing a 6,000-line returns module without tests, the team wrote forty characterization tests from anonymized production returns."
+      },
+      "note": "Records what the code does today, right or wrong, so that a change does not alter it unnoticed.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:23.3.2",
       "term": "Characterization test"
     },
@@ -2114,6 +2271,15 @@
         "architecture"
       ],
       "definition": "Coordination of a multi-step process through events, without a central coordinator.",
+      "example": {
+        "source": "book:SW:15.2.3",
+        "text": "Loyalty and Notification react to OrderConfirmed by choreography, because their work does not affect the order outcome."
+      },
+      "not_confused_with": [
+        "orchestration"
+      ],
+      "note": "Each participant reacts to events with no central coordinator; the flow is visible only in the events.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:15.2.3",
       "term": "Choreography"
     },
@@ -2155,6 +2321,12 @@
         "architecture"
       ],
       "definition": "Examination of a change by people other than its author before it is merged.",
+      "example": {
+        "source": "book:SW:17.3",
+        "text": "Ordering changes average about 150 lines and are reviewed within four working hours, with code owners for the Order aggregate and the outbox relay."
+      },
+      "note": "Works best on small changes, with comments labelled as blocking or as suggestions.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:17.3",
       "term": "Code review"
     },
@@ -2163,6 +2335,8 @@
         "architecture"
       ],
       "definition": "A place where behaviour can be changed without editing the code at that place.",
+      "note": "A place where behaviour can change without editing the code there, such as a constructor parameter (Feathers).",
+      "reviewed": "2026-12-29",
       "source": "book:SW:16.1.1",
       "term": "Seam"
     },
@@ -2171,6 +2345,12 @@
         "architecture"
       ],
       "definition": "A surface symptom in code that usually indicates a deeper design problem.",
+      "example": {
+        "source": "book:SW:17.2.2",
+        "text": "Order-status logic duplicated across three application services was a smell of divergent change, found when gift orders were added."
+      },
+      "note": "A hint that the design may need refactoring, not proof of a defect.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:17.2.2",
       "term": "Code smell"
     },
@@ -2179,6 +2359,11 @@
         "architecture"
       ],
       "definition": "A measure of how hard a function is for a person to follow, weighted for nesting and breaks in linear flow.",
+      "not_confused_with": [
+        "cyclomatic-complexity"
+      ],
+      "note": "Measures effort to read; a flat switch with ten cases reads easily but scores ten in cyclomatic complexity.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:17.5.1",
       "term": "Cognitive complexity"
     },
@@ -2200,6 +2385,11 @@
         "architecture"
       ],
       "definition": "The degree to which the elements of a module belong together.",
+      "not_confused_with": [
+        "coupling"
+      ],
+      "note": "How closely the elements of a module belong together; high cohesion and low coupling go together.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.2.1",
       "term": "Cohesion"
     },
@@ -2224,6 +2414,12 @@
         "architecture"
       ],
       "definition": "A business action that semantically undoes the effect of an earlier saga step.",
+      "example": {
+        "source": "book:SW:15.2.4",
+        "text": "In the order saga, a stock reservation is compensated by a release and a payment authorization by a void."
+      },
+      "note": "A business action that semantically undoes an earlier step; it is not a database rollback.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:15.2.4",
       "term": "Compensating action"
     },
@@ -2232,6 +2428,12 @@
         "architecture"
       ],
       "definition": "The guideline to obtain reuse and variation by combining collaborating objects rather than by extending classes.",
+      "example": {
+        "source": "book:SW:2.4.4",
+        "text": "Pricing subclasses per market and campaign broke down when a campaign ran in two markets; composed policies replaced them."
+      },
+      "note": "Prefer assembling behaviour from parts over deep class hierarchies.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.4.4",
       "term": "Composition over inheritance"
     },
@@ -2240,6 +2442,12 @@
         "architecture"
       ],
       "definition": "The single place at start-up where the object graph of an application is assembled.",
+      "example": {
+        "source": "book:SW:2.6.2",
+        "text": "The Order service has two composition roots: one for the API process and one for the worker process with the message consumer and the outbox relay."
+      },
+      "note": "The one place where objects are wired together, close to the entry point.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.6.2",
       "term": "Composition root"
     },
@@ -2248,6 +2456,12 @@
         "architecture"
       ],
       "definition": "A measure of coupling: two elements are connascent if a change in one requires a change in the other.",
+      "example": {
+        "source": "book:SW:2.2.3",
+        "text": "An integer status where 3 meant confirmed was connascence of meaning across services; the enumerated value CONFIRMED reduced it to connascence of name."
+      },
+      "note": "A vocabulary for kinds of coupling; weaker forms and shorter distances are better.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.2.3",
       "term": "Connascence"
     },
@@ -2256,6 +2470,12 @@
         "architecture"
       ],
       "definition": "A contract written by a consumer of an interface, stating what it needs, and verified against the provider.",
+      "example": {
+        "source": "book:SW:16.5",
+        "text": "The web BFF publishes contracts for the six response fields it reads, so a rename of a field no consumer reads passes verification."
+      },
+      "note": "Consumers state what they use and the provider verifies against every contract before release.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:16.5",
       "term": "Consumer-driven contract"
     },
@@ -2286,6 +2506,12 @@
         "architecture"
       ],
       "definition": "A description of the bounded contexts of a system and the relationships between them.",
+      "example": {
+        "source": "book:SW:8.4",
+        "text": "In the checkout context map, Ordering and Payment are partners that plan changes together."
+      },
+      "note": "Shows bounded contexts and the relationship patterns between their teams.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:8.4",
       "term": "Context map"
     },
@@ -2295,6 +2521,11 @@
         "cloud-infrastructure"
       ],
       "definition": "Continuous delivery in which every change that passes the pipeline is deployed to production automatically.",
+      "not_confused_with": [
+        "cd"
+      ],
+      "note": "Every change that passes the pipeline goes to production automatically; continuous delivery keeps it releasable but may wait for a decision.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:21.4.3",
       "term": "Continuous deployment"
     },
@@ -2315,7 +2546,16 @@
       "areas": [
         "architecture"
       ],
+      "broader": [
+        "subdomain"
+      ],
       "definition": "The subdomain that differentiates the business and deserves the most design investment.",
+      "example": {
+        "source": "book:SW:8.1.2",
+        "text": "Pricing and promotions was classified as core because the retailer competes on personalized promotions."
+      },
+      "note": "Where the business differs from competitors; it gets the best people and custom design.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:8.1.2",
       "term": "Core domain"
     },
@@ -2324,6 +2564,8 @@
         "architecture"
       ],
       "definition": "Field metrics of user-perceived web performance, such as largest contentful paint and interaction responsiveness.",
+      "note": "Field measures of loading, interactivity and visual stability; the book uses largest contentful paint and interaction to next paint at the 75th percentile.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:13.7.1",
       "term": "Core Web Vitals"
     },
@@ -2332,6 +2574,11 @@
         "architecture"
       ],
       "definition": "The degree to which a change in one element forces changes in another.",
+      "not_confused_with": [
+        "cohesion"
+      ],
+      "note": "The degree to which a change in one element forces a change in another.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.2.2",
       "term": "Coupling"
     },
@@ -2392,6 +2639,11 @@
         "architecture"
       ],
       "definition": "The number of independent paths through a function, one plus its decision points.",
+      "not_confused_with": [
+        "cognitive-complexity"
+      ],
+      "note": "Counts independent paths, a lower bound on test cases for path coverage; a weak guide to readability.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:17.5.1",
       "term": "Cyclomatic complexity"
     },
@@ -2421,6 +2673,15 @@
         "architecture"
       ],
       "definition": "A data source pattern that moves data between objects and a database while keeping them independent.",
+      "example": {
+        "source": "book:SW:7.4.2",
+        "text": "The Order module uses repositories over a data mapper, with OrderRepository defined in the domain and implemented in the persistence adapter."
+      },
+      "not_confused_with": [
+        "active-record"
+      ],
+      "note": "Keeps domain objects unaware of the database; the mapper moves data between them.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:7.4.2",
       "term": "Data mapper"
     },
@@ -2429,6 +2690,12 @@
         "architecture"
       ],
       "definition": "An object that carries data across a process boundary, with no behaviour.",
+      "example": {
+        "source": "book:SW:7.5.1",
+        "text": "GET /orders/{id} returns an OrderView transfer object with lines and status in one call."
+      },
+      "note": "Carries data across a process boundary; it has no behaviour and is not the domain object.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:7.5.1",
       "term": "Data transfer object (DTO)"
     },
@@ -2437,6 +2704,8 @@
         "architecture"
       ],
       "definition": "A channel to which messages that cannot be processed are moved for later inspection and replay.",
+      "note": "Holds messages that failed after their retries, with the reason, so that they can be inspected and replayed.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:14.6.4",
       "term": "Dead-letter channel"
     },
@@ -2445,6 +2714,15 @@
         "architecture"
       ],
       "definition": "The absolute time by which a request must complete, propagated across calls.",
+      "example": {
+        "source": "book:SW:15.4.1",
+        "text": "Payment calls the provider with a deadline derived from the order request."
+      },
+      "not_confused_with": [
+        "timeout"
+      ],
+      "note": "An absolute time propagated along the call chain; each hop's timeout is what remains of it.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:15.4.1",
       "term": "Deadline"
     },
@@ -2453,6 +2731,15 @@
         "architecture"
       ],
       "definition": "A pattern that adds responsibilities to an object by wrapping it with the same interface.",
+      "example": {
+        "source": "book:SW:7.2.2",
+        "text": "A decorator adds a circuit breaker and metrics around the PaymentAuthorization port."
+      },
+      "not_confused_with": [
+        "proxy"
+      ],
+      "note": "Wraps an object with the same interface to add behaviour.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:7.2.2",
       "term": "Decorator"
     },
@@ -2461,6 +2748,12 @@
         "architecture"
       ],
       "definition": "A module that hides much functionality behind a simple interface.",
+      "example": {
+        "source": "book:SW:2.1.3",
+        "text": "Four pricing classes stayed inside one module behind a simple interface; no caller knows them and a rounding change touches one module."
+      },
+      "note": "A simple interface over substantial functionality; shallow modules add interface cost without hiding much.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.1.3",
       "term": "Deep module"
     },
@@ -2469,6 +2762,12 @@
         "architecture"
       ],
       "definition": "Supplying a component's dependencies from outside rather than having it create them.",
+      "example": {
+        "source": "book:SW:2.6.2",
+        "text": "Both composition roots of the Order service use manual constructor injection."
+      },
+      "note": "Dependencies are passed in rather than created inside; a container is optional.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.6.2",
       "term": "Dependency injection"
     },
@@ -2476,7 +2775,15 @@
       "areas": [
         "architecture"
       ],
+      "broader": [
+        "solid"
+      ],
       "definition": "High-level policy and low-level detail both depend on abstractions owned by the policy.",
+      "not_confused_with": [
+        "dependency-injection"
+      ],
+      "note": "High-level policy and low-level detail both depend on abstractions owned by the policy side.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.4.3",
       "term": "Dependency inversion principle"
     },
@@ -2485,6 +2792,12 @@
         "architecture"
       ],
       "definition": "The rule that source-code dependencies point only toward higher-level policy, never outward to details.",
+      "example": {
+        "source": "book:SW:5.1.1",
+        "text": "When the payment SDK published a breaking version, only the adapter changed and the dependency report showed no new edge from the core to the SDK."
+      },
+      "note": "Source dependencies point inward, towards the domain.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:5.1.1",
       "term": "Dependency rule"
     },
@@ -2493,6 +2806,12 @@
         "architecture"
       ],
       "definition": "Announcing that an interface or feature will be removed, with a migration path and a date.",
+      "example": {
+        "source": "book:SW:23.5.2",
+        "text": "The old HTTP client library used by fourteen services was marked deprecated with a compile-time warning and a migration guide."
+      },
+      "note": "Announces removal with a date and a path; removal follows when usage reaches zero.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:23.5.2",
       "term": "Deprecation"
     },
@@ -2501,6 +2820,12 @@
         "architecture"
       ],
       "definition": "A shared set of interface components, patterns and guidelines that gives clients a consistent look and behaviour.",
+      "example": {
+        "source": "book:SW:13.4.2",
+        "text": "The storefront design system provides tokens and forty components checked for keyboard and screen-reader support; the checkout team contributed a stepper to it."
+      },
+      "note": "Shared tokens, components and guidance; the place to meet accessibility once for every team.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:13.4.2",
       "term": "Design system"
     },
@@ -2509,6 +2834,15 @@
         "architecture"
       ],
       "definition": "A set of services that must be changed and deployed together, combining the costs of distribution and of a monolith.",
+      "example": {
+        "source": "book:SW:11.6.1",
+        "text": "Four of six returns services shared a ReturnsModel library and were always deployed together."
+      },
+      "not_confused_with": [
+        "microservices"
+      ],
+      "note": "Services that must change and deploy together; the costs of distribution without its independence.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:11.6.1",
       "term": "Distributed monolith"
     },
@@ -2517,6 +2851,8 @@
         "architecture"
       ],
       "definition": "Recording the path and timing of a request across components as a tree of spans linked by a propagated context.",
+      "note": "Follows one request across components through propagated context; spans show where time is spent.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:20.1.3",
       "term": "Distributed tracing"
     },
@@ -2525,6 +2861,15 @@
         "architecture"
       ],
       "definition": "A record of a business fact that happened in the domain, named in the past tense.",
+      "example": {
+        "source": "book:SW:9.5.1",
+        "text": "When the team split the internal event into PaymentCaptured and OrderConfirmed, no consumer was affected, because consumers read the integration event."
+      },
+      "not_confused_with": [
+        "integration-event"
+      ],
+      "note": "Something that happened in the domain, named in its language and kept inside the context.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:9.5.1",
       "term": "Domain event"
     },
@@ -2550,6 +2895,12 @@
         "architecture"
       ],
       "definition": "A stateless operation of domain logic that does not belong to a single entity or value object.",
+      "example": {
+        "source": "book:SW:9.4.1",
+        "text": "PricingService applies stacked promotions to a cart, because the rules involve the cart, the customer segment and the active promotions."
+      },
+      "note": "Domain logic that belongs to no single entity or value object; it is stateless.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:9.4.1",
       "term": "Domain service"
     },
@@ -2558,6 +2909,8 @@
         "architecture"
       ],
       "definition": "Delivery performance measures in DORA's current model: change lead time, deployment frequency and failed deployment recovery time (throughput); change fail rate and deployment rework rate (instability).",
+      "note": "DORA's delivery measures, five since its current guide (change lead time, deployment frequency, failed deployment recovery time, change fail rate, rework rate); read as a team trend, not a target.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:24.4.1",
       "term": "DORA metrics"
     },
@@ -2566,6 +2919,12 @@
         "architecture"
       ],
       "definition": "Don't repeat yourself: each piece of knowledge should have one authoritative representation.",
+      "example": {
+        "source": "book:SW:2.1.4",
+        "text": "Two identical-looking rounding functions were merged and then split again, because prices shown to customers and amounts sent to the provider follow different rules."
+      },
+      "note": "About knowledge, not text; similar code that encodes different rules is not duplication.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.1.4",
       "term": "DRY"
     },
@@ -2574,6 +2933,11 @@
         "architecture"
       ],
       "definition": "Writing to two systems, such as a database and a broker, without a shared transaction; a source of inconsistency.",
+      "not_confused_with": [
+        "transactional-outbox"
+      ],
+      "note": "Writing to a database and a broker in separate operations, which loses or invents messages on failure; the outbox avoids it.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:15.3.1",
       "term": "Dual write"
     },
@@ -2602,6 +2966,11 @@
         "architecture"
       ],
       "definition": "The number of modules that a given module depends on.",
+      "not_confused_with": [
+        "afferent-coupling"
+      ],
+      "note": "Counts outgoing dependencies (Ce); a module that depends on many others breaks when they change.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:17.5.2",
       "term": "Efferent coupling"
     },
@@ -2610,6 +2979,11 @@
         "architecture"
       ],
       "definition": "Bundling data with the operations on it and restricting direct access to the data.",
+      "not_confused_with": [
+        "information-hiding"
+      ],
+      "note": "Bundles data with the operations that keep it valid and restricts direct access.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.3.2",
       "term": "Encapsulation"
     },
@@ -2618,6 +2992,12 @@
         "architecture"
       ],
       "definition": "A test that exercises a complete user journey through all deployed components.",
+      "example": {
+        "source": "book:SW:16.4.3",
+        "text": "Three end-to-end tests cover placing, cancelling and returning an order in pre-production."
+      },
+      "note": "Few and slow; they cover critical journeys, while most checks sit lower.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:16.4.3",
       "term": "End-to-end test"
     },
@@ -2626,6 +3006,11 @@
         "architecture"
       ],
       "definition": "A domain object defined by its identity, which persists through changes to its attributes.",
+      "not_confused_with": [
+        "value-object"
+      ],
+      "note": "Defined by identity that persists through changes of its attributes.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:9.2.1",
       "term": "Entity"
     },
@@ -2635,6 +3020,12 @@
         "cloud-infrastructure"
       ],
       "definition": "Keeping development, test and production environments as similar as practical.",
+      "example": {
+        "source": "book:SW:21.2.2",
+        "text": "Ordering builds one container image per commit and promotes it unchanged to staging and production, with configuration from mounted files and credentials from the secret store."
+      },
+      "note": "Environments differ only in a documented list of permitted differences.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:21.2.2",
       "term": "Environment parity"
     },
@@ -2690,6 +3081,12 @@
         "ai"
       ],
       "definition": "Representative inputs with known expectations used to measure the output quality of a model-backed component repeatably.",
+      "example": {
+        "source": "book:SW:25.2.1",
+        "text": "The support assistant evaluation set holds 320 cases from anonymized contacts, 40 of them adversarial, and runs on every prompt, model or retrieval change."
+      },
+      "note": "Versioned cases with expected results and thresholds; the regression suite of a model-backed component.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:25.2.1",
       "term": "Evaluation set"
     },
@@ -2780,6 +3177,8 @@
         "data"
       ],
       "definition": "A guarantee that replicas or derived data converge to the same state if no new updates occur.",
+      "note": "Replicas or derived views converge after writes stop; the design states how long and what readers see meanwhile.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:10.3.3",
       "term": "Eventual consistency"
     },
@@ -2788,6 +3187,12 @@
         "architecture"
       ],
       "definition": "An architecture that supports guided, incremental change across several dimensions.",
+      "example": {
+        "source": "book:SW:23.1",
+        "text": "Ordering fitness functions include module dependency rules, a nightly p99 budget for placement and at most two synchronous calls on the placement path."
+      },
+      "note": "Supports guided, incremental change, with fitness functions protecting the characteristics that matter.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:23.1",
       "term": "Evolutionary architecture"
     },
@@ -2809,6 +3214,12 @@
         "architecture"
       ],
       "definition": "Simultaneous learning, test design and execution by a person investigating the behaviour of a system.",
+      "example": {
+        "source": "book:SW:16.8.5",
+        "text": "A two-hour session found that a gift card could be redeemed twice from two tabs, which became a property-based test."
+      },
+      "note": "Simultaneous learning, test design and execution by a person; findings become automated tests.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:16.8.5",
       "term": "Exploratory testing"
     },
@@ -2817,6 +3228,8 @@
         "architecture"
       ],
       "definition": "An agile method that combines short iterations with engineering practices such as pair programming, test-driven development and continuous integration.",
+      "note": "A set of engineering practices such as pairing, test-driven development and continuous integration, usable within other methods.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:24.4.5",
       "term": "Extreme Programming (XP)"
     },
@@ -2844,6 +3257,12 @@
         "architecture"
       ],
       "definition": "A domain object or method responsible for creating valid aggregates or complex objects.",
+      "example": {
+        "source": "book:SW:9.4.2",
+        "text": "Cart.checkout() is a factory method that creates an Order in state ACCEPTED and emits OrderAccepted."
+      },
+      "note": "Encapsulates creation of a complex object or aggregate so that it is valid from the start.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:9.4.2",
       "term": "Factory"
     },
@@ -2851,7 +3270,20 @@
       "areas": [
         "architecture"
       ],
+      "broader": [
+        "test-double"
+      ],
       "definition": "A test double with a working but simplified implementation, such as an in-memory repository.",
+      "example": {
+        "source": "book:SW:16.2.4",
+        "text": "The application service test uses a fake repository and a fake stock client."
+      },
+      "not_confused_with": [
+        "mock",
+        "stub"
+      ],
+      "note": "A working lightweight implementation, such as an in-memory repository.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:16.2.4",
       "term": "Fake"
     },
@@ -2874,6 +3306,12 @@
         "architecture"
       ],
       "definition": "Deliberately introducing failures, such as latency or errors in a dependency, to verify that a component handles them.",
+      "example": {
+        "source": "book:SW:16.8.2",
+        "text": "Fault-injection tests run nightly in pre-production and cover each failure scenario of Section 15.7."
+      },
+      "note": "Introduces failures deliberately to check that the system degrades as designed.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:16.8.2",
       "term": "Fault injection"
     },
@@ -2896,6 +3334,12 @@
         "architecture"
       ],
       "definition": "A monotonically increasing number that lets a resource reject requests from a former leader.",
+      "example": {
+        "source": "book:SW:15.6.3",
+        "text": "Each outbox publication batch carries the lease fencing token, so a former leader cannot publish after losing the lease."
+      },
+      "note": "A number that increases with each lease; the resource rejects requests with an older token.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:15.6.3",
       "term": "Fencing token"
     },
@@ -2917,6 +3361,12 @@
         "architecture"
       ],
       "definition": "A structure that keeps decisions in pure functions and confines side effects to a thin outer shell.",
+      "example": {
+        "source": "book:SW:5.5",
+        "text": "The pure core returns a new state and decisions; the shell stores them in one transaction and an outbox relay executes them."
+      },
+      "note": "Pure decision logic inside, side effects at the edge; the core is tested without doubles.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:5.5",
       "term": "Functional core, imperative shell"
     },
@@ -2925,6 +3375,8 @@
         "architecture"
       ],
       "definition": "An object that encapsulates access to an external system or resource.",
+      "note": "An object that wraps access to an external system or resource behind a simple interface.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:7.4.1",
       "term": "Gateway"
     },
@@ -2932,7 +3384,16 @@
       "areas": [
         "architecture"
       ],
+      "broader": [
+        "subdomain"
+      ],
       "definition": "A subdomain that every business needs in a similar way, usually bought or reused rather than built.",
+      "example": {
+        "source": "book:SW:8.1.2",
+        "text": "Payment processing, tax calculation, email delivery and identity were classified as generic."
+      },
+      "note": "Needed but not distinctive; usually bought or taken from open source.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:8.1.2",
       "term": "Generic subdomain"
     },
@@ -2942,6 +3403,12 @@
         "cloud-infrastructure"
       ],
       "definition": "A branching strategy with long-lived develop and main branches and separate feature, release and hotfix branches, suited to versioned releases.",
+      "not_confused_with": [
+        "github-flow",
+        "trunk-based-development"
+      ],
+      "note": "Long-lived develop and release branches suited to scheduled releases; it slows continuous delivery.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:21.4.6",
       "term": "GitFlow"
     },
@@ -2951,6 +3418,12 @@
         "cloud-infrastructure"
       ],
       "definition": "A branching strategy with a single always-deployable main branch, short-lived branches and review in pull requests.",
+      "not_confused_with": [
+        "gitflow",
+        "trunk-based-development"
+      ],
+      "note": "Short feature branches merged to main after review and deployed from main.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:21.4.6",
       "term": "GitHub Flow"
     },
@@ -2988,6 +3461,12 @@
         "architecture"
       ],
       "definition": "Code that is both complex and changed often, identified from version-control history.",
+      "example": {
+        "source": "book:SW:17.5.3",
+        "text": "In the first review, the pricing rules engine was the top hotspot: complex and changed often."
+      },
+      "note": "Complexity weighted by change frequency; complex code that nobody changes is a lower priority.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:17.5.3",
       "term": "Hotspot"
     },
@@ -3015,6 +3494,12 @@
         "architecture"
       ],
       "definition": "A message consumer that produces the same effect however many times a message is delivered.",
+      "example": {
+        "source": "book:SW:14.6.3",
+        "text": "Loyalty records each processed message identifier in an inbox table in the same transaction that adds the points."
+      },
+      "note": "Processing a message twice has the same effect as once, usually through a record of processed identifiers.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:14.6.3",
       "term": "Idempotent consumer"
     },
@@ -3023,6 +3508,8 @@
         "architecture"
       ],
       "definition": "A pattern that ensures each object is loaded only once per transaction.",
+      "note": "Keeps one in-memory object per database row within a unit of work, so that two loads return the same object.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:7.4.3",
       "term": "Identity map"
     },
@@ -3032,6 +3519,8 @@
         "cloud-infrastructure"
       ],
       "definition": "A build output that is never modified after creation and is promoted unchanged through environments.",
+      "note": "Built once, never changed, and promoted through every environment; only configuration and secrets differ.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:21.3.1",
       "term": "Immutable artifact"
     },
@@ -3040,6 +3529,15 @@
         "architecture"
       ],
       "definition": "A table recording processed message identifiers so that duplicate deliveries are ignored.",
+      "example": {
+        "source": "book:SW:15.3.4",
+        "text": "Loyalty handler checks its inbox, adds points and records the message identifier in one transaction."
+      },
+      "not_confused_with": [
+        "transactional-outbox"
+      ],
+      "note": "The receiving side of the outbox pattern; it makes consumption idempotent.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:15.3.4",
       "term": "Inbox"
     },
@@ -3048,6 +3546,11 @@
         "architecture"
       ],
       "definition": "Designing modules so that each hides a design decision likely to change.",
+      "not_confused_with": [
+        "encapsulation"
+      ],
+      "note": "Each module hides a design decision likely to change behind its interface (Parnas); encapsulation is one means to it.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.3.1",
       "term": "Information hiding"
     },
@@ -3056,6 +3559,8 @@
         "architecture"
       ],
       "definition": "The ratio of efferent coupling to total coupling of a module, from 0 for stable to 1 for unstable.",
+      "note": "I = Ce / (Ca + Ce), from 0 for a stable module others depend on to 1 for a module that only depends on others.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:17.5.2",
       "term": "Instability"
     },
@@ -3064,6 +3569,15 @@
         "architecture"
       ],
       "definition": "An event published across context or service boundaries as part of a stable contract.",
+      "example": {
+        "source": "book:SW:9.5.3",
+        "text": "A translator publishes order.confirmed.v1 with identifiers, lines and totals, consumed by Fulfilment, Notification and Loyalty."
+      },
+      "not_confused_with": [
+        "domain-event"
+      ],
+      "note": "A versioned public contract between contexts, published at the boundary.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:9.5.3",
       "term": "Integration event"
     },
@@ -3072,6 +3586,15 @@
         "architecture"
       ],
       "definition": "A test that checks an adapter against the real technology it connects to.",
+      "example": {
+        "source": "book:SW:16.4.1",
+        "text": "The Order service has 60 adapter tests against a containerized database and broker."
+      },
+      "not_confused_with": [
+        "end-to-end-test"
+      ],
+      "note": "Tests an adapter against the real technology it uses, not the whole system.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:16.4.1",
       "term": "Integration test"
     },
@@ -3079,7 +3602,12 @@
       "areas": [
         "architecture"
       ],
+      "broader": [
+        "solid"
+      ],
       "definition": "Clients should not depend on operations they do not use.",
+      "note": "Clients should not depend on methods they do not use; split wide interfaces by client.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.4.2",
       "term": "Interface segregation principle"
     },
@@ -3088,6 +3616,12 @@
         "architecture"
       ],
       "definition": "A business rule that must always hold for a consistency boundary.",
+      "example": {
+        "source": "book:SW:9.3.1",
+        "text": "The true invariants were the order state transitions and its in-progress payment amount; the customer profile was not one of them."
+      },
+      "note": "A rule that must hold after every change; an aggregate is drawn around the invariants it protects.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:9.3.1",
       "term": "Invariant"
     },
@@ -3096,6 +3630,12 @@
         "architecture"
       ],
       "definition": "Shaping team structure deliberately so that the desired architecture emerges.",
+      "example": {
+        "source": "book:SW:24.1.2",
+        "text": "Front-end, back-end and database teams were reorganized into teams aligned to checkout capabilities, so the architecture could follow."
+      },
+      "note": "Shape teams to get the architecture you want, since systems mirror communication structures.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:24.1.2",
       "term": "Inverse Conway maneuver"
     },
@@ -3104,6 +3644,15 @@
         "architecture"
       ],
       "definition": "A work method that visualizes flow and limits work in progress, without fixed iterations.",
+      "example": {
+        "source": "book:SW:24.4.5",
+        "text": "The platform team moved to Kanban with a limit of six items in progress and a weekly replenishment meeting."
+      },
+      "not_confused_with": [
+        "scrum"
+      ],
+      "note": "Visualize work, limit work in progress and manage flow; no fixed iterations.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:24.4.5",
       "term": "Kanban"
     },
@@ -3113,6 +3662,12 @@
         "cloud-infrastructure"
       ],
       "definition": "A flag that disables a feature or dependency at run time without a deployment.",
+      "example": {
+        "source": "book:SW:21.5.5",
+        "text": "The saved-payment-methods feature shipped behind a kill switch."
+      },
+      "note": "A permanent flag that turns a feature off fast in production without a deployment.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:21.5.5",
       "term": "Kill switch"
     },
@@ -3121,6 +3676,8 @@
         "architecture"
       ],
       "definition": "A class-level metric of how far the methods of a class use different data.",
+      "note": "From the Chidamber and Kemerer suite; read as a trend per class rather than as a threshold.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:17.5.2",
       "term": "Lack of cohesion in methods (LCOM)"
     },
@@ -3129,6 +3686,8 @@
         "architecture"
       ],
       "definition": "A guideline that an object should talk only to its immediate collaborators.",
+      "note": "Talk only to immediate collaborators; long chains of calls expose internal structure.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.3.4",
       "term": "Law of Demeter"
     },
@@ -3137,6 +3696,12 @@
         "architecture"
       ],
       "definition": "A style that organizes code into horizontal layers, each depending only on the layer below.",
+      "example": {
+        "source": "book:SW:4.2",
+        "text": "The team chose closed presentation, application and persistence layers and an open shared-utilities layer, enforced by an architecture test."
+      },
+      "note": "Layers by technical role; closed layers stop requests from skipping a layer.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:4.2",
       "term": "Layered architecture"
     },
@@ -3145,6 +3710,12 @@
         "architecture"
       ],
       "definition": "Deferring the loading of related data until it is accessed.",
+      "example": {
+        "source": "book:SW:7.4.3",
+        "text": "The order-history page loaded each order lines lazily, one query per order, until a projection query replaced it."
+      },
+      "note": "Defers loading until access; across a list it causes the N+1 query problem.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:7.4.3",
       "term": "Lazy load"
     },
@@ -3153,6 +3724,12 @@
         "architecture"
       ],
       "definition": "A mechanism that chooses one instance among several to perform a task.",
+      "example": {
+        "source": "book:SW:15.6.3",
+        "text": "The outbox relay and the nightly payment reconciliation run under leader election through a lease in the database."
+      },
+      "note": "Picks one instance to do singleton work; pair it with fencing tokens.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:15.6.3",
       "term": "Leader election"
     },
@@ -3161,6 +3738,12 @@
         "architecture"
       ],
       "definition": "Code that the team must change but cannot change safely, often because it lacks tests.",
+      "example": {
+        "source": "book:SW:23.3",
+        "text": "A new partial-refund rule was added to a 6,000-line untested module as a sprouted, tested class called from one line of old code."
+      },
+      "note": "In the book, code without tests that protect its behaviour, whatever its age.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:23.3",
       "term": "Legacy code"
     },
@@ -3168,7 +3751,12 @@
       "areas": [
         "architecture"
       ],
+      "broader": [
+        "solid"
+      ],
       "definition": "Subtypes must be usable wherever their base type is expected without altering correctness.",
+      "note": "A subtype must be usable wherever its base type is expected without surprising the caller.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.4.2",
       "term": "Liskov substitution principle"
     },
@@ -3177,6 +3765,8 @@
         "architecture"
       ],
       "definition": "The relation that the average number of requests in a system equals the arrival rate times the average time each spends in it.",
+      "note": "Average items in a system equal arrival rate times average time in it; 500 requests per second at 40 milliseconds each keep about 20 busy.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:19.1.5",
       "term": "Little's law"
     },
@@ -3185,6 +3775,12 @@
         "architecture"
       ],
       "definition": "Documentation that evolves with the code, generated or checked automatically where possible.",
+      "example": {
+        "source": "book:SW:22.1.3",
+        "text": "Each checkout repository has a docs folder with an overview of about three pages, decision records, diagrams as code and runbooks, reviewed with the code."
+      },
+      "note": "Kept next to the code and changed in the same pull request, partly generated from it.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:22.1.3",
       "term": "Living documentation"
     },
@@ -3210,6 +3806,15 @@
         "architecture"
       ],
       "definition": "A performance test that applies the expected production load to check response times and resource use against objectives.",
+      "example": {
+        "source": "book:SW:16.7.1",
+        "text": "A five-minute load test of order placement runs on every merge and fails if the p99 exceeds its budget by more than ten percent of the baseline."
+      },
+      "not_confused_with": [
+        "benchmark"
+      ],
+      "note": "Checks objectives under expected load; stress, soak and spike tests vary the load shape.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:16.7.1",
       "term": "Load test"
     },
@@ -3218,6 +3823,8 @@
         "architecture"
       ],
       "definition": "Software in which the copy on the device is primary and the server helps with synchronization, backup and sharing.",
+      "note": "The copy on the device is primary and the server helps with synchronization, backup and sharing; offline support alone is weaker.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:13.6.2",
       "term": "Local-first software"
     },
@@ -3226,6 +3833,12 @@
         "architecture"
       ],
       "definition": "A request whose work outlasts one connection; the API returns a reference to the work and the outcome is retrieved later.",
+      "example": {
+        "source": "book:SW:12.3.5",
+        "text": "POST /v1/orders returns 202 Accepted with a Location header and Retry-After: 2; the storefront polls and the mobile app receives status pushes."
+      },
+      "note": "The API accepts the work, returns a resource for its status and finishes later.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:12.3.5",
       "term": "Long-running operation"
     },
@@ -3234,6 +3847,8 @@
         "architecture"
       ],
       "definition": "A pattern that centralizes interaction among objects; also an event-driven topology with a central coordinator.",
+      "note": "Centralizes interaction between objects so that they do not refer to each other directly.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:7.2.3",
       "term": "Mediator"
     },
@@ -3255,6 +3870,12 @@
         "architecture"
       ],
       "definition": "A style with a minimal core extended by plug-ins.",
+      "example": {
+        "source": "book:SW:4.3.2",
+        "text": "Tax calculation is a microkernel in the Pricing module: the core computes line totals and invokes a tax plug-in selected by market."
+      },
+      "note": "A minimal core with plug-ins for variable behaviour; the plug-in contract is the key design.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:4.3.2",
       "term": "Microkernel"
     },
@@ -3263,6 +3884,11 @@
         "architecture"
       ],
       "definition": "A style of small, independently deployable services, each owning its data.",
+      "not_confused_with": [
+        "distributed-monolith"
+      ],
+      "note": "Independently deployable services around business capabilities, each owning its data; justified by different rates of change or scaling.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:4.6.1",
       "term": "Microservices"
     },
@@ -3270,7 +3896,20 @@
       "areas": [
         "architecture"
       ],
+      "broader": [
+        "test-double"
+      ],
       "definition": "A test double that verifies the interactions made with it.",
+      "example": {
+        "source": "book:SW:16.2.4",
+        "text": "The test verifies with a mock only that an OrderConfirmed message was written to the outbox port, because that message is observable behaviour."
+      },
+      "not_confused_with": [
+        "stub",
+        "fake"
+      ],
+      "note": "Verifies interactions; use for outgoing commands that are observable behaviour, not for queries.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:16.2.4",
       "term": "Mock"
     },
@@ -3318,6 +3957,12 @@
         "architecture"
       ],
       "definition": "A unit of code with an interface that hides its implementation.",
+      "example": {
+        "source": "book:SW:6.1.1",
+        "text": "After redrawing the Ordering and Customer modules, the share of single-module commits rose from under half to about eighty percent."
+      },
+      "note": "A unit of code with an interface and hidden internals; a good boundary keeps most changes inside one module.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:6.1.1",
       "term": "Module"
     },
@@ -3326,6 +3971,8 @@
         "architecture"
       ],
       "definition": "A single repository holding the code of many components or teams.",
+      "note": "One repository for many components; it needs code owners and build tooling that scale with it.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:24.3.3",
       "term": "Monorepo"
     },
@@ -3366,6 +4013,12 @@
         "data"
       ],
       "definition": "Issuing one query for a list and then one more for each item.",
+      "example": {
+        "source": "book:SW:10.2.2",
+        "text": "The order-history path now uses a projection query that returns OrderSummary rows in one query, and a test asserts the query count."
+      },
+      "note": "One query for a list plus one per item; a query-count test catches it.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:10.2.2",
       "term": "N+1 query problem"
     },
@@ -3387,6 +4040,8 @@
         "architecture"
       ],
       "definition": "Deciding, as part of building a change, which signals will show that it works in production and checking them after release.",
+      "note": "Telemetry is designed with the feature and reviewed in the same pull request, before the feature goes live.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:20.5.1",
       "term": "Observability-driven development"
     },
@@ -3395,6 +4050,11 @@
         "architecture"
       ],
       "definition": "A domain-centric structure with the domain model at the centre and infrastructure in the outer ring.",
+      "not_confused_with": [
+        "hexagonal-architecture"
+      ],
+      "note": "Concentric rings with the domain at the centre and dependencies pointing inward; a close relative of hexagonal and clean architecture.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:5.3.1",
       "term": "Onion architecture"
     },
@@ -3402,7 +4062,12 @@
       "areas": [
         "architecture"
       ],
+      "broader": [
+        "solid"
+      ],
       "definition": "Software entities should be open for extension but closed for modification.",
+      "note": "Extend behaviour by adding code, such as a new implementation, rather than editing existing code.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.4.1",
       "term": "Open–closed principle"
     },
@@ -3411,6 +4076,8 @@
         "architecture"
       ],
       "definition": "A vendor-neutral standard and toolkit for producing traces, metrics and logs.",
+      "note": "The open standard for traces, metrics and logs; vendor-neutral APIs, SDKs and a collector.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:20.1.4",
       "term": "OpenTelemetry"
     },
@@ -3419,6 +4086,12 @@
         "architecture"
       ],
       "definition": "Detecting conflicting updates at write time with a version check rather than locking.",
+      "example": {
+        "source": "book:SW:9.3.4",
+        "text": "OrderRepository saves whole orders with a version check, and a conflicting save fails instead of overwriting."
+      },
+      "note": "Detects conflicts at write time through a version; suits low contention.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:9.3.4",
       "term": "Optimistic concurrency"
     },
@@ -3427,6 +4100,15 @@
         "architecture"
       ],
       "definition": "Coordination of a multi-step process by a central coordinator that tells participants what to do.",
+      "example": {
+        "source": "book:SW:15.2.2",
+        "text": "The order saga is orchestrated by Ordering, which stores each instance with its current step."
+      },
+      "not_confused_with": [
+        "choreography"
+      ],
+      "note": "A coordinator tells each participant what to do and tracks the state of the whole flow.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:15.2.2",
       "term": "Orchestration"
     },
@@ -3436,6 +4118,8 @@
         "data"
       ],
       "definition": "Object-relational mapping: translating between objects and relational tables.",
+      "note": "Maps objects to relational tables; convenient, but lazy loading and generated queries need watching.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:10.2.1",
       "term": "ORM"
     },
@@ -3457,6 +4141,12 @@
         "architecture"
       ],
       "definition": "Running old and new implementations side by side and comparing their results.",
+      "example": {
+        "source": "book:SW:11.5.2",
+        "text": "A four-week parallel run of old and new pricing found two promotion rules handled differently."
+      },
+      "note": "Old and new run on the same input and results are compared before the switch.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:11.5.2",
       "term": "Parallel run"
     },
@@ -3465,6 +4155,12 @@
         "architecture"
       ],
       "definition": "A subset of a log or data set; ordering is guaranteed within a partition, not across partitions.",
+      "example": {
+        "source": "book:SW:14.4.1",
+        "text": "Order events go to a log partitioned by order identifier, so all events of one order stay in order."
+      },
+      "note": "The unit of ordering and parallelism in a log; the key decides what stays in order.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:14.4.1",
       "term": "Partition"
     },
@@ -3473,6 +4169,8 @@
         "architecture"
       ],
       "definition": "A set of related patterns in which each pattern sets the context for others.",
+      "note": "A set of related patterns that build on each other, so that one solution leads to the next.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:7.1.2",
       "term": "Pattern language"
     },
@@ -3481,6 +4179,12 @@
         "architecture"
       ],
       "definition": "A limit on a measure, such as script size or latency, checked in the build.",
+      "example": {
+        "source": "book:SW:13.7.1",
+        "text": "The storefront pipeline fails the build if the product page exceeds 170 kilobytes of compressed script."
+      },
+      "note": "A limit checked automatically in the build or from real-user data.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:13.7.1",
       "term": "Performance budget"
     },
@@ -3489,6 +4193,8 @@
         "architecture"
       ],
       "definition": "A style that processes data through a chain of independent processing steps.",
+      "note": "Independent processing steps connected by channels, each transforming the data and passing it on.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:4.3.1",
       "term": "Pipes and filters"
     },
@@ -3497,6 +4203,12 @@
         "architecture"
       ],
       "definition": "The saga step after which the transaction can only move forward.",
+      "example": {
+        "source": "book:SW:15.2.4",
+        "text": "In the order saga, confirming the order is the pivot: steps before it are compensatable, steps after it are retried until they succeed."
+      },
+      "note": "The point of no return in a saga.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:15.2.4",
       "term": "Pivot step"
     },
@@ -3506,6 +4218,12 @@
         "ai"
       ],
       "definition": "A way of working in which an agent proposes a plan that a person approves before any code is changed.",
+      "example": {
+        "source": "book:SW:25.4.3",
+        "text": "The team corrected the agent plan to keep the logic in the Ordering module and reuse PAYMENT_PENDING; the plan became nine tasks."
+      },
+      "note": "The agent proposes a plan that a person reviews before any code is written.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:25.4.3",
       "term": "Plan-then-execute"
     },
@@ -3533,6 +4251,12 @@
         "architecture"
       ],
       "definition": "A standard, machine-readable format for HTTP API errors (RFC 9457).",
+      "example": {
+        "source": "book:SW:12.3.1",
+        "text": "Errors use the problem details format with types such as /errors/insufficient-stock, which the storefront maps to a user message."
+      },
+      "note": "The standard error body of RFC 9457, with type, title, status, detail and instance.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:12.3.1",
       "term": "Problem details"
     },
@@ -3541,6 +4265,12 @@
         "architecture"
       ],
       "definition": "Measuring where a running program spends time or allocates memory, by sampling or instrumentation.",
+      "example": {
+        "source": "book:SW:19.5.1",
+        "text": "A CPU profile under the peak load mix showed sixty percent of the quote CPU time in promotion eligibility, and under two percent in the money arithmetic."
+      },
+      "note": "Measures where time or memory goes inside a process; optimize what it shows, not what is suspected.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:19.5.1",
       "term": "Profiling"
     },
@@ -3564,6 +4294,12 @@
         "data"
       ],
       "definition": "A process that builds a read model from a stream of events.",
+      "example": {
+        "source": "book:SW:10.5.2",
+        "text": "A projection builds the finance reconciliation view from the payment ledger events."
+      },
+      "note": "A read model built from events; it can be rebuilt by replaying them.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:10.5.2",
       "term": "Projection"
     },
@@ -3573,6 +4309,8 @@
         "cloud-infrastructure"
       ],
       "definition": "Moving the same immutable build artifact from one environment to the next as its evidence accumulates.",
+      "note": "Moving the same artifact to the next environment once its evidence gates pass; nothing is rebuilt.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:21.2.6",
       "term": "Promotion"
     },
@@ -3582,6 +4320,12 @@
         "ai"
       ],
       "definition": "The versioned definition of what a component sends to a model and of the structured output it accepts back.",
+      "example": {
+        "source": "book:SW:25.1.2",
+        "text": "A versioned prompt requires a JSON answer with a message, a cited source and a next step from a fixed list."
+      },
+      "note": "The versioned input and output shape of a model call, validated like any interface.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:25.1.2",
       "term": "Prompt contract"
     },
@@ -3633,6 +4377,11 @@
         "architecture"
       ],
       "definition": "A pattern that provides a placeholder controlling access to another object.",
+      "not_confused_with": [
+        "decorator"
+      ],
+      "note": "Stands in for another object with the same interface to control access, such as lazy loading or remote calls.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:7.2.1",
       "term": "Proxy"
     },
@@ -3662,6 +4411,12 @@
         "architecture"
       ],
       "definition": "A gate that records the current level of a quality measure and fails the build if a change makes it worse.",
+      "example": {
+        "source": "book:SW:17.4.5",
+        "text": "Stricter type checking reported 2,140 errors; the build fails if a module count rises and lowers the baseline when it falls."
+      },
+      "note": "Allows no regression while the baseline improves; becomes an absolute rule at zero.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:17.4.5",
       "term": "Quality ratchet"
     },
@@ -3732,6 +4487,8 @@
         "architecture"
       ],
       "definition": "A signal that an instance is ready to receive traffic.",
+      "note": "Says whether an instance can take traffic now; liveness says whether it should be restarted.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:20.2.1",
       "term": "Readiness check"
     },
@@ -3740,6 +4497,12 @@
         "architecture"
       ],
       "definition": "Changing the structure of code without changing its observable behaviour.",
+      "example": {
+        "source": "book:SW:17.2.1",
+        "text": "Replacing the money library was a large-scale refactoring: a wrapper, an automated rewrite of 340 call sites in batches and a final removal."
+      },
+      "note": "Changes structure without changing behaviour, in small steps covered by tests.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:17.2.1",
       "term": "Refactoring"
     },
@@ -3748,6 +4511,12 @@
         "architecture"
       ],
       "definition": "Re-delivery of past events from a retained log, used to rebuild state or feed a new consumer.",
+      "example": {
+        "source": "book:SW:14.4.4",
+        "text": "After a fix, five days of OrderConfirmed and OrderCancelled events were replayed into a new consumer group writing to a shadow table."
+      },
+      "note": "Reprocesses retained events; side effects such as emails must be suppressed during it.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:14.4.4",
       "term": "Replay"
     },
@@ -3756,6 +4525,12 @@
         "architecture"
       ],
       "definition": "A collection-like interface for loading and saving whole aggregates.",
+      "example": {
+        "source": "book:SW:9.4.3",
+        "text": "OrderRepository loads and saves whole orders with an optimistic version check."
+      },
+      "note": "One per aggregate, collection-like, defined in the domain and implemented in an adapter.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:9.4.3",
       "term": "Repository"
     },
@@ -3764,6 +4539,8 @@
         "architecture"
       ],
       "definition": "A limit on the share of requests that may be retried, to avoid amplifying an outage.",
+      "note": "Caps retries as a share of requests so that retries cannot multiply load during an outage.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:15.4.2",
       "term": "Retry budget"
     },
@@ -3772,6 +4549,8 @@
         "architecture"
       ],
       "definition": "The heuristic to tolerate a second copy of similar code and abstract on the third, when the variation is known.",
+      "note": "Wait for the third occurrence before extracting an abstraction; two may encode different rules.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.1.4",
       "term": "Rule of three"
     },
@@ -3821,6 +4600,12 @@
         "architecture"
       ],
       "definition": "A service that stores message schemas and checks the compatibility of new versions.",
+      "example": {
+        "source": "book:SW:14.5.3",
+        "text": "The registry accepted an optional estimatedDeliveryDate with a null default and rejected renaming total to grandTotal."
+      },
+      "note": "Stores event schemas and enforces compatibility rules at publication.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:14.5.3",
       "term": "Schema registry"
     },
@@ -3829,6 +4614,11 @@
         "architecture"
       ],
       "definition": "A work method with fixed sprints, a product owner who orders the backlog, and planning, review and retrospective events.",
+      "not_confused_with": [
+        "kanban"
+      ],
+      "note": "Fixed sprints with roles, events and artefacts set by the Scrum Guide; suits work that can be planned in short iterations.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:24.4.5",
       "term": "Scrum"
     },
@@ -3838,6 +4628,12 @@
         "security"
       ],
       "definition": "Building security into the design of the domain and code rather than adding it afterwards.",
+      "example": {
+        "source": "book:SW:18.2.1",
+        "text": "Domain primitives reject a quantity of minus three when the Quantity is constructed, before any business logic runs."
+      },
+      "note": "Security built into the domain model and defaults, not added by later checks.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:18.2.1",
       "term": "Secure by design"
     },
@@ -3847,6 +4643,12 @@
         "security"
       ],
       "definition": "A named, versioned set of rules for writing code that resists known classes of attack, such as the SEI CERT standards.",
+      "example": {
+        "source": "book:SW:18.7.4",
+        "text": "The checkout teams mapped each OWASP Top 10 category to linter rules, library choices and review questions."
+      },
+      "note": "Adopted in writing and enforced by rules and review; a standard nobody checks is not applied.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:18.7.4",
       "term": "Secure coding standard"
     },
@@ -3886,6 +4688,8 @@
         "architecture"
       ],
       "definition": "A style of a few coarse-grained, separately deployed services, often sharing a database.",
+      "note": "A few coarse services, often sharing a database; a pragmatic step between a monolith and microservices.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:4.4.2",
       "term": "Service-based architecture"
     },
@@ -3894,6 +4698,8 @@
         "architecture"
       ],
       "definition": "A layer that defines an application's operations and coordinates the domain for each.",
+      "note": "The application services that define use cases and transaction boundaries; adapters call them.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:7.3.3",
       "term": "Service layer"
     },
@@ -3902,6 +4708,15 @@
         "architecture"
       ],
       "definition": "A measured quantity of the service as its users experience it, such as the share of successful requests.",
+      "example": {
+        "source": "book:SW:20.3.1",
+        "text": "Placement has two indicators: the share of valid requests answered without a server error, and the share answered within two seconds."
+      },
+      "not_confused_with": [
+        "service-level-objective"
+      ],
+      "note": "A measured ratio of good events to valid events.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:20.3.1",
       "term": "Service-level indicator"
     },
@@ -3910,6 +4725,15 @@
         "architecture"
       ],
       "definition": "A target value or range for a service-level indicator over a time window.",
+      "example": {
+        "source": "book:SW:20.3.2",
+        "text": "Both placement objectives are 99.9 percent over 28 days, about forty minutes of complete failure a month."
+      },
+      "not_confused_with": [
+        "service-level-indicator"
+      ],
+      "note": "A target for an indicator over a window; the remainder is the error budget.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:20.3.2",
       "term": "Service-level objective"
     },
@@ -3918,6 +4742,12 @@
         "architecture"
       ],
       "definition": "A small part of a model shared by two contexts under joint ownership.",
+      "example": {
+        "source": "book:SW:6.2.3",
+        "text": "Money, currency and identifier types live in a shared kernel owned by the core team."
+      },
+      "note": "A small shared model that teams change only together; keep it minimal.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:6.2.3",
       "term": "Shared kernel"
     },
@@ -3926,6 +4756,15 @@
         "architecture"
       ],
       "definition": "A helper process deployed alongside an application to provide cross-cutting capabilities.",
+      "example": {
+        "source": "book:SW:15.6.1",
+        "text": "Sidecars provide mutual TLS, telemetry and default timeouts for every call."
+      },
+      "not_confused_with": [
+        "ambassador"
+      ],
+      "note": "A helper process deployed beside each instance that adds platform behaviour without changing the code.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:15.6.1",
       "term": "Sidecar"
     },
@@ -3933,7 +4772,16 @@
       "areas": [
         "architecture"
       ],
+      "broader": [
+        "solid"
+      ],
       "definition": "A module should have one reason to change, that is, serve one actor.",
+      "example": {
+        "source": "book:SW:2.4.1",
+        "text": "A ConfirmationNotifier used by checkout and customer service was split by actor."
+      },
+      "note": "A module should answer to one actor; it is about reasons to change, not about doing one thing.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.4.1",
       "term": "Single responsibility principle"
     },
@@ -3942,6 +4790,8 @@
         "architecture"
       ],
       "definition": "A small, fast set of checks run after a deployment to confirm that the main paths work.",
+      "note": "A short check after deployment that the main paths work; it does not replace earlier suites.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:16.8.5",
       "term": "Smoke test"
     },
@@ -3950,6 +4800,8 @@
         "architecture"
       ],
       "definition": "A named, reusable solution to a recurring problem in a context.",
+      "note": "A named, proven solution to a recurring problem in a context; applied only when the problem is present.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:7.1.1",
       "term": "Pattern"
     },
@@ -3958,6 +4810,8 @@
         "architecture"
       ],
       "definition": "Five class-level design principles: single responsibility, open–closed, Liskov substitution, interface segregation and dependency inversion.",
+      "note": "Five object-oriented design principles (single responsibility, open-closed, Liskov, interface segregation, dependency inversion).",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.4",
       "term": "SOLID"
     },
@@ -3966,6 +4820,12 @@
         "architecture"
       ],
       "definition": "A style that removes the central database bottleneck with replicated in-memory data grids.",
+      "example": {
+        "source": "book:SW:4.5.2",
+        "text": "The team rejected space-based architecture for flash sales because 500 orders per second fit a partitioned relational database."
+      },
+      "note": "Replicated in-memory data grids remove the database from the request path for extreme, spiky load.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:4.5.2",
       "term": "Space-based architecture"
     },
@@ -3975,6 +4835,12 @@
         "ai"
       ],
       "definition": "A method in which a reviewed specification, refined into a plan and small tasks, is the primary artifact from which coding agents implement code.",
+      "example": {
+        "source": "book:SW:25.4.1",
+        "text": "A two-page specification with eight acceptance scenarios and two resolved questions drove seven agent-implemented tasks."
+      },
+      "note": "A reviewed specification, plan and tasks drive the agent's work and stay as the reference.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:25.4.1",
       "term": "Spec-driven development"
     },
@@ -3983,6 +4849,12 @@
         "architecture"
       ],
       "definition": "An object that encapsulates a named business condition and can be combined with others or translated into a query.",
+      "example": {
+        "source": "book:SW:7.4.4",
+        "text": "CancellableOrder is a specification (confirmed, not shipped and within the window) used to accept or reject a cancellation."
+      },
+      "note": "A named, combinable business rule that answers whether an object satisfies it.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:7.4.4",
       "term": "Specification (pattern)"
     },
@@ -4004,6 +4876,12 @@
         "architecture"
       ],
       "definition": "Continuous computation over unbounded streams of events.",
+      "example": {
+        "source": "book:SW:14.4.2",
+        "text": "A stream processor counts orders per account in five-minute event-time windows and alerts above a threshold."
+      },
+      "note": "Continuous computation over events as they arrive, with windows and event time.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:14.4.2",
       "term": "Stream processing"
     },
@@ -4011,7 +4889,16 @@
       "areas": [
         "architecture"
       ],
+      "broader": [
+        "test-double"
+      ],
       "definition": "A test double that returns predefined answers.",
+      "not_confused_with": [
+        "mock",
+        "fake"
+      ],
+      "note": "Returns canned answers to queries; tests check the result, not the calls made to it.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:16.2.4",
       "term": "Stub"
     },
@@ -4020,6 +4907,15 @@
         "architecture"
       ],
       "definition": "A part of the business domain with its own concerns and rules.",
+      "example": {
+        "source": "book:SW:8.1.1",
+        "text": "The checkout business identified eight subdomains, classified as core, supporting or generic."
+      },
+      "not_confused_with": [
+        "bounded-context"
+      ],
+      "note": "A part of the business problem; bounded contexts are the solution boundaries.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:8.1.1",
       "term": "Subdomain"
     },
@@ -4027,7 +4923,16 @@
       "areas": [
         "architecture"
       ],
+      "broader": [
+        "subdomain"
+      ],
       "definition": "A subdomain needed by the business but not a differentiator.",
+      "example": {
+        "source": "book:SW:8.1.2",
+        "text": "Catalogue and customer accounts were classified as supporting."
+      },
+      "note": "Specific to the business but not a differentiator; built simply.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:8.1.2",
       "term": "Supporting subdomain"
     },
@@ -4036,6 +4941,12 @@
         "architecture"
       ],
       "definition": "Running scripted transactions against a deployed system at intervals to detect failures before users do.",
+      "example": {
+        "source": "book:SW:16.8.5",
+        "text": "In production, a synthetic journey places a test order every five minutes."
+      },
+      "note": "Scripted requests that check a path continuously, even when no real user is using it.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:16.8.5",
       "term": "Synthetic monitoring"
     },
@@ -4044,6 +4955,8 @@
         "architecture"
       ],
       "definition": "A design decision that influences the response of a system to one quality attribute stimulus.",
+      "note": "A design decision that influences one quality attribute response, such as a timeout or a cache.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:3.1",
       "term": "Tactic"
     },
@@ -4052,6 +4965,12 @@
         "architecture"
       ],
       "definition": "A model of four team types and three interaction modes for designing teams around flow.",
+      "example": {
+        "source": "book:SW:24.2.1",
+        "text": "Five stream-aligned teams are supported by a platform team, and a complicated-subsystem team owns the pricing engine."
+      },
+      "note": "Four team types and three interaction modes for designing teams around flow.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:24.2.1",
       "term": "Team Topologies"
     },
@@ -4073,6 +4992,8 @@
         "architecture"
       ],
       "definition": "Any object that stands in for a real collaborator in a test.",
+      "note": "Any object that stands in for a real dependency in a test; fakes, stubs and mocks are kinds of it.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:16.2.4",
       "term": "Test double"
     },
@@ -4081,6 +5002,8 @@
         "architecture"
       ],
       "definition": "Test-driven development: writing a failing test before the code that makes it pass, then refactoring.",
+      "note": "Write a failing test, make it pass, refactor; the tests drive the design.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:16.3.1",
       "term": "TDD"
     },
@@ -4089,6 +5012,12 @@
         "architecture"
       ],
       "definition": "A test portfolio with many fast unit tests, fewer integration tests and very few end-to-end tests.",
+      "example": {
+        "source": "book:SW:16.4.3",
+        "text": "The Order service has about 1,400 unit tests, 60 adapter tests, 45 component tests and three end-to-end tests."
+      },
+      "note": "Many fast tests at the bottom, few slow ones at the top; a shape, not a fixed ratio.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:16.4.3",
       "term": "Test pyramid"
     },
@@ -4115,6 +5044,15 @@
         "architecture"
       ],
       "definition": "The maximum time a caller waits for a response before treating the call as failed or unknown.",
+      "example": {
+        "source": "book:SW:15.4.1",
+        "text": "The web BFF calls Recommendations with a 300-millisecond timeout and no retries."
+      },
+      "not_confused_with": [
+        "deadline"
+      ],
+      "note": "A limit on one call, set from the dependency's measured latency and the caller's budget.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:15.4.1",
       "term": "Timeout"
     },
@@ -4136,6 +5074,12 @@
         "architecture"
       ],
       "definition": "A domain logic pattern that organizes logic as one procedure per request.",
+      "example": {
+        "source": "book:SW:7.3.1",
+        "text": "The notification preferences component uses transaction scripts: each use case reads a record, changes a flag and saves it."
+      },
+      "note": "One procedure per use case; right for simple logic, strained by growing rules.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:7.3.1",
       "term": "Transaction script"
     },
@@ -4158,6 +5102,16 @@
         "cloud-infrastructure"
       ],
       "definition": "A branching practice in which developers integrate small changes into the main branch at least daily.",
+      "example": {
+        "source": "book:SW:21.4.1",
+        "text": "Ordering developers merge to the trunk several times a day after review."
+      },
+      "not_confused_with": [
+        "gitflow",
+        "github-flow"
+      ],
+      "note": "Everyone integrates into one branch at least daily, with unfinished work behind flags.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:21.4.1",
       "term": "Trunk-based development"
     },
@@ -4166,6 +5120,12 @@
         "architecture"
       ],
       "definition": "The shared language of domain experts and developers used consistently in conversation, code and tests within a bounded context.",
+      "example": {
+        "source": "book:SW:8.2",
+        "text": "\"Order\" meant a purchase to sales, parcels to the warehouse and an invoiceable transaction to finance, so each context got its own model."
+      },
+      "note": "The shared language of developers and domain experts inside one bounded context, used in code too.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:8.2",
       "term": "Ubiquitous language"
     },
@@ -4174,6 +5134,12 @@
         "architecture"
       ],
       "definition": "A pattern that tracks changes during a business transaction and commits them together.",
+      "example": {
+        "source": "book:SW:7.4.3",
+        "text": "Each application service of the Order module runs in one unit of work."
+      },
+      "note": "Tracks changes during a business operation and commits them in one transaction.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:7.4.3",
       "term": "Unit of work"
     },
@@ -4182,6 +5148,12 @@
         "architecture"
       ],
       "definition": "A fast, isolated test of a unit of behaviour.",
+      "example": {
+        "source": "book:SW:16.2.1",
+        "text": "Pricing rules are tested by output: given an order and a price list, the expected totals."
+      },
+      "note": "Fast and isolated from processes and networks; tests behaviour, not implementation.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:16.2.1",
       "term": "Unit test"
     },
@@ -4207,6 +5179,15 @@
         "architecture"
       ],
       "definition": "An immutable domain object defined only by its attributes.",
+      "example": {
+        "source": "book:SW:9.2.2",
+        "text": "A Money value rejects arithmetic across currencies, which removed a class of pricing defects."
+      },
+      "not_confused_with": [
+        "entity"
+      ],
+      "note": "Defined by its attributes, immutable and replaceable.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:9.2.2",
       "term": "Value object"
     },
@@ -4215,6 +5196,12 @@
         "architecture"
       ],
       "definition": "The policy for introducing breaking changes to a contract under a new identifier.",
+      "example": {
+        "source": "book:SW:12.4.2",
+        "text": "Adding estimatedDeliveryDate was compatible within version 1; splitting the address field was breaking and became version 2."
+      },
+      "note": "A new version only for breaking changes; compatible changes evolve the current one.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:12.4.2",
       "term": "Versioning"
     },
@@ -4223,6 +5210,15 @@
         "architecture"
       ],
       "definition": "Organizing code by feature, each slice containing everything needed for one request.",
+      "example": {
+        "source": "book:SW:5.4",
+        "text": "The Order service holds slices for PlaceOrder, CancelOrder, GetOrderStatus and ListCustomerOrders; the command slices use the domain core."
+      },
+      "not_confused_with": [
+        "layered-architecture"
+      ],
+      "note": "Organizes code by feature or use case rather than by technical layer.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:5.4",
       "term": "Vertical slice architecture"
     },
@@ -4288,6 +5284,8 @@
         "architecture"
       ],
       "definition": "You aren't gonna need it: capability should not be built before it is needed.",
+      "note": "Do not build for a need that has not arrived; it does not excuse skipping known requirements.",
+      "reviewed": "2026-12-29",
       "source": "book:SW:2.1.4",
       "term": "YAGNI"
     }
