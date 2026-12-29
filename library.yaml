@@ -1,0 +1,774 @@
+hub: https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library
+book: SW
+references:
+  groups:
+    architecture-foundations-and-practice:
+    - atchison-2020-architecting-scale
+    - bass-2021-software-architecture-practice
+    - brown-2019-software-architecture-developers
+    - ciceri-2022-software-architecture-metrics
+    - farley-2022-modern-software-engineering
+    - ford-2022-building-evolutionary-architectures
+    - ford-2021-software-architecture-hard
+    - gandhi-2023-head-first-software
+    - hohpe-2020-software-architect-elevator
+    - iso-iec-25010
+    - iso-iec-ieee-42010
+    - poltorak-2025-architectural-metapatterns-pattern
+    - richards-2025-fundamentals-software-architecture
+    - richards-2020-fundamentals-software-architecture
+    design-principles-and-code-quality:
+    - beck-2023-tidy-first
+    - campbell-2018-cognitive-complexity-new
+    - chidamber-1994-ieee-transactions-software
+    - feathers-2004-working-effectively-legacy
+    - fowler-2018-refactoring
+    - fowler-1999-refactoring-improving-design
+    - khononov-2024-balancing-coupling-software
+    - lemaire-2021-refactoring-scale
+    - martin-2002-agile-software-development
+    - martin-2008-clean-code-handbook
+    - martin-2011-clean-coder-code
+    - mccabe-1976-ieee-transactions-software
+    - orosz-2024-software-engineer-s
+    - ousterhout-2021-philosophy-software-design
+    - parnas-1972-criteria-be-used
+    - savoia-2007-crap-metric-crap4j
+    - seemann-2022-code-that-fits
+    - thomas-2019-pragmatic-programmer
+    - tornhill-2024-your-code-as
+    - van-deursen-2019-dependency-injection-principles
+    - winters-2020-software-engineering-google
+    styles-domain-centric-architectures-and-patterns:
+    - bernhardt-2012-boundaries
+    - bogard-vertical-slice-architecture
+    - buschmann-2007-pattern-oriented-software
+    - buschmann-1996-pattern-oriented-software
+    - cockburn-2025-hexagonal-architecture-explained
+    - fowler-2002-patterns-enterprise-application
+    - gamma-1994-design-patterns-elements
+    - hombergs-2023-get-your-hands
+    - kircher-2004-pattern-oriented-software
+    - martin-2017-clean-architecture
+    - schmidt-2000-pattern-oriented-software
+    domain-driven-design-and-data:
+    - akidau-2018-streaming-systems
+    - ambler-2006-refactoring-databases-evolutionary
+    - brandolini-introducing-eventstorming
+    - evans-2003-domain-driven-design
+    - khononov-2022-learning-domain-driven
+    - kleppmann-2026-designing-data-intensive
+    - kleppmann-2017-designing-data-intensive
+    - millett-2015-patterns-principles-practices
+    - petrov-2019-database-internals
+    - van-kelle-2024-collaborative-software-design
+    - vernon-2016-domain-driven-design
+    - vernon-2013-implementing-domain-driven
+    - wlaschin-2018-domain-modeling-made
+    - young-versioning-event-sourced-system
+    distribution-apis-and-messaging:
+    - openapi-3-2
+    - arazzo-1-0
+    - temporal-technologies-temporal-documentation-workflows
+    - microsoft-durable-functions-overview
+    - asyncapi-spec
+    - bellemare-2023-building-event-driven
+    - bellemare-2020-building-event-driven
+    - bellemare-2025-building-event-driven
+    - burns-2018-designing-distributed-systems
+    - cloudevents-cloudevents-specification
+    - hohpe-2003-enterprise-integration-patterns
+    - rfc-9457
+    - jacobson-2012-apis-strategy
+    - joshi-2023-patterns-distributed-systems
+    - kreps-2015-i-heart-logs
+    - lauret-2025-design-web-apis
+    - narkhede-2017-kafka-definitive
+    - newman-2021-building-microservices
+    - newman-2019-monolith-microservices
+    - nygard-2018-release-it-design
+    - openapi-initiative-openapi-specification
+    - richards-2016-microservices-antipatterns-pitfalls
+    - richardson-2019-microservices-patterns
+    - tune-2024-architecture-modernization-socio
+    - zimmermann-2023-patterns-api-design
+    client-and-front-end-architecture:
+    - eu-directive-2019-882
+    - kleppmann-2019-local-first-software
+    - webassembly-community-group-2025-wasm-3-0
+    - grigorik-2013-high-performance-browser
+    - mezzalira-2021-building-micro-frontends
+    - tidwell-2011-designing-interfaces
+    - w3c-2023-web-content-accessibility
+    testing-and-specification:
+    - beck-2002-test-driven-development
+    - crispin-2008-agile-testing
+    - freeman-2009-growing-object-oriented
+    - khorikov-2020-unit-testing-principles
+    - nicieja-2018-writing-great-specifications
+    - rajput-2018-hands-microservices-monitoring
+    - smart-2015-bdd-action
+    secure-software-design:
+    - cvss-4-0
+    - janca-2020-alice-bob-learn
+    - johnsson-2019-secure-design
+    - madden-2020-api-security-action
+    - slsa-spec
+    - owasp-api-security-top-10-2023
+    - owasp-2025-application-security-verification
+    - owasp-top-10-2025
+    - owasp-wstg-4-2
+    - eu-regulation-2024-2847
+    - richer-2017-oauth-2-action
+    - siriwardena-2020-microservices-security-action
+    - siriwardena-2023-openid-connect-action
+    - sei-cert-coding-standards
+    - stallings-2023-cryptography-network-security
+    - tarandach-2020-threat-modeling-practical
+    performance-observability-and-deployment:
+    - beyer-2016-site-reliability-engineering
+    - blank-edelman-2024-becoming-sre
+    - breshears-2009-art-concurrency
+    - davis-2019-cloud-native-patterns
+    - flanders-2025-mastering-opentelemetry-observability
+    - gregg-2020-systems-performance-enterprise
+    - hidalgo-2020-implementing-service-level
+    - humble-2010-continuous-delivery
+    - ibryam-2019-kubernetes-patterns
+    - majors-2022-observability-engineering
+    - majors-2026-observability-engineering
+    - molyneaux-2009-art-application-performance
+    - morris-infrastructure-as-code
+    - nickoloff-2016-docker-action
+    - opentelemetry-specification
+    - riedesel-2021-software-telemetry
+    documentation-evolution-and-teams:
+    - schwaber-2020-scrum-guide
+    - anderson-2010-kanban-successful-evolutionary
+    - beck-2004-extreme-programming-explained
+    - singer-2019-shape-up-stop
+    - brooks-1975-mythical-man-month
+    - clements-2002-documenting-software-architectures
+    - conway-1968-how-do-committees
+    - dora-research-program
+    - forsgren-2025-frictionless-7-steps
+    - forsgren-2018-accelerate-science-lean
+    - harmel-law-2024-facilitating-software-architecture
+    - kaiser-2025-architecture-flow-adaptive
+    - martraire-2019-living-documentation
+    - ray-2024-policy-as-code
+    - skelton-2019-team-topologies
+    - skelton-2025-team-topologies-organizing
+    - starke-2023-arc42-by-example
+    ai-in-software-architecture:
+    - barrett-2025-responsible-software-engineering
+    - berryman-2025-prompt-engineering-llms
+    - caelen-2023-developing-apps-gpt
+    - campesato-2024-large-language-models
+    - dora-2025-state-ai-assisted
+    - etsi-en-304-223
+    - github-2025-spec-driven-development
+    - huyen-2025-ai-engineering-building
+    - iso-iec-42001
+    - iso-iec-42005
+    - mitre-atlas-adversarial-threat
+    - agentic-ai-foundation-2026-model-context-protocol
+    - nist-2023-artificial-intelligence-risk
+    - nist-2024-secure-software-development
+    - ogsp-2025-owasp-top-10
+    - ogsp-2026-owasp-top-10
+    - eu-regulation-2024-1689
+    documentation-for-the-market-examples:
+    - market-messaging-sw
+    - market-workflow-engines-sw
+    - market-front-end-frameworks-sw
+    - market-local-first-sw
+    - market-specification-languages-sw
+    - market-tracking-tools-sw
+glossary:
+  groups:
+    terms:
+      columns:
+      - Term
+      - Meaning
+      - Defined in
+      terms:
+        abstraction: 2.3.3
+        abuse-case: 18.1.4
+        accidental-complexity: 2.1.1
+        active-record: 7.4.1
+        actor-model: 19.2.3
+        adapter: 5.2.1, 7.2.1
+        adr-acronym: 22.3.1
+        advice-process: 24.5.2
+        afferent-coupling: 17.5.2
+        agent-instruction-file: 25.3.2
+        aggregate: 9.3.1
+        agent: 25.1.4
+        ai-assisted-code-review: 25.4.5
+        ambassador: 15.6.2
+        anti-corruption-layer: 9.6.1
+        anti-pattern: 7.1.3
+        api-acronym: '12.1'
+        api-composition: 13.3.2
+        approval-testing: 16.8.4
+        arc42: 22.5.1
+        architectural-runway: 1.5.2
+        architecturally-significant-decision: 1.2.1
+        architecture-characteristic: '1.3'
+        architecture-evaluation: 1.5.4
+        architecture-kata: 24.5.5
+        architecture-quantum: 1.3.3, 4.7.2
+        architecture-test: 16.8.6, 17.4.2
+        asvs-acronym: 18.7.1
+        at-least-once-delivery: 14.6.1
+        bff: 13.3.1
+        backpressure: 15.5.2
+        bdd: '16.6'
+        benchmark: 19.5.2
+        bounded-context: 8.3.1
+        branch-by-abstraction: 11.5.2
+        bulkhead: 15.5.1
+        burn-rate: 20.3.3
+        bus-factor: 24.3.5
+        business-time: 9.5.4
+        c4: 22.2.1
+        cache-stampede: 10.6.3
+        cache-aside: 10.6.1
+        canary-release: 21.5.3
+        capacity-model: 19.1.5
+        cardinality: 20.1.5
+        cdc: 15.3.3
+        change-coupling: 17.5.3
+        characterization-test: 23.3.2
+        choreography: 15.2.3
+        circuit-breaker: 15.4.3
+        clean-architecture: 5.3.1
+        code-review: '17.3'
+        code-smell: 17.2.2
+        cognitive-complexity: 17.5.1
+        cognitive-load: 24.2.3
+        cohesion: 2.2.1
+        command: 14.1.1
+        compensating-action: 15.2.4
+        composition-over-inheritance: 2.4.4
+        composition-root: 2.6.2
+        connascence: 2.2.3
+        consumer-driven-contract: '16.5'
+        context-engineering: 25.4.4
+        context-map: '8.4'
+        cd: 21.4.3
+        continuous-deployment: 21.4.3
+        conway-s-law: 24.1.1
+        core-domain: 8.1.2
+        core-web-vitals: 13.7.1
+        coupling: 2.2.2
+        cqrs: 10.4.1
+        crap-score: 17.5.1
+        cvss: 18.7.5
+        cyclomatic-complexity: 17.5.1
+        data-mapper: 7.4.2
+        data-transfer-object-dto: 7.5.1
+        dead-letter-channel: 14.6.4
+        deadline: 15.4.1
+        decorator: 7.2.2
+        deep-module: 2.1.3
+        dependency-injection: 2.6.2
+        dependency-inversion-principle: 2.4.3
+        dependency-rule: 5.1.1
+        deprecation: 23.5.2
+        design-system: 13.4.2
+        distributed-monolith: 11.6.1
+        distributed-tracing: 20.1.3
+        domain-event: 9.5.1
+        domain-model: 7.3.2
+        domain-service: 9.4.1
+        dora-metrics: 24.4.1
+        dry: 2.1.4
+        dual-write: 15.3.1
+        durable-execution: 15.2.6
+        dast: 18.7.3
+        efferent-coupling: 17.5.2
+        encapsulation: 2.3.2
+        end-to-end-test: 16.4.3
+        entity: 9.2.1
+        environment-parity: 21.2.2
+        ephemeral-environment: 21.2.6
+        error-budget: 20.3.2
+        essential-complexity: 2.1.1
+        evaluation-set: 25.2.1
+        event: 14.1.1
+        event-notification: 14.3.1
+        event-sourcing: '10.5'
+        event-storming: 8.5.1
+        event-carried-state-transfer: 14.3.2
+        eventual-consistency: 10.3.3
+        evolutionary-architecture: '23.1'
+        expand-migrate-contract: 10.7.1
+        exploratory-testing: 16.8.5
+        extreme-programming-xp: 24.4.5
+        facade: 7.2.1
+        factory: 9.4.2
+        fake: 16.2.4
+        fallacies-of-distributed-computing: 15.1.1
+        fault-injection: 16.8.2
+        feature-flag: 21.5.1
+        fencing-token: 15.6.3
+        fitness-function: 3.7, 23.1.2
+        functional-core-imperative-shell: '5.5'
+        gateway-pattern: 7.4.1, 7.5.2
+        generic-subdomain: 8.1.2
+        gitflow: 21.4.6
+        github-flow: 21.4.6
+        graceful-degradation: 15.4.4
+        hotspot: 17.5.3
+        idempotency-key: 12.3.3
+        idempotent-consumer: 14.6.3
+        identity-map: 7.4.3
+        immutable-artifact: 21.3.1
+        inbox: 15.3.4
+        information-hiding: 2.3.1
+        instability: 17.5.2
+        integration-event: 9.5.3, 14.3.4
+        integration-test: 16.4.1
+        interface-segregation-principle: 2.4.2
+        invariant: 9.3.1
+        inverse-conway-maneuver: 24.1.2
+        kanban: 24.4.5
+        kill-switch: 21.5.5
+        lack-of-cohesion-in-methods-lcom: 17.5.2
+        law-of-demeter: 2.3.4
+        layered-architecture: '4.2'
+        lazy-load: 7.4.3
+        leader-election: 15.6.3
+        legacy-code: '23.3'
+        liskov-substitution-principle: 2.4.2
+        little-s-law: 19.1.5
+        living-documentation: 22.1.3
+        load-shedding: 15.5.3
+        load-test: 16.7.1
+        local-first-software: 13.6.2
+        long-running-operation: 12.3.5
+        mediator: 7.2.3, 4.5.1
+        micro-frontend: '13.5'
+        microkernel: 4.3.2
+        microservices: 4.6.1
+        mock: 16.2.4
+        model-backed-component: '25.1'
+        modular-monolith: 4.4.1
+        module: 6.1.1
+        monorepo: 24.3.3
+        multi-tenancy: 10.1.5
+        mutation-testing: 16.2.5
+        n-1-query-problem: 10.2.2
+        observability: '20.1'
+        observability-driven-development: 20.5.1
+        onion-architecture: 5.3.1
+        opentelemetry: 20.1.4
+        open-closed-principle: 2.4.1
+        optimistic-concurrency: 9.3.4
+        orchestration: 15.2.2
+        orm: 10.2.1
+        transactional-outbox: 15.3.2
+        owasp-acronym: '18.7'
+        parallel-run: 11.5.2
+        partition: 14.4.1
+        software-pattern: 7.1.1
+        pattern-language: 7.1.2
+        performance-budget: 13.7.1, 19.1.4
+        pipes-and-filters: 4.3.1
+        pivot-step: 15.2.4
+        plan-then-execute: 25.4.3
+        port: 5.2.1
+        hexagonal-architecture: '5.2'
+        problem-details: 12.3.1
+        profiling: 19.5.1
+        progressive-delivery: 21.5.3
+        projection: 10.5.2
+        promotion: 21.2.6
+        prompt-contract: 25.1.2
+        prompt-injection: 25.2.3
+        property-based-testing: 16.2.5
+        proxy: 7.2.1
+        quality-scenario: 3.1.1
+        quality-gate: 17.4.4
+        quality-ratchet: 17.4.5
+        rate-limiting: 15.5.3
+        read-model: 10.4.2
+        readiness-check: 20.2.1
+        refactoring: 17.2.1
+        replay: 14.4.4
+        repository: 9.4.3
+        rag-acronym: 25.1.3
+        retry-budget: 15.4.2
+        rule-of-three: 2.1.4
+        runbook: 20.2.3
+        saga: '15.2'
+        sbom: 18.6.3
+        schema-registry: 14.5.3
+        scrum: 24.4.5
+        code-seam: 16.1.1
+        secure-by-design: 18.2.1
+        secure-coding-standard: 18.7.4
+        security-champion: 18.7.4
+        serverless: 4.6.2
+        service-layer: 7.3.3
+        service-based-architecture: 4.4.2
+        service-level-indicator: 20.3.1
+        service-level-objective: 20.3.2
+        shared-kernel: 6.2.3, 8.4.1
+        sidecar: 15.6.1
+        single-responsibility-principle: 2.4.1
+        smoke-test: 16.8.5
+        solid: '2.4'
+        space-based-architecture: 4.5.2
+        spec-driven-development: 25.4.1
+        specification-pattern: 7.4.4
+        strangler-fig: 11.5.1
+        stream-processing: 14.4.2
+        stub: 16.2.4
+        subdomain: 8.1.1
+        supporting-subdomain: 8.1.2
+        synthetic-monitoring: 16.8.5
+        tactic: 3.1, 1.1.4
+        test-driven-development: 16.3.1
+        team-topologies: 24.2.1
+        technical-debt: 23.2.1
+        test-double: 16.2.4
+        test-pyramid: 16.4.3
+        threat-model: '18.1'
+        timeout: 15.4.1
+        trade-off: 1.4.1
+        transaction-script: 7.3.1
+        trunk-based-development: 21.4.1
+        ubiquitous-language: '8.2'
+        unit-of-work: 7.4.3
+        unit-test: 16.2.1
+        use-case: 5.3.3
+        value-object: 9.2.2
+        versioning: 12.4.2, 14.5.2
+        vertical-slice-architecture: '5.4'
+        vibe-coding: 25.4.3
+        vulnerability-disclosure: 18.7.5
+        walking-skeleton: 1.5.3
+        wcag-acronym: 13.7.2
+        yagni: 2.1.4
+      caption: Glossary of terms and acronyms
+further_reading:
+  groups:
+    ch01:
+    - bass-2021-software-architecture-practice: Structures, views, quality attributes and architecturally
+        significant requirements.
+    - richards-2020-fundamentals-software-architecture: Architecture characteristics, their identification
+        and the view that everything is a trade-off.
+    - gandhi-2023-head-first-software: An accessible introduction to characteristics, decisions and trade-offs.
+    - brown-2019-software-architecture-developers: Just enough up-front design and lightweight architecture
+        practice in delivery teams.
+    - hohpe-2020-software-architect-elevator: Architecture as decisions and options, and the cost of change.
+    - richards-2025-fundamentals-software-architecture: The updated edition of the characteristics, trade-off
+        and style catalogue used in this chapter.
+    - ciceri-2022-software-architecture-metrics: Case studies of measuring architecture characteristics
+        and their drift.
+    ch02:
+    - martin-2017-clean-architecture: The SOLID principles and the component cohesion and coupling principles,
+        including the main sequence.
+    - martin-2002-agile-software-development: The original presentation of the SOLID principles with worked
+        examples.
+    - ousterhout-2021-philosophy-software-design: Deep modules, information hiding and the symptoms of
+        complexity (Section 2.1).
+    - seemann-2022-code-that-fits: Heuristics for keeping code within human cognitive limits.
+    - van-deursen-2019-dependency-injection-principles: Composition roots, lifetimes and anti-patterns
+        such as the service locator.
+    - farley-2022-modern-software-engineering: Managing complexity through modularity, cohesion, separation
+        of concerns, abstraction and coupling.
+    - richards-2020-fundamentals-software-architecture: Connascence and modularity metrics.
+    - khononov-2024-balancing-coupling-software: Coupling described by its strength, distance and volatility,
+        and how to balance them across modules and services.
+    - beck-2023-tidy-first: Small structural changes before behaviour changes, and the economics of when
+        to tidy.
+    ch03:
+    - bass-2021-software-architecture-practice: Quality-attribute scenarios and tactic catalogues for
+        each attribute.
+    - ford-2021-software-architecture-hard: Trade-off analysis and fitness functions in distributed architectures.
+    - atchison-2020-architecting-scale: Availability, risk management and scalability practices.
+    - ford-2022-building-evolutionary-architectures: Fitness functions in depth.
+    ch04:
+    - richards-2020-fundamentals-software-architecture: The style taxonomy, architecture quanta and the
+        comparison of layered, pipeline, microkernel, service-based, event-driven, space-based and microservices
+        styles.
+    - ford-2021-software-architecture-hard: Service granularity, disintegrators and integrators, and distributed
+        data.
+    - poltorak-2025-architectural-metapatterns-pattern: Structural forms that recur at every scale and
+        how styles combine.
+    - buschmann-1996-pattern-oriented-software: Layers, pipes and filters, broker and microkernel as architectural
+        patterns.
+    - richards-2025-fundamentals-software-architecture: The style catalogue revised, with updated comparisons
+        against characteristics.
+    ch05:
+    - cockburn-2025-hexagonal-architecture-explained: The pattern described by its originator, including
+        driving and driven ports and the configurator.
+    - hombergs-2023-get-your-hands: An incremental, code-level implementation of ports and adapters with
+        enforcement of the dependency rule.
+    - martin-2017-clean-architecture: The dependency rule and its relation to component principles.
+    - freeman-2009-growing-object-oriented: Using ports and test doubles to drive design from the outside
+        in.
+    - bogard-vertical-slice-architecture: The article that named the approach.
+    - bernhardt-2012-boundaries: The talk that popularized functional core, imperative shell.
+    ch06:
+    - ford-2021-software-architecture-hard: Granularity disintegrators and integrators, data ownership
+        and decomposition.
+    - richards-2020-fundamentals-software-architecture: Modularity, cohesion, coupling and connascence
+        measures, and the modular monolith.
+    - martin-2017-clean-architecture: Component cohesion and coupling principles and the stable dependencies
+        principle.
+    - parnas-1972-criteria-be-used: The origin of information hiding as the criterion for module boundaries.
+    ch07:
+    - gamma-1994-design-patterns-elements: The original catalogue of object design patterns.
+    - fowler-2002-patterns-enterprise-application: Domain logic, data source, distribution and offline
+        concurrency patterns.
+    - buschmann-1996-pattern-oriented-software: Architectural patterns, including broker, layers and pipes
+        and filters.
+    - schmidt-2000-pattern-oriented-software: Reactor, proactor, half-sync/half-async, active object and
+        other concurrency and networking patterns.
+    - buschmann-2007-pattern-oriented-software: A pattern language for distributed computing.
+    - hohpe-2003-enterprise-integration-patterns: Messaging endpoints and channels.
+    ch08:
+    - evans-2003-domain-driven-design: The original description of ubiquitous language, bounded contexts,
+        context mapping and core domain.
+    - khononov-2022-learning-domain-driven: Subdomain types, bounded contexts, integration patterns and
+        the mapping from strategic design to architecture.
+    - vernon-2013-implementing-domain-driven: Context mapping and integration of bounded contexts in practice.
+    - brandolini-introducing-eventstorming: The event-storming technique and its levels.
+    - vernon-2016-domain-driven-design: A short introduction to subdomains, bounded contexts, context
+        mapping and event storming.
+    - van-kelle-2024-collaborative-software-design: Facilitating modelling sessions and the decisions
+        that come out of them.
+    ch09:
+    - evans-2003-domain-driven-design: Entities, value objects, aggregates, services, factories, repositories
+        and the anti-corruption layer.
+    - vernon-2013-implementing-domain-driven: Aggregate design rules, domain events and practical implementation.
+    - khononov-2022-learning-domain-driven: Choosing business logic patterns, including event-sourced
+        domain models.
+    - wlaschin-2018-domain-modeling-made: Modeling with types, value objects and workflows in a functional
+        style.
+    - millett-2015-patterns-principles-practices: Tactical patterns with worked code and their relation
+        to the strategic patterns.
+    ch10:
+    - kleppmann-2017-designing-data-intensive: Data models, storage engines, transactions and isolation
+        anomalies, replication, and derived data.
+    - fowler-2002-patterns-enterprise-application: Data mapper, unit of work, identity map, lazy load
+        and offline concurrency.
+    - khononov-2022-learning-domain-driven: Event-sourced domain models and CQRS.
+    - ambler-2006-refactoring-databases-evolutionary: Evolutionary schema changes and transition periods.
+    - young-versioning-event-sourced-system: Techniques for evolving events.
+    - kleppmann-2026-designing-data-intensive: The revised edition, covering storage engines, replication,
+        transactions and stream processing.
+    - petrov-2019-database-internals: How storage engines and distributed databases work, behind the choices
+        of Section 10.1.
+    ch11:
+    - newman-2021-building-microservices: Service boundaries, data ownership, communication and the costs
+        of microservices.
+    - newman-2019-monolith-microservices: The strangler fig, branch by abstraction, parallel run and patterns
+        for splitting databases.
+    - ford-2021-software-architecture-hard: Granularity disintegrators and integrators, data decomposition
+        and distributed transactions.
+    - richardson-2019-microservices-patterns: Decomposition by business capability and subdomain, sagas
+        and the database-per-service pattern.
+    - richards-2016-microservices-antipatterns-pitfalls: Common decomposition mistakes and their remedies.
+    - tune-2024-architecture-modernization-socio: Aligning the decomposition and incremental modernization
+        of a legacy system with business strategy and team structure.
+    ch12:
+    - lauret-2025-design-web-apis: Designing APIs from consumer goals, resource modeling, errors and evolution.
+    - madden-2020-api-security-action: Authentication, authorization, tokens and capability-based security
+        for APIs.
+    - owasp-api-security-top-10-2023: The most critical API security risks; the source library holds the
+        2019 edition.
+    - jacobson-2012-apis-strategy: APIs as products and their business context.
+    - rfc-9457: A standard error format.
+    - zimmermann-2023-patterns-api-design: A pattern language for API roles, message structure, quality
+        and evolution.
+    - openapi-3-2
+    - arazzo-1-0
+    ch13:
+    - mezzalira-2021-building-micro-frontends: Principles, composition approaches and organizational aspects
+        of micro-frontends.
+    - grigorik-2013-high-performance-browser: Networking fundamentals that determine web performance.
+    - tidwell-2011-designing-interfaces: Interaction design patterns; complementary to the architectural
+        view of this chapter.
+    - w3c-2023-web-content-accessibility: The accessibility success criteria and conformance levels.
+    - newman-2021-building-microservices: The backend-for-frontend pattern and user interface decomposition.
+    - eu-directive-2019-882: Applies from 28 June 2025.
+    - kleppmann-2019-local-first-software
+    - webassembly-community-group-2025-wasm-3-0
+    ch14:
+    - hohpe-2003-enterprise-integration-patterns: Messaging channels, routing, transformation and endpoints.
+    - bellemare-2020-building-event-driven: Event streams, schemas, data contracts and event-driven service
+        design.
+    - bellemare-2025-building-event-driven: The revised edition on event streams, data contracts and event-driven
+        services.
+    - kreps-2015-i-heart-logs: The log as the unifying abstraction for data integration and stream processing.
+    - akidau-2018-streaming-systems: Event time, windows, watermarks and exactly-once processing.
+    - narkhede-2017-kafka-definitive: A log-based platform as a labelled example of partitions, consumer
+        groups and retention.
+    - akidau-2018-streaming-systems: Event time, windows, watermarks and the semantics of stream processing.
+    - bellemare-2023-building-event-driven: Event streams as data products, with schemas, ownership and
+        governance.
+    - cloudevents-cloudevents-specification: A common envelope for event metadata across brokers and platforms.
+    ch15:
+    - richardson-2019-microservices-patterns: Sagas, transactional outbox, idempotent consumers and service
+        communication patterns.
+    - burns-2018-designing-distributed-systems: Sidecar, ambassador, adapter, sharding and leader election
+        patterns.
+    - nygard-2018-release-it-design: Stability patterns and antipatterns, including timeouts, circuit
+        breakers and bulkheads.
+    - kleppmann-2017-designing-data-intensive: Faults, unreliable clocks, leases and fencing tokens.
+    - beyer-2016-site-reliability-engineering: Handling overload and addressing cascading failures.
+    - joshi-2023-patterns-distributed-systems: Replication, leader election, consensus and clocks as patterns
+        drawn from real systems.
+    - temporal-technologies-temporal-documentation-workflows
+    - microsoft-durable-functions-overview
+    ch16:
+    - molyneaux-2009-art-application-performance: Kinds of performance test and workload modeling.
+    - rajput-2018-hands-microservices-monitoring: 'Monitoring and Testing* (2018): performance and continuous
+        testing of services.'
+    - khorikov-2020-unit-testing-principles: Properties of good tests, testing styles, schools of unit
+        testing and test doubles.
+    - freeman-2009-growing-object-oriented: Outside-in development, walking skeletons, mock roles and
+        listening to tests.
+    - beck-2002-test-driven-development: The test-driven cycle and its patterns.
+    - feathers-2004-working-effectively-legacy: Seams, dependency breaking and characterization tests.
+    - smart-2015-bdd-action: Behaviour-driven development and living documentation.
+    - nicieja-2018-writing-great-specifications: Specification by example and Gherkin style.
+    - crispin-2008-agile-testing: The testing quadrants and the whole-team approach to a test portfolio.
+    ch17:
+    - fowler-1999-refactoring-improving-design: The refactoring catalogue and code smells. The second
+        edition (2018) revises the catalogue.
+    - martin-2008-clean-code-handbook: Naming, functions, comments and formatting.
+    - martin-2011-clean-coder-code: Professional responsibility, estimation and saying no.
+    - thomas-2019-pragmatic-programmer: Broken windows, ownership and continuous learning.
+    - winters-2020-software-engineering-google: Style guides, code review and static analysis at scale.
+    - mccabe-1976-ieee-transactions-software: The definition of cyclomatic complexity.
+    - campbell-2018-cognitive-complexity-new: A readability-oriented complexity measure.
+    - savoia-2007-crap-metric-crap4j: Change risk from complexity and coverage.
+    - chidamber-1994-ieee-transactions-software: Coupling, cohesion and inheritance metrics.
+    - tornhill-2024-your-code-as: Hotspots, change coupling and other metrics from version-control history.
+    - ousterhout-2021-philosophy-software-design: Deep modules, interface comments and complexity.
+    - orosz-2024-software-engineer-s: Code review, ownership and professional practice across career levels.
+    - ciceri-2022-software-architecture-metrics: Metrics for modularity, coupling and delivery used in
+        architecture reviews.
+    ch18:
+    - johnsson-2019-secure-design: Domain primitives, secure entities and validation order.
+    - tarandach-2020-threat-modeling-practical: System modeling, threat identification methods and continuous
+        threat modeling.
+    - owasp-2025-application-security-verification: Verification requirements and levels.
+    - madden-2020-api-security-action: Tokens, authorization and securing service-to-service calls.
+    - siriwardena-2020-microservices-security-action: Identity propagation and securing communication
+        between services.
+    - janca-2020-alice-bob-learn: Secure coding and secure development practices.
+    - stallings-2023-cryptography-network-security: Cryptographic algorithms and protocols.
+    - owasp-wstg-4-2: Testing techniques for web applications.
+    - owasp-top-10-2025: The current list of the most critical web application security risks, used as
+        review prompts in Section 18.1.
+    - siriwardena-2023-openid-connect-action: Tokens, flows and claims that an application consumes from
+        an identity provider.
+    - richer-2017-oauth-2-action: Delegated authorization, scopes and token handling from the client and
+        resource-server side.
+    - eu-regulation-2024-2847: Essential requirements for products with digital elements, including secure
+        by default configuration and vulnerability handling.
+    ch19:
+    - kleppmann-2017-designing-data-intensive: Latency percentiles, tail latency, load parameters and
+        encoding formats.
+    - schmidt-2000-pattern-oriented-software: Reactor, proactor and other concurrency patterns.
+    - kircher-2004-pattern-oriented-software: Patterns for resource management, such as pooling, caching
+        and lazy acquisition.
+    - breshears-2009-art-concurrency: Designing parallel and concurrent programs.
+    - grigorik-2013-high-performance-browser: Round trips, latency and protocol costs on the network.
+    - gregg-2020-systems-performance-enterprise: Methodologies, profiling and flame graphs.
+    ch20:
+    - majors-2022-observability-engineering: Observability, structured events, high-cardinality analysis
+        and service-level objectives.
+    - majors-2026-observability-engineering: The revised edition, extended to AI-assisted development
+        and AI systems in production.
+    - flanders-2025-mastering-opentelemetry-observability: Vendor-neutral instrumentation, collectors
+        and semantic conventions.
+    - riedesel-2021-software-telemetry: Designing, operating and governing telemetry pipelines.
+    - hidalgo-2020-implementing-service-level: Indicators, objectives, error budgets and burn-rate alerting.
+    - blank-edelman-2024-becoming-sre: Introducing reliability practices, objectives and incident learning
+        in a team.
+    ch21:
+    - humble-2010-continuous-delivery: Deployment pipelines, configuration management and release strategies.
+    - davis-2019-cloud-native-patterns: Statelessness, configuration, application lifecycle and cloud-native
+        design.
+    - forsgren-2018-accelerate-science-lean: Delivery performance measures and the practices associated
+        with them.
+    - ibryam-2019-kubernetes-patterns: Workload, configuration and stateful patterns on a container platform
+        as a labelled example.
+    - nickoloff-2016-docker-action: Container images and runtime isolation as a labelled example.
+    - morris-infrastructure-as-code: Environments, pipelines and infrastructure defined and tested as
+        code.
+    ch22:
+    - martraire-2019-living-documentation: Knowledge placement, evergreen content, knowledge augmentation
+        and generated documentation.
+    - brown-2019-software-architecture-developers: The C4 model, diagram notation and the model–code gap.
+    - starke-2023-arc42-by-example: The arc42 template applied to real systems.
+    - clements-2002-documenting-software-architectures: View-based documentation and its structure.
+    - ray-2024-policy-as-code: Rules expressed, tested and enforced as code, as architecture rules are
+        in Section 22.4.
+    ch23:
+    - feathers-2004-working-effectively-legacy: The legacy change algorithm, characterization tests and
+        dependency-breaking techniques.
+    - lemaire-2021-refactoring-scale: Making the case, planning, executing and finishing large refactorings.
+    - winters-2020-software-engineering-google: Large-scale changes and deprecation.
+    - newman-2019-monolith-microservices: Incremental migration patterns and coexistence.
+    - richards-2020-fundamentals-software-architecture: Architecture characteristics and fitness functions.
+    - ford-2022-building-evolutionary-architectures: Guided incremental change and fitness functions.
+    - beck-2023-tidy-first: Small, safe structural changes and when they pay for themselves.
+    - tune-2024-architecture-modernization-socio: Planning and governing a long modernization programme.
+    ch24:
+    - skelton-2019-team-topologies: Team types, interaction modes, cognitive load and the inverse Conway
+        maneuver.
+    - forsgren-2018-accelerate-science-lean: The research behind the delivery performance measures and
+        the role of loosely coupled architecture.
+    - dora-research-program: The current five measures; the history page explains the rename of time to
+        restore service (2023) and the addition of deployment rework rate (2024).
+    - conway-1968-how-do-committees: The original statement of Conway's law.
+    - winters-2020-software-engineering-google: Ownership, code review and monorepo practices at scale.
+    - richards-2020-fundamentals-software-architecture: The role and soft skills of the architect.
+    - harmel-law-2024-facilitating-software-architecture: The advice process and decentralized architecture
+        decisions.
+    - skelton-2025-team-topologies-organizing: The revised edition of team types, interaction modes and
+        cognitive load.
+    - brooks-1975-mythical-man-month: Communication overhead, conceptual integrity and the limits of adding
+        people to a late project.
+    - kaiser-2025-architecture-flow-adaptive: Combining Wardley mapping, domain-driven design and Team
+        Topologies to align architecture with the flow of change.
+    - forsgren-2025-frictionless-7-steps: Finding and removing the friction that slows developers, including
+        in AI-assisted work.
+    - schwaber-2020-scrum-guide
+    - anderson-2010-kanban-successful-evolutionary
+    - singer-2019-shape-up-stop
+    ch25:
+    - berryman-2025-prompt-engineering-llms: Prompt structure, context assembly and the design of applications
+        around language models.
+    - caelen-2023-developing-apps-gpt: Integrating model interfaces into applications, structured outputs
+        and application-level safeguards; the products named are labelled examples.
+    - campesato-2024-large-language-models: A prompt-based exploration of language models and their use
+        by developers.
+    - huyen-2025-ai-engineering-building: Evaluation, retrieval, agents and the engineering of applications
+        built on foundation models.
+    - github-2025-spec-driven-development: The specify, plan, tasks and implement flow, with Spec Kit
+        as a labelled example.
+    - beck-2002-test-driven-development: The test-first cycle that test-driven work with agents builds
+        on.
+    - ogsp-2026-owasp-top-10: 'With *OWASP Top 10 for Agentic Applications* (2026): the weaknesses to
+        review in model-backed components and agent loops.'
+    - etsi-en-304-223: 'With NIST SP 800-218A, *Secure Software Development Practices for Generative AI
+        and Dual-Use Foundation Models* (2024): security requirements across the life of an AI component
+        and the development practices for teams that adapt models.'
+    - nist-2023-artificial-intelligence-risk: 'With ISO/IEC 42001:2023 and ISO/IEC 42005:2025, and Regulation
+        (EU) 2024/1689 (Artificial Intelligence Act) as amended by Regulation (EU) 2026/1744: the governance
+        frameworks and regulation behind the team''s agreements.'
+    - dora-2025-state-ai-assisted: Survey research on how AI assistance affects delivery throughput, stability
+        and the practices that make it work.
+    - barrett-2025-responsible-software-engineering: Case studies on fairness, safety, privacy and accountability
+        in engineering practice.

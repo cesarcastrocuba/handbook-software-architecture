@@ -1121,20 +1121,28 @@ shared test week was retired.
 
 ## 16.11 Further Reading
 
-- Ian Molyneaux, *The Art of Application Performance Testing* (2009): kinds of performance test and
-  workload modeling.
-- Dinesh Rajput, *Hands-On Microservices — Monitoring and Testing* (2018): performance and continuous
-  testing of services.
-- Vladimir Khorikov, *Unit Testing: Principles, Practices, and Patterns* (2020): properties of good
+<!-- library:further-reading ch16 -->
+- Molyneaux, I. *The Art of Application Performance Testing*. O’Reilly, 2009. Kinds of performance
+  test and workload modeling.
+- Rajput, D. *Hands-On Microservices — Monitoring and Testing*. Packt, 2018. Monitoring and Testing*
+  (2018): performance and continuous testing of services.
+- Khorikov, V. *Unit Testing Principles, Practices, and Patterns*. Manning, 2020. Properties of good
   tests, testing styles, schools of unit testing and test doubles.
-- Steve Freeman and Nat Pryce, *Growing Object-Oriented Software, Guided by Tests* (2010): outside-in
-  development, walking skeletons, mock roles and listening to tests.
-- Kent Beck, *Test-Driven Development: By Example* (2002): the test-driven cycle and its patterns.
-- Michael C. Feathers, *Working Effectively with Legacy Code* (2005): seams, dependency breaking and
-  characterization tests.
-- John Ferguson Smart, *BDD in Action* (2015): behaviour-driven development and living documentation.
-- Kamil Nicieja, *Writing Great Specifications* (2018): specification by example and Gherkin style.
-- Lisa Crispin and Janet Gregory, *Agile Testing* (2009): the testing quadrants and the whole-team
-  approach to a test portfolio.
-- *Solutions Architecture Handbook*, [Chapter 16](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch16-testing-and-quality-verification.html): test strategy, environments and quality attribute
-  testing across systems.
+- Freeman, S. and Pryce, N. *Growing Object-Oriented Software, Guided by Tests*. Addison-Wesley,
+  2009. Outside-in development, walking skeletons, mock roles and listening to tests.
+- Beck, K. *Test-Driven Development: By Example*. Addison-Wesley, 2002. The test-driven cycle and
+  its patterns.
+- Feathers, M. *Working Effectively with Legacy Code*. Prentice Hall, 2004. Seams, dependency
+  breaking and characterization tests.
+- Smart, J. F. *BDD in Action*. Manning, 2015. Behaviour-driven development and living
+  documentation.
+- Nicieja, K. *Writing Great Specifications*. Manning, 2018. Specification by example and Gherkin
+  style.
+- Crispin, L. and Gregory, J. *Agile Testing*. Addison-Wesley, 2008. The testing quadrants and the
+  whole-team approach to a test portfolio.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, [Chapter
+  16](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch16-testing-and-quality-verification.html):
+  test strategy, environments and quality attribute testing across systems.

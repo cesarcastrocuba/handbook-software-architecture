@@ -72,7 +72,7 @@ that come to mind.
 information disclosure, denial of service and elevation of privilege at each element and flow; attack
 trees for high-value goals; abuse cases, which describe how a malicious or careless user could misuse a
 feature; attention to trust boundaries, where data or control passes between parties with different
-levels of trust; and catalogues such as the OWASP Top 10 lists as reminders of frequent weaknesses
+levels of trust; and catalogues such as the [OWASP Top 10]{source=owasp-top-10-2025} lists as reminders of frequent weaknesses
 (Section 12.6). The *Solutions Architecture Handbook* covers methods and security requirements at system
 level in [Section 13.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html#sec_13_1).
 
@@ -80,10 +80,10 @@ Components that call a language model add threats that general categories do not
 instructions hidden in content the model reads, such as an order note or a retrieved article
 (indirect prompt injection); disclosure of other users' data or of the component's own instructions;
 excessive agency, where a tool lets a manipulated model do more than the user could; and model
-output used unchecked as code, a query or HTML. The OWASP Top 10 for LLM Applications, in its 2026
-edition, and the OWASP Top 10 for Agentic Applications (2026), which adds risks such as agent goal
+output used unchecked as code, a query or HTML. The [OWASP Top 10 for LLM Applications]{source=ogsp-2026-owasp-top-10}, in its 2026
+edition, and the [OWASP Top 10 for Agentic Applications]{source=ogsp-2025-owasp-top-10} (2026), which adds risks such as agent goal
 hijack, tool misuse and memory and context poisoning, are the catalogues to walk through for such
-features; MITRE ATLAS records attack techniques observed against AI systems. Section 25.2.3 places
+features; [MITRE ATLAS]{source=mitre-atlas-adversarial-threat} records attack techniques observed against AI systems. Section 25.2.3 places
 the defences in the deterministic code around the model.
 
 **Why it is needed.** Unstructured discussions find the threats people already know about. A method
@@ -580,7 +580,7 @@ Architecture Handbook*, [Section 13.6](https://cesarcastrocuba.github.io/handboo
 Models and datasets are dependencies too. A component that runs an open-weight model or calls a
 hosted one records the model's source, version and licence and the evaluation that approved it, pins
 the version in the release manifest (Section 25.2.4) and follows the provider's deprecation and
-security notices as it follows package advisories. NIST SP 800-218A, the community profile of the
+security notices as it follows package advisories. [NIST SP 800-218A]{source=nist-2024-secure-software-development}, the community profile of the
 Secure Software Development Framework for generative AI and dual-use foundation models, lists the
 additional practices for teams that train, fine-tune or adapt models.
 
@@ -599,7 +599,7 @@ the reviewed source code by the defined pipeline, without tampering.
 through review (Section 17.3); builds on managed, ephemeral infrastructure from version-controlled
 definitions; dependency retrieval from trusted registries or internal mirrors, with protection against
 dependency confusion; signed artifacts and verification of signatures at deployment; provenance
-attestations recording how each artifact was built, as described by frameworks such as SLSA (a labelled
+attestations recording how each artifact was built, as described by frameworks such as [SLSA]{source=slsa-spec} (a labelled
 example); and minimal permissions for pipeline credentials (Chapter 21).
 
 **Why it is needed.** Supply-chain attacks target the build because one compromised pipeline or package
@@ -660,7 +660,7 @@ Verification standards produce evidence for controls that the enterprise has map
 
 **Definition.** An application security verification standard is a catalogue of testable security
 requirements for applications, organized by area and by level of assurance. The OWASP Application Security
-Verification Standard (ASVS), version 5.0.0, is the most widely used open example.
+Verification Standard ([ASVS]{source=owasp-2025-application-security-verification}), version 5.0.0, is the most widely used open example.
 
 **Purpose.** It gives teams a shared, detailed definition of "secure enough" that can be used for
 requirements, design checklists, testing and assessment.
@@ -703,14 +703,14 @@ conformance, complemented by manual testing where automation cannot reach.
 (Section 18.6 and Section 18.5); unit and component tests for security requirements, such as access-control
 matrices and input validation (Section 18.4); dynamic application security testing of running components in test environments, authenticated so that the scanner reaches the screens and operations behind the login;
 periodic manual testing and penetration testing for business-logic flaws and chained attacks, guided by
-references such as the OWASP Web Security Testing Guide; and traceability from requirement identifiers to
+references such as the [OWASP Web Security Testing Guide]{source=owasp-wstg-4-2}; and traceability from requirement identifiers to
 tests and their results. Security testing across systems is covered in the *Solutions Architecture
 Handbook*, [Section 13.5](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html#sec_13_5).
 
 **Why it is needed.** Point-in-time assessments are out of date after the next release. Evidence generated by
 every build stays current and costs little to produce once the checks exist.
 
-**Example.** The checkout's architecture decisions record ASVS level 2 for all customer-facing components and
+**Example.** The checkout's architecture decisions record [ASVS]{source=owasp-2025-application-security-verification} level 2 for all customer-facing components and
 level 3 for Payment. Each component's repository contains a tailoring file listing applicable requirements
 and where each is met. About sixty percent of the applicable requirements are verified by automated tests
 or pipeline checks, with requirement identifiers in test names; the remainder are covered by an annual
@@ -727,8 +727,8 @@ audit, and they give customers and auditors evidence that the people writing the
 avoid the common weaknesses.
 
 **What it includes.** A standard chosen per language and kind of system and stated in the
-repository, such as the SEI CERT coding standards for languages like C, C++ and Java, or the OWASP
-Top 10 and the OWASP Application Security Verification Standard for web applications and APIs,
+repository, such as the [SEI CERT coding standards]{source=sei-cert-coding-standards} for languages like C, C++ and Java, or the OWASP
+Top 10 and the OWASP [Application Security Verification Standard]{source=owasp-2025-application-security-verification} for web applications and APIs,
 tailored to what the team actually builds. Rules of the standard turned into linter and
 static-analysis rules wherever possible (Section 17.4), with the remaining rules in the review
 checklist. Onboarding training before a developer's first change to a security-relevant component,
@@ -744,7 +744,7 @@ at almost no cost. Customer contracts and security questionnaires increasingly r
 be qualified in secure development and to follow a named standard; without a stated standard and
 training records, a team cannot show either, however good its code is.
 
-**Example.** The checkout's teams adopted the OWASP Top 10 and the ASVS as their web standard and
+**Example.** The checkout's teams adopted the [OWASP Top 10]{source=owasp-top-10-2025} and the ASVS as their web standard and
 mapped each Top 10 category to the linter rules, library choices and review questions that address
 it. Every new developer completes a half-day course built from the checkout's own threat models
 before their first change to Payment or the Order API, and the payment team's security champion
@@ -765,7 +765,7 @@ depend on the component informed of their exposure, as security agreements commo
 composition analysis and authenticated dynamic scans; penetration-test reports; dependency
 advisories matched against the SBOM (Section 18.6.3); and a published security contact for external
 reporters. A severity rating for each confirmed finding using the Common Vulnerability Scoring
-System (CVSS), with the version used recorded and the score adjusted for the component's real
+System ([CVSS]{source=cvss-4-0}), with the version used recorded and the score adjusted for the component's real
 exposure. Remediation targets per severity, such as days for critical and weeks for medium findings,
 tracked like any other objective. A disclosure step that informs affected customers promptly, or
 publishes the vulnerability with its CVSS rating in a place they can reach, stating the affected
@@ -794,7 +794,7 @@ a team can provide for each.
 | Obligation in the clause | Practice | Where covered | Evidence |
 | :--- | :--- | :--- | :--- |
 | Developers are qualified and trained in secure development | Role-based training, refreshed and based on real findings; security champions | 18.7.4 | Training records per developer; champion roster |
-| Secure coding practices are always applied, such as the OWASP Top 10 or SEI CERT | Adopted secure coding standard, enforced by rules and review | 18.2, 18.3, 18.7.4 | Coding standard in the repository; analyser rule set; review checklist |
+| Secure coding practices are always applied, such as the [OWASP Top 10]{source=owasp-top-10-2025} or SEI CERT | Adopted secure coding standard, enforced by rules and review | 18.2, 18.3, 18.7.4 | Coding standard in the repository; analyser rule set; review checklist |
 | Threat modeling is applied to applications and systems | Component threat models updated with each change that affects trust boundaries | 18.1 | Threat models in the repository; abuse cases with tests |
 | Static source code analysis is performed | Static analysis in every pipeline run, with blocking rules | 17.4, 18.7.3 | Pipeline results per build; open findings with owners |
 | Penetration tests are performed | Periodic manual testing by people independent of the team | 18.7.3 | Penetration-test reports and remediation records |
@@ -838,7 +838,7 @@ customer's saved cards by changing an identifier.
 | Data protection | No card data in the system; provider tokens only; redaction of tokens in logs and traces |
 | Secrets | Provider credentials from the secret store via workload identity, rotated automatically |
 | Supply chain | Provider SDK pinned, scanned and covered by SBOM; signed images |
-| Verification | ASVS level 3 for Payment; requirement identifiers in tests; penetration test before launch |
+| Verification | [ASVS]{source=owasp-2025-application-security-verification} level 3 for Payment; requirement identifiers in tests; penetration test before launch |
 
 : Security design for saved payment methods
 
@@ -898,7 +898,7 @@ new provider features without design changes.
 - Threats become abuse cases with acceptance criteria and tests in the backlog.
 - A named secure coding standard is enforced through tools and reviews, and developers' secure-development training is recorded.
 - Static analysis, software composition analysis and authenticated dynamic scans run in the pipeline, with periodic penetration tests.
-- Vulnerabilities are rated with CVSS, fixed within targets per severity and disclosed to affected customers.
+- Vulnerabilities are rated with [CVSS]{source=cvss-4-0}, fixed within targets per severity and disclosed to affected customers.
 - Untrusted input is parsed into validated types with size and depth limits and no polymorphic deserialization.
 :::
 
@@ -934,36 +934,57 @@ new provider features without design changes.
 
 ## 18.10 Further Reading
 
-- Dan Bergh Johnsson, Daniel Deogun and Daniel Sawano, *Secure by Design* (2019): domain primitives,
+<!-- library:further-reading ch18 -->
+- Johnsson, D. B., Deogun, D. and Sawano, D. *Secure by Design*. Manning, 2019. Domain primitives,
   secure entities and validation order.
-- Izar Tarandach and Matthew J. Coles, *Threat Modeling: A Practical Guide for Development Teams* (2020):
-  system modeling, threat identification methods and continuous threat modeling.
-- OWASP, *Application Security Verification Standard* 5.0.0 (2025): verification requirements and levels.
-- Neil Madden, *API Security in Action* (2020): tokens, authorization and securing service-to-service
-  calls.
-- Prabath Siriwardena and Nuwan Dias, *Microservices Security in Action* (2020): identity propagation and
-  securing communication between services.
-- Tanya Janca, *Alice and Bob Learn Application Security* (2020): secure coding and secure development
-  practices.
-- William Stallings, *Cryptography and Network Security*, 8th edition (2023): cryptographic algorithms and
-  protocols.
-- OWASP, *Web Security Testing Guide* 4.2 (2020): testing techniques for web applications.
-- OWASP, *OWASP Top 10:2025* (2025): the current list of the most critical web application security
-  risks, used as review prompts in Section 18.1.
-- Prabath Siriwardena, *OpenID Connect in Action* (2023): tokens, flows and claims that an
+- Tarandach, I. and Coles, M. J. *Threat Modeling: A Practical Guide for Development Teams*.
+  O'Reilly, 2020. System modeling, threat identification methods and continuous threat modeling.
+- OWASP. *Application Security Verification Standard*, version 5.0. 2025. Verification requirements
+  and levels.
+- Madden, N. *API Security in Action*. Manning, 2020. Tokens, authorization and securing
+  service-to-service calls.
+- Siriwardena, P. and Dias, N. *Microservices Security in Action*. Manning, 2020. Identity
+  propagation and securing communication between services.
+- Janca, T. *Alice and Bob Learn Application Security*. Wiley, 2020. Secure coding and secure
+  development practices.
+- Stallings, W. *Cryptography and Network Security: Principles and Practice*, 8th ed. Pearson, 2023.
+  Cryptographic algorithms and protocols.
+- OWASP Foundation. *OWASP Web Security Testing Guide*, version 4.2. OWASP, 2020. Testing techniques
+  for web applications.
+- OWASP Foundation. *OWASP Top 10:2025*. OWASP, 2025. The current list of the most critical web
+  application security risks, used as review prompts in Section 18.1.
+- Siriwardena, P. *OpenID Connect in Action*. Manning, 2023. Tokens, flows and claims that an
   application consumes from an identity provider.
-- Justin Richer and Antonio Sanso, *OAuth 2 in Action* (2017): delegated authorization, scopes and
+- Richer, J. and Sanso, A. *OAuth 2 in Action*. Manning, 2017. Delegated authorization, scopes and
   token handling from the client and resource-server side.
-- Regulation (EU) 2024/2847, *Cyber Resilience Act* (2024): essential requirements for products with digital elements,
+- Regulation (EU) 2024/2847 on horizontal cybersecurity requirements for products with digital
+  elements (Cyber Resilience Act). Essential requirements for products with digital elements,
   including secure by default configuration and vulnerability handling.
-- *Solutions Architecture Handbook*, [Chapter 13](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html): security architecture across systems, including identity,
-  trust boundaries, vulnerability management and privacy engineering.
-- This chapter in the security trilogy: *Security Architecture Handbook*, [Section 1.2, Security at Enterprise, Solution and Software Level]({SEC:1.2}).
-- Section 18.1 in the security trilogy: *Secure Software Delivery Handbook*, [Section 1.4, Secure by Design and by Default]({SSD:1.4}).
-- Section 18.2 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 5, Secure Coding Practices]({SSD:5}).
-- Section 18.3 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 5, Secure Coding Practices]({SSD:5}) and [Chapter 7, Static and Composition Analysis]({SSD:7}).
-- Section 18.4 in the security trilogy: *Security Architecture Handbook*, [Chapter 6, Identity Architecture]({SEC:6}) and [Chapter 7, Authorization and Access Governance]({SEC:7}).
-- Section 18.5 in the security trilogy: *Security Architecture Handbook*, [Chapter 9, Workload and Machine Identity]({SEC:9}) and [Chapter 15, Cryptography and Key Management]({SEC:15}).
-- Section 18.6 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 11, Software Supply Chain Threats]({SSD:11}), [Chapter 12, Dependency Management]({SSD:12}) and [Chapter 14, SBOM, VEX and Transparency]({SSD:14}).
-- Section 18.7 in the security trilogy: *Secure Software Delivery Handbook*, [Section 3.2, Requirements in the Backlog and the Definition of Done]({SSD:3.2}), [Chapter 20, Vulnerability Management for Software]({SSD:20}) and [Chapter 21, Product Security Incident Response and Disclosure]({SSD:21}).
-- Section 18.5 in the data trilogy: *Data Engineering Handbook*, [Section 17.2, Envelope Encryption with Key Services]({DE:17.2}).
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, [Chapter
+  13](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html):
+  security architecture across systems, including identity, trust boundaries, vulnerability
+  management and privacy engineering.
+- This chapter in the security trilogy: *Security Architecture Handbook*, [Section 1.2, Security at
+  Enterprise, Solution and Software Level]({SEC:1.2}).
+- Section 18.1 in the security trilogy: *Secure Software Delivery Handbook*, [Section 1.4, Secure by
+  Design and by Default]({SSD:1.4}).
+- Section 18.2 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 5, Secure
+  Coding Practices]({SSD:5}).
+- Section 18.3 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 5, Secure
+  Coding Practices]({SSD:5}) and [Chapter 7, Static and Composition Analysis]({SSD:7}).
+- Section 18.4 in the security trilogy: *Security Architecture Handbook*, [Chapter 6, Identity
+  Architecture]({SEC:6}) and [Chapter 7, Authorization and Access Governance]({SEC:7}).
+- Section 18.5 in the security trilogy: *Security Architecture Handbook*, [Chapter 9, Workload and
+  Machine Identity]({SEC:9}) and [Chapter 15, Cryptography and Key Management]({SEC:15}).
+- Section 18.6 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 11, Software
+  Supply Chain Threats]({SSD:11}), [Chapter 12, Dependency Management]({SSD:12}) and [Chapter 14,
+  SBOM, VEX and Transparency]({SSD:14}).
+- Section 18.7 in the security trilogy: *Secure Software Delivery Handbook*, [Section 3.2,
+  Requirements in the Backlog and the Definition of Done]({SSD:3.2}), [Chapter 20, Vulnerability
+  Management for Software]({SSD:20}) and [Chapter 21, Product Security Incident Response and
+  Disclosure]({SSD:21}).
+- Section 18.5 in the data trilogy: *Data Engineering Handbook*, [Section 17.2, Envelope Encryption
+  with Key Services]({DE:17.2}).

@@ -815,17 +815,23 @@ revision followed by renaming in code.
 
 ## 8.9 Further Reading
 
-- Eric Evans, *Domain-Driven Design: Tackling Complexity in the Heart of Software* (2003): the
-  original description of ubiquitous language, bounded contexts, context mapping and core domain.
-- Vlad Khononov, *Learning Domain-Driven Design* (2022): subdomain types, bounded contexts,
+<!-- library:further-reading ch08 -->
+- Evans, E. *Domain-Driven Design: Tackling Complexity in the Heart of Software*. Addison-Wesley,
+  2003. The original description of ubiquitous language, bounded contexts, context mapping and core
+  domain.
+- Khononov, V. *Learning Domain-Driven Design*. O’Reilly, 2022. Subdomain types, bounded contexts,
   integration patterns and the mapping from strategic design to architecture.
-- Vaughn Vernon, *Implementing Domain-Driven Design* (2013): context mapping and integration of
-  bounded contexts in practice.
-- Alberto Brandolini, *Introducing EventStorming* (Leanpub): the event-storming technique and its
-  levels.
-- Vaughn Vernon, *Domain-Driven Design Distilled* (2016): a short introduction to subdomains,
-  bounded contexts, context mapping and event storming.
-- Evelyn van Kelle, Gien Verschatse and Kenny Baas-Schwegler, *Collaborative Software Design* (2024): facilitating
-  modelling sessions and the decisions that come out of them.
-- *Solutions Architecture Handbook*, [Chapter 11](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html): decomposition and domain modeling at solution
-  level.
+- Vernon, V. *Implementing Domain-Driven Design*. Addison-Wesley, 2013. Context mapping and
+  integration of bounded contexts in practice.
+- Brandolini, A. *Introducing EventStorming*. Leanpub. The event-storming technique and its levels.
+- Vernon, V. *Domain-Driven Design Distilled*. Addison-Wesley, 2016. A short introduction to
+  subdomains, bounded contexts, context mapping and event storming.
+- van Kelle, E., Verschatse, G. and Baas-Schwegler, K. *Collaborative Software Design: How to
+  Facilitate Domain Modeling Decisions*. Manning, 2024. Recommended reading. Facilitating modelling
+  sessions and the decisions that come out of them.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, [Chapter
+  11](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html):
+  decomposition and domain modeling at solution level.

@@ -95,7 +95,7 @@ know where a change belongs and what it may depend on; operators need deployment
 modes and runbooks; security reviewers need trust boundaries and data flows; product owners need to
 know what is expensive to change. For each concern, a viewpoint names the structure, the notation
 and the level of detail that answers it, so that two views built with the same viewpoint can be
-compared. The ISO/IEC/IEEE 42010 standard formalizes these terms; most teams need only the idea,
+compared. The [ISO/IEC/IEEE 42010]{source=iso-iec-ieee-42010} standard formalizes these terms; most teams need only the idea,
 not the full apparatus. A concern that no view answers is a gap; a view that answers no concern is
 a candidate for deletion.
 
@@ -302,7 +302,7 @@ duplicated" becomes integrity and idempotency, and "campaign traffic" becomes el
 implicit expectations such as security and maintainability that nobody states but everyone
 assumes. Keep the driving list short, typically three to seven, and rank it: a characteristic that
 is not ranked will lose silently to one that is. Characteristics come in operational, structural and
-cross-cutting kinds; all three can be architectural. A standard quality model, such as ISO/IEC 25010,
+cross-cutting kinds; all three can be architectural. A standard quality model, such as [ISO/IEC 25010]{source=iso-iec-25010},
 serves as a checklist of candidates, so that implicit characteristics are considered before they
 are discarded (Appendix G).
 
@@ -782,20 +782,28 @@ each part of it answers a question that a named stakeholder asked.
 
 ## 1.8 Further Reading
 
-- Len Bass, Paul Clements and Rick Kazman, *Software Architecture in Practice*, 4th edition (2022):
-  structures, views, quality attributes and architecturally significant requirements.
-- Mark Richards and Neal Ford, *Fundamentals of Software Architecture* (2020): architecture
+<!-- library:further-reading ch01 -->
+- Bass, L., Clements, P. and Kazman, R. *Software Architecture in Practice*, 4th ed. Addison-Wesley,
+  2021. Structures, views, quality attributes and architecturally significant requirements.
+- Richards, M. and Ford, N. *Fundamentals of Software Architecture*. O’Reilly, 2020. Architecture
   characteristics, their identification and the view that everything is a trade-off.
-- Raju Gandhi, Mark Richards and Neal Ford, *Head First Software Architecture* (2023): an accessible
-  introduction to characteristics, decisions and trade-offs.
-- Simon Brown, *Software Architecture for Developers*, volume 2 (2019): just enough up-front design
-  and lightweight architecture practice in delivery teams.
-- Gregor Hohpe, *The Software Architect Elevator* (2020): architecture as decisions and options,
-  and the cost of change.
-- Mark Richards and Neal Ford, *Fundamentals of Software Architecture*, 2nd edition (2025): the
-  updated edition of the characteristics, trade-off and style catalogue used in this chapter.
-- Christian Ciceri, Dave Farley, Neal Ford, Andrew Harmel-Law, Michael Keeling, Carola Lilienthal,
-  João Rosa, Alexander von Zitzewitz, René Weiss and Eoin Woods, *Software Architecture Metrics*
-  (2022): case studies of measuring architecture characteristics and their drift.
-- *Solutions Architecture Handbook*, Chapters [1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch01-architecture-requirements.html) and [3](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch03-architecture-decisions.html): requirements, quality-attribute scenarios and
-  architecture decisions at solution level.
+- Gandhi, R., Richards, M. and Ford, N. *Head First Software Architecture*. O’Reilly, 2023. An
+  accessible introduction to characteristics, decisions and trade-offs.
+- Brown, S. *Software Architecture for Developers, Volume 2: Visualise, Document and Explore Your
+  Software Architecture*. Leanpub, 2019. Just enough up-front design and lightweight architecture
+  practice in delivery teams.
+- Hohpe, G. *The Software Architect Elevator*. O'Reilly Media, 2020. Architecture as decisions and
+  options, and the cost of change.
+- Richards, M. and Ford, N. *Fundamentals of Software Architecture*, 2nd ed. O'Reilly Media, 2025.
+  The updated edition of the characteristics, trade-off and style catalogue used in this chapter.
+- Ciceri, C., Farley, D., Ford, N., Harmel-Law, A., Keeling, M., Lilienthal, C., Rosa, J., von
+  Zitzewitz, A., Weiss, R. and Woods, E. *Software Architecture Metrics*. O’Reilly, 2022. Case
+  studies of measuring architecture characteristics and their drift.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, Chapters
+  [1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch01-architecture-requirements.html)
+  and
+  [3](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch03-architecture-decisions.html):
+  requirements, quality-attribute scenarios and architecture decisions at solution level.

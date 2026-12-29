@@ -814,18 +814,25 @@ question "which force does this pattern still balance?"
 
 ## 7.9 Further Reading
 
-- Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides, *Design Patterns: Elements of Reusable
-  Object-Oriented Software* (1994): the original catalogue of object design patterns.
-- Martin Fowler, *Patterns of Enterprise Application Architecture* (2002): domain logic, data
-  source, distribution and offline concurrency patterns.
-- Frank Buschmann, Regine Meunier, Hans Rohnert, Peter Sommerlad and Michael Stal,
-  *Pattern-Oriented Software Architecture, Volume 1* (1996): architectural patterns, including
+<!-- library:further-reading ch07 -->
+- Gamma, E., Helm, R., Johnson, R. and Vlissides, J. *Design Patterns: Elements of Reusable
+  Object-Oriented Software*. Addison-Wesley, 1994. The original catalogue of object design patterns.
+- Fowler, M. *Patterns of Enterprise Application Architecture*. Addison-Wesley, 2002. Domain logic,
+  data source, distribution and offline concurrency patterns.
+- Buschmann, F., Meunier, R., Rohnert, H., Sommerlad, P. and Stal, M. *Pattern-Oriented Software
+  Architecture, Volume 1: A System of Patterns*. Wiley, 1996. Architectural patterns, including
   broker, layers and pipes and filters.
-- Douglas C. Schmidt, Michael Stal, Hans Rohnert and Frank Buschmann, *Pattern-Oriented Software
-  Architecture, Volume 2* (2000): reactor, proactor, half-sync/half-async, active object and other
-  concurrency patterns.
-- Frank Buschmann, Kevlin Henney and Douglas C. Schmidt, *Pattern-Oriented Software Architecture,
-  Volume 4* (2007): a pattern language for distributed computing.
-- Gregor Hohpe and Bobby Woolf, *Enterprise Integration Patterns* (2003): messaging endpoints and
-  channels.
-- *Solutions Architecture Handbook*, [Chapter 11](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html): application architecture at solution level.
+- Schmidt, D. C., Stal, M., Rohnert, H. and Buschmann, F. *Pattern-Oriented Software Architecture,
+  Volume 2: Patterns for Concurrent and Networked Objects*. Wiley, 2000. Reactor, proactor,
+  half-sync/half-async, active object and other concurrency and networking patterns.
+- Buschmann, F., Henney, K. and Schmidt, D. C. *Pattern-Oriented Software Architecture, Volume 4: A
+  Pattern Language for Distributed Computing*. Wiley, 2007. A pattern language for distributed
+  computing.
+- Hohpe, G. and Woolf, B. *Enterprise Integration Patterns*. Addison-Wesley, 2003. Messaging
+  endpoints and channels.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, [Chapter
+  11](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html):
+  application architecture at solution level.

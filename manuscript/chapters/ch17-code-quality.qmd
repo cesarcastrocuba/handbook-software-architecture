@@ -951,28 +951,36 @@ first week, against three weeks before.
 
 ## 17.9 Further Reading
 
-- Martin Fowler, *Refactoring: Improving the Design of Existing Code* (1999): the refactoring catalogue
-  and code smells. The second edition (2018) revises the catalogue.
-- Robert C. Martin, *Clean Code* (2008): naming, functions, comments and formatting.
-- Robert C. Martin, *The Clean Coder* (2011): professional responsibility, estimation and saying no.
-- David Thomas and Andrew Hunt, *The Pragmatic Programmer*, 20th anniversary edition (2019): broken
-  windows, ownership and continuous learning.
-- Titus Winters, Tom Manshreck and Hyrum Wright, *Software Engineering at Google* (2020): style guides,
-  code review and static analysis at scale.
-- Thomas J. McCabe, "A Complexity Measure", *IEEE Transactions on Software Engineering* SE-2(4)
-  (1976): the definition of cyclomatic complexity.
-- G. Ann Campbell, *Cognitive Complexity* (SonarSource white paper, 2018): a readability-oriented
-  complexity measure.
-- Alberto Savoia and Bob Evans, the CRAP metric and the Crap4j tool (2007): change risk from
-  complexity and coverage.
-- Shyam R. Chidamber and Chris F. Kemerer, "A Metrics Suite for Object Oriented Design", *IEEE
-  Transactions on Software Engineering* 20(6) (1994): coupling, cohesion and inheritance metrics.
-- Adam Tornhill, *Your Code as a Crime Scene*, 2nd edition (2024): hotspots, change coupling and
-  other metrics from version-control history.
-- John Ousterhout, *A Philosophy of Software Design*, 2nd edition (2021): deep modules, interface
-  comments and complexity.
-- Gergely Orosz, *The Software Engineer's Guidebook* (2024): code review, ownership and professional
-  practice across career levels.
-- Christian Ciceri et al., *Software Architecture Metrics* (2022): metrics for modularity, coupling
-  and delivery used in architecture reviews.
-- Section 17.3 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 6, Secure Code Review]({SSD:6}).
+<!-- library:further-reading ch17 -->
+- Fowler, M. *Refactoring: Improving the Design of Existing Code*. Addison-Wesley, 1999. The
+  refactoring catalogue and code smells. The second edition (2018) revises the catalogue.
+- Martin, R. C. *Clean Code: A Handbook of Agile Software Craftsmanship*. Prentice Hall, 2008.
+  Naming, functions, comments and formatting.
+- Martin, R. C. *The Clean Coder: A Code of Conduct for Professional Programmers*. Prentice Hall,
+  2011. Professional responsibility, estimation and saying no.
+- Thomas, D. and Hunt, A. *The Pragmatic Programmer*, 20th anniversary ed. Addison-Wesley, 2019.
+  Broken windows, ownership and continuous learning.
+- Winters, T., Manshreck, T. and Wright, H. *Software Engineering at Google*. O'Reilly Media, 2020.
+  Style guides, code review and static analysis at scale.
+- McCabe, T. J. “A Complexity Measure.” *IEEE Transactions on Software Engineering* SE-2(4), 1976,
+  pp. 308–320. The definition of cyclomatic complexity.
+- Campbell, G. A. *Cognitive Complexity: A New Way of Measuring Understandability*. SonarSource
+  white paper, 2018. A readability-oriented complexity measure.
+- Savoia, A. and Evans, B. *CRAP metric and Crap4j*. 2007. Change risk from complexity and coverage.
+- Chidamber, S. R. and Kemerer, C. F. “A Metrics Suite for Object Oriented Design.” *IEEE
+  Transactions on Software Engineering* 20(6), 1994, pp. 476–493. Coupling, cohesion and inheritance
+  metrics.
+- Tornhill, A. *Your Code as a Crime Scene*, 2nd ed. Pragmatic Bookshelf, 2024. Hotspots, change
+  coupling and other metrics from version-control history.
+- Ousterhout, J. *A Philosophy of Software Design*, 2nd ed. Yaknyam Press, 2021. Deep modules,
+  interface comments and complexity.
+- Orosz, G. *The Software Engineer’s Guidebook*. Pragmatic Engineer, 2024. Code review, ownership
+  and professional practice across career levels.
+- Ciceri, C., Farley, D., Ford, N., Harmel-Law, A., Keeling, M., Lilienthal, C., Rosa, J., von
+  Zitzewitz, A., Weiss, R. and Woods, E. *Software Architecture Metrics*. O’Reilly, 2022. Metrics
+  for modularity, coupling and delivery used in architecture reviews.
+
+<!-- /library -->
+
+- Section 17.3 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 6, Secure Code
+  Review]({SSD:6}).

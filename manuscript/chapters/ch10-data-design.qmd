@@ -856,22 +856,35 @@ released with expand-and-contract without downtime.
 
 ## 10.10 Further Reading
 
-- Martin Kleppmann, *Designing Data-Intensive Applications* (2017): data models, storage engines,
-  transactions and isolation anomalies, replication, and derived data.
-- Martin Fowler, *Patterns of Enterprise Application Architecture* (2002): data mapper, unit of work,
-  identity map, lazy load and offline concurrency.
-- Vlad Khononov, *Learning Domain-Driven Design* (2022): event-sourced domain models and CQRS.
-- Scott W. Ambler and Pramod J. Sadalage, *Refactoring Databases* (2006): evolutionary schema changes
-  and transition periods.
-- Greg Young, *Versioning in an Event Sourced System* (Leanpub): techniques for evolving events.
-- Martin Kleppmann and Chris Riccomini, *Designing Data-Intensive Applications*, 2nd edition (2026):
-  the revised edition, covering storage engines, replication, transactions and stream processing.
-- Alex Petrov, *Database Internals* (2019): how storage engines and distributed databases work,
-  behind the choices of Section 10.1.
-- *Solutions Architecture Handbook*, [Chapter 9](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch09-data-architecture.html): data architecture across systems, including data
-  platforms, governance and analytics.
-- Section 10.1 in the data trilogy: *Data Architecture Handbook*, [Section 3.1, Access Patterns First]({DA:3.1}) and [Section 3.2, The Families of Databases]({DA:3.2}).
-- Section 10.2 in the data trilogy: *Data Engineering Handbook*, [Section 3.3, Mappers and Query Builders]({DE:3.3}).
-- Section 10.3 in the data trilogy: *Data Architecture Handbook*, [Section 10.3, Consistency Models and Consensus]({DA:10.3}).
-- Section 10.6 in the data trilogy: *Data Architecture Handbook*, [Section 8.5, In-Memory Databases and Caches]({DA:8.5}).
-- Section 10.7 in the data trilogy: *Data Engineering Handbook*, [Section 3.4, Schema Migrations]({DE:3.4}) and [Section 2.5, Schemas and Registries]({DE:2.5}).
+<!-- library:further-reading ch10 -->
+- Kleppmann, M. *Designing Data-Intensive Applications*. O’Reilly, 2017. Data models, storage
+  engines, transactions and isolation anomalies, replication, and derived data.
+- Fowler, M. *Patterns of Enterprise Application Architecture*. Addison-Wesley, 2002. Data mapper,
+  unit of work, identity map, lazy load and offline concurrency.
+- Khononov, V. *Learning Domain-Driven Design*. O’Reilly, 2022. Event-sourced domain models and
+  CQRS.
+- Ambler, S. and Sadalage, P. *Refactoring Databases: Evolutionary Database Design*. Addison-Wesley,
+  2006. Evolutionary schema changes and transition periods.
+- Young, G. *Versioning in an Event Sourced System*. Leanpub. Recommended reading. Techniques for
+  evolving events.
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
+  2026. The revised edition, covering storage engines, replication, transactions and stream
+  processing.
+- Petrov, A. *Database Internals*. O’Reilly, 2019. How storage engines and distributed databases
+  work, behind the choices of Section 10.1.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, [Chapter
+  9](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch09-data-architecture.html):
+  data architecture across systems, including data platforms, governance and analytics.
+- Section 10.1 in the data trilogy: *Data Architecture Handbook*, [Section 3.1, Access Patterns
+  First]({DA:3.1}) and [Section 3.2, The Families of Databases]({DA:3.2}).
+- Section 10.2 in the data trilogy: *Data Engineering Handbook*, [Section 3.3, Mappers and Query
+  Builders]({DE:3.3}).
+- Section 10.3 in the data trilogy: *Data Architecture Handbook*, [Section 10.3, Consistency Models
+  and Consensus]({DA:10.3}).
+- Section 10.6 in the data trilogy: *Data Architecture Handbook*, [Section 8.5, In-Memory Databases
+  and Caches]({DA:8.5}).
+- Section 10.7 in the data trilogy: *Data Engineering Handbook*, [Section 3.4, Schema
+  Migrations]({DE:3.4}) and [Section 2.5, Schemas and Registries]({DE:2.5}).

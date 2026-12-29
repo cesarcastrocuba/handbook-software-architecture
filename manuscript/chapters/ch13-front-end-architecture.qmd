@@ -92,12 +92,12 @@ data-fetching rules are documented so that developers know which applies where.
 
 | Library | Meta-frameworks with server rendering | Notes |
 | :--- | :--- | :--- |
-| Angular | Angular with server-side rendering | Complete framework with routing, forms and dependency injection |
-| React | Next.js, React Router (formerly Remix) | Server components in recent versions |
-| Solid | SolidStart | Fine-grained reactivity |
-| Svelte | SvelteKit | Compiler-based |
-| Vue | Nuxt | Progressive adoption from single components |
-| Several libraries | Astro | Static pages with islands of interactivity |
+| [Angular]{product=angular} | [Angular]{product=angular} with server-side rendering | Complete framework with routing, forms and dependency injection |
+| [React]{product=react} | [Next.js]{product=nextjs}, [React Router]{product=react-router} (formerly Remix) | Server components in recent versions |
+| [Solid]{product=solid} | [SolidStart]{product=solidstart} | Fine-grained reactivity |
+| [Svelte]{product=svelte} | [SvelteKit]{product=sveltekit} | Compiler-based |
+| [Vue]{product=vue} | [Nuxt]{product=nuxt} | Progressive adoption from single components |
+| Several libraries | [Astro]{product=astro} | Static pages with islands of interactivity |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -614,9 +614,9 @@ status; and, for collaborative data, conflict-free replicated data types where t
 
 | Kind | Examples |
 | :--- | :--- |
-| Libraries of conflict-free replicated data types | Automerge, Yjs |
-| Sync engines between a local and a server database | ElectricSQL, PowerSync |
-| Local databases with synchronization on mobile | Couchbase Lite, Realm and its successors, SQLite with a sync layer |
+| Libraries of conflict-free replicated data types | [Automerge]{product=automerge}, [Yjs]{product=yjs} |
+| Sync engines between a local and a server database | [ElectricSQL]{product=electricsql}, [PowerSync]{product=powersync} |
+| Local databases with synchronization on mobile | [Couchbase Lite]{product=couchbase-lite}, [Realm]{product=realm} and its successors, [SQLite]{product=sqlite} with a sync layer |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -712,7 +712,7 @@ budgets and field data, a team discovers the problem when conversion rates drop.
 ### 13.7.2 Accessibility by Design
 
 **Definition.** Accessibility by design means building interfaces that people with disabilities can
-perceive, operate and understand, following the Web Content Accessibility Guidelines (WCAG), and making
+perceive, operate and understand, following the [Web Content Accessibility Guidelines]{source=w3c-2023-web-content-accessibility} (WCAG), and making
 that a property of the architecture rather than of individual screens.
 
 **Purpose.** It makes the product usable by everyone, meets legal obligations in many jurisdictions and
@@ -729,7 +729,7 @@ testing with keyboards and screen readers for the rest. The current version of t
 Accessibility built into components and checked continuously is cheap and durable.
 
 In the European Union, accessibility has become a legal requirement for many consumer services. The
-European Accessibility Act, Directive (EU) 2019/882, applies since 28 June 2025 to e-commerce, banking
+[European Accessibility Act]{source=eu-directive-2019-882}, Directive (EU) 2019/882, applies since 28 June 2025 to e-commerce, banking
 services, electronic books, passenger transport services and other areas, whether or not the provider
 is based in the Union. Microenterprises that provide services are exempt. The harmonized standard EN
 301 549 refers to WCAG for web content. National authorities can enforce the rules, and consumers can
@@ -882,20 +882,27 @@ enforced and the build pipeline was split by feature tests.
 
 ## 13.10 Further Reading
 
-- Luca Mezzalira, *Building Micro-Frontends* (2021): principles, composition approaches and
+<!-- library:further-reading ch13 -->
+- Mezzalira, L. *Building Micro-Frontends*. O’Reilly, 2021. Principles, composition approaches and
   organizational aspects of micro-frontends.
-- Ilya Grigorik, *High Performance Browser Networking* (2013): networking fundamentals that determine web
-  performance.
-- Jenifer Tidwell, *Designing Interfaces*, 2nd edition (2011): interaction design patterns; complementary
-  to the architectural view of this chapter.
-- W3C, *Web Content Accessibility Guidelines (WCAG) 2.2* (2023): the accessibility success criteria
+- Grigorik, I. *High Performance Browser Networking*. O’Reilly, 2013. Networking fundamentals that
+  determine web performance.
+- Tidwell, J. *Designing Interfaces*, 2nd ed. O’Reilly, 2011. Interaction design patterns;
+  complementary to the architectural view of this chapter.
+- W3C. *Web Content Accessibility Guidelines (WCAG) 2.2*. 2023. The accessibility success criteria
   and conformance levels.
-- Sam Newman, *Building Microservices*, 2nd edition (2021): the backend-for-frontend pattern and user
-  interface decomposition.
-- *Solutions Architecture Handbook*, [Section 11.6](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_6): client application architecture at solution level.
-- This chapter in the security trilogy: *Security Architecture Handbook*, [Chapter 17, Application and API Security Architecture]({SEC:17}).
+- Newman, S. *Building Microservices*, 2nd ed. O'Reilly Media, 2021. The backend-for-frontend
+  pattern and user interface decomposition.
 - Directive (EU) 2019/882 on the accessibility requirements for products and services (European
   Accessibility Act). Applies from 28 June 2025.
 - Kleppmann, M., Wiggins, A., van Hardenberg, P. and McGranaghan, M. "Local-First Software: You Own
   Your Data, in Spite of the Cloud". Onward! 2019.
 - WebAssembly Community Group. "Wasm 3.0 Completed". webassembly.org, 17 September 2025.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, [Section
+  11.6](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_6):
+  client application architecture at solution level.
+- This chapter in the security trilogy: *Security Architecture Handbook*, [Chapter 17, Application
+  and API Security Architecture]({SEC:17}).

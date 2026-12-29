@@ -806,19 +806,28 @@ evidence that would justify further splitting.
 
 ## 11.9 Further Reading
 
-- Sam Newman, *Building Microservices*, 2nd edition (2021): service boundaries, data ownership,
-  communication and the costs of microservices.
-- Sam Newman, *Monolith to Microservices* (2020): the strangler fig, branch by abstraction, parallel run
-  and patterns for splitting databases.
-- Neal Ford, Mark Richards, Pramod Sadalage and Zhamak Dehghani, *Software Architecture: The Hard
-  Parts* (2022): granularity disintegrators and integrators, data decomposition and distributed
-  transactions.
-- Chris Richardson, *Microservices Patterns* (2019): decomposition by business capability and
+<!-- library:further-reading ch11 -->
+- Newman, S. *Building Microservices*, 2nd ed. O'Reilly Media, 2021. Service boundaries, data
+  ownership, communication and the costs of microservices.
+- Newman, S. *Monolith to Microservices*. O'Reilly Media, 2019. The strangler fig, branch by
+  abstraction, parallel run and patterns for splitting databases.
+- Ford, N., Richards, M., Sadalage, P. and Dehghani, Z. *Software Architecture: The Hard Parts*.
+  O'Reilly Media, 2021. Granularity disintegrators and integrators, data decomposition and
+  distributed transactions.
+- Richardson, C. *Microservices Patterns*. Manning, 2019. Decomposition by business capability and
   subdomain, sagas and the database-per-service pattern.
-- Mark Richards, *Microservices Antipatterns and Pitfalls* (2016): common decomposition mistakes and
-  their remedies.
-- Nick Tune and Jean-Georges Perrin, *Architecture Modernization* (2024): aligning the decomposition
-  and incremental modernization of a legacy system with business strategy and team structure.
-- *Solutions Architecture Handbook*, Sections [11.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_1) and [18.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html#sec_18_1): decomposition and modernization across a
-  portfolio of systems.
-- Section 11.4 in the data trilogy: *Data Architecture Handbook*, [Section 10.4, Distributed Transactions and Sagas]({DA:10.4}).
+- Richards, M. *Microservices Antipatterns and Pitfalls*. O’Reilly, 2016. Common decomposition
+  mistakes and their remedies.
+- Tune, N. and Perrin, J.-G. *Architecture Modernization: Socio-Technical Alignment of Software,
+  Strategy, and Structure*. Manning, 2024. Aligning the decomposition and incremental modernization
+  of a legacy system with business strategy and team structure.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, Sections
+  [11.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_1)
+  and
+  [18.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html#sec_18_1):
+  decomposition and modernization across a portfolio of systems.
+- Section 11.4 in the data trilogy: *Data Architecture Handbook*, [Section 10.4, Distributed
+  Transactions and Sagas]({DA:10.4}).

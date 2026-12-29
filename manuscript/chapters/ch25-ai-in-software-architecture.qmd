@@ -148,7 +148,7 @@ operator; tool descriptions treated as part of the prompt contract and versioned
 the number of steps, tokens and elapsed time of each agent run; idempotency keys for tools that
 change state, because a model may call the same tool twice (Section 14.6.3); and an event per tool
 call in the telemetry, so that each decision can be reconstructed (Chapter 20). Open protocols that
-describe tools to models, such as the Model Context Protocol, are labelled examples of the same idea; a
+describe tools to models, such as the [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol}, are labelled examples of the same idea; a
 tool exposed through them is still an application use case with its own authorization.
 
 **Why it is needed.** A model that can call any function with any argument has the combined
@@ -260,9 +260,9 @@ exactly as for any user input (Section 18.3); no secrets or unnecessary personal
 with redaction before the call and a record of what is sent to which provider (Section 18.5);
 provider terms checked for retention and training use of the data sent; abuse cases for the feature,
 such as extracting other users' data or the system prompt, added to the threat model (Section 18.1)
-and to the evaluation set; and lists of common weaknesses used as review prompts: the OWASP Top 10
+and to the evaluation set; and lists of common weaknesses used as review prompts: the [OWASP Top 10]{source=owasp-top-10-2025}
 for LLM Applications, whose 2026 edition starts with prompt injection, sensitive information
-disclosure and excessive agency, and the OWASP Top 10 for Agentic Applications (2026) for components
+disclosure and excessive agency, and the [OWASP Top 10 for Agentic Applications]{source=ogsp-2025-owasp-top-10} (2026) for components
 that run agent loops. Where the organization adopts a security baseline for AI, such as ETSI EN 304
 223, which sets requirements for AI models and systems across design, development, deployment,
 maintenance and end of life, the team maps its controls to that baseline rather than keeping a list
@@ -719,10 +719,10 @@ execution (Section 21.2.6); the agent instruction files and specifications treat
 codebase; licensing and provenance checks for generated code where the tools or contracts require
 them; a decision record for the team's working agreements on methods and review (Section 25.4.7);
 and a periodic review of the measures in Section 25.5.2. The organization's frameworks reach the
-team as requirements on the features it builds: an AI management system following ISO/IEC 42001, a
+team as requirements on the features it builds: an AI management system following [ISO/IEC 42001]{source=iso-iec-42001}, a
 risk process following the NIST AI Risk Management Framework, impact assessments following ISO/IEC
-42005, and regulations such as the EU AI Act, under which people must, since August 2026, be told
-that they are interacting with an AI system unless it is obvious. NIST SP 800-218A adds
+42005, and regulations such as the [EU AI Act]{source=eu-regulation-2024-1689}, under which people must, since August 2026, be told
+that they are interacting with an AI system unless it is obvious. [NIST SP 800-218A]{source=nist-2024-secure-software-development} adds
 secure-development practices for teams that train or adapt models. Organization-wide AI policy, risk
 classification and regulatory obligations belong to governance across systems, covered in the
 *Solutions Architecture Handbook*,
@@ -887,44 +887,66 @@ reference for later changes, including the confirmed-action option the team is n
 
 ## 25.8 Further Reading
 
-- John Berryman and Albert Ziegler, *Prompt Engineering for LLMs* (2025): prompt structure, context
-  assembly and the design of applications around language models.
-- Olivier Caelen and Marie-Alice Blete, *Developing Apps with GPT-4 and ChatGPT* (2023): integrating
-  model interfaces into applications, structured outputs and application-level safeguards; the
-  products named are labelled examples.
-- Oswald Campesato, *Large Language Models for Developers* (2024): a prompt-based exploration of
-  language models and their use by developers.
-- Chip Huyen, *AI Engineering* (2025): evaluation, retrieval, agents and the engineering of
-  applications built on foundation models.
-- GitHub, "Spec-driven development with AI: Get started with a new open source toolkit" (GitHub
-  Blog, 2025): the specify, plan, tasks and implement flow, with Spec Kit as a labelled example.
-- Kent Beck, *Test-Driven Development: By Example* (2002): the test-first cycle that test-driven
-  work with agents builds on.
-- OWASP GenAI Security Project, *OWASP Top 10 for LLM Applications* (2026 edition) and *OWASP Top 10
+<!-- library:further-reading ch25 -->
+- Berryman, J. and Ziegler, A. *Prompt Engineering for LLMs*. O'Reilly Media, 2025. Prompt
+  structure, context assembly and the design of applications around language models.
+- Caelen, O. and Blete, M.-A. *Developing Apps with GPT-4 and ChatGPT*. O'Reilly Media, 2023.
+  Integrating model interfaces into applications, structured outputs and application-level
+  safeguards; the products named are labelled examples.
+- Campesato, O. *Large Language Models for Developers: A Prompt-Based Exploration*. Mercury Learning
+  and Information, 2024. A prompt-based exploration of language models and their use by developers.
+- Huyen, C. *AI Engineering: Building Applications with Foundation Models*. O'Reilly Media, 2025.
+  Evaluation, retrieval, agents and the engineering of applications built on foundation models.
+- GitHub. "Spec-driven development with AI: Get started with a new open source toolkit". 2025. The
+  specify, plan, tasks and implement flow, with Spec Kit as a labelled example.
+- Beck, K. *Test-Driven Development: By Example*. Addison-Wesley, 2002. The test-first cycle that
+  test-driven work with agents builds on.
+- OWASP GenAI Security Project. *OWASP Top 10 for LLM Applications 2026*. 2026. With *OWASP Top 10
   for Agentic Applications* (2026): the weaknesses to review in model-backed components and agent
   loops.
-- ETSI EN 304 223, *Securing Artificial Intelligence (SAI); Baseline Cyber Security Requirements for
-  AI Models and Systems* (V2.1.1, 2025), and NIST SP 800-218A, *Secure Software Development Practices
-  for Generative AI and Dual-Use Foundation Models* (2024): security requirements across the life of
-  an AI component and the development practices for teams that adapt models.
-- NIST, *Artificial Intelligence Risk Management Framework* (AI RMF 1.0, 2023); ISO/IEC 42001:2023
-  and ISO/IEC 42005:2025; Regulation (EU) 2024/1689 (Artificial Intelligence Act), as amended by
-  Regulation (EU) 2026/1744: the governance frameworks and regulation behind the team's agreements.
-- DORA, *State of AI-assisted Software Development* (2025): survey research on how AI assistance
-  affects delivery throughput, stability and the practices that make it work.
-- Daniel J. Barrett, *Responsible Software Engineering* (2025): case studies on fairness, safety,
-  privacy and accountability in engineering practice.
-- *Solutions Architecture Handbook*,
-  [Chapter 19](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch19-ai-and-machine-learning-architecture.html):
+- ETSI EN 304 223 V2.1.1. *Securing Artificial Intelligence (SAI); Baseline Cyber Security
+  Requirements for AI Models and Systems*. 2025. With NIST SP 800-218A, *Secure Software Development
+  Practices for Generative AI and Dual-Use Foundation Models* (2024): security requirements across
+  the life of an AI component and the development practices for teams that adapt models.
+- National Institute of Standards and Technology. *Artificial Intelligence Risk Management Framework
+  (AI RMF 1.0)*. NIST AI 100-1, 2023. With ISO/IEC 42001:2023 and ISO/IEC 42005:2025, and Regulation
+  (EU) 2024/1689 (Artificial Intelligence Act) as amended by Regulation (EU) 2026/1744: the
+  governance frameworks and regulation behind the team's agreements.
+- DORA. *State of AI-assisted Software Development*. Google Cloud, 2025. Survey research on how AI
+  assistance affects delivery throughput, stability and the practices that make it work.
+- Barrett, D. J. *Responsible Software Engineering*. O'Reilly Media, 2025. Case studies on fairness,
+  safety, privacy and accountability in engineering practice.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, [Chapter
+  19](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch19-ai-and-machine-learning-architecture.html):
   AI solution architecture across systems, including knowledge platforms, model selection, AI
   security and governance, operations and agentic systems.
-- This chapter in the security trilogy: *Security Architecture Handbook*, [Chapter 20, Security Architecture for AI Systems]({SEC:20}).
-- Section 25.2 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 19, Post-Incident Learning]({DIR:19}) and [Chapter 23, Evolving the Detection and Response Capability]({DIR:23}).
-- Section 25.3 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 10, Securing AI-Assisted Development]({SSD:10}).
-- Section 25.4 in the security trilogy: *Secure Software Delivery Handbook*, [Section 6.3, Reviewing Generated Code]({SSD:6.3}).
-- Section 25.5 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 10, Securing AI-Assisted Development]({SSD:10}).
-- Section 25.1 in the AI trilogy: *AI Software Engineering Handbook*, [Section 5.2, Ports, Adapters and Anti-Corruption Layers]({AIE:5.2}) and [Section 5.4, Deterministic Shells Around Probabilistic Cores]({AIE:5.4}); *AI Systems Architecture Handbook*, [Section 1.1, What an AI System Is Made Of]({AIS:1.1}).
-- Section 25.2 in the AI trilogy: *AI Software Engineering Handbook*, [Section 9.1, Latency and Streaming Tactics]({AIE:9.1}) and [Section 9.3, Availability and Fallback Tactics]({AIE:9.3}); *AI Systems Architecture Handbook*, [Section 17.1, Latency Budgets for AI Systems]({AIS:17.1}).
-- Section 25.3 in the AI trilogy: *AI Software Engineering Handbook*, [Section 11.2, Choosing the Mode for the Task]({AIE:11.2}) and [Section 13.1, Repository Instructions]({AIE:13.1}) and [Section 15.2, What Reviewers Must Check]({AIE:15.2}).
-- Section 25.4 in the AI trilogy: *AI Software Engineering Handbook*, [Section 12.1, The Specification as Source]({AIE:12.1}) and [Section 12.4, Keeping Specification and Code Aligned]({AIE:12.4}) and [Section 14.1, Tests Before Generation]({AIE:14.1}).
-- Section 25.5 in the AI trilogy: *AI Software Engineering Handbook*, [Section 17.1, How Generated Code Erodes Architecture]({AIE:17.1}) and [Section 17.2, Executable Dependency Rules]({AIE:17.2}) and [Section 17.4, Architecture Checks in the Pipeline]({AIE:17.4}).
+- This chapter in the security trilogy: *Security Architecture Handbook*, [Chapter 20, Security
+  Architecture for AI Systems]({SEC:20}).
+- Section 25.2 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 19,
+  Post-Incident Learning]({DIR:19}) and [Chapter 23, Evolving the Detection and Response
+  Capability]({DIR:23}).
+- Section 25.3 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 10, Securing
+  AI-Assisted Development]({SSD:10}).
+- Section 25.4 in the security trilogy: *Secure Software Delivery Handbook*, [Section 6.3, Reviewing
+  Generated Code]({SSD:6.3}).
+- Section 25.5 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 10, Securing
+  AI-Assisted Development]({SSD:10}).
+- Section 25.1 in the AI trilogy: *AI Software Engineering Handbook*, [Section 5.2, Ports, Adapters
+  and Anti-Corruption Layers]({AIE:5.2}) and [Section 5.4, Deterministic Shells Around Probabilistic
+  Cores]({AIE:5.4}); *AI Systems Architecture Handbook*, [Section 1.1, What an AI System Is Made
+  Of]({AIS:1.1}).
+- Section 25.2 in the AI trilogy: *AI Software Engineering Handbook*, [Section 9.1, Latency and
+  Streaming Tactics]({AIE:9.1}) and [Section 9.3, Availability and Fallback Tactics]({AIE:9.3}); *AI
+  Systems Architecture Handbook*, [Section 17.1, Latency Budgets for AI Systems]({AIS:17.1}).
+- Section 25.3 in the AI trilogy: *AI Software Engineering Handbook*, [Section 11.2, Choosing the
+  Mode for the Task]({AIE:11.2}) and [Section 13.1, Repository Instructions]({AIE:13.1}) and
+  [Section 15.2, What Reviewers Must Check]({AIE:15.2}).
+- Section 25.4 in the AI trilogy: *AI Software Engineering Handbook*, [Section 12.1, The
+  Specification as Source]({AIE:12.1}) and [Section 12.4, Keeping Specification and Code
+  Aligned]({AIE:12.4}) and [Section 14.1, Tests Before Generation]({AIE:14.1}).
+- Section 25.5 in the AI trilogy: *AI Software Engineering Handbook*, [Section 17.1, How Generated
+  Code Erodes Architecture]({AIE:17.1}) and [Section 17.2, Executable Dependency Rules]({AIE:17.2})
+  and [Section 17.4, Architecture Checks in the Pipeline]({AIE:17.4}).
