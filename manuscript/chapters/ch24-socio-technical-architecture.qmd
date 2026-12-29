@@ -889,11 +889,11 @@ than a hundred, most of them made within teams with advice from others.
 - Brooks, F. P., Jr. *The Mythical Man-Month: Essays on Software Engineering*. Addison-Wesley, 1975.
   Communication overhead, conceptual integrity and the limits of adding people to a late project.
 - Kaiser, S. *Architecture for Flow: Adaptive Systems with Domain-Driven Design, Wardley Mapping,
-  and Team Topologies*. Addison-Wesley, 2025. Recommended reading. Combining Wardley mapping,
-  domain-driven design and Team Topologies to align architecture with the flow of change.
+  and Team Topologies*. Addison-Wesley, 2025. Combining Wardley mapping, domain-driven design and
+  Team Topologies to align architecture with the flow of change.
 - Forsgren, N. and Noda, A. *Frictionless: 7 Steps to Remove Barriers, Unlock Value, and Outpace
-  Your Competition in the AI Era*. Shift Key Press, 2025. Recommended acquisition. Finding and
-  removing the friction that slows developers, including in AI-assisted work.
+  Your Competition in the AI Era*. Shift Key Press, 2025. Finding and removing the friction that
+  slows developers, including in AI-assisted work.
 - Schwaber, K. and Sutherland, J. *The Scrum Guide*. 2020.
 - Anderson, D. J. *Kanban: Successful Evolutionary Change for Your Technology Business*. Blue Hole
   Press, 2010.
