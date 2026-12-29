@@ -5,7 +5,7 @@
 | Title | Software Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 1.10.3 |
+| Version | 1.11.0 |
 | Status | Released |
 | Date | December 2026 |
 | Language | English |
@@ -29,6 +29,7 @@
 | 1.1.1 | December 2026 | Section 25.6 links to its worked case, the order-support assistant, on the companion case site (toolkit 0.42.0) |
 | 1.10.0 | December 2026 | New subjects and market examples: Chapter 15 adds durable execution for long-running workflows; Chapter 10 adds data design for many tenants; Chapter 24 adds work methods (Scrum, Kanban, Scrumban, Extreme Programming, Shape Up, scaled frameworks), how they differ from engineering practices such as pair programming, and tracking tools. Chapter 13 adds the European Accessibility Act, local-first software with conflict-free replicated data types, WebAssembly 3.0 and front-end frameworks; Chapter 14 compares message brokers and event streaming platforms; Chapter 12 lists specification formats including OpenAPI 3.2 and Arazzo. Each table comes with an explanation, and products are named only in dated tables, as examples and not recommendations. Appendices E, G and I and the references follow. |
 | 1.10.1 | December 2026 | On the web, each chapter page offers the narrated video of the chapter, with captions, and its audio; the home page offers the overview video and audio and links the podcast. The text of the book is unchanged. |
+| 1.11.0 | December 2026 | Shared library: the references, the further reading and the glossary are generated from the shared records of the handbook library, and the standards, laws and market products named in the text are linked to those records. Every chapter was reviewed: Chapter 12 and Appendix G give AsyncAPI 3.1 and Arazzo 1.1 as the current versions, a working note leaves the further reading, and a duplicate reference and a glossary row that only pointed elsewhere are removed (toolkit 0.53.0). |
 | 1.10.3 | December 2026 | Links to the data trilogy: Chapter 10 opens with a paragraph on the three data handbooks, and the Further Reading of Chapters 10, 11, 14, 18 and 19 lists the sections of the *Data Governance Handbook*, the *Data Architecture Handbook* and the *Data Engineering Handbook* that go deeper (16 links). The link lock is refreshed. No other text changes. |
 | 1.10.2 | December 2026 | Corrections: delivery performance follows DORA's current five measures (change lead time, deployment frequency, failed deployment recovery time, change fail rate and deployment rework rate) in Sections 21.4.3, 23.1.5 and 24.4.1 and the glossary, with DORA's guide in Further Reading and References; Further Reading no longer carries the working note "recommended acquisition, not yet in the source library", and the References mark those books as recommended reading; the live order tracking of Section 1.4.3 (server-sent events) and the confirmation screen of Chapter 13 (polling) are now presented as two different screens. |
 | 1.9.0 | December 2026 | On the web, Reference Cards listed right after the Overview in Study this book, with a box on the Overview, a link to each chapter's card from the study pages, an index and a full-screen button under each card (toolkit 0.51.0) |
