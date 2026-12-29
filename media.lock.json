@@ -29,7 +29,8 @@
         "vtt": 2194,
         "mp3": 967910
       },
-      "published": "2026-12-27T00:40:55+00:00"
+      "published": "2026-12-27T00:40:55+00:00",
+      "youtube": "https://www.youtube.com/watch?v=lR6PTwu0VmI"
     },
     {
       "id": "en/ch02-design-principles",
@@ -59,7 +60,8 @@
         "vtt": 2140,
         "mp3": 996106
       },
-      "published": "2026-12-27T00:41:02+00:00"
+      "published": "2026-12-27T00:41:02+00:00",
+      "youtube": "https://www.youtube.com/watch?v=ZFCTMiic3z8"
     },
     {
       "id": "en/ch03-quality-attribute-tactics",
@@ -89,7 +91,8 @@
         "vtt": 2167,
         "mp3": 957557
       },
-      "published": "2026-12-27T00:41:09+00:00"
+      "published": "2026-12-27T00:41:09+00:00",
+      "youtube": "https://www.youtube.com/watch?v=ZOby5Wh_x9U"
     },
     {
       "id": "en/ch04-architectural-styles",
@@ -119,7 +122,8 @@
         "vtt": 2089,
         "mp3": 986391
       },
-      "published": "2026-12-27T00:41:16+00:00"
+      "published": "2026-12-27T00:41:16+00:00",
+      "youtube": "https://www.youtube.com/watch?v=7BafQx0v7_k"
     },
     {
       "id": "en/ch05-domain-centric-architectures",
@@ -149,7 +153,8 @@
         "vtt": 2204,
         "mp3": 972607
       },
-      "published": "2026-12-27T00:41:23+00:00"
+      "published": "2026-12-27T00:41:23+00:00",
+      "youtube": "https://www.youtube.com/watch?v=98QS0fl6YWs"
     },
     {
       "id": "en/ch06-modularity",
@@ -179,7 +184,8 @@
         "vtt": 2098,
         "mp3": 947511
       },
-      "published": "2026-12-27T00:41:30+00:00"
+      "published": "2026-12-27T00:41:30+00:00",
+      "youtube": "https://www.youtube.com/watch?v=IQgKLvNzJjA"
     },
     {
       "id": "en/ch07-design-patterns",
@@ -209,7 +215,8 @@
         "vtt": 2101,
         "mp3": 933748
       },
-      "published": "2026-12-27T00:41:38+00:00"
+      "published": "2026-12-27T00:41:38+00:00",
+      "youtube": "https://www.youtube.com/watch?v=LG8YXawWKfQ"
     },
     {
       "id": "en/ch08-strategic-ddd",
@@ -239,7 +246,8 @@
         "vtt": 2109,
         "mp3": 948785
       },
-      "published": "2026-12-27T00:41:46+00:00"
+      "published": "2026-12-27T00:41:46+00:00",
+      "youtube": "https://www.youtube.com/watch?v=rbQy_z6qCB0"
     },
     {
       "id": "en/ch09-tactical-domain-modeling",
@@ -269,7 +277,8 @@
         "vtt": 2094,
         "mp3": 939061
       },
-      "published": "2026-12-27T00:41:53+00:00"
+      "published": "2026-12-27T00:41:53+00:00",
+      "youtube": "https://www.youtube.com/watch?v=6O1bZxyIemo"
     },
     {
       "id": "en/ch10-data-design",
@@ -778,7 +787,8 @@
         "vtt": 2586,
         "mp3": 1185108
       },
-      "published": "2026-12-27T00:45:38+00:00"
+      "published": "2026-12-27T00:45:38+00:00",
+      "youtube": "https://www.youtube.com/watch?v=b-m1kE6iQIo"
     }
   ],
   "links": {
