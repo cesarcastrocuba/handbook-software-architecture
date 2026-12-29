@@ -966,3 +966,4 @@ new provider features without design changes.
 - Section 18.5 in the security trilogy: *Security Architecture Handbook*, [Chapter 9, Workload and Machine Identity]({SEC:9}) and [Chapter 15, Cryptography and Key Management]({SEC:15}).
 - Section 18.6 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 11, Software Supply Chain Threats]({SSD:11}), [Chapter 12, Dependency Management]({SSD:12}) and [Chapter 14, SBOM, VEX and Transparency]({SSD:14}).
 - Section 18.7 in the security trilogy: *Secure Software Delivery Handbook*, [Section 3.2, Requirements in the Backlog and the Definition of Done]({SSD:3.2}), [Chapter 20, Vulnerability Management for Software]({SSD:20}) and [Chapter 21, Product Security Incident Response and Disclosure]({SSD:21}).
+- Section 18.5 in the data trilogy: *Data Engineering Handbook*, [Section 17.2, Envelope Encryption with Key Services]({DE:17.2}).

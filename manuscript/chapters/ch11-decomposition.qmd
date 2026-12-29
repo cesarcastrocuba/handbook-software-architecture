@@ -821,3 +821,4 @@ evidence that would justify further splitting.
   and incremental modernization of a legacy system with business strategy and team structure.
 - *Solutions Architecture Handbook*, Sections [11.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_1) and [18.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html#sec_18_1): decomposition and modernization across a
   portfolio of systems.
+- Section 11.4 in the data trilogy: *Data Architecture Handbook*, [Section 10.4, Distributed Transactions and Sagas]({DA:10.4}).
