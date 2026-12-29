@@ -807,17 +807,24 @@ formed to own it.
 
 ## 4.10 Further Reading
 
-- Mark Richards and Neal Ford, *Fundamentals of Software Architecture* (2020): the style taxonomy,
-  architecture quanta and the comparison of layered, pipeline, microkernel, service-based,
+<!-- library:further-reading ch04 -->
+- Richards, M. and Ford, N. *Fundamentals of Software Architecture*. O’Reilly, 2020. The style
+  taxonomy, architecture quanta and the comparison of layered, pipeline, microkernel, service-based,
   event-driven, space-based and microservices styles.
-- Neal Ford, Mark Richards, Pramod Sadalage and Zhamak Dehghani, *Software Architecture: The Hard
-  Parts* (2022): service granularity, disintegrators and integrators, and distributed data.
-- Denys Poltorak, *Architectural Metapatterns* (2025): structural forms that recur at every scale and
-  how styles combine.
-- Frank Buschmann, Regine Meunier, Hans Rohnert, Peter Sommerlad and Michael Stal,
-  *Pattern-Oriented Software Architecture, Volume 1: A System of Patterns* (1996): layers, pipes and
-  filters, broker and microkernel as architectural patterns.
-- Mark Richards and Neal Ford, *Fundamentals of Software Architecture*, 2nd edition (2025): the
-  style catalogue revised, with updated comparisons against characteristics.
-- *Solutions Architecture Handbook*, [Section 11.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_1): architectural styles at solution level, and
-  [Chapter 17](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch17-platform-architecture.html) on the platforms that distributed styles depend on.
+- Ford, N., Richards, M., Sadalage, P. and Dehghani, Z. *Software Architecture: The Hard Parts*.
+  O'Reilly Media, 2021. Service granularity, disintegrators and integrators, and distributed data.
+- Poltorak, D. *Architectural Metapatterns: The Pattern Language of Software Architecture*.
+  Self-published, 2025. Structural forms that recur at every scale and how styles combine.
+- Buschmann, F., Meunier, R., Rohnert, H., Sommerlad, P. and Stal, M. *Pattern-Oriented Software
+  Architecture, Volume 1: A System of Patterns*. Wiley, 1996. Layers, pipes and filters, broker and
+  microkernel as architectural patterns.
+- Richards, M. and Ford, N. *Fundamentals of Software Architecture*, 2nd ed. O'Reilly Media, 2025.
+  The style catalogue revised, with updated comparisons against characteristics.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, [Section
+  11.1](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_1):
+  architectural styles at solution level, and [Chapter
+  17](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch17-platform-architecture.html)
+  on the platforms that distributed styles depend on.

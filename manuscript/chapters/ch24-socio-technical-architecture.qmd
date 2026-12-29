@@ -565,9 +565,9 @@ and the measures of Section 24.4.1 taken from the same data.
 
 | Kind | Examples |
 | :--- | :--- |
-| Built into code hosting | Azure Boards (Azure DevOps), GitHub Issues and Projects, GitLab issues and boards |
-| Standalone, commercial | Jira, Linear, YouTrack |
-| Open source | OpenProject, Plane, Redmine, Taiga |
+| Built into code hosting | [Azure Boards]{product=azure-boards} (Azure DevOps), [GitHub Issues]{product=github-issues} and Projects, [GitLab]{product=gitlab} issues and boards |
+| Standalone, commercial | [Jira]{product=jira}, [Linear]{product=linear}, [YouTrack]{product=youtrack} |
+| Open source | [OpenProject]{product=openproject}, [Plane]{product=plane}, [Redmine]{product=redmine}, [Taiga]{product=taiga} |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -864,31 +864,41 @@ than a hundred, most of them made within teams with advice from others.
 
 ## 24.8 Further Reading
 
-- Matthew Skelton and Manuel Pais, *Team Topologies* (2019): team types, interaction modes, cognitive load and
-  the inverse Conway maneuver.
-- Nicole Forsgren, Jez Humble and Gene Kim, *Accelerate* (2018): the research behind the delivery
-  performance measures and the role of loosely coupled architecture.
-- DORA, *Software delivery performance metrics* (dora.dev guide, updated January 2026): the current five
-  measures; the history page explains the rename of time to restore service (2023) and the addition of
-  deployment rework rate (2024).
-- Melvin E. Conway, "How Do Committees Invent?", *Datamation* (1968): the original statement of Conway's law.
-- Titus Winters, Tom Manshreck and Hyrum Wright, *Software Engineering at Google* (2020): ownership, code
-  review and monorepo practices at scale.
-- Mark Richards and Neal Ford, *Fundamentals of Software Architecture* (2020): the role and soft skills of the
-  architect.
-- Andrew Harmel-Law, *Facilitating Software Architecture* (2024): the advice process and decentralized
-  architecture decisions.
-- Matthew Skelton and Manuel Pais, *Team Topologies*, 2nd edition (2025): the revised edition of
-  team types, interaction modes and cognitive load.
-- Frederick P. Brooks, Jr., *The Mythical Man-Month* (1975): communication overhead, conceptual
-  integrity and the limits of adding people to a late project.
-- Susanne Kaiser, *Architecture for Flow* (2025): combining Wardley mapping, domain-driven design and Team Topologies
-  to align architecture with the flow of change.
-- Nicole Forsgren and Abi Noda, *Frictionless* (2025): finding and removing the friction that slows developers,
-  including in AI-assisted work.
-- *Solutions Architecture Handbook*, [Section 4.10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch04-architecture-governance.html#sec_4_10): teams and architecture, team types and cognitive load at
-  organization level.
+<!-- library:further-reading ch24 -->
+- Skelton, M. and Pais, M. *Team Topologies*. IT Revolution, 2019. Team types, interaction modes,
+  cognitive load and the inverse Conway maneuver.
+- Forsgren, N., Humble, J. and Kim, G. *Accelerate: The Science of Lean Software and DevOps*. IT
+  Revolution, 2018. The research behind the delivery performance measures and the role of loosely
+  coupled architecture.
+- DORA. *DORA Research Program and Software Delivery Performance Metrics*. Consulted December 2026.
+  The current five measures; the history page explains the rename of time to restore service (2023)
+  and the addition of deployment rework rate (2024).
+- Conway, M. "How Do Committees Invent?". *Datamation*, 14(4), 1968. The original statement of
+  Conway's law.
+- Winters, T., Manshreck, T. and Wright, H. *Software Engineering at Google*. O'Reilly Media, 2020.
+  Ownership, code review and monorepo practices at scale.
+- Richards, M. and Ford, N. *Fundamentals of Software Architecture*. O’Reilly, 2020. The role and
+  soft skills of the architect.
+- Harmel-Law, A. *Facilitating Software Architecture*. O’Reilly, 2024. The advice process and
+  decentralized architecture decisions.
+- Skelton, M. and Pais, M. *Team Topologies: Organizing Business and Technology Teams for Fast
+  Flow*, 2nd ed. IT Revolution, 2025. The revised edition of team types, interaction modes and
+  cognitive load.
+- Brooks, F. P., Jr. *The Mythical Man-Month: Essays on Software Engineering*. Addison-Wesley, 1975.
+  Communication overhead, conceptual integrity and the limits of adding people to a late project.
+- Kaiser, S. *Architecture for Flow: Adaptive Systems with Domain-Driven Design, Wardley Mapping,
+  and Team Topologies*. Addison-Wesley, 2025. Recommended reading. Combining Wardley mapping,
+  domain-driven design and Team Topologies to align architecture with the flow of change.
+- Forsgren, N. and Noda, A. *Frictionless: 7 Steps to Remove Barriers, Unlock Value, and Outpace
+  Your Competition in the AI Era*. Shift Key Press, 2025. Recommended acquisition. Finding and
+  removing the friction that slows developers, including in AI-assisted work.
 - Schwaber, K. and Sutherland, J. *The Scrum Guide*. 2020.
 - Anderson, D. J. *Kanban: Successful Evolutionary Change for Your Technology Business*. Blue Hole
   Press, 2010.
 - Singer, R. *Shape Up: Stop Running in Circles and Ship Work that Matters*. Basecamp, 2019.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, [Section
+  4.10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch04-architecture-governance.html#sec_4_10):
+  teams and architecture, team types and cognitive load at organization level.

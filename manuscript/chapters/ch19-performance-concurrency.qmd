@@ -699,16 +699,26 @@ a trace identified it within four minutes, and the runbook's procedure resolved 
 
 ## 19.8 Further Reading
 
-- Martin Kleppmann, *Designing Data-Intensive Applications* (2017): latency percentiles, tail
+<!-- library:further-reading ch19 -->
+- Kleppmann, M. *Designing Data-Intensive Applications*. O’Reilly, 2017. Latency percentiles, tail
   latency, load parameters and encoding formats.
-- Douglas C. Schmidt, Michael Stal, Hans Rohnert and Frank Buschmann, *Pattern-Oriented Software
-  Architecture, Volume 2* (2000): reactor, proactor and other concurrency patterns.
-- Michael Kircher and Prashant Jain, *Pattern-Oriented Software Architecture, Volume 3* (2004):
-  patterns for resource management, such as pooling, caching and lazy acquisition.
-- Clay Breshears, *The Art of Concurrency* (2009): designing parallel and concurrent programs.
-- Ilya Grigorik, *High Performance Browser Networking* (2013): round trips, latency and protocol
-  costs on the network.
-- Brendan Gregg, *Systems Performance*, 2nd edition (2020): methodologies, profiling and flame
-  graphs.
-- *Solutions Architecture Handbook*, [Chapter 14](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch14-observability-reliability-and-sre.html): capacity, scalability and reliability across   systems.
-- Section 19.4 in the data trilogy: *Data Engineering Handbook*, [Section 2.1, Row and Columnar Formats]({DE:2.1}).
+- Schmidt, D. C., Stal, M., Rohnert, H. and Buschmann, F. *Pattern-Oriented Software Architecture,
+  Volume 2: Patterns for Concurrent and Networked Objects*. Wiley, 2000. Reactor, proactor and other
+  concurrency patterns.
+- Kircher, M. and Jain, P. *Pattern-Oriented Software Architecture, Volume 3: Patterns for Resource
+  Management*. Wiley, 2004. Patterns for resource management, such as pooling, caching and lazy
+  acquisition.
+- Breshears, C. *The Art of Concurrency*. O’Reilly, 2009. Designing parallel and concurrent
+  programs.
+- Grigorik, I. *High Performance Browser Networking*. O’Reilly, 2013. Round trips, latency and
+  protocol costs on the network.
+- Gregg, B. *Systems Performance: Enterprise and the Cloud*, 2nd ed. Addison-Wesley, 2020.
+  Methodologies, profiling and flame graphs.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, [Chapter
+  14](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch14-observability-reliability-and-sre.html):
+  capacity, scalability and reliability across systems.
+- Section 19.4 in the data trilogy: *Data Engineering Handbook*, [Section 2.1, Row and Columnar
+  Formats]({DE:2.1}).

@@ -409,9 +409,9 @@ avoid loss.
 
 | Kind | Open source | Cloud services |
 | :--- | :--- | :--- |
-| Queue brokers | ActiveMQ Artemis, RabbitMQ | Amazon SQS and SNS, Azure Service Bus, Google Cloud Pub/Sub |
-| Log-based event streaming | Apache Kafka, Apache Pulsar, Redpanda (source-available) | Amazon Kinesis Data Streams, Amazon MSK, Azure Event Hubs, Confluent Cloud, Google Cloud Managed Service for Apache Kafka |
-| Lightweight messaging with optional persistence | NATS with JetStream | Hosted NATS offerings |
+| Queue brokers | [ActiveMQ Artemis]{product=activemq-artemis}, [RabbitMQ]{product=rabbitmq} | [Amazon SQS]{product=amazon-sqs} and [SNS]{product=amazon-sns}, [Azure Service Bus]{product=azure-service-bus}, [Google Cloud Pub/Sub]{product=google-pub-sub} |
+| Log-based event streaming | [Apache Kafka]{product=apache-kafka}, [Apache Pulsar]{product=apache-pulsar}, [Redpanda]{product=redpanda} (source-available) | [Amazon Kinesis Data Streams]{product=amazon-kinesis}, [Amazon MSK]{product=amazon-msk}, [Azure Event Hubs]{product=azure-event-hubs}, [Confluent Cloud]{product=confluent-cloud}, [Google Cloud Managed Service for Apache Kafka]{product=google-managed-kafka} |
+| Lightweight messaging with optional persistence | [NATS with JetStream]{product=nats} | Hosted NATS offerings |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -831,25 +831,33 @@ backlog in twelve minutes after recovery.
 
 ## 14.9 Further Reading
 
-- Gregor Hohpe and Bobby Woolf, *Enterprise Integration Patterns* (2003): messaging channels, routing,
-  transformation and endpoints.
-- Adam Bellemare, *Building Event-Driven Microservices* (2020): event streams, schemas, data contracts and
-  event-driven service design.
-- Adam Bellemare, *Building Event-Driven Microservices*, 2nd edition (2025): the revised edition on event streams,
-  data contracts and event-driven services.
-- Jay Kreps, *I Heart Logs* (2015): the log as the unifying abstraction for data integration and stream
-  processing.
-- Tyler Akidau, Slava Chernyak and Reuven Lax, *Streaming Systems* (2018): event time, windows,
+<!-- library:further-reading ch14 -->
+- Hohpe, G. and Woolf, B. *Enterprise Integration Patterns*. Addison-Wesley, 2003. Messaging
+  channels, routing, transformation and endpoints.
+- Bellemare, A. *Building Event-Driven Microservices*. O’Reilly, 2020. Event streams, schemas, data
+  contracts and event-driven service design.
+- Bellemare, A. *Building Event-Driven Microservices*, 2nd ed. O’Reilly, 2025. Recommended reading.
+  The revised edition on event streams, data contracts and event-driven services.
+- Kreps, J. *I Heart Logs: Event Data, Stream Processing, and Data Integration*. O’Reilly, 2015. The
+  log as the unifying abstraction for data integration and stream processing.
+- Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O’Reilly, 2018. Event time, windows,
   watermarks and exactly-once processing.
-- Neha Narkhede, Gwen Shapira and Todd Palino, *Kafka: The Definitive Guide* (2017): a log-based
-  platform as a labelled example of partitions, consumer groups and retention.
-- Tyler Akidau, Slava Chernyak and Reuven Lax, *Streaming Systems* (2018): event time, windows,
+- Narkhede, N., Shapira, G. and Palino, T. *Kafka: The Definitive Guide*. O’Reilly, 2017. A
+  log-based platform as a labelled example of partitions, consumer groups and retention.
+- Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O’Reilly, 2018. Event time, windows,
   watermarks and the semantics of stream processing.
-- Adam Bellemare, *Building an Event-Driven Data Mesh* (2023): event streams as data products, with
-  schemas, ownership and governance.
-- CNCF Serverless Working Group, *CloudEvents Specification*, version 1.0.2 (2022): a common envelope for event
-  metadata across brokers and platforms.
-- *Solutions Architecture Handbook*, [Chapter 10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html): integration architecture, reliable delivery and
-  ordering across systems.
-- Section 14.4 in the data trilogy: *Data Architecture Handbook*, [Section 14.4, Stream Processing Architecture]({DA:14.4}); *Data Engineering Handbook*, [Section 8.3, Windows, Time and Watermarks]({DE:8.3}).
-- Section 14.5 in the data trilogy: *Data Engineering Handbook*, [Section 2.5, Schemas and Registries]({DE:2.5}).
+- Bellemare, A. *Building an Event-Driven Data Mesh*. O’Reilly, 2023. Event streams as data
+  products, with schemas, ownership and governance.
+- CloudEvents. *CloudEvents Specification*, version 1.0. Cloud Native Computing Foundation. A common
+  envelope for event metadata across brokers and platforms.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, [Chapter
+  10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html):
+  integration architecture, reliable delivery and ordering across systems.
+- Section 14.4 in the data trilogy: *Data Architecture Handbook*, [Section 14.4, Stream Processing
+  Architecture]({DA:14.4}); *Data Engineering Handbook*, [Section 8.3, Windows, Time and
+  Watermarks]({DE:8.3}).
+- Section 14.5 in the data trilogy: *Data Engineering Handbook*, [Section 2.5, Schemas and
+  Registries]({DE:2.5}).

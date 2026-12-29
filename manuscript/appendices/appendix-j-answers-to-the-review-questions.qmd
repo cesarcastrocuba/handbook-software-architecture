@@ -300,7 +300,7 @@ reasoning, the decision table and the worked example. Try each question before r
 4. Gateway-level checks confirm that a caller is authenticated, not that it may access a specific
    object such as order 12345; only the component that owns the data can check that. Broken
    object-level authorization, where an attacker changes an identifier in the URL, leads the OWASP
-   API Security Top 10 list. The default is coarse controls at the gateway and object-level
+   [API Security Top 10]{source=owasp-api-security-top-10-2023} list. The default is coarse controls at the gateway and object-level
    authorization in the component; gateway only is never acceptable for data-owning operations
    (Section 12.6).
 5. Order creation returns `202 Accepted` with the order in a pending state, a `Location` header for

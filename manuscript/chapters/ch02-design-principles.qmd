@@ -796,22 +796,28 @@ the composition root. The cycle check has since rejected two attempts to import 
 
 ## 2.9 Further Reading
 
-- Robert C. Martin, *Clean Architecture* (2018): the SOLID principles and the component cohesion and
-  coupling principles, including the main sequence.
-- Robert C. Martin, *Agile Software Development: Principles, Patterns, and Practices* (first
-  published 2002): the original presentation of the SOLID principles with worked examples.
-- John Ousterhout, *A Philosophy of Software Design*, 2nd edition (2021): deep modules, information
-  hiding and the symptoms of complexity (Section 2.1).
-- Mark Seemann, *Code That Fits in Your Head* (2022): heuristics for keeping code within human
-  cognitive limits.
-- Steven van Deursen and Mark Seemann, *Dependency Injection: Principles, Practices, and Patterns*
-  (2019): composition roots, lifetimes and anti-patterns such as the service locator.
-- David Farley, *Modern Software Engineering* (2022): managing complexity through modularity,
-  cohesion, separation of concerns, abstraction and coupling.
-- Mark Richards and Neal Ford, *Fundamentals of Software Architecture* (2020): connascence and
+<!-- library:further-reading ch02 -->
+- Martin, R. C. *Clean Architecture*. Prentice Hall, 2017. The SOLID principles and the component
+  cohesion and coupling principles, including the main sequence.
+- Martin, R. C. *Agile Software Development: Principles, Patterns, and Practices*. Pearson, first
+  published 2002. The original presentation of the SOLID principles with worked examples.
+- Ousterhout, J. *A Philosophy of Software Design*, 2nd ed. Yaknyam Press, 2021. Deep modules,
+  information hiding and the symptoms of complexity (Section 2.1).
+- Seemann, M. *Code That Fits in Your Head: Heuristics for Software Engineering*. Addison-Wesley,
+  2022. Heuristics for keeping code within human cognitive limits.
+- van Deursen, S. and Seemann, M. *Dependency Injection: Principles, Practices, and Patterns*.
+  Manning, 2019. Composition roots, lifetimes and anti-patterns such as the service locator.
+- Farley, D. *Modern Software Engineering*. Addison-Wesley, 2022. Managing complexity through
+  modularity, cohesion, separation of concerns, abstraction and coupling.
+- Richards, M. and Ford, N. *Fundamentals of Software Architecture*. O’Reilly, 2020. Connascence and
   modularity metrics.
-- Vlad Khononov, *Balancing Coupling in Software Design* (2024): coupling described by its strength,
-  distance and volatility, and how to balance them across modules and services.
-- Kent Beck, *Tidy First?* (2023): small structural changes before behaviour changes, and the
-  economics of when to tidy.
-- *Solutions Architecture Handbook*, [Chapter 2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch02-architecture-principles.html): architecture principles at solution level.
+- Khononov, V. *Balancing Coupling in Software Design*. Addison-Wesley, 2024. Coupling described by
+  its strength, distance and volatility, and how to balance them across modules and services.
+- Beck, K. *Tidy First?* O’Reilly, 2023. Recommended reading. Small structural changes before
+  behaviour changes, and the economics of when to tidy.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, [Chapter
+  2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch02-architecture-principles.html):
+  architecture principles at solution level.

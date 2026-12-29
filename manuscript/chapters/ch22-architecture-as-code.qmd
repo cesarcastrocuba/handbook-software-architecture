@@ -809,16 +809,22 @@ reversed without a superseding record.
 
 ## 22.8 Further Reading
 
-- Cyrille Martraire, *Living Documentation* (2019): knowledge placement, evergreen content, knowledge
-  augmentation and generated documentation.
-- Simon Brown, *Software Architecture for Developers, Volume 2* (2019): the C4 model, diagram notation and
-  the model–code gap.
-- Gernot Starke, Hendrik Lösch, Michael Simons, Ralf D. Müller and Stefan Zörner, *arc42 by Example* (2023):
-  the arc42 template applied to real systems.
-- Paul Clements et al., *Documenting Software Architectures: Views and Beyond* (2002): view-based
-  documentation and its structure.
-- Jimmy Ray, *Policy as Code* (2024): rules expressed, tested and enforced as code, as architecture
-  rules are in Section 22.4.
-- *Solutions Architecture Handbook*, [Chapter 5](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch05-architecture-documentation.html): architecture views, dynamic views and documentation practice
-  across systems.
-- Section 22.1 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 18, Container and Kubernetes Delivery Security]({SSD:18}).
+<!-- library:further-reading ch22 -->
+- Martraire, C. *Living Documentation*. Addison-Wesley, 2019. Knowledge placement, evergreen
+  content, knowledge augmentation and generated documentation.
+- Brown, S. *Software Architecture for Developers, Volume 2: Visualise, Document and Explore Your
+  Software Architecture*. Leanpub, 2019. The C4 model, diagram notation and the model–code gap.
+- Starke, G., Lösch, H., Simons, M., Müller, R. D. and Zörner, S. *arc42 by Example*. Leanpub, 2023.
+  The arc42 template applied to real systems.
+- Clements, P. et al. *Documenting Software Architectures: Views and Beyond*. Addison-Wesley, 2002.
+  View-based documentation and its structure.
+- Ray, J. *Policy as Code: Improving Cloud Native Security*. O'Reilly, 2024. Rules expressed, tested
+  and enforced as code, as architecture rules are in Section 22.4.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, [Chapter
+  5](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch05-architecture-documentation.html):
+  architecture views, dynamic views and documentation practice across systems.
+- Section 22.1 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 18, Container
+  and Kubernetes Delivery Security]({SSD:18}).

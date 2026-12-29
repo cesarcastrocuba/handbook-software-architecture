@@ -907,22 +907,36 @@ change fell from hours to minutes, because rollback is redeployment of the previ
 
 ## 21.8 Further Reading
 
-- Jez Humble and David Farley, *Continuous Delivery* (2010): deployment pipelines, configuration
-  management and release strategies.
-- Cornelia Davis, *Cloud Native Patterns* (2019): statelessness, configuration, application lifecycle and
-  cloud-native design.
-- Nicole Forsgren, Jez Humble and Gene Kim, *Accelerate* (2018): delivery performance measures and the
-  practices associated with them.
-- Bilgin Ibryam and Roland Huß, *Kubernetes Patterns* (2019): workload, configuration and stateful
+<!-- library:further-reading ch21 -->
+- Humble, J. and Farley, D. *Continuous Delivery*. Addison-Wesley, 2010. Deployment pipelines,
+  configuration management and release strategies.
+- Davis, C. *Cloud Native Patterns*. Manning, 2019. Statelessness, configuration, application
+  lifecycle and cloud-native design.
+- Forsgren, N., Humble, J. and Kim, G. *Accelerate: The Science of Lean Software and DevOps*. IT
+  Revolution, 2018. Delivery performance measures and the practices associated with them.
+- Ibryam, B. and Huß, R. *Kubernetes Patterns*. O’Reilly, 2019. Workload, configuration and stateful
   patterns on a container platform as a labelled example.
-- Jeff Nickoloff, *Docker in Action* (2016): container images and runtime isolation as a labelled example.
-- Kief Morris, *Infrastructure as Code*, 3rd edition (2025): environments, pipelines and
-  infrastructure defined and tested as code.
-- *Solutions Architecture Handbook*, [Chapter 12](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch12-infrastructure-and-cloud-architecture.html): infrastructure and cloud architecture.
-- *Solutions Architecture Handbook*, [Chapter 15](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch15-deployment-and-operations.html): delivery pipelines, release strategies, safe change and
-  production readiness across systems.
-- This chapter in the security trilogy: *Secure Software Delivery Handbook*, [Section 1.2, The Delivery System as an Attack Surface]({SSD:1.2}).
-- Section 21.2 in the security trilogy: *Secure Software Delivery Handbook*, [Section 19.5, Secure Configuration, Environments and Test Data]({SSD:19.5}).
-- Section 21.3 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 13, Build Integrity and Provenance]({SSD:13}).
-- Section 21.4 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 15, Securing the CI/CD System]({SSD:15}).
-- Section 21.5 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 19, Secure Release, Deployment and Runtime Feedback]({SSD:19}).
+- Nickoloff, J. *Docker in Action*. Manning, 2016. Container images and runtime isolation as a
+  labelled example.
+- Kief Morris. *Infrastructure as Code: Designing and Delivering Dynamic Systems for the Cloud Age*,
+  3rd edition. O'Reilly Media, 2025. Environments, pipelines and infrastructure defined and tested
+  as code.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, [Chapter
+  12](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch12-infrastructure-and-cloud-architecture.html):
+  infrastructure and cloud architecture.
+- *Solutions Architecture Handbook*, [Chapter
+  15](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch15-deployment-and-operations.html):
+  delivery pipelines, release strategies, safe change and production readiness across systems.
+- This chapter in the security trilogy: *Secure Software Delivery Handbook*, [Section 1.2, The
+  Delivery System as an Attack Surface]({SSD:1.2}).
+- Section 21.2 in the security trilogy: *Secure Software Delivery Handbook*, [Section 19.5, Secure
+  Configuration, Environments and Test Data]({SSD:19.5}).
+- Section 21.3 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 13, Build
+  Integrity and Provenance]({SSD:13}).
+- Section 21.4 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 15, Securing
+  the CI/CD System]({SSD:15}).
+- Section 21.5 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 19, Secure
+  Release, Deployment and Runtime Feedback]({SSD:19}).

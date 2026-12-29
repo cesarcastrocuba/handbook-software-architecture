@@ -118,10 +118,10 @@ The four API styles suit different consumers and interactions.
 
 | Style | Interaction | Contract | Fits best when |
 | :--- | :--- | :--- | :--- |
-| Resource-oriented | Synchronous, uniform HTTP methods | OpenAPI description | Public and partner APIs over business resources |
+| Resource-oriented | Synchronous, uniform HTTP methods | [OpenAPI]{source=openapi-initiative-openapi-specification} description | Public and partner APIs over business resources |
 | RPC | Synchronous, named operations | Interface definition with generated clients | Internal, high-volume calls between services |
 | Query | Synchronous, consumer-shaped queries | Typed schema | Front ends that need varied views of a graph of data |
-| Asynchronous | Messages and events through a broker | AsyncAPI description | Reactions to business events and long-running work |
+| Asynchronous | Messages and events through a broker | [AsyncAPI]{source=asyncapi-spec} description | Reactions to business events and long-running work |
 
 **Example.** The Order service offers a resource-oriented API to the storefront and partners:
 `POST /orders` to place, `GET /orders/{id}` to read, `POST /orders/{id}/cancellation` to cancel. Payment
@@ -299,7 +299,7 @@ show meaningful messages to users and escalate the rest.
 **What it includes.** Status codes used for their meaning, distinguishing client errors (`4xx`) from
 server errors (`5xx`) and specific cases such as conflict (`409`), validation failure (`422` or `400`)
 and rate limiting (`429`); a standard machine-readable error body, such as the problem details format
-defined in RFC 9457, with a type, a title, a detail and field-level errors; stable error types that
+defined in [RFC 9457]{source=rfc-9457}, with a type, a title, a detail and field-level errors; stable error types that
 consumers can test against; retry guidance for transient errors, including a `Retry-After` header
 where useful; and no internal details, such as stack traces or SQL, in responses.
 
@@ -529,7 +529,7 @@ Figure 12.5 shows a specification at the centre of the API lifecycle.
 ### 12.5.1 Machine-Readable Specifications
 
 **Definition.** A machine-readable API specification describes an API's operations, messages, schemas,
-errors and security in a standard format, such as OpenAPI for HTTP APIs, AsyncAPI for asynchronous
+errors and security in a standard format, such as [OpenAPI]{source=openapi-initiative-openapi-specification} for HTTP APIs, [AsyncAPI]{source=asyncapi-spec} for asynchronous
 APIs, or the schema languages of RPC and query frameworks.
 
 **Purpose.** It makes the contract explicit and usable by tools: for documentation, client generation,
@@ -544,7 +544,7 @@ detection between versions.
 A machine-readable specification also serves consumers that are programs driven by language models.
 When an operation is offered to a model as a tool, its description, parameters and error responses
 become part of the prompt, so they must state precisely what the operation does and what it refuses.
-Tool descriptions published through open protocols, such as the Model Context Protocol (a labelled
+Tool descriptions published through open protocols, such as the [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol} (a labelled
 example), are then generated from or checked against the same specification rather than written by
 hand, and the authorization of each call stays in the API, never in the description (Sections 12.6.1
 and 25.1.4).
@@ -554,8 +554,8 @@ and 25.1.4).
 | Format | Describes | Current version |
 | :--- | :--- | :--- |
 | OpenAPI | HTTP APIs | 3.2, published in September 2025 |
-| AsyncAPI | Message-driven and event APIs | 3.0 |
-| Arazzo | Sequences of calls across one or more OpenAPI descriptions | 1.0 |
+| AsyncAPI | Message-driven and event APIs | 3.1 |
+| [Arazzo]{source=arazzo-1-1} | Sequences of calls across OpenAPI and AsyncAPI descriptions | 1.1, published in May 2026 |
 | GraphQL schema definition language | Query APIs | Part of the GraphQL specification |
 | Protocol Buffers with gRPC service definitions | RPC APIs and messages | Editions in recent versions |
 | JSON Schema | Data structures, used inside OpenAPI and AsyncAPI | Draft 2020-12 |
@@ -605,7 +605,7 @@ lightweight for internal APIs and more formal for public ones.
 **Why it is needed.** API mistakes become permanent once consumers depend on them. A few hours of review
 before implementation avoids years of supporting an awkward contract.
 
-**Example.** The Order API is designed first in an OpenAPI specification reviewed with the storefront
+**Example.** The Order API is designed first in an [OpenAPI]{source=openapi-initiative-openapi-specification} specification reviewed with the storefront
 and partner teams against a mock server. The build lints it, checks for breaking changes against the
 published version and runs contract tests. The developer portal publishes the reference, three guides
 and a sandbox with seeded orders. Time to first successful partner call fell from two days to under an
@@ -650,7 +650,7 @@ expiry; scopes or roles for coarse permissions; object-level authorization in th
 the data, checking that the caller may access the specific order or account requested; function-level
 authorization for administrative operations; and propagation of the caller's identity to downstream
 calls where needed (Madden). Broken object-level authorization, where an attacker changes an
-identifier in the URL to access another user's data, leads the OWASP API Security Top 10 list.
+identifier in the URL to access another user's data, leads the [OWASP API Security Top 10]{source=owasp-api-security-top-10-2023} list.
 
 **Why it is needed.** Gateway-level checks confirm that a caller is authenticated, not that it may access
 order 12345. Object-level checks in the component are the only reliable defense.
@@ -751,7 +751,7 @@ orders since a time". Each goal was mapped to operations, with the number of cal
 | Pagination | Cursor-based, maximum 100 items |
 | Idempotency | `Idempotency-Key` required on all `POST` requests; stored 24 hours |
 | Versioning | Major version in path; compatible changes within a version; six-month notice for retirement |
-| Specification | Design-first OpenAPI, linted and diffed in the build; contract tests per consumer |
+| Specification | Design-first [OpenAPI]{source=openapi-initiative-openapi-specification}, linted and diffed in the build; contract tests per consumer |
 | Security | Token validation at adapter; object-level checks in use cases; per-caller rate limits |
 
 : Design decisions for the Order API
@@ -848,19 +848,28 @@ the API fell by two thirds.
 
 ## 12.9 Further Reading
 
-- Arnaud Lauret, *The Design of Web APIs*, 2nd edition (2025): designing APIs from consumer goals,
+<!-- library:further-reading ch12 -->
+- Lauret, A. *The Design of Web APIs*, 2nd ed. Manning, 2025. Designing APIs from consumer goals,
   resource modeling, errors and evolution.
-- Neil Madden, *API Security in Action* (2020): authentication, authorization, tokens and
+- Madden, N. *API Security in Action*. Manning, 2020. Authentication, authorization, tokens and
   capability-based security for APIs.
-- OWASP, *API Security Top 10* (2023 edition): the most critical API security risks; the source
-  library holds the 2019 edition.
-- Daniel Jacobson, Greg Brail and Dan Woods, *APIs: A Strategy Guide* (2012): APIs as products and
-  their business context.
-- IETF, RFC 9457, "Problem Details for HTTP APIs" (2023): a standard error format.
-- Olaf Zimmermann, Mirko Stocker, Daniel Lübke, Uwe Zdun and Cesare Pautasso, *Patterns for API
-  Design* (2023): a pattern language for API roles, message structure, quality and evolution.
-- *Solutions Architecture Handbook*, [Section 10.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html#sec_10_2) and [Chapter 13](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html): integration contracts and security
-  across systems.
-- Section 12.6 in the security trilogy: *Security Architecture Handbook*, [Chapter 17, Application and API Security Architecture]({SEC:17}).
+- OWASP Foundation. *OWASP API Security Top 10 2023*. OWASP, 2023. The most critical API security
+  risks.
+- Jacobson, D., Brail, G. and Woods, D. *APIs: A Strategy Guide*. O’Reilly, 2012. APIs as products
+  and their business context.
+- IETF. RFC 9457, *Problem Details for HTTP APIs*, 2023. A standard error format.
+- Zimmermann, O., Stocker, M., Lübke, D., Zdun, U. and Pautasso, C. *Patterns for API Design:
+  Simplifying Integration with Loosely Coupled Message Exchanges*. Addison-Wesley, 2023. A pattern
+  language for API roles, message structure, quality and evolution.
 - OpenAPI Initiative. *OpenAPI Specification 3.2.0*. September 2025.
-- OpenAPI Initiative. *Arazzo Specification 1.0*. 2024.
+- OpenAPI Initiative. *Arazzo Specification 1.1.0*. 2026.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, [Section
+  10.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html#sec_10_2)
+  and [Chapter
+  13](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch13-security-architecture.html):
+  integration contracts and security across systems.
+- Section 12.6 in the security trilogy: *Security Architecture Handbook*, [Chapter 17, Application
+  and API Security Architecture]({SEC:17}).

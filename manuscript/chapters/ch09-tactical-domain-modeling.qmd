@@ -808,15 +808,21 @@ paths.
 
 ## 9.9 Further Reading
 
-- Eric Evans, *Domain-Driven Design: Tackling Complexity in the Heart of Software* (2003): entities,
-  value objects, aggregates, services, factories, repositories and the anti-corruption layer.
-- Vaughn Vernon, *Implementing Domain-Driven Design* (2013): aggregate design rules, domain events and
-  practical implementation.
-- Vlad Khononov, *Learning Domain-Driven Design* (2022): choosing business logic patterns, including
-  event-sourced domain models.
-- Scott Wlaschin, *Domain Modeling Made Functional* (2018): modeling with types, value objects and
-  workflows in a functional style.
-- Scott Millett and Nick Tune, *Patterns, Principles, and Practices of Domain-Driven Design* (2015):
-  tactical patterns with worked code and their relation to the strategic patterns.
-- *Solutions Architecture Handbook*, [Section 11.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_2): internal structure and domain modeling at solution
-  level.
+<!-- library:further-reading ch09 -->
+- Evans, E. *Domain-Driven Design: Tackling Complexity in the Heart of Software*. Addison-Wesley,
+  2003. Entities, value objects, aggregates, services, factories, repositories and the
+  anti-corruption layer.
+- Vernon, V. *Implementing Domain-Driven Design*. Addison-Wesley, 2013. Aggregate design rules,
+  domain events and practical implementation.
+- Khononov, V. *Learning Domain-Driven Design*. O’Reilly, 2022. Choosing business logic patterns,
+  including event-sourced domain models.
+- Wlaschin, S. *Domain Modeling Made Functional*. Pragmatic Bookshelf, 2018. Recommended reading.
+  Modeling with types, value objects and workflows in a functional style.
+- Millett, S. and Tune, N. *Patterns, Principles, and Practices of Domain-Driven Design*. Wiley,
+  2015. Tactical patterns with worked code and their relation to the strategic patterns.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, [Section
+  11.2](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch11-application-architecture.html#sec_11_2):
+  internal structure and domain modeling at solution level.

@@ -104,7 +104,7 @@ so that the choice of backend for storing and analysing it can change without re
 tools for different purposes.
 
 **What it includes.** An open telemetry standard providing APIs, software development kits and a common
-data model for traces, metrics and logs (OpenTelemetry is the main labelled example); automatic
+data model for traces, metrics and logs ([OpenTelemetry]{source=opentelemetry-specification} is the main labelled example); automatic
 instrumentation for common frameworks and libraries, complemented by manual instrumentation for business
 operations; a collector that receives, processes, samples and exports telemetry; semantic
 conventions for
@@ -669,18 +669,28 @@ customers, and telemetry costs stayed within the budget agreed with the platform
 
 ## 20.8 Further Reading
 
-- Charity Majors, Liz Fong-Jones and George Miranda, *Observability Engineering* (2022):
-  observability, structured events, high-cardinality analysis and service-level objectives.
-- Charity Majors, Liz Fong-Jones and George Miranda, *Observability Engineering*, 2nd edition (2026): the revised
-  edition, extended to AI-assisted development and AI systems in production.
-- Steve Flanders, *Mastering OpenTelemetry and Observability* (2025): vendor-neutral
+<!-- library:further-reading ch20 -->
+- Majors, C., Fong-Jones, L. and Miranda, G. *Observability Engineering*. O'Reilly, 2022.
+  Observability, structured events, high-cardinality analysis and service-level objectives.
+- Majors, C. et al. *Observability Engineering*, 2nd ed. O'Reilly, 2026. The revised edition,
+  extended to AI-assisted development and AI systems in production.
+- Flanders, S. *Mastering OpenTelemetry and Observability*. Wiley, 2025. Vendor-neutral
   instrumentation, collectors and semantic conventions.
-- Jamie Riedesel, *Software Telemetry* (2021): designing, operating and governing telemetry   pipelines.
-- Alex Hidalgo, *Implementing Service Level Objectives* (2020): indicators, objectives, error
-  budgets and burn-rate alerting.
-- David N. Blank-Edelman, *Becoming SRE* (2024): introducing reliability practices, objectives and
-  incident learning in a team.
-- *Solutions Architecture Handbook*, [Chapter 14](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch14-observability-reliability-and-sre.html): telemetry architecture, service-level management,
-  incident response and reliability engineering across systems.
-- Section 20.1 in the security trilogy: *Detection and Incident Response Handbook*, [Section 5.1, Log Sources and Coverage]({DIR:5.1}) and [Chapter 9, Cloud and SaaS Detection]({DIR:9}).
-- Section 20.4 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 6, Detection Engineering]({DIR:6}) and [Chapter 12, Triage, Investigation and Case Management]({DIR:12}).
+- Riedesel, J. *Software Telemetry*. Manning, 2021. Designing, operating and governing telemetry
+  pipelines.
+- Hidalgo, A. *Implementing Service Level Objectives*. O’Reilly, 2020. Recommended reading.
+  Indicators, objectives, error budgets and burn-rate alerting.
+- Blank-Edelman, D. N. *Becoming SRE*. O’Reilly, 2024. Introducing reliability practices, objectives
+  and incident learning in a team.
+
+<!-- /library -->
+
+- *Solutions Architecture Handbook*, [Chapter
+  14](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch14-observability-reliability-and-sre.html):
+  telemetry architecture, service-level management, incident response and reliability engineering
+  across systems.
+- Section 20.1 in the security trilogy: *Detection and Incident Response Handbook*, [Section 5.1,
+  Log Sources and Coverage]({DIR:5.1}) and [Chapter 9, Cloud and SaaS Detection]({DIR:9}).
+- Section 20.4 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 6,
+  Detection Engineering]({DIR:6}) and [Chapter 12, Triage, Investigation and Case
+  Management]({DIR:12}).

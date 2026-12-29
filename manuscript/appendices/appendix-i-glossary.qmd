@@ -2,6 +2,7 @@
 
 The glossary is **Table I.1**. Terms are listed alphabetically; the last column links to the section that defines or discusses each term. Terms that belong to the solution level — governance, enterprise frameworks, cloud infrastructure, platform engineering and AI solution architecture — are defined in the glossary of the Solutions Architecture Handbook.
 
+<!-- library:glossary terms -->
 | Term | Meaning | Defined in |
 | :--- | :--- | :--- |
 | Abstraction | A simplified view of an entity that omits details irrelevant to a given purpose. | 2.3.3 |
@@ -15,7 +16,7 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | Afferent coupling | The number of modules that depend on a given module. | 17.5.2 |
 | Agent instruction file | A file in the repository that gives AI coding assistants the system's structure, rules, commands and conventions before they act. | 25.3.2 |
 | Aggregate | A cluster of domain objects treated as one consistency boundary, changed only through its root. | 9.3.1 |
-| AI agent | A loop in which a model chooses tools, observes their results and continues until a goal or a limit is reached. | 25.1.4 |
+| Agent | A loop in which a model chooses tools, observes their results and continues until a goal or a limit is reached. | 25.1.4 |
 | AI-assisted code review | Using a model to comment on a change before or alongside human review, with findings confirmed by people. | 25.4.5 |
 | Ambassador | A helper process that handles outbound connectivity concerns, such as retries and routing, on behalf of an application. | 15.6.2 |
 | Anti-corruption layer | A translation layer that protects a model from the concepts of a foreign or legacy model. | 9.6.1 |
@@ -33,7 +34,7 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | Architecture test | An automated test that checks structural rules of the code, such as allowed dependencies. | 16.8.6, 17.4.2 |
 | ASVS | Application Security Verification Standard: OWASP's catalogue of verifiable application security requirements, organized by level. | 18.7.1 |
 | At-least-once delivery | A delivery guarantee under which a message may be delivered more than once but is not lost. | 14.6.1 |
-| Backend for frontend (BFF) | A server-side component dedicated to one client type that composes and adapts backend APIs for it. | 13.3.1 |
+| BFF | A server-side component dedicated to one client type that composes and adapts backend APIs for it. | 13.3.1 |
 | Backpressure | A mechanism by which a consumer signals a producer to slow down when it cannot keep up. | 15.5.2 |
 | BDD | Behaviour-driven development: specifying behaviour with concrete examples in a shared language and automating them as tests. | 16.6 |
 | Benchmark | A repeatable measurement of the performance of a small piece of code under controlled conditions. | 19.5.2 |
@@ -43,7 +44,7 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | Burn rate | The speed at which a component consumes its error budget relative to the rate that would exhaust it exactly at the end of the window. | 20.3.3 |
 | Bus factor | The number of people who would have to leave before a component could no longer be maintained safely. | 24.3.5 |
 | Business time | The time at which something happened or takes effect in the domain, as distinct from the time the system recorded it. | 9.5.4 |
-| C4 model | A hierarchical set of diagrams — context, container, component and code — for describing software architecture. | 22.2.1 |
+| C4 | A hierarchical set of diagrams — context, container, component and code — for describing software architecture. | 22.2.1 |
 | Cache stampede | A burst of requests that miss the cache for the same key at once, typically when a popular entry expires, and overload the store. | 10.6.3 |
 | Cache-aside | A caching strategy in which the application reads from the cache and loads from the store on a miss. | 10.6.1 |
 | Canary release | Releasing a change to a small share of traffic and widening it as health signals confirm it. | 21.5.3 |
@@ -68,9 +69,9 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | Consumer-driven contract | A contract written by a consumer of an interface, stating what it needs, and verified against the provider. | 16.5 |
 | Context engineering | Designing the instructions, files, examples and tools an AI assistant receives for a task. | 25.4.4 |
 | Context map | A description of the bounded contexts of a system and the relationships between them. | 8.4 |
-| Continuous delivery | A practice in which every change is kept releasable through an automated deployment pipeline. | 21.4.3 |
+| CD | A practice in which every change is kept releasable through an automated deployment pipeline. | 21.4.3 |
 | Continuous deployment | Continuous delivery in which every change that passes the pipeline is deployed to production automatically. | 21.4.3 |
-| Conway's law | The observation that systems tend to mirror the communication structures of the organizations that design them. | 24.1.1 |
+| Conway’s law | The observation that systems tend to mirror the communication structures of the organizations that design them. | 24.1.1 |
 | Core domain | The subdomain that differentiates the business and deserves the most design investment. | 8.1.2 |
 | Core Web Vitals | Field metrics of user-perceived web performance, such as largest contentful paint and interaction responsiveness. | 13.7.1 |
 | Coupling | The degree to which a change in one element forces changes in another. | 2.2.2 |
@@ -98,7 +99,7 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | DRY | Don't repeat yourself: each piece of knowledge should have one authoritative representation. | 2.1.4 |
 | Dual write | Writing to two systems, such as a database and a broker, without a shared transaction; a source of inconsistency. | 15.3.1 |
 | Durable execution | Running workflow code so that its progress is recorded step by step and it resumes from the last completed step after a failure or a long wait. | 15.2.6 |
-| Dynamic application security testing | Testing a running application by sending it crafted requests, ideally authenticated, to find exploitable weaknesses. | 18.7.3 |
+| Dynamic testing (DAST) | Testing a running application by sending it crafted requests, ideally authenticated, to find exploitable weaknesses. | 18.7.3 |
 | Efferent coupling | The number of modules that a given module depends on. | 17.5.2 |
 | Encapsulation | Bundling data with the operations on it and restricting direct access to the data. | 2.3.2 |
 | End-to-end test | A test that exercises a complete user journey through all deployed components. | 16.4.3 |
@@ -111,11 +112,11 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | Event | A message announcing that something has happened, published without knowledge of who will react. | 14.1.1 |
 | Event notification | An event form that signals a change and carries little data, so subscribers fetch details if needed. | 14.3.1 |
 | Event sourcing | Storing the state of an entity as the sequence of events that changed it and rebuilding state by replay. | 10.5 |
-| Event storming | A collaborative workshop that models a domain by placing domain events on a timeline. | 8.5.1 |
+| Event Storming | A collaborative workshop that models a domain by placing domain events on a timeline. | 8.5.1 |
 | Event-carried state transfer | An event form that carries the state subscribers need, so they do not call back. | 14.3.2 |
 | Eventual consistency | A guarantee that replicas or derived data converge to the same state if no new updates occur. | 10.3.3 |
 | Evolutionary architecture | An architecture that supports guided, incremental change across several dimensions. | 23.1 |
-| Expand and contract | Changing a schema or contract in compatible steps: add the new form, migrate users, then remove the old form. | 10.7.1 |
+| Expand-migrate-contract | Changing a schema or contract in compatible steps: add the new form, migrate users, then remove the old form. | 10.7.1 |
 | Exploratory testing | Simultaneous learning, test design and execution by a person investigating the behaviour of a system. | 16.8.5 |
 | Extreme Programming (XP) | An agile method that combines short iterations with engineering practices such as pair programming, test-driven development and continuous integration. | 24.4.5 |
 | Facade | A pattern that provides a simple interface to a subsystem. | 7.2.1 |
@@ -132,7 +133,6 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | GitFlow | A branching strategy with long-lived develop and main branches and separate feature, release and hotfix branches, suited to versioned releases. | 21.4.6 |
 | GitHub Flow | A branching strategy with a single always-deployable main branch, short-lived branches and review in pull requests. | 21.4.6 |
 | Graceful degradation | Continuing to provide the core function with reduced capability when a part fails. | 15.4.4 |
-| Hexagonal architecture | See ports and adapters. | 5.2 |
 | Hotspot | Code that is both complex and changed often, identified from version-control history. | 17.5.3 |
 | Idempotency key | A client-supplied identifier that lets a server recognize and safely ignore a repeated request. | 12.3.3 |
 | Idempotent consumer | A message consumer that produces the same effect however many times a message is delivered. | 14.6.3 |
@@ -162,7 +162,7 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | Local-first software | Software in which the copy on the device is primary and the server helps with synchronization, backup and sharing. | 13.6.2 |
 | Long-running operation | A request whose work outlasts one connection; the API returns a reference to the work and the outcome is retrieved later. | 12.3.5 |
 | Mediator | A pattern that centralizes interaction among objects; also an event-driven topology with a central coordinator. | 7.2.3, 4.5.1 |
-| Micro-frontends | A user interface composed of parts that are built and deployed independently by different teams. | 13.5 |
+| Micro-frontend | A user interface composed of parts that are built and deployed independently by different teams. | 13.5 |
 | Microkernel | A style with a minimal core extended by plug-ins. | 4.3.2 |
 | Microservices | A style of small, independently deployable services, each owning its data. | 4.6.1 |
 | Mock | A test double that verifies the interactions made with it. | 16.2.4 |
@@ -181,7 +181,7 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | Optimistic concurrency | Detecting conflicting updates at write time with a version check rather than locking. | 9.3.4 |
 | Orchestration | Coordination of a multi-step process by a central coordinator that tells participants what to do. | 15.2.2 |
 | ORM | Object-relational mapping: translating between objects and relational tables. | 10.2.1 |
-| Outbox | A table written in the same transaction as a state change, from which messages are published reliably. | 15.3.2 |
+| Transactional outbox | See outbox. | 15.3.2 |
 | OWASP | Open Worldwide Application Security Project: a community that publishes application security standards and guides. | 18.7 |
 | Parallel run | Running old and new implementations side by side and comparing their results. | 11.5.2 |
 | Partition | A subset of a log or data set; ordering is guaranteed within a partition, not across partitions. | 14.4.1 |
@@ -192,7 +192,7 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | Pivot step | The saga step after which the transaction can only move forward. | 15.2.4 |
 | Plan-then-execute | A way of working in which an agent proposes a plan that a person approves before any code is changed. | 25.4.3 |
 | Port | An interface owned by the application through which it is driven or drives external technology. | 5.2.1 |
-| Ports and adapters | A domain-centric structure that isolates the application behind ports, implemented by adapters for each technology. | 5.2 |
+| Hexagonal architecture | A domain-centric structure that isolates the application behind ports, implemented by adapters for each technology. | 5.2 |
 | Problem details | A standard, machine-readable format for HTTP API errors (RFC 9457). | 12.3.1 |
 | Profiling | Measuring where a running program spends time or allocates memory, by sampling or instrumentation. | 19.5.1 |
 | Progressive delivery | Releasing a change gradually to growing audiences, with automated checks and rollback. | 21.5.3 |
@@ -202,7 +202,7 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | Prompt injection | An attack in which text that reaches a model contains instructions that override the component's intended behaviour. | 25.2.3 |
 | Property-based testing | Testing that a stated property holds for many generated inputs, shrinking failures to minimal counterexamples. | 16.2.5 |
 | Proxy | A pattern that provides a placeholder controlling access to another object. | 7.2.1 |
-| Quality attribute scenario | A structured statement of a quality requirement: source, stimulus, environment, artifact, response and measure. | 3.1.1 |
+| Quality scenario | A structured statement of a quality requirement: source, stimulus, environment, artifact, response and measure. | 3.1.1 |
 | Quality gate | An automated pass-or-fail check that a change must meet before it can proceed. | 17.4.4 |
 | Quality ratchet | A gate that records the current level of a quality measure and fails the build if a change makes it worse. | 17.4.5 |
 | Rate limiting | Restricting the number of requests a caller may make in a period. | 15.5.3 |
@@ -211,7 +211,7 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | Refactoring | Changing the structure of code without changing its observable behaviour. | 17.2.1 |
 | Replay | Re-delivery of past events from a retained log, used to rebuild state or feed a new consumer. | 14.4.4 |
 | Repository | A collection-like interface for loading and saving whole aggregates. | 9.4.3 |
-| Retrieval-augmented generation | Supplying a model with information retrieved at request time so that its answers are grounded in the system's own data. | 25.1.3 |
+| RAG | Supplying a model with information retrieved at request time so that its answers are grounded in the system's own data. | 25.1.3 |
 | Retry budget | A limit on the share of requests that may be retried, to avoid amplifying an outage. | 15.4.2 |
 | Rule of three | The heuristic to tolerate a second copy of similar code and abstract on the third, when the variation is known. | 2.1.4 |
 | Runbook | A documented procedure for diagnosing and responding to a specific alert or operational situation. | 20.2.3 |
@@ -236,7 +236,7 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | Space-based architecture | A style that removes the central database bottleneck with replicated in-memory data grids. | 4.5.2 |
 | Spec-driven development | A method in which a reviewed specification, refined into a plan and small tasks, is the primary artifact from which coding agents implement code. | 25.4.1 |
 | Specification (pattern) | An object that encapsulates a named business condition and can be combined with others or translated into a query. | 7.4.4 |
-| Strangler fig | Replacing a system incrementally by routing functionality to a new implementation piece by piece. | 11.5.1 |
+| Strangler Fig | Replacing a system incrementally by routing functionality to a new implementation piece by piece. | 11.5.1 |
 | Stream processing | Continuous computation over unbounded streams of events. | 14.4.2 |
 | Stub | A test double that returns predefined answers. | 16.2.4 |
 | Subdomain | A part of the business domain with its own concerns and rules. | 8.1.1 |
@@ -252,7 +252,6 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | Timeout | The maximum time a caller waits for a response before treating the call as failed or unknown. | 15.4.1 |
 | Trade-off | Accepting less of one quality to gain more of another. | 1.4.1 |
 | Transaction script | A domain logic pattern that organizes logic as one procedure per request. | 7.3.1 |
-| Transactional outbox | See outbox. | 15.3.2 |
 | Trunk-based development | A branching practice in which developers integrate small changes into the main branch at least daily. | 21.4.1 |
 | Ubiquitous language | The shared language of domain experts and developers used consistently in conversation, code and tests within a bounded context. | 8.2 |
 | Unit of work | A pattern that tracks changes during a business transaction and commits them together. | 7.4.3 |
@@ -268,3 +267,5 @@ The glossary is **Table I.1**. Terms are listed alphabetically; the last column 
 | YAGNI | You aren't gonna need it: capability should not be built before it is needed. | 2.1.4 |
 
 : Glossary of terms and acronyms
+
+<!-- /library -->
