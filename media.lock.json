@@ -308,7 +308,8 @@
         "vtt": 2124,
         "mp3": 1004896
       },
-      "published": "2026-12-27T00:41:59+00:00"
+      "published": "2026-12-27T00:41:59+00:00",
+      "youtube": "https://www.youtube.com/watch?v=fgWK53m_UBQ"
     },
     {
       "id": "en/ch11-decomposition",
@@ -338,7 +339,8 @@
         "vtt": 2160,
         "mp3": 984842
       },
-      "published": "2026-12-27T00:42:06+00:00"
+      "published": "2026-12-27T00:42:06+00:00",
+      "youtube": "https://www.youtube.com/watch?v=27wcOvQvb_o"
     },
     {
       "id": "en/ch12-api-design",
@@ -368,7 +370,8 @@
         "vtt": 2210,
         "mp3": 1034357
       },
-      "published": "2026-12-27T00:42:23+00:00"
+      "published": "2026-12-27T00:42:23+00:00",
+      "youtube": "https://www.youtube.com/watch?v=1ylStfn_hD4"
     },
     {
       "id": "en/ch13-front-end-architecture",
@@ -398,7 +401,8 @@
         "vtt": 2183,
         "mp3": 954431
       },
-      "published": "2026-12-27T00:42:30+00:00"
+      "published": "2026-12-27T00:42:30+00:00",
+      "youtube": "https://www.youtube.com/watch?v=lJcW9mhhd7I"
     },
     {
       "id": "en/ch14-messaging-events",
@@ -428,7 +432,8 @@
         "vtt": 2180,
         "mp3": 980136
       },
-      "published": "2026-12-27T00:43:02+00:00"
+      "published": "2026-12-27T00:43:02+00:00",
+      "youtube": "https://www.youtube.com/watch?v=CAXn8VfOu2w"
     },
     {
       "id": "en/ch15-distributed-workflows-resilience",
@@ -458,7 +463,8 @@
         "vtt": 2252,
         "mp3": 1015561
       },
-      "published": "2026-12-27T00:43:15+00:00"
+      "published": "2026-12-27T00:43:15+00:00",
+      "youtube": "https://www.youtube.com/watch?v=1mjkCgtqJ_M"
     },
     {
       "id": "en/ch16-testable-architecture",
@@ -488,7 +494,8 @@
         "vtt": 2197,
         "mp3": 966331
       },
-      "published": "2026-12-27T00:43:31+00:00"
+      "published": "2026-12-27T00:43:31+00:00",
+      "youtube": "https://www.youtube.com/watch?v=BMsLJ3PxdpM"
     },
     {
       "id": "en/ch17-code-quality",
@@ -518,7 +525,8 @@
         "vtt": 2066,
         "mp3": 948786
       },
-      "published": "2026-12-27T00:44:08+00:00"
+      "published": "2026-12-27T00:44:08+00:00",
+      "youtube": "https://www.youtube.com/watch?v=5q6gUDzCXp8"
     },
     {
       "id": "en/ch18-secure-software-design",
@@ -548,7 +556,8 @@
         "vtt": 2095,
         "mp3": 967586
       },
-      "published": "2026-12-27T00:44:15+00:00"
+      "published": "2026-12-27T00:44:15+00:00",
+      "youtube": "https://www.youtube.com/watch?v=cQf3lL_7iMU"
     },
     {
       "id": "en/ch19-performance-concurrency",
@@ -578,7 +587,8 @@
         "vtt": 2065,
         "mp3": 900832
       },
-      "published": "2026-12-27T00:44:22+00:00"
+      "published": "2026-12-27T00:44:22+00:00",
+      "youtube": "https://www.youtube.com/watch?v=QWlZs0AetZo"
     },
     {
       "id": "en/ch20-observability-operability",
