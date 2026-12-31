@@ -618,7 +618,8 @@
         "vtt": 2184,
         "mp3": 990173
       },
-      "published": "2026-12-27T00:44:43+00:00"
+      "published": "2026-12-27T00:44:43+00:00",
+      "youtube": "https://www.youtube.com/watch?v=sCLEPEB2yIU"
     },
     {
       "id": "en/ch21-designing-for-deployment",
@@ -648,7 +649,8 @@
         "vtt": 2195,
         "mp3": 977933
       },
-      "published": "2026-12-27T00:44:51+00:00"
+      "published": "2026-12-27T00:44:51+00:00",
+      "youtube": "https://www.youtube.com/watch?v=jaZFoEdKMK4"
     },
     {
       "id": "en/ch22-architecture-as-code",
@@ -678,7 +680,8 @@
         "vtt": 2015,
         "mp3": 939710
       },
-      "published": "2026-12-27T00:45:00+00:00"
+      "published": "2026-12-27T00:45:00+00:00",
+      "youtube": "https://www.youtube.com/watch?v=ADIRehcUJas"
     },
     {
       "id": "en/ch23-evolving-architecture",
@@ -708,7 +711,8 @@
         "vtt": 2208,
         "mp3": 985472
       },
-      "published": "2026-12-27T00:45:07+00:00"
+      "published": "2026-12-27T00:45:07+00:00",
+      "youtube": "https://www.youtube.com/watch?v=85BRdf9P5Fg"
     },
     {
       "id": "en/ch24-socio-technical-architecture",
@@ -738,7 +742,8 @@
         "vtt": 2125,
         "mp3": 942828
       },
-      "published": "2026-12-27T00:45:17+00:00"
+      "published": "2026-12-27T00:45:17+00:00",
+      "youtube": "https://www.youtube.com/watch?v=M7y-TC7Poi4"
     },
     {
       "id": "en/ch25-ai-in-software-architecture",
@@ -768,7 +773,8 @@
         "vtt": 2276,
         "mp3": 1030285
       },
-      "published": "2026-12-27T00:45:25+00:00"
+      "published": "2026-12-27T00:45:25+00:00",
+      "youtube": "https://www.youtube.com/watch?v=xh51LvzikaA"
     },
     {
       "id": "en/overview",
