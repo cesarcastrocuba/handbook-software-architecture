@@ -300,7 +300,7 @@ The tables captioned "Market examples of … (December 2026)" name products as e
 recommendations. Their documentation is updated continuously and is cited without a date.
 
 <!-- library:references documentation-for-the-market-examples -->
-- Messaging, from the projects' and providers' documentation: ActiveMQ Artemis, Amazon Kinesis Data
+- Messaging, from the projects' and providers' documentation: Apache Artemis, Amazon Kinesis Data
   Streams, Amazon MSK, Amazon SQS and SNS, Apache Kafka, Apache Pulsar, Azure Event Hubs, Azure
   Service Bus, Confluent Cloud, Google Cloud Managed Service for Apache Kafka, Google Cloud Pub/Sub,
   NATS and JetStream, RabbitMQ, Redpanda.

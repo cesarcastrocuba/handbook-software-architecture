@@ -1157,7 +1157,7 @@
       "kind": "documentation"
     },
     "market-messaging-sw": {
-      "citation": "Messaging, from the projects' and providers' documentation: ActiveMQ Artemis, Amazon Kinesis Data Streams, Amazon MSK, Amazon SQS and SNS, Apache Kafka, Apache Pulsar, Azure Event Hubs, Azure Service Bus, Confluent Cloud, Google Cloud Managed Service for Apache Kafka, Google Cloud Pub/Sub, NATS and JetStream, RabbitMQ, Redpanda.",
+      "citation": "Messaging, from the projects' and providers' documentation: Apache Artemis, Amazon Kinesis Data Streams, Amazon MSK, Amazon SQS and SNS, Apache Kafka, Apache Pulsar, Azure Event Hubs, Azure Service Bus, Confluent Cloud, Google Cloud Managed Service for Apache Kafka, Google Cloud Pub/Sub, NATS and JetStream, RabbitMQ, Redpanda.",
       "kind": "documentation"
     },
     "market-specification-languages-sw": {
