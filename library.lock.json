@@ -1,5 +1,5 @@
 {
-  "commit": "c559c6c0650e3314fd97f66ce1edd0bf01c5715b",
+  "commit": "ade54f2e9d189bb76b250c4d96b32360edc3534a",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "activemq-artemis": {
@@ -772,6 +772,7 @@
       "citation": "Directive (EU) 2019/882 on the accessibility requirements for products and services (European Accessibility Act).",
       "kind": "law",
       "label": "Directive (EU) 2019/882",
+      "reviewed": "2026-10-13",
       "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
       "year": 2019
     },
@@ -964,6 +965,7 @@
       "citation": "ISO/IEC 25010:2023. *Systems and Software Engineering — Systems and Software Quality Requirements and Evaluation (SQuaRE) — Product Quality Model*.",
       "kind": "standard",
       "label": "ISO/IEC 25010:2023",
+      "reviewed": "2027-01-01",
       "title": "Systems and Software Engineering — Systems and Software Quality Requirements and Evaluation (SQuaRE) — Product Quality Model",
       "url": "https://www.iso.org/standard/78176.html",
       "year": 2023
@@ -1001,6 +1003,7 @@
       "citation": "ISO/IEC/IEEE 42010:2022. *Software, Systems and Enterprise — Architecture Description*.",
       "kind": "standard",
       "label": "ISO/IEC/IEEE 42010",
+      "reviewed": "2027-01-01",
       "title": "Software, Systems and Enterprise — Architecture Description",
       "url": "https://www.iso.org/standard/74393.html",
       "year": 2022
@@ -1337,6 +1340,7 @@
       "citation": "OpenTelemetry Authors. *OpenTelemetry Specification*. Cloud Native Computing Foundation.",
       "kind": "standard",
       "label": "OpenTelemetry Authors",
+      "reviewed": "2027-01-01",
       "title": "OpenTelemetry Specification",
       "url": "https://opentelemetry.io/docs/specs/otel/"
     },
@@ -1430,6 +1434,7 @@
       "citation": "IETF. RFC 9457, *Problem Details for HTTP APIs*, 2023.",
       "kind": "standard",
       "label": "RFC 9457",
+      "reviewed": "2027-01-01",
       "title": "Problem Details for HTTP APIs",
       "year": 2023
     },
@@ -1550,6 +1555,7 @@
       "citation": "OpenSSF. *Supply-chain Levels for Software Artifacts (SLSA) Specification*, version 1.2. 2025.",
       "kind": "framework",
       "label": "SLSA",
+      "reviewed": "2027-01-01",
       "title": "Supply-chain Levels for Software Artifacts (SLSA) Specification",
       "url": "https://slsa.dev/spec/v1.2/",
       "year": 2025
@@ -1656,6 +1662,7 @@
       "citation": "W3C. *Web Content Accessibility Guidelines (WCAG) 2.2*. 2023.",
       "kind": "guideline",
       "label": "WCAG 2.2",
+      "reviewed": "2027-01-01",
       "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
       "url": "https://www.w3.org/TR/WCAG22/",
       "year": 2023
@@ -1789,6 +1796,7 @@
       },
       "definition": "Architecture decision record",
       "full_name": "Architecture decision record",
+      "reviewed": "2027-01-01",
       "term": "ADR"
     },
     "advice-process": {
@@ -1933,6 +1941,7 @@
       },
       "definition": "Application programming interface",
       "full_name": "Application programming interface",
+      "reviewed": "2027-01-01",
       "term": "API"
     },
     "api-composition": {
@@ -2078,6 +2087,7 @@
       },
       "definition": "Application Security Verification Standard",
       "full_name": "Application Security Verification Standard",
+      "reviewed": "2027-01-01",
       "term": "ASVS"
     },
     "at-least-once-delivery": {
@@ -2761,6 +2771,7 @@
         "ssvc"
       ],
       "note": "Rates technical severity, not risk in the organization's context.",
+      "reviewed": "2027-01-01",
       "source": "book:SSD:20.2.1",
       "term": "CVSS"
     },
@@ -3169,6 +3180,7 @@
         "SW": "A short-lived, complete environment created on demand, for example per pull request, and destroyed after use."
       },
       "definition": "A short-lived environment created from code for one test or change and destroyed afterwards.",
+      "reviewed": "2027-01-01",
       "source": "book:INE:8.4.2",
       "term": "Ephemeral environment"
     },
@@ -3187,6 +3199,7 @@
       "not_confused_with": [
         "service-level"
       ],
+      "reviewed": "2027-01-01",
       "source": "book:CNA:15.5.5",
       "term": "Error budget"
     },
@@ -3461,6 +3474,7 @@
       },
       "definition": "A run-time switch that enables or disables functionality for all or selected users.",
       "note": "Also a security control, since a flag can switch off a vulnerable feature in minutes.",
+      "reviewed": "2027-01-01",
       "source": "book:SSD:19.2.4",
       "term": "Feature flag"
     },
@@ -4271,6 +4285,7 @@
       },
       "definition": "Open Worldwide Application Security Project",
       "full_name": "Open Worldwide Application Security Project",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:19.4.5",
       "term": "OWASP"
     },
@@ -4426,6 +4441,7 @@
         "SW": "Releasing a change gradually to growing audiences, with automated checks and rollback."
       },
       "definition": "Releasing a change to a small share of users or capacity first and widening it as checks pass.",
+      "reviewed": "2027-01-01",
       "source": "book:INE:9.3.4",
       "term": "Progressive delivery"
     },
@@ -4607,6 +4623,7 @@
         "SW": "Restricting the number of requests a caller may make in a period."
       },
       "definition": "The restriction of the number of requests a client, consumer or source can make in a period.",
+      "reviewed": "2027-01-01",
       "source": "book:CNA:12.5.1",
       "term": "Rate limiting"
     },
@@ -4709,6 +4726,7 @@
         "SW": "A documented procedure for diagnosing and responding to a specific alert or operational situation."
       },
       "definition": "A documented procedure for an operational task or failure, with steps, decisions and commands.",
+      "reviewed": "2027-01-01",
       "source": "book:CNA:22.4.1",
       "term": "Runbook"
     },
@@ -5442,6 +5460,7 @@
       },
       "definition": "Web Content Accessibility Guidelines",
       "full_name": "Web Content Accessibility Guidelines",
+      "reviewed": "2027-01-01",
       "term": "WCAG"
     },
     "yagni": {
