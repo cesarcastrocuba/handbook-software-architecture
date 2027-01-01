@@ -820,8 +820,9 @@ events or the saga in the long term, and because each team would have needed to 
 A single large team of about thirty people was rejected because coordination within it would have
 recreated the meetings the rebuild was meant to remove.
 
-**The transition plan.** The change was made in three steps over eighteen months, aligned with the
-decomposition of Section 11.7. The ordering and catalogue teams were formed first, from the back-end
+**The transition plan.** The change was made in four steps over eighteen months. The first three
+followed the eight-month decomposition of Section 11.7; the fourth came with the extraction of Payment
+eighteen months after the modular core was built (Appendix A.5). The ordering and catalogue teams were formed first, from the back-end
 and database teams, together with the platform team. The storefront team followed when the new
 client was started, and the fulfilment team when the warehouse integration moved behind its
 anti-corruption layer. The payment team was formed last, when the regulatory audit made Payment's

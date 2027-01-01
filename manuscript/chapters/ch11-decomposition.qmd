@@ -486,7 +486,7 @@ Few teams decompose a system from scratch. Most decompose a running system that 
 business. Incremental migration patterns make that possible in small, reversible steps. Figure 11.5
 shows the strangler fig pattern.
 
-![Figure 11.5 — Strangler fig: routing capabilities from the legacy system to new services](../../assets/diagrams/rendered/ch11-strangler.png){#fig-11-5 width="100%"}
+![Figure 11.5 — Strangler fig: routing capabilities from the legacy system to a new service and a new core](../../assets/diagrams/rendered/ch11-strangler.png){#fig-11-5 width="100%"}
 
 Incremental migration inside one system produces intermediate states that also appear in the enterprise roadmap, where they are planned as transition architectures. The *Enterprise Architecture Handbook* covers transition architectures in [Section 16.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch16-gap-analysis-roadmaps-and-transition-architectures.html#sec-transition-architectures).
 

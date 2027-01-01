@@ -321,9 +321,9 @@
       "styled_source_sha256": "7a4129bccdd15c5e8243b2327e46c64c205871fbb16b143b65a791f21338c34b"
     },
     "ch11-strangler": {
-      "png_sha256": "a22beec09b9901e35404b769df7419ef43a1a5ef11b934773bc0c9ca0f3022b4",
-      "source_sha256": "c105a6cbbaf057a01f08bb6f377b673575d8eac7c2af05d98c2852623970bbb3",
-      "styled_source_sha256": "2b7a054512b7962fd484969c1722dadb6992bca88e7ea1da51e4cd79d0352d42"
+      "png_sha256": "0e6061d3caea677c09925ef691197791895daad6184b5738539eb122a997d376",
+      "source_sha256": "2bf008c799ebd44994256f7ff3ea3003f09937b11efd7625d9fc71d6cc047a3d",
+      "styled_source_sha256": "dc8be3ba041e34cac7e8ea27c382fcc3942ac8f08a58c0e5fce7241c79d507ee"
     },
     "ch11-strategies": {
       "png_sha256": "da0f8fff385dc232c64b8afdd2b31a9125ad5b6d7e2b9f514e9d35ac025ac1e9",
@@ -726,9 +726,9 @@
       "styled_source_sha256": "5d90268701d185adb51ddc18036634858009dcc35903b6ec5f0b7733f94802ce"
     },
     "ch25-guardrails": {
-      "png_sha256": "494daf2d7bc529b3949f0325e85eec4ab5191a159679d1e9eca2b892ad3fbfa0",
-      "source_sha256": "bcd0c2c2690fc7591ecdc43e7a803ea6ab15cadcb725c5cc8ce4ddc5a94972a5",
-      "styled_source_sha256": "9e8fae4cc217010b7549d0bc75eb6a2fdf708aeffad1bca4f8b739572dcb0061"
+      "png_sha256": "e10ce68b1e732cff5b9ccba397624570a2c3ca3bb1ff2d6b932425276e7d4657",
+      "source_sha256": "ef46a83cb87d77b7d0d6e198217a2d757eebf06ebdf0716111c5b4ccef441480",
+      "styled_source_sha256": "d46f255260b6a29d8f8945a86f0d4a2d610dfa11640f6c54b50e5aff2a186b5d"
     },
     "ch25-model-port": {
       "png_sha256": "3fea3fd30af65075c732340a0c068e217adc2f54370df6260fe2f7da3498b948",

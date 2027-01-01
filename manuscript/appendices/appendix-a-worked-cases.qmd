@@ -8,13 +8,13 @@ The chapters develop the checkout of the Solutions Architecture Handbook one con
 
 ![Figure A.1 — Internal structure of the Order service: ports, adapters, aggregate and outbox](../../assets/diagrams/rendered/appa-order-service.png){#fig-a-1 width="100%"}
 
-**Characteristics and measures.** The top characteristics, identified in Section 1.6 and met with the tactics of Section 3.8, are listed in Table A.1 with the measure and the mechanism that delivers each.
+**Characteristics and measures.** Table A.1 lists the characteristics the service is held to, with the measure and the mechanism that delivers each. The first three rows carry the ranked characteristics of Section 1.6, integrity and availability of the order path among them; the others were added as later chapters measured them, and Section 3.8 shows the tactics that meet them.
 
 | Characteristic | Measure | Main mechanism | Sections |
 | :--- | :--- | :--- | :--- |
 | Correctness of orders | No invariant violation reaches production | `Order` aggregate with five invariants, optimistic versions | 9.3, 9.7 |
 | Performance at peak | 500 placements per second; p99 acknowledgment under 2 s | Short transactions, read models, asynchronous confirmation | 10.8, 19.6 |
-| Resilience to dependencies | Checkout available when Loyalty or the provider degrades | Saga with pending states, timeouts, breakers, bulkheads | 15.7 |
+| Availability and resilience to dependencies | Checkout available when Loyalty or the provider degrades | Saga with pending states, timeouts, breakers, bulkheads | 15.7 |
 | Modifiability | A new payment provider touches one adapter | Ports owned by the core, contract tests per port | 5.7, 6.6 |
 | Testability | Core suite without infrastructure, under one minute | Functional core, fakes verified against contracts | 16.9 |
 | Deployability | Daily deployment with rollback under ten minutes | Trunk-based delivery, flags, expand-and-contract | 21.6 |
