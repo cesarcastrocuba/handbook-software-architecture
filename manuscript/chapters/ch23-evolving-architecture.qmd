@@ -409,6 +409,8 @@ The techniques for adding features to untested code differ in how much of the ol
 | Wrap method or class | Surrounds an old method with new behaviour before or after it | The method's callers or one delegation | Behaviour must be added around existing behaviour |
 | Characterize, then change | Pins current behaviour with tests, then edits in place | The changed area | The change must go inside the old logic |
 
+: Techniques for adding features to untested code
+
 **Example.** The legacy returns module, 6,000 lines without tests, needed a new rule for partial refunds. The
 team identified two change points, broke the dependency on a static database helper by wrapping it in an
 instance method, and wrote forty characterization tests using anonymized returns from production. Two

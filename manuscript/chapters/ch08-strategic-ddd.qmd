@@ -445,6 +445,8 @@ The context-mapping patterns can be compared by how much the teams coordinate an
 | Open-host service and published language | Low, through a stable protocol | A documented shared language | Many consumers of one upstream |
 | Separate ways | None | None | Integration costs more than it brings |
 
+: Context-mapping patterns by coordination and model influence
+
 **Example.** In the checkout's context map, Ordering and Payment are partners, planning changes
 together. Pricing is a supplier to Ordering, which runs contract tests in Pricing's build. Ordering is
 a conformist to the identity service's user model, which is generic and stable. Ordering protects its

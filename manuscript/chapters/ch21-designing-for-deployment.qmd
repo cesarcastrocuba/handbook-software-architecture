@@ -123,6 +123,8 @@ Each cloud-native principle asks something of the application and gives somethin
 | Explicit backing services | Take addresses and credentials from configuration | Swap or move services without code changes |
 | Elasticity | Scale by adding identical instances | Add and remove capacity with load |
 
+: Cloud-native principles: what the application gives and gets
+
 **Example.** The Order service keeps no session state: the BFF holds a signed session token and all order
 state lives in Ordering's database. Invoice PDFs are written to object storage. Instances start in four
 seconds and report readiness after connection pools are warm. On termination, an instance stops

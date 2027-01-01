@@ -446,6 +446,8 @@ The authorization models differ in what a permission depends on.
 | Relationship-based | Relationships between caller and resource | Natural for sharing and hierarchies | Needs a relationship store kept current |
 | Ownership checks | Whether the caller owns the resource | Closes the most common object-level flaws | Covers only one kind of rule |
 
+: Authorization models compared
+
 **Example.** The checkout's identity provider issues tokens to the storefront; the web BFF exchanges them
 for tokens scoped to each API. Ordering maps claims to a `Customer` principal at the adapter, and every
 application service receives it. `GetOrder` loads the order and denies access unless the principal owns it

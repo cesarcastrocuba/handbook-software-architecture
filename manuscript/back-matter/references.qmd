@@ -286,7 +286,7 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 
 ## Documentation for the Market Examples
 
-The tables marked "Market examples (as of December 2026)" name products as examples, not as
+The tables captioned "Market examples of … (December 2026)" name products as examples, not as
 recommendations. Their documentation is updated continuously and is cited without a date.
 
 <!-- library:references documentation-for-the-market-examples -->

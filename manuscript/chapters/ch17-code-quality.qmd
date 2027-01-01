@@ -277,6 +277,8 @@ Most refactoring happens in the flow of everyday work; only a small part needs p
 | Planned | Debt that everyday refactoring has not removed | Medium | Yes, in the backlog |
 | Long-term | Structural change across many modules | Large, in many steps | Yes, with a direction agreed by the team |
 
+: Moments of refactoring
+
 **Example.** When Ordering added gift orders, the team found that order-status logic was duplicated
 across three application services, a smell of divergent change. They first extracted a status policy
 into the `Order` aggregate in four commits, each passing all tests, and only then added the gift-order

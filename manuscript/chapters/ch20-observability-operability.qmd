@@ -122,6 +122,8 @@ The three signals answer different questions and have different costs.
 | Metrics | How much, how often, how fast, over time? | Number of label combinations | Dashboards, objectives and alerts |
 | Traces | Where did this request spend its time, across components? | Sampling rate and span count | Latency and dependency analysis |
 
+: The three telemetry signals compared
+
 **Example.** Every component of the checkout uses the same open instrumentation libraries with automatic
 instrumentation for HTTP, messaging and database calls. Ordering adds manual spans for saga steps
 and a

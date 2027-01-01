@@ -575,6 +575,8 @@ The migration patterns work at different levels and offer different safety nets.
 | Parallel run | Both implementations on the same input | Compare results before switching | Double processing and result comparison |
 | Change data capture | At the data layer | Legacy stays the source until the switch | Synchronization and ownership rules |
 
+: Migration patterns compared
+
 **Example.** The checkout's migration placed a routing gateway in front of the old system. Catalogue
 browsing moved first: it was read-only, high-traffic and easy to verify. Pricing moved next, behind a
 branch by abstraction inside the monolith, with a four-week parallel run that found two promotion

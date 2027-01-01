@@ -405,6 +405,8 @@ The three families of tactics act at different moments of a fault's life.
 | Recover | After the fault | Redundant instances, retries, failover, restart and reintroduction | Spare capacity and tested recovery paths |
 | Prevent | Before the fault | Removal from service, transactions, predictive replacement | Lower utilization and more operational work |
 
+: Families of availability tactics by moment of a fault
+
 **Example.** For the Payments dependency, the Order service uses a 1.5-second timeout (detection), a
 circuit breaker that opens after a burst of failures, and degraded acceptance with orders held in
 `PAYMENT_PENDING` (recovery). Retries are allowed only because each attempt carries the same

@@ -116,6 +116,8 @@ Each data model fits a family of access patterns; none is best for all of them.
 | Search index | Full-text and faceted search | Being the system of record | Product search |
 | Graph | Traversing relationships | Bulk aggregation | Recommendations |
 
+: Data models and the access patterns they fit
+
 **Example.** The Order context stores orders in a relational database: orders have lines,
 constraints and transactional updates, and support needs ad hoc queries. Catalogue stores products as
 documents, because each product is read and written as a whole with variable attributes, and derives a
@@ -176,6 +178,8 @@ that try to read another tenant's data.
 | Pool | Shared tables with a tenant identifier | Many small tenants; lowest cost; isolation by code and database policies |
 | Bridge | One schema or database per tenant in shared infrastructure | Tenants need separate restore, retention or keys |
 | Silo | Separate deployment per tenant | Large tenants with contractual isolation, residency or performance needs |
+
+: Tenant data models by tenant class
 
 **Why it is needed.** A missing tenant filter is one of the most damaging defects in software sold to
 many customers: one query shows one customer another's data. Choosing the model late is also costly,

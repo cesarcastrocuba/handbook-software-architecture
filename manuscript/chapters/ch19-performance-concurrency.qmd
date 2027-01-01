@@ -271,6 +271,8 @@ The concurrency models suit different kinds of work.
 | Actors | Actor processing one message at a time | Independent stateful entities | Mailbox growth and message ordering |
 | Data parallelism | Partition of a large dataset | Large computations on independent data | Skewed partitions and merge cost |
 
+: Concurrency models compared
+
 **Example.** Ordering's API uses a thread-per-request model with lightweight threads, because its
 code is
 mostly sequential business logic with a few dependency calls. The web BFF, which fans out to six

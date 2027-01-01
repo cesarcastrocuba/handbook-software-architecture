@@ -248,6 +248,8 @@ The three ideas look at the same problem from different angles, and each suggest
 | Coupling | How much does this module depend on others? | A change ripples into several modules | Narrow interfaces, invert dependencies |
 | Connascence | What exactly must change together, and how far apart? | Strong connascence across module boundaries | Weaken it, or bring the elements closer |
 
+: Three views of the same design problem
+
 **Example.** The Order service and the Notification service both interpreted an integer `status`
 field: `3` meant confirmed. This was connascence of meaning across a service boundary. The team
 replaced the integer with an enumerated value in the event schema, `"CONFIRMED"`, which reduced it to

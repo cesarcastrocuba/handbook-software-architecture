@@ -384,6 +384,8 @@ The ownership models differ in who may change the code and who answers for it.
 | Weak ownership | Anyone, with the owner's review | Owning team | Most product components |
 | Collective ownership | Anyone in the group | Shared | Small groups with a common context |
 
+: Code ownership models compared
+
 **Example.** The checkout uses one repository per bounded context, plus a platform repository and a shared
 architecture repository. Code-owner files require review by the owning team for every path, and the
 developer portal lists each component's owner, on-call rotation and runbooks. The shared money and logging
@@ -565,13 +567,15 @@ and the measures of Section 24.4.1 taken from the same data.
 | Shape Up | Six-week cycles of shaped work, a cool-down and a betting table | A small product organization that shapes problems before building |
 | Scaled frameworks (LeSS, SAFe) | Coordination of many teams on one product | Many teams must plan together; they add roles and events |
 
-**Market examples (as of December 2026).** Tracking tools:
+: Work management methods compared
 
 | Kind | Examples |
 | :--- | :--- |
 | Built into code hosting | [Azure Boards]{product=azure-boards} (Azure DevOps), [GitHub Issues]{product=github-issues} and Projects, [GitLab]{product=gitlab} issues and boards |
 | Standalone, commercial | [Jira]{product=jira}, [Linear]{product=linear}, [YouTrack]{product=youtrack} |
 | Open source | [OpenProject]{product=openproject}, [Plane]{product=plane}, [Redmine]{product=redmine}, [Taiga]{product=taiga} |
+
+: Market examples of work tracking tools (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 

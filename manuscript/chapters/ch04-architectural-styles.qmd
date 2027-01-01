@@ -427,6 +427,8 @@ Both styles avoid a central bottleneck, but they do so for different reasons and
 | Consistency | Eventual, through events | Eventual between grid and database |
 | Main risk | Hard-to-follow flows and error handling | Data collisions and the cost of the in-memory grid |
 
+: Event-driven and space-based styles compared
+
 **Example.** In the checkout, the Order service publishes `OrderConfirmed`, and Notification,
 Loyalty and Fulfilment subscribe through a broker; none of them is known to the Order service. The
 payment workflow, by contrast, uses a mediator: an orchestrator in the Order service drives reserve

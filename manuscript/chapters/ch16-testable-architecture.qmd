@@ -463,6 +463,8 @@ The three kinds of test above unit level differ in scope, speed and what they re
 | Component | One deployable component | Its own infrastructure | Seconds to minutes | Behaviour through public interfaces |
 | End-to-end | Several deployed components | All of them | Minutes | A few critical user journeys |
 
+: Tests above unit level compared
+
 **Example.** The Order service has about 1,400 unit tests running in eight seconds, 60 adapter tests
 against a containerized database and broker, and 45 component tests that start the service with stub
 servers for Inventory and Payment and assert on API responses, stored orders and outbox messages. Component

@@ -627,6 +627,8 @@ The methods divide the work between people and tools differently, and suit diffe
 | Exploratory prompting | Running result | Judging the result | Prototypes and throwaway code |
 | Pairing with an agent | Shared working session | Each short turn | Unfamiliar code and design exploration |
 
+: AI-assisted development methods compared
+
 **Example.** For a change to how pending payments are explained to customers, the ordering team
 wrote a two-page specification with eight acceptance scenarios and two open questions, which the
 product owner resolved in a short review. The agent produced a plan; the team corrected it to keep

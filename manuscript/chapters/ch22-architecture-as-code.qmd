@@ -431,6 +431,8 @@ Several record formats are in use; they differ mainly in how much structure they
 | MADR | Adds considered options with their pros and cons | Decisions where the comparison matters later |
 | Y-statement | One sentence: in the context of, facing, we decided, to achieve, accepting | Small decisions and summaries of larger ones |
 
+: Decision record formats compared
+
 **Example.** Ordering's repository holds thirty-two decision records. Record 7 chose an orchestrated saga for
 order placement; record 19 chose change data capture for the outbox relay, superseding record 11, which had
 chosen polling. When a developer proposed moving order confirmation to choreography, the proposal linked
