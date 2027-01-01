@@ -1,16 +1,18 @@
 digraph G {
- rankdir=TB;
+ rankdir=LR;
  newrank=true;
  subgraph cluster_driving { label="Driving adapters";
-  http [label="Order API\n(HTTP adapter)"]; cons [label="Event consumers\n(inbox)"]; jobs [label="Reconciliation\njob"]; }
+  http [label="Order API\n(HTTP adapter)"]; cons [label="Event\nconsumers\n(inbox)"]; jobs [label="Reconciliation\njob"]; }
  subgraph cluster_core { label="Order service core";
-  app [label="Use cases\nPlaceOrder, CancelOrder,\nConfirmPayment"];
+  app [label="Use cases\nPlaceOrder,\nCancelOrder,\nConfirmPayment"];
   dom [class="focal", label="Order aggregate\nvalue objects,\ndomain events"];
+  {rank=same; app; dom;}
   app->dom; }
  subgraph cluster_driven { label="Driven adapters";
-  repo [label="Order repository\n+ outbox writer"]; pay [label="Payment\nauthorization adapter"]; inv [label="Inventory\nclient adapter"]; }
- db [shape=cylinder, label="ordering schema\n+ outbox table"];
+  repo [label="Order\nrepository +\noutbox writer"]; pay [label="Payment\nauthorization\nadapter"]; inv [label="Inventory\nclient adapter"]; }
+ db [shape=cylinder, label="ordering\nschema +\noutbox table"];
  relay [label="Outbox relay"]; log [shape=cylinder, label="Event log"];
+ {rank=same; db; relay; log;}
  http->app; cons->app; jobs->app;
  app->repo [label="port"]; app->pay [label="port"]; app->inv [label="port"];
  repo->db; db->relay [style=dashed]; relay->log [style=dashed, label="OrderAccepted,\nOrderConfirmed"];

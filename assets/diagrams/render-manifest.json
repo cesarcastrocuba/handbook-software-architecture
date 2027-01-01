@@ -1,9 +1,9 @@
 {
   "diagrams": {
     "appa-order-service": {
-      "png_sha256": "e76b2d9560038b7a2a39daa87d803a7eeec9e15d58833323afb10d3de9d9a66e",
-      "source_sha256": "20e487916076b3a7190d2618f2074ce33e434ec870adb322b17a13d208d7ad46",
-      "styled_source_sha256": "abc7e90b78aa4e61cae88b036187d44e24f571a736432009b7519904956fb998"
+      "png_sha256": "a6a842efb7bb28dee362b489207c9bb686cf4f21d47b24d2eb45431eec86db79",
+      "source_sha256": "a8d44c9bffc1de319dc5317305c6c488e46d6c08e51dadb2be6a17b678787c5c",
+      "styled_source_sha256": "a67835670bf05d5852117dd83c870c104c9de816503340ba531296f51f108ed1"
     },
     "ch01-characteristics": {
       "png_sha256": "bb224fada18093bfa48479dffb725324030f1acfb1ccb7272f327e2a06d8e3ff",
@@ -536,9 +536,9 @@
       "styled_source_sha256": "4036f64dbb317d8e57288d15269ebe25dcca0774968e591cb55d813337fb4900"
     },
     "ch18-input": {
-      "png_sha256": "03060a0a01de6b8dacf1d03f00e612a70a01241301f134b387e40bff1e4b6c82",
-      "source_sha256": "7241453ff96f00aa84b460776b54a3714216778a92014e6afa8ea4278b63827a",
-      "styled_source_sha256": "8bc25516514617b5d682db86c97c8804065c9cfba014e3f9ee2665c19cbe8c45"
+      "png_sha256": "23448e9595f648c95b753fcbd3add1193d819b095a2335a8f6d8cebe42f44d4b",
+      "source_sha256": "acc61f80ef434e478d0705bbd0ed9e7800f52cca220432a291811d3ab13dda7a",
+      "styled_source_sha256": "ed753a5e6471a2139fa9a39aaac0505082a641eb4806a9473fbf104d7465401d"
     },
     "ch18-principles": {
       "png_sha256": "703fa1c590c895ded983ad5b38533e580292e76a33f4bfa7d8033b158f31c6ef",
