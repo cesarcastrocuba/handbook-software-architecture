@@ -1,5 +1,5 @@
 {
-  "commit": "ade54f2e9d189bb76b250c4d96b32360edc3534a",
+  "commit": "ab7f23822aa7c31a468f4a3bca86b235f97f5118",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "activemq-artemis": {
@@ -21,6 +21,7 @@
       "category": "event-streaming",
       "licence": "proprietary service",
       "name": "Amazon Kinesis",
+      "reviewed": "2026-11-16",
       "status": "active",
       "url": "https://aws.amazon.com/kinesis/"
     },
@@ -28,6 +29,7 @@
       "category": "event-streaming",
       "licence": "proprietary service",
       "name": "Amazon MSK",
+      "reviewed": "2026-11-28",
       "status": "active",
       "url": "https://aws.amazon.com/msk/"
     },
@@ -38,6 +40,7 @@
       "category": "message-queues",
       "licence": "proprietary service",
       "name": "Amazon SNS",
+      "reviewed": "2026-11-20",
       "status": "active",
       "url": "https://aws.amazon.com/sns/"
     },
@@ -45,6 +48,7 @@
       "category": "message-queues",
       "licence": "proprietary service",
       "name": "Amazon SQS",
+      "reviewed": "2026-12-12",
       "status": "active",
       "url": "https://aws.amazon.com/sqs/"
     },
@@ -92,6 +96,7 @@
       "category": "integration-platforms",
       "licence": "proprietary service",
       "name": "AWS Step Functions",
+      "reviewed": "2026-11-30",
       "status": "active",
       "url": "https://aws.amazon.com/step-functions/"
     },
@@ -99,6 +104,7 @@
       "category": "work-tracking",
       "licence": "proprietary service",
       "name": "Azure Boards",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://azure.microsoft.com/en-us/products/devops/boards"
     },
@@ -110,6 +116,7 @@
       "category": "workflow-engines",
       "licence": "MIT (extension); Durable Task framework Apache-2.0; hosted service commercial",
       "name": "Azure Durable Functions",
+      "reviewed": "2026-12-20",
       "status": "active",
       "url": "https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview"
     },
@@ -117,6 +124,7 @@
       "category": "event-streaming",
       "licence": "proprietary service",
       "name": "Azure Event Hubs",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://azure.microsoft.com/en-us/products/event-hubs"
     },
@@ -127,6 +135,7 @@
       "category": "message-queues",
       "licence": "proprietary service",
       "name": "Azure Service Bus",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://azure.microsoft.com/en-us/products/service-bus"
     },
@@ -134,6 +143,7 @@
       "category": "workflow-engines",
       "licence": "Apache-2.0",
       "name": "Cadence",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://cadenceworkflow.io/"
     },
@@ -144,6 +154,7 @@
       "category": "workflow-engines",
       "licence": "Camunda License 1.0 (source-available); hosted service commercial",
       "name": "Camunda",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://camunda.com/"
     },
@@ -151,6 +162,7 @@
       "category": "event-streaming",
       "licence": "proprietary service",
       "name": "Confluent Cloud",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.confluent.io/confluent-cloud/"
     },
@@ -158,6 +170,7 @@
       "category": "local-first",
       "licence": "Business Source License 1.1 and other licences (source-available); commercial editions",
       "name": "Couchbase Lite",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.couchbase.com/products/lite/"
     },
@@ -165,6 +178,7 @@
       "category": "workflow-engines",
       "licence": "MIT",
       "name": "DBOS",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.dbos.dev/"
     },
@@ -180,6 +194,7 @@
       "category": "workflow-engines",
       "licence": "Apache-2.0",
       "name": "Flowable",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.flowable.com/"
     },
@@ -191,6 +206,7 @@
       "category": "work-tracking",
       "licence": "proprietary service",
       "name": "GitHub Issues",
+      "reviewed": "2026-10-26",
       "status": "active",
       "url": "https://github.com/features/issues"
     },
@@ -198,6 +214,7 @@
       "category": "delivery-platforms",
       "licence": "MIT (Community Edition); enterprise editions are commercial",
       "name": "GitLab",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://about.gitlab.com/"
     },
@@ -205,6 +222,7 @@
       "category": "workflow-engines",
       "licence": "proprietary service",
       "name": "Google Cloud Workflows",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://cloud.google.com/workflows"
     },
@@ -215,6 +233,7 @@
       "category": "event-streaming",
       "licence": "proprietary service",
       "name": "Managed Service for Apache Kafka",
+      "reviewed": "2026-10-26",
       "status": "active",
       "url": "https://cloud.google.com/products/managed-service-for-apache-kafka"
     },
@@ -225,6 +244,7 @@
       "category": "event-streaming",
       "licence": "proprietary service",
       "name": "Pub/Sub",
+      "reviewed": "2026-10-16",
       "status": "active",
       "url": "https://cloud.google.com/pubsub"
     },
@@ -235,6 +255,7 @@
       "category": "workflow-engines",
       "licence": "Server Side Public License 1.0 with delayed Apache-2.0; hosted service commercial",
       "name": "Inngest",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.inngest.com/"
     },
@@ -242,6 +263,7 @@
       "category": "work-tracking",
       "licence": "proprietary",
       "name": "Jira",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.atlassian.com/software/jira"
     },
@@ -249,6 +271,7 @@
       "category": "work-tracking",
       "licence": "proprietary service",
       "name": "Linear",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://linear.app/"
     },
@@ -284,6 +307,7 @@
       "category": "work-tracking",
       "licence": "GPL-3.0",
       "name": "OpenProject",
+      "reviewed": "2026-12-31",
       "status": "active",
       "url": "https://www.openproject.org/"
     },
@@ -291,6 +315,7 @@
       "category": "work-tracking",
       "licence": "AGPL-3.0",
       "name": "Plane",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://plane.so/"
     },
@@ -340,6 +365,7 @@
       "category": "work-tracking",
       "licence": "GPL-2.0",
       "name": "Redmine",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.redmine.org/"
     },
@@ -347,6 +373,7 @@
       "category": "event-streaming",
       "licence": "Business Source License 1.1 and Redpanda Community License (source-available); commercial enterprise features",
       "name": "Redpanda",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.redpanda.com/"
     },
@@ -354,6 +381,7 @@
       "category": "workflow-engines",
       "licence": "Business Source License 1.1",
       "name": "Restate",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://restate.dev/"
     },
@@ -361,6 +389,7 @@
       "category": "workflow-engines",
       "licence": "proprietary service",
       "name": "Restate Cloud",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://restate.dev/cloud/"
     },
@@ -387,6 +416,7 @@
       "category": "spec-driven-tools",
       "licence": "MIT",
       "name": "Spec Kit",
+      "reviewed": "2026-12-09",
       "status": "active",
       "url": "https://github.com/github/spec-kit"
     },
@@ -394,6 +424,7 @@
       "category": "databases",
       "licence": "public domain",
       "name": "SQLite",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://sqlite.org/"
     },
@@ -417,6 +448,7 @@
       "category": "work-tracking",
       "licence": "MPL-2.0",
       "name": "Taiga",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://taiga.io/"
     },
@@ -459,6 +491,7 @@
       "category": "work-tracking",
       "licence": "proprietary",
       "name": "YouTrack",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.jetbrains.com/youtrack/"
     }
