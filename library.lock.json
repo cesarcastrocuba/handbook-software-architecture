@@ -4,13 +4,15 @@
   "products": {
     "activemq-artemis": {
       "aliases": [
-        "Apache ActiveMQ Artemis"
+        "Apache ActiveMQ Artemis",
+        "ActiveMQ Artemis"
       ],
       "category": "message-queues",
       "licence": "Apache-2.0",
-      "name": "ActiveMQ Artemis",
+      "name": "Apache Artemis",
+      "reviewed": "2026-12-07",
       "status": "active",
-      "url": "https://activemq.apache.org/components/artemis/"
+      "url": "https://artemis.apache.org/components/artemis/"
     },
     "amazon-kinesis": {
       "aliases": [
@@ -50,6 +52,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "Angular",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://angular.dev/"
     },
@@ -57,6 +60,7 @@
       "category": "event-streaming",
       "licence": "Apache-2.0",
       "name": "Apache Kafka",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://kafka.apache.org/"
     },
@@ -64,6 +68,7 @@
       "category": "event-streaming",
       "licence": "Apache-2.0",
       "name": "Apache Pulsar",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://pulsar.apache.org/"
     },
@@ -71,6 +76,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "Astro",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://astro.build/"
     },
@@ -78,6 +84,7 @@
       "category": "local-first",
       "licence": "MIT",
       "name": "Automerge",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://automerge.org/"
     },
@@ -165,6 +172,7 @@
       "category": "local-first",
       "licence": "Apache-2.0",
       "name": "ElectricSQL",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://electric-sql.com/"
     },
@@ -252,6 +260,7 @@
       "category": "message-queues",
       "licence": "Apache-2.0",
       "name": "NATS",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://nats.io/"
     },
@@ -259,6 +268,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "Next.js",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://nextjs.org/"
     },
@@ -266,6 +276,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "Nuxt",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://nuxt.com/"
     },
@@ -287,6 +298,7 @@
       "category": "local-first",
       "licence": "Apache-2.0 (service); hosted service commercial",
       "name": "PowerSync",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.powersync.com/"
     },
@@ -294,6 +306,7 @@
       "category": "message-queues",
       "licence": "MPL-2.0",
       "name": "RabbitMQ",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.rabbitmq.com/"
     },
@@ -301,6 +314,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "React",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://react.dev/"
     },
@@ -311,6 +325,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "React Router",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://reactrouter.com/"
     },
@@ -356,6 +371,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "Solid",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.solidjs.com/"
     },
@@ -363,6 +379,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "SolidStart",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://start.solidjs.com/"
     },
@@ -384,6 +401,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "Svelte",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://svelte.dev/"
     },
@@ -391,6 +409,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "SvelteKit",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://svelte.dev/docs/kit"
     },
@@ -405,6 +424,7 @@
       "category": "workflow-engines",
       "licence": "MIT",
       "name": "Temporal",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://temporal.io/"
     },
@@ -412,6 +432,7 @@
       "category": "workflow-engines",
       "licence": "proprietary service",
       "name": "Temporal Cloud",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://temporal.io/cloud"
     },
@@ -422,6 +443,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "Vue",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://vuejs.org/"
     },
@@ -429,6 +451,7 @@
       "category": "local-first",
       "licence": "MIT",
       "name": "Yjs",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://yjs.dev/"
     },

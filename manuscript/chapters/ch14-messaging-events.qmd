@@ -409,7 +409,7 @@ avoid loss.
 
 | Kind | Open source | Cloud services |
 | :--- | :--- | :--- |
-| Queue brokers | [ActiveMQ Artemis]{product=activemq-artemis}, [RabbitMQ]{product=rabbitmq} | [Amazon SQS]{product=amazon-sqs} and [SNS]{product=amazon-sns}, [Azure Service Bus]{product=azure-service-bus}, [Google Cloud Pub/Sub]{product=google-pub-sub} |
+| Queue brokers | [Apache Artemis]{product=activemq-artemis}, [RabbitMQ]{product=rabbitmq} | [Amazon SQS]{product=amazon-sqs} and [SNS]{product=amazon-sns}, [Azure Service Bus]{product=azure-service-bus}, [Google Cloud Pub/Sub]{product=google-pub-sub} |
 | Log-based event streaming | [Apache Kafka]{product=apache-kafka}, [Apache Pulsar]{product=apache-pulsar}, [Redpanda]{product=redpanda} (source-available) | [Amazon Kinesis Data Streams]{product=amazon-kinesis}, [Amazon MSK]{product=amazon-msk}, [Azure Event Hubs]{product=azure-event-hubs}, [Confluent Cloud]{product=confluent-cloud}, [Google Cloud Managed Service for Apache Kafka]{product=google-managed-kafka} |
 | Lightweight messaging with optional persistence | [NATS with JetStream]{product=nats} | Hosted NATS offerings |
 
