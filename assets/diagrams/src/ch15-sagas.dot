@@ -1,7 +1,7 @@
 digraph G {
  rankdir=TB;
  subgraph cluster_o { label="Orchestration"; labeljust="l";
-  orch [class="focal", label="Order saga orchestrator\n(state machine in Ordering)"];
+  orch [class="focal", label="Order saga orchestrator\n(state machine in Ordering)\n3: confirms the order (pivot)"];
   st [label="Inventory\nreserve / release"]; py [label="Payment\nauthorize / void,\ncapture"]; fu [label="Fulfilment\nrequest shipment"];
   orch->st [label="1"]; orch->py [label="2, 4"]; orch->fu [label="5"];
  }

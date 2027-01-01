@@ -431,9 +431,9 @@
       "styled_source_sha256": "1c12a48343668151901e701e3fb250bb38c3f7f3f40cb820157435d66034d0f6"
     },
     "ch15-call-protection": {
-      "png_sha256": "44a082284dcd4deb4749ac7fc597142ac24e23872f5640b5fe2d6b2c8bf67535",
-      "source_sha256": "cd110665c1088e539383a013f24145d603c4483b975ae42c15cd9b7d17b610f5",
-      "styled_source_sha256": "5d9d25fbeaf877f5bafbad980951afbc1bc9aa585033bbb229641fb2e891cf39"
+      "png_sha256": "86d35ec838e9eafc95c8bc6c2ec2dd833f873dc3b42eda7e31e98ffcef0b2b56",
+      "source_sha256": "b6ec1ba396e2d5588870fb8c3b7cfe2f3fed90d78937426bead3db1ff31312d2",
+      "styled_source_sha256": "f9e26b8650051c6743bce10924cebc2bdb35cb55815d998d5d0a25f763f798cb"
     },
     "ch15-failure-modes": {
       "png_sha256": "a5710fe235dd937d2a7c6799cb23858437eeb97231f128839fa03eac08edb490",
@@ -451,9 +451,9 @@
       "styled_source_sha256": "3ffc53b1a64a63e50bf72b29c134f3db8741884f638c7921fdc2ef47df2003a0"
     },
     "ch15-sagas": {
-      "png_sha256": "59ce11211a57cd497aeafa8aee930285a71c3d534cc9b7d783dc289281d5eaae",
-      "source_sha256": "616a4e3810a4f1cb3fac8e3c2762d051ec83ac972fcb27b4700f60150bd4ea99",
-      "styled_source_sha256": "6e6fde6f34cab358d6cba05927fdcb1e06ada26c08ecc4d2844b045853076840"
+      "png_sha256": "bd710be4d833546b91922282ebd62402eb1903de3e5d7ca7ea23ce32f1a5debf",
+      "source_sha256": "22a4d2b78e052bdfc12f74ee4e02eadd129898896e8dcb5423f4186c9e80d386",
+      "styled_source_sha256": "dc660cfec0ef6df824d565f6ee14b578f23b11e83c359d6fdcfa4037efbe2798"
     },
     "ch15-sidecar": {
       "png_sha256": "afe0f56f19771ab4701204320b5caea684fcb55673cf3478f98df185850ddeb4",
