@@ -1,10 +1,15 @@
-digraph G {
- rankdir=LR;
+digraph G  {
+ rankdir=TB; newrank=true;
+ {rank=same; conv; map; spec;}
+ {rank=same; steps; build; docs;}
+ conv -> steps [style=invis, weight=50];
+
+ 
  conv [label="Conversation\nproduct, development,\ntesting"];
  map [label="Example mapping\nrules, examples,\nquestions"];
  spec [class="focal", label="Executable specification\nGiven / When / Then"];
  steps [label="Step bindings\nto application\nservices"];
  build [label="Build runs\nspecifications"];
  docs [label="Living\ndocumentation"];
- conv->map->spec->steps->build->docs; docs->conv [style=dashed, label="reviewed when\nrules change"];
+ conv -> map; map -> spec; spec -> steps [constraint=false]; steps -> build; build -> docs; docs -> conv [style=dashed, label="reviewed when\nrules change"];
 }

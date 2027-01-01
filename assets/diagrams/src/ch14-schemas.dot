@@ -1,11 +1,16 @@
-digraph G {
- rankdir=LR;
+digraph G  {
+ rankdir=TB; newrank=true;
+ {rank=same; ci; dev; reg;}
+ {rank=same; prod; log; cons;}
+ ci -> prod [style=invis, weight=50];
+
+ 
  dev [label="Producer build\nschema change"];
  reg [class="focal", label="Schema registry\ncompatibility rules,\nversion history"];
  ci [label="Consumer contract\nexpectations"];
  prod [label="Producer runtime\nserializes with\nschema id"];
  log [label="Broker"];
  cons [label="Consumer\nresolves schema id,\nreads with own schema"];
- dev->reg [label="register\n(rejected if\nincompatible)"]; ci->dev [style=dashed, label="verified\nin build"];
- reg->prod; prod->log->cons; reg->cons [style=dashed];
+ dev -> reg [label="register\n(rejected if\nincompatible)"]; ci -> dev [style=dashed, label="verified\nin build"];
+ reg -> prod [constraint=false]; prod -> log; log -> cons; reg -> cons [style=dashed];
 }

@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  fault [label="Fault\ncrash, timeout, error"];
  subgraph cluster_detect { label="Detect"; labeljust="l";
   hb [label="Health checks\nand heartbeats"]; mon [label="Timeouts and\nmonitoring"];

@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  subgraph cluster_mm { label="Modular monolith: one deployable unit"; labeljust="l";
   m1 [label="Cart\nmodule"]; m2 [class="focal", label="Order\nmodule"]; m3 [label="Payment\nmodule"];
   m1->m2 [label="public\ninterface"]; m2->m3 [label="public\ninterface"];

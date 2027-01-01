@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  subgraph cluster_p { label="Ordering: one local transaction"; labeljust="l";
   ord [label="orders table\nstatus = confirmed"]; ob [class="focal", label="outbox table\nOrderConfirmed"];
  }

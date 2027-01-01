@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  ui [label="Interface"];
  repo [label="Repository layer\nlocal first"];
  local [shape=cylinder, label="Local store"];

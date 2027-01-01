@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  ct [label="Consumer tests\n(web BFF, Loyalty)\nagainst mock provider"];
  broker [class="focal", label="Contract broker\ncontracts and results\nper version"];
  pv [label="Provider verification\nin Ordering's pipeline"];

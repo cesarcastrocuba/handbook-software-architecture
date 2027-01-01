@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  caller [label="Driving adapter\nAPI or message handler"];
  app [class="focal", label="Application service\nprompt contract, validation,\nfallback, budgets"];
  mport [label="Model port\ntask-named, typed"];

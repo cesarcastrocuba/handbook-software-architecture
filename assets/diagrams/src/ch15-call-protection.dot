@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  app [label="Ordering\nrequest deadline 3 s"];
  br [class="focal", label="Circuit breaker\nclosed / open / half-open"];
  rt [label="Retry\nmax 2, jittered backoff,\nidempotency key"];

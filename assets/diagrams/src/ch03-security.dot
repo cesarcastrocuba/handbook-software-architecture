@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  att [label="Attack or misuse"];
  subgraph cluster_resist { label="Resist"; labeljust="l";
   authn [label="Authenticate actors"]; authz [class="focal", label="Authorize in the\nowning component"]; val [label="Validate input"]; data [label="Minimize data,\nmanage secrets"];

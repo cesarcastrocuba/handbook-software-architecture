@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  code [label="Instrumented code\ngood and valid events"];
  sli [label="Indicators\navailability, latency,\nfreshness"];
  slo [class="focal", label="Objectives\ntarget over window"];

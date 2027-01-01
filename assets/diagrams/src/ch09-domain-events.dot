@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  agg [class="focal", label="Order aggregate\nconfirm()"];
  ev [shape=note, label="OrderConfirmed\n(domain event)"];
  outbox [shape=cylinder, label="Outbox\nsame transaction"];

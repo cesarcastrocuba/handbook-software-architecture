@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  src [label="Untrusted source\nuser, message,\nfile, partner"];
  canon [label="Canonicalize"];
  val [class="focal", label="Validate\norigin, size, lexical,\nsyntax, semantics"];

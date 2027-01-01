@@ -1,5 +1,10 @@
-digraph G {
- rankdir=LR;
+digraph G  {
+ rankdir=TB; newrank=true;
+ {rank=same; commit; build; test; mig;}
+ {rank=same; canary; prod; ops;}
+ commit -> canary [style=invis, weight=50];
+
+ 
  commit [label="Commit"];
  build [label="Build one\nartifact"];
  test [label="Automated tests\nand contracts"];
@@ -7,6 +12,6 @@ digraph G {
  canary [class="focal", label="Progressive rollout\nwith automated\nrollback"];
  prod [label="Production"];
  ops [label="Operability\nlogs, metrics, traces,\nhealth, admin operations"];
- commit->build->test->mig->canary->prod;
- prod->ops [label="observed\nthrough"]; ops->canary [style=dashed, label="health\nsignals"];
+ commit -> build; build -> test; test -> mig; mig -> canary [constraint=false]; canary -> prod;
+ prod -> ops [label="observed\nthrough"]; ops -> canary [style=dashed, label="health\nsignals"];
 }

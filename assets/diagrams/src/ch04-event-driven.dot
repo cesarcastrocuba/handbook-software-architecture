@@ -8,6 +8,6 @@ digraph G {
  subgraph cluster_med { label="Mediator topology (orchestration)"; labeljust="l";
   start [label="Place order"]; med [class="focal", label="Order workflow\norchestrator"];
   inv [label="Reserve\ninventory"]; pay [label="Authorize\npayment"]; conf [label="Confirm\norder"];
-  start->med; med->inv [label="1"]; med->pay [label="2"]; med->conf [label="3"];
+  start->med; med->inv [label="first"]; med->pay [label="then"]; med->conf [label="then"];
  }
 }

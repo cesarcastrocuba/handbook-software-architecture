@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  newrank=true;
  subgraph cluster_driving { label="Driving adapters";
   http [label="Order API\n(HTTP adapter)"]; cons [label="Event consumers\n(inbox)"]; jobs [label="Reconciliation\njob"]; }

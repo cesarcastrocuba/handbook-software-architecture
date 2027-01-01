@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  user [label="Customer"];
  idp [label="Identity provider\nauthentication"];
  bff [label="Web BFF\ntoken exchange\nper audience"];

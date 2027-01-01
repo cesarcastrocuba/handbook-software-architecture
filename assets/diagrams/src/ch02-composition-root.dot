@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  root [class="focal", label="Composition root\n(API process)"];
  cfg [label="Configuration"];
  subgraph cluster_objs { label="Object graph"; labeljust="l";

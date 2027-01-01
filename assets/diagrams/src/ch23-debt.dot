@@ -1,9 +1,14 @@
-digraph G {
- rankdir=LR;
+digraph G  {
+ rankdir=TB; newrank=true;
+ {rank=same; id; cl; pr;}
+ {rank=same; pay; prev;}
+ id -> pay [style=invis, weight=50];
+
+ 
  id [label="Identify\nregister, hotspots,\nsurveys, metrics"];
  cl [label="Classify\nkind, cause,\nscale"];
  pr [class="focal", label="Prioritize\ninterest x change\nfrequency, risk"];
  pay [label="Pay down\nwithin features,\nreserved capacity,\ninitiatives"];
  prev [label="Prevent\ngates, recorded\nshortcuts"];
- id->cl->pr->pay->prev; prev->id [style=dashed];
+ id -> cl; cl -> pr; pr -> pay [constraint=false]; pay -> prev; prev -> id [style=dashed];
 }

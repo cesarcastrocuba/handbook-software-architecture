@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  r1 [label="1. Expand\nadd new column"];
  r2 [label="2. Dual write\nwrite both, read new\nwith fallback"];
  r3 [label="3. Backfill\nbatches, verify"];

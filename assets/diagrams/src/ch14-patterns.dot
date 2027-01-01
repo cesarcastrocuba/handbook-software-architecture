@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  prod [label="Producer\nendpoint"];
  subgraph cluster_ch { label="Channels"; labeljust="l";
   q [label="Point-to-point\nqueue"]; t [label="Publish-subscribe\ntopic"];

@@ -1,5 +1,10 @@
-digraph G {
- rankdir=LR;
+digraph G  {
+ rankdir=TB; newrank=true;
+ {rank=same; c; v; m;}
+ {rank=same; b; t; d;}
+ c -> b [style=invis, weight=50];
+
+ 
  c [label="Naming and\nfolder conventions"]; v [label="Visibility\nmodifiers"]; m [label="Language\nmodule system"]; b [label="Separate\nbuild units"]; t [class="focal", label="Architecture tests\nwith shrinking\nallow-list"]; d [label="Separate\ndeployment"];
- c->v->m->b->t->d [label="stronger"];
+ c -> v [label="stronger"]; v -> m [label="stronger"]; m -> b [label="stronger", constraint=false]; b -> t [label="stronger"]; t -> d [label="stronger"];
 }

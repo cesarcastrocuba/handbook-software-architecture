@@ -1,10 +1,17 @@
-digraph G {
- rankdir=LR;
+digraph G  {
+ rankdir=TB; newrank=true;
+ {rank=same; audit; build;}
+ {rank=same; lab; deploy;}
+ {rank=same; rum; commit;}
+ audit -> lab [style=invis, weight=50];
+ lab -> rum [style=invis, weight=50];
+
+ 
  commit [label="Change"];
  build [label="Build\nscript and image\nbudgets per route"];
  lab [label="Lab tests\nperformance and\naccessibility checks"];
  deploy [label="Progressive\ndeployment"];
  rum [class="focal", label="Real-user monitoring\nCore Web Vitals at p75,\nclient errors"];
  audit [label="Manual accessibility\naudits"];
- commit->build->lab->deploy->rum; rum->commit [style=dashed, label="regressions\nbecome work"]; audit->commit [style=dashed];
+ commit -> build; build -> lab [constraint=false]; lab -> deploy; deploy -> rum [constraint=false]; rum -> commit [style=dashed, label="regressions\nbecome work"]; audit -> commit [style=dashed];
 }

@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  en [label="Enabling team\nnew capabilities"];
  sa [class="focal", label="Stream-aligned team\nend-to-end delivery\nof a business stream"];
  cs [label="Complicated-subsystem\nteam\npricing engine"];

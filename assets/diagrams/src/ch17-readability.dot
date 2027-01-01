@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  n [label="Names\ndomain language,\nintent, units"];
  u [label="Functions and classes\none thing, deep\nmodules"];
  c [label="Comments\nwhy, interface\ncontracts"];

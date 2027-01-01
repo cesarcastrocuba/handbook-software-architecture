@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  client [label="Web storefront"];
  subgraph cluster_os { label="Order service"; labeljust="l";
   rf [class="focal", label="Remote facade\nreturns OrderView DTO"];

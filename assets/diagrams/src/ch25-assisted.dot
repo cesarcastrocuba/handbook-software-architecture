@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  ctx [label="Context\ninstructions, decisions,\nexamples, specifications"];
  agent [class="focal", label="Assistant or agent\nplans and edits"];
  change [label="Small change\nwith tests"];

@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  users [label="Users and clients"];
  router [class="focal", label="Routing layer\n(interception point)"];
  legacy [label="Legacy system\nremaining capabilities"];

@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  cmd [label="Commands\nplace, cancel"];
  wm [class="focal", label="Write model\nOrder aggregate"];
  db [shape=cylinder, label="System of record\nwith outbox"];

@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  commit [label="Commit"];
  build [label="Build once"];
  art [class="focal", label="Immutable artifact\nversion + digest"];

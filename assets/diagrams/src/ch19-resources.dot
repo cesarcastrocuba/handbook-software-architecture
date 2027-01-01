@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  req [label="Request"];
  cache [label="Cache\ncoalesced misses,\nearly refresh"];
  svc [class="focal", label="Service\nbounded thread\nand memory use"];

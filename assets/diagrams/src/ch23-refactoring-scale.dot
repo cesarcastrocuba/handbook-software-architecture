@@ -1,9 +1,14 @@
-digraph G {
- rankdir=LR;
+digraph G  {
+ rankdir=TB; newrank=true;
+ {rank=same; case; plan; exec;}
+ {rank=same; tail; fin;}
+ case -> tail [style=invis, weight=50];
+
+ 
  case [label="Make the case\ncost, impact,\ntarget, metrics"];
  plan [label="Plan increments\nbranch by abstraction,\nmilestones"];
  exec [class="focal", label="Execute\nautomation, rules\nagainst old pattern,\nprogress tracking"];
  tail [label="Long tail\nhard cases"];
  fin [label="Finish\ndelete old code,\nretrospective"];
- case->plan->exec->tail->fin;
+ case -> plan; plan -> exec; exec -> tail [constraint=false]; tail -> fin;
 }
