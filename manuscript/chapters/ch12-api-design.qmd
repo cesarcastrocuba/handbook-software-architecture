@@ -553,7 +553,7 @@ and 25.1.4).
 
 | Format | Describes | Current version |
 | :--- | :--- | :--- |
-| [OpenAPI]{source=openapi-3-2} | HTTP APIs | 3.2, published in September 2025 |
+| [OpenAPI]{source=openapi-initiative-openapi-specification} | HTTP APIs | 3.2, published in September 2025 |
 | [AsyncAPI]{source=asyncapi-spec} | Message-driven and event APIs | 3.1 |
 | [Arazzo]{source=arazzo-1-1} | Sequences of calls across OpenAPI and AsyncAPI descriptions | 1.1, published in May 2026 |
 | GraphQL schema definition language | Query APIs | Part of the GraphQL specification |

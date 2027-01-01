@@ -12,9 +12,9 @@ The chapters apply standards, specifications and widely adopted guidelines where
 | :--- | :--- | :--- | :--- |
 | [ISO/IEC/IEEE 42010:2022]{source=iso-iec-ieee-42010}, architecture description | ISO, IEC and IEEE | Stakeholders, concerns, viewpoints and views as the vocabulary of an architecture description | 1.1.3, 22.2 |
 | [ISO/IEC 25010:2023]{source=iso-iec-25010}, product quality model | ISO and IEC | Checklist of quality characteristics from which the system's driving characteristics are chosen | 1.3.1, 3.1 |
-| arc42 template | arc42 project (Starke and Hruschka) | Structure of a lightweight architecture description kept in the repository | 22.5 |
-| C4 model | Simon Brown | Levels of abstraction for diagrams: context, containers, components and code | 22.2 |
-| Architecture decision records | Community practice originated by Michael Nygard | Format and life cycle of recorded decisions next to the code | 22.3, Appendix F |
+| [arc42]{source=starke-arc42-architecture-documentation} template | arc42 project (Starke and Hruschka) | Structure of a lightweight architecture description kept in the repository | 22.5 |
+| [C4 model]{source=brown-c4-model-visualising} | Simon Brown | Levels of abstraction for diagrams: context, containers, components and code | 22.2 |
+| Architecture decision records | Community practice originated by [Michael Nygard]{source=nygard-2011-documenting-architecture-decisions} | Format and life cycle of recorded decisions next to the code | 22.3, Appendix F |
 
 : Architecture description and quality references
 
@@ -24,12 +24,12 @@ The *Solutions Architecture Handbook* compares 42010, arc42 and C4 as descriptio
 
 | Standard or guideline | Maintainer | What it governs here | Where covered |
 | :--- | :--- | :--- | :--- |
-| SOLID principles | Robert C. Martin and the object-oriented design literature | Class- and component-level dependency and responsibility rules | 2.4 |
+| SOLID principles | [Robert C. Martin]{source=martin-2002-agile-software-development} and the object-oriented design literature | Class- and component-level dependency and responsibility rules | 2.4 |
 | Twelve-Factor App methodology | Originated at Heroku; community-maintained | Configuration, statelessness, disposability and parity of cloud-ready components | 21.1.3, 21.2 |
-| SEI CERT Coding Standards | Software Engineering Institute, Carnegie Mellon University | Language-specific secure coding rules for review and static analysis | 18.7.4 |
+| [SEI CERT Coding Standards]{source=sei-cert-coding-standards} | Software Engineering Institute, Carnegie Mellon University | Language-specific secure coding rules for review and static analysis | 18.7.4 |
 | Executable specifications in Gherkin (given–when–then) | Cucumber project and BDD community | Behaviour scenarios that serve as acceptance tests and specifications | 16.6, 25.4.1 |
-| Delivery performance measures (deployment frequency, lead time, change failure rate, recovery time) | DORA research programme (Forsgren, Humble and Kim) | Measures used to judge the effect of architecture on delivery | 21.4.3, 23.1.5, 24.4.1 |
-| Team types and interaction modes | Team Topologies (Skelton and Pais) | Aligning team boundaries and ownership with system boundaries | 24.2 |
+| Delivery performance measures (deployment frequency, lead time, change failure rate, recovery time) | [DORA research programme]{source=dora-research-program} (Forsgren, Humble and Kim) | Measures used to judge the effect of architecture on delivery | 21.4.3, 23.1.5, 24.4.1 |
+| Team types and interaction modes | [Team Topologies]{source=skelton-2025-team-topologies-organizing} (Skelton and Pais) | Aligning team boundaries and ownership with system boundaries | 24.2 |
 
 : Design and construction guidelines
 
@@ -41,7 +41,7 @@ The *Solutions Architecture Handbook* compares 42010, arc42 and C4 as descriptio
 | [AsyncAPI Specification]{source=asyncapi-spec} | AsyncAPI Initiative | Description of message-driven interfaces: channels, messages and their schemas | 12.5.1 |
 | [Arazzo]{source=arazzo-1-1} Specification 1.1 | OpenAPI Initiative | Description of sequences of API calls across OpenAPI and AsyncAPI descriptions | 12.5.1 |
 | [RFC 9457]{source=rfc-9457}, Problem Details for HTTP APIs | IETF | Standard error format for HTTP APIs | 12.3.1 |
-| JSON Schema, Apache Avro and Protocol Buffers | JSON Schema project, Apache Software Foundation, Protocol Buffers project | Schema languages for events and messages, with compatibility rules for evolution | 14.5 |
+| [JSON Schema]{source=json-schema-2020-json-schema-specification}, [Apache Avro]{source=avro-spec} and [Protocol Buffers]{source=google-protocol-buffers-documentation} | JSON Schema project, Apache Software Foundation, Protocol Buffers project | Schema languages for events and messages, with compatibility rules for evolution | 14.5 |
 
 : Interface and data contract references
 
@@ -52,10 +52,10 @@ The *Solutions Architecture Handbook* compares 42010, arc42 and C4 as descriptio
 | [Application Security Verification Standard]{source=owasp-2025-application-security-verification} (ASVS) 5.0.0 | OWASP | Verifiable security requirements by level, traced to tests | 18.7.1, 18.7.2, 18.7.3 |
 | [OWASP Top 10]{source=owasp-top-10-2025} and [API Security Top 10]{source=owasp-api-security-top-10-2023} (2023) | OWASP | Awareness lists of frequent weaknesses, used as review and threat-modeling prompts | 12.6.1, 18.1.2, 18.7.4 |
 | Web Security Testing Guide ([WSTG]{source=owasp-wstg-4-2}) 4.2 | OWASP | Techniques for testing web applications, including authenticated dynamic scanning | 18.7.3 |
-| STRIDE threat categories | Microsoft, now common practice | Prompts for finding threats at component level | 18.1.2 |
+| STRIDE threat categories | Microsoft, now common practice ([Shostack]{source=shostack-2014-threat-modeling-designing}) | Prompts for finding threats at component level | 18.1.2 |
 | Common Vulnerability Scoring System ([CVSS]{source=cvss-4-0}) | FIRST | Severity rating of vulnerabilities for prioritization and disclosure to customers | 18.7.5 |
 | Supply-chain Levels for Software Artifacts ([SLSA]{source=slsa-spec}) | OpenSSF | Integrity levels for the build and provenance of artifacts | 18.6.2 |
-| Software bill of materials in a standard format | Industry formats such as SPDX and CycloneDX | Machine-readable inventory of components for vulnerability response | 18.6.3, 21.3.1 |
+| Software bill of materials in a standard format | Industry formats such as [SPDX]{source=spdx-2024-spdx-specification-3} and [CycloneDX]{source=ecma-424} | Machine-readable inventory of components for vulnerability response | 18.6.3, 21.3.1 |
 
 : Security references
 
@@ -69,7 +69,7 @@ Vulnerability management, security requirements and assurance across systems are
 | [European Accessibility Act]{source=eu-directive-2019-882}, Directive (EU) 2019/882 | European Union | Accessibility of consumer services such as e-commerce and banking in the EU, from 28 June 2025 | 13.7.2 |
 | Core Web Vitals | Web performance community, published by Google | User-centric performance metrics and budgets for web clients | 13.7.1 |
 | [OpenTelemetry]{source=opentelemetry-specification} | OpenTelemetry project (Cloud Native Computing Foundation) | Vendor-neutral instrumentation API, data model and semantic conventions | 20.1.4 |
-| Service-level indicators, objectives and error budgets | Site reliability engineering practice (Beyer et al.) | Measuring a component against what its users experience | 20.3 |
+| Service-level indicators, objectives and error budgets | Site reliability engineering practice ([Beyer et al.]{source=beyer-2016-site-reliability-engineering}) | Measuring a component against what its users experience | 20.3 |
 
 : Client, observability and operations references
 
@@ -79,9 +79,9 @@ Telemetry architecture and service-level management across systems are covered i
 
 | Standard or guideline | Maintainer | What it governs here | Where covered |
 | :--- | :--- | :--- | :--- |
-| Lists of weaknesses for applications built on language models | OWASP | Review prompts for prompt injection, insecure output handling and excessive agency | 25.2.3 |
-| Spec-driven development flow (principles, specification, plan, tasks) | Open-source toolkits such as GitHub's Spec Kit | Method for delegating work to coding agents from reviewed specifications | 25.4.1 |
-| Agent instruction files in the repository | Community practice across coding assistants | Tool-neutral context and rules that assistants read before acting | 25.3.2 |
+| Lists of weaknesses for applications built on language models | OWASP ([Top 10 for LLM Applications]{source=ogsp-2026-owasp-top-10}) | Review prompts for prompt injection, insecure output handling and excessive agency | 25.2.3 |
+| Spec-driven development flow (principles, specification, plan, tasks) | Open-source toolkits such as GitHub's [Spec Kit]{product=spec-kit} | Method for delegating work to coding agents from reviewed specifications | 25.4.1 |
+| [Agent instruction files]{source=agentic-ai-foundation-agents-md} in the repository | Community practice across coding assistants | Tool-neutral context and rules that assistants read before acting | 25.3.2 |
 
 : AI-related references
 
