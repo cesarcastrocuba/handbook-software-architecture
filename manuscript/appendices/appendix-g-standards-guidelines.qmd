@@ -81,7 +81,7 @@ Telemetry architecture and service-level management across systems are covered i
 | :--- | :--- | :--- | :--- |
 | Lists of weaknesses for applications built on language models | OWASP ([Top 10 for LLM Applications]{source=ogsp-2026-owasp-top-10}) | Review prompts for prompt injection, insecure output handling and excessive agency | 25.2.3 |
 | Spec-driven development flow (principles, specification, plan, tasks) | Open-source toolkits such as GitHub's [Spec Kit]{product=spec-kit} | Method for delegating work to coding agents from reviewed specifications | 25.4.1 |
-| [Agent instruction files]{source=agentic-ai-foundation-agents-md} in the repository | Community practice across coding assistants | Tool-neutral context and rules that assistants read before acting | 25.3.2 |
+| Agent instruction files ([AGENTS.md]{source=agentic-ai-foundation-agents-md}) in the repository | Community practice across coding assistants | Tool-neutral context and rules that assistants read before acting | 25.3.2 |
 
 : AI-related references
 

@@ -1,5 +1,5 @@
 {
-  "commit": "9468ad211aaad7e2451ce6bd080dac7d683b9a6b",
+  "commit": "c559c6c0650e3314fd97f66ce1edd0bf01c5715b",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "activemq-artemis": {
@@ -366,6 +366,13 @@
       "status": "active",
       "url": "https://start.solidjs.com/"
     },
+    "spec-kit": {
+      "category": "spec-driven-tools",
+      "licence": "MIT",
+      "name": "Spec Kit",
+      "status": "active",
+      "url": "https://github.com/github/spec-kit"
+    },
     "sqlite": {
       "category": "databases",
       "licence": "public domain",
@@ -445,6 +452,12 @@
       "title": "Model Context Protocol Specification",
       "year": 2026
     },
+    "agentic-ai-foundation-agents-md": {
+      "citation": "Agentic AI Foundation. *AGENTS.md*, open format. agents.md.",
+      "kind": "specification",
+      "label": "AGENTS.md",
+      "title": "AGENTS.md"
+    },
     "akidau-2018-streaming-systems": {
       "citation": "Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O’Reilly, 2018.",
       "kind": "web",
@@ -487,6 +500,15 @@
       "kind": "book",
       "title": "Architecting for Scale",
       "year": 2020
+    },
+    "avro-spec": {
+      "aliases": [
+        "Apache Avro"
+      ],
+      "citation": "Apache Software Foundation. *Apache Avro Specification*. avro.apache.org.",
+      "kind": "standard",
+      "label": "Apache Avro specification",
+      "title": "Apache Avro Specification"
     },
     "barrett-2025-responsible-software-engineering": {
       "citation": "Barrett, D. J. *Responsible Software Engineering*. O'Reilly Media, 2025.",
@@ -590,6 +612,11 @@
       "kind": "book",
       "title": "Software Architecture for Developers, Volume 2: Visualise, Document and Explore Your Software Architecture",
       "year": 2019
+    },
+    "brown-c4-model-visualising": {
+      "citation": "Brown, S. *The C4 Model for Visualising Software Architecture*. c4model.com.",
+      "kind": "framework",
+      "title": "The C4 Model for Visualising Software Architecture"
     },
     "burns-2018-designing-distributed-systems": {
       "citation": "Burns, B. *Designing Distributed Systems*. O’Reilly, 2018.",
@@ -699,12 +726,25 @@
       "year": 2025
     },
     "dora-research-program": {
+      "aliases": [
+        "DORA research programme"
+      ],
       "citation": "DORA. *DORA Research Program and Software Delivery Performance Metrics*. Consulted December 2026.",
       "kind": "web",
       "label": "DORA",
       "title": "DORA Research Program and Software Delivery Performance Metrics",
       "url": "https://dora.dev/",
       "year": 2026
+    },
+    "ecma-424": {
+      "aliases": [
+        "CycloneDX"
+      ],
+      "citation": "Ecma International. *ECMA-424: CycloneDX Bill of Materials Specification*. 1st edition, 2024.",
+      "kind": "standard",
+      "label": "ECMA-424",
+      "title": "ECMA-424: CycloneDX Bill of Materials Specification",
+      "year": 2024
     },
     "etsi-2026-en-301-549": {
       "aliases": [
@@ -720,6 +760,7 @@
       "citation": "ETSI EN 304 223 V2.1.1. *Securing Artificial Intelligence (SAI); Baseline Cyber Security Requirements for AI Models and Systems*. 2025.",
       "kind": "standard",
       "label": "ETSI EN 304 223",
+      "reviewed": "2027-01-01",
       "title": "Securing Artificial Intelligence (SAI); Baseline Cyber Security Requirements for AI Models and Systems",
       "url": "https://www.etsi.org/deliver/etsi_en/304200_304299/304223/02.01.01_60/en_304223v020101p.pdf",
       "year": 2025
@@ -743,6 +784,7 @@
       "citation": "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).",
       "kind": "law",
       "label": "AI Act",
+      "reviewed": "2027-01-01",
       "status": "current",
       "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
       "year": 2026
@@ -754,6 +796,7 @@
       "citation": "Regulation (EU) 2024/2847 on horizontal cybersecurity requirements for products with digital elements (Cyber Resilience Act).",
       "kind": "law",
       "label": "Regulation (EU) 2024/2847",
+      "reviewed": "2026-10-19",
       "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
       "year": 2024
     },
@@ -847,6 +890,11 @@
       "title": "Spec-driven development with AI: Get started with a new open source toolkit",
       "year": 2025
     },
+    "google-protocol-buffers-documentation": {
+      "citation": "Google. *Protocol Buffers Documentation: Language Guide (editions)*. protobuf.dev.",
+      "kind": "documentation",
+      "title": "Protocol Buffers Documentation: Language Guide (editions)"
+    },
     "gregg-2020-systems-performance-enterprise": {
       "citation": "Gregg, B. *Systems Performance: Enterprise and the Cloud*, 2nd ed. Addison-Wesley, 2020.",
       "kind": "book",
@@ -880,6 +928,7 @@
     "hohpe-2020-software-architect-elevator": {
       "citation": "Hohpe, G. *The Software Architect Elevator*. O'Reilly Media, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "The Software Architect Elevator",
       "year": 2020
     },
@@ -898,6 +947,7 @@
     "huyen-2025-ai-engineering-building": {
       "citation": "Huyen, C. *AI Engineering: Building Applications with Foundation Models*. O'Reilly Media, 2025.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "AI Engineering: Building Applications with Foundation Models",
       "year": 2025
     },
@@ -926,6 +976,7 @@
       "edition": "2023",
       "kind": "standard",
       "label": "ISO/IEC 42001:2023",
+      "reviewed": "2026-12-31",
       "title": "Information Technology — Artificial Intelligence — Management System",
       "url": "https://www.iso.org/standard/42001",
       "year": 2023
@@ -938,6 +989,7 @@
       "edition": "2025",
       "kind": "standard",
       "label": "ISO/IEC 42005:2025",
+      "reviewed": "2026-12-31",
       "title": "Information Technology — Artificial Intelligence — AI System Impact Assessment",
       "url": "https://www.iso.org/standard/42005",
       "year": 2025
@@ -968,6 +1020,7 @@
     "johnsson-2019-secure-design": {
       "citation": "Johnsson, D. B., Deogun, D. and Sawano, D. *Secure by Design*. Manning, 2019.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Secure by Design",
       "year": 2019
     },
@@ -976,6 +1029,13 @@
       "kind": "book",
       "title": "Patterns of Distributed Systems",
       "year": 2023
+    },
+    "json-schema-2020-json-schema-specification": {
+      "citation": "JSON Schema. *JSON Schema Specification*, Draft 2020-12.",
+      "kind": "specification",
+      "label": "JSON Schema",
+      "title": "JSON Schema Specification",
+      "year": 2020
     },
     "kaiser-2025-architecture-flow-adaptive": {
       "citation": "Kaiser, S. *Architecture for Flow: Adaptive Systems with Domain-Driven Design, Wardley Mapping, and Team Topologies*. Addison-Wesley, 2025.",
@@ -1046,6 +1106,7 @@
     "madden-2020-api-security-action": {
       "citation": "Madden, N. *API Security in Action*. Manning, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "API Security in Action",
       "year": 2020
     },
@@ -1157,6 +1218,7 @@
       "citation": "Kief Morris. *Infrastructure as Code: Designing and Delivering Dynamic Systems for the Cloud Age*, 3rd edition. O'Reilly Media, 2025.",
       "kind": "book",
       "label": "Kief Morris",
+      "reviewed": "2027-01-01",
       "title": "Infrastructure as Code: Designing and Delivering Dynamic Systems for the Cloud Age",
       "url": "https://www.thoughtworks.com/insights/books/infrastructure-as-code-3rd-ed",
       "year": 2025
@@ -1200,6 +1262,7 @@
       "citation": "National Institute of Standards and Technology. *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*. NIST AI 100-1, 2023.",
       "kind": "framework",
       "label": "NIST AI RMF",
+      "reviewed": "2026-12-31",
       "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
       "url": "https://www.nist.gov/itl/ai-risk-management-framework",
       "year": 2023
@@ -1214,6 +1277,12 @@
       "title": "Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile",
       "year": 2024
     },
+    "nygard-2011-documenting-architecture-decisions": {
+      "citation": "Nygard, M. \"Documenting Architecture Decisions\". Cognitect blog, 2011.",
+      "kind": "article",
+      "title": "Documenting Architecture Decisions",
+      "year": 2011
+    },
     "nygard-2018-release-it-design": {
       "citation": "Nygard, M. T. *Release It! Design and Deploy Production-Ready Software*. Pragmatic Bookshelf, 2nd edition, 2018.",
       "kind": "book",
@@ -1227,6 +1296,7 @@
       "citation": "OWASP GenAI Security Project. *OWASP Top 10 for Agentic Applications for 2026*. 2025.",
       "kind": "guideline",
       "label": "OWASP Top 10 for Agentic Applications",
+      "reviewed": "2027-01-01",
       "title": "OWASP Top 10 for Agentic Applications for 2026",
       "year": 2025
     },
@@ -1237,6 +1307,7 @@
       "citation": "OWASP GenAI Security Project. *OWASP Top 10 for LLM Applications 2026*. 2026.",
       "kind": "guideline",
       "label": "OWASP Top 10 for LLM Applications",
+      "reviewed": "2027-01-01",
       "title": "OWASP Top 10 for LLM Applications 2026",
       "year": 2026
     },
@@ -1288,6 +1359,7 @@
       "citation": "OWASP. *Application Security Verification Standard*, version 5.0. 2025.",
       "kind": "standard",
       "label": "Application Security Verification Standard",
+      "reviewed": "2027-01-01",
       "title": "Application Security Verification Standard",
       "year": 2025
     },
@@ -1298,6 +1370,7 @@
       "citation": "OWASP Foundation. *OWASP API Security Top 10 2023*. OWASP, 2023.",
       "kind": "guideline",
       "label": "OWASP API Security Top 10",
+      "reviewed": "2027-01-01",
       "title": "OWASP API Security Top 10 2023",
       "year": 2023
     },
@@ -1308,6 +1381,7 @@
       "citation": "OWASP Foundation. *OWASP Top 10:2025*. OWASP, 2025.",
       "kind": "guideline",
       "label": "OWASP Top 10:2025",
+      "reviewed": "2027-01-01",
       "title": "OWASP Top 10:2025",
       "year": 2025
     },
@@ -1348,6 +1422,7 @@
     "ray-2024-policy-as-code": {
       "citation": "Ray, J. *Policy as Code: Improving Cloud Native Security*. O'Reilly, 2024.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Policy as Code: Improving Cloud Native Security",
       "year": 2024
     },
@@ -1385,6 +1460,8 @@
     "richer-2017-oauth-2-action": {
       "citation": "Richer, J. and Sanso, A. *OAuth 2 in Action*. Manning, 2017.",
       "kind": "book",
+      "review_every": 3,
+      "reviewed": "2027-01-01",
       "title": "OAuth 2 in Action",
       "year": 2017
     },
@@ -1428,6 +1505,14 @@
       "label": "SEI CERT coding standards",
       "title": "SEI CERT C Coding Standard"
     },
+    "shostack-2014-threat-modeling-designing": {
+      "citation": "Shostack, A. *Threat Modeling: Designing for Security*. Wiley, 2014.",
+      "kind": "book",
+      "review_every": 2,
+      "reviewed": "2027-01-01",
+      "title": "Threat Modeling: Designing for Security",
+      "year": 2014
+    },
     "singer-2019-shape-up-stop": {
       "citation": "Singer, R. *Shape Up: Stop Running in Circles and Ship Work that Matters*. Basecamp, 2019.",
       "kind": "documentation",
@@ -1437,12 +1522,14 @@
     "siriwardena-2020-microservices-security-action": {
       "citation": "Siriwardena, P. and Dias, N. *Microservices Security in Action*. Manning, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Microservices Security in Action",
       "year": 2020
     },
     "siriwardena-2023-openid-connect-action": {
       "citation": "Siriwardena, P. *OpenID Connect in Action*. Manning, 2023.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "OpenID Connect in Action",
       "year": 2023
     },
@@ -1455,6 +1542,7 @@
     "skelton-2025-team-topologies-organizing": {
       "citation": "Skelton, M. and Pais, M. *Team Topologies: Organizing Business and Technology Teams for Fast Flow*, 2nd ed. IT Revolution, 2025.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Team Topologies: Organizing Business and Technology Teams for Fast Flow",
       "year": 2025
     },
@@ -1472,9 +1560,20 @@
       "title": "BDD in Action",
       "year": 2015
     },
+    "spdx-2024-spdx-specification-3": {
+      "aliases": [
+        "SPDX"
+      ],
+      "citation": "SPDX. *SPDX Specification 3.0*, AI and Dataset profiles. 2024.",
+      "kind": "specification",
+      "label": "SPDX 3.0",
+      "title": "SPDX Specification 3.0",
+      "year": 2024
+    },
     "stallings-2023-cryptography-network-security": {
       "citation": "Stallings, W. *Cryptography and Network Security: Principles and Practice*, 8th ed. Pearson, 2023.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Cryptography and Network Security: Principles and Practice",
       "year": 2023
     },
@@ -1484,9 +1583,15 @@
       "title": "arc42 by Example",
       "year": 2023
     },
+    "starke-arc42-architecture-documentation": {
+      "citation": "Starke, G. and Hruschka, P. *arc42 Architecture Documentation Template*. arc42.org.",
+      "kind": "web",
+      "title": "arc42 Architecture Documentation Template"
+    },
     "tarandach-2020-threat-modeling-practical": {
       "citation": "Tarandach, I. and Coles, M. J. *Threat Modeling: A Practical Guide for Development Teams*. O'Reilly, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Threat Modeling: A Practical Guide for Development Teams",
       "year": 2020
     },
@@ -4489,7 +4594,8 @@
       },
       "definition": "Retrieval-augmented generation: a model answers with passages that a search has supplied",
       "full_name": "Retrieval-augmented generation",
-      "source": "book:AIG:15.1.2",
+      "reviewed": "2027-01-01",
+      "source": "book:SEC:20.2.4",
       "term": "RAG"
     },
     "rate-limiting": {
@@ -4632,7 +4738,8 @@
       },
       "definition": "Software bill of materials: an inventory of the components in a software product.",
       "note": "Requested from suppliers so that a new vulnerability can be traced to the products that contain it.",
-      "source": "book:SEC:19.1.5",
+      "reviewed": "2027-01-01",
+      "source": "book:SEC:18.4.1",
       "term": "SBOM"
     },
     "schema-registry": {
