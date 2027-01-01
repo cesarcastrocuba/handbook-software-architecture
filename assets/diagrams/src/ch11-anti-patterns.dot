@@ -1,6 +1,14 @@
 digraph G {
- rankdir=LR;
- a1 [label="Distributed monolith\ncoordinated releases"]; a2 [label="Chatty services\nand nanoservices"]; a3 [label="Hidden coupling\nshared libraries, DB"];
- r1 [label="Merge services that change\ntogether; split shared data"]; r2 [label="Coarser interfaces;\nlocal read models; merge"]; r3 [class="focal", label="Contracts instead of\nlibraries; explicit SLOs;\ncoupling fitness functions"];
- a1->r1; a2->r2; a3->r3;
+ rankdir=TB; nodesep=0.25; ranksep=0.4;
+ det [class="titled", label="Detect early\nrelease coupling, call fan-out,\nshared dependencies,\nchange coupling"];
+ a1 [class="titled", label="Distributed monolith\ncoordinated releases"];
+ a2 [class="titled", label="Chatty services and\nnanoservices"];
+ a3 [class="titled", label="Hidden coupling\nshared domain libraries,\nshared database"];
+ r1 [class="titled", label="Merge services that change\ntogether; split shared data"];
+ r2 [class="titled", label="Coarser interfaces;\nlocal read models; merge"];
+ r3 [class="titled", label="Module interfaces or\ncontracts instead of\ndomain libraries"];
+ ex [class="focal titled", label="Returns system\nfour of six services shared ReturnsModel\nand deployed together: merged into one\nservice with modules; deployment\nfrequency for returns features doubled"];
+ det -> a1; det -> a2; det -> a3;
+ a1 -> r1; a2 -> r2; a3 -> r3;
+ r1 -> ex [style=dashed]; r3 -> ex [style=dashed];
 }

@@ -1,9 +1,10 @@
 digraph G {
- rankdir=TB;
- own [label="Ownership\nbuild it, run it,\nfix broken windows"];
- neg [label="Negotiating quality\nranges, options,\nrecorded shortcuts"];
- learn [label="Deliberate learning\npractice, domain,\npost-incident reviews"];
- pace [label="Sustainable pace\nWIP limits, safety,\ncognitive load"];
- q [class="focal", label="Sustained\ncode quality"];
- own->q; neg->q; learn->q; pace->q;
+ rankdir=LR; nodesep=0.2; ranksep=0.5;
+ own [class="titled", label="Ownership\ndefinition of done: tests, review,\ndocumentation, dashboards"];
+ neg [class="titled", label="Negotiating quality\nsimplified loyalty feature\non time, with full tests"];
+ learn [class="titled", label="Deliberate learning\nfour hours a week; monthly\nrefactoring or design session"];
+ pace [class="titled", label="Sustainable pace\nWIP limits, safety,\ncognitive load"];
+ debt [class="titled", label="Recorded shortcut\nhard-coded campaign rule in the\ndebt register; removed three weeks later"];
+ q [class="focal titled", label="Sustained code quality"];
+ own -> q; neg -> debt -> q; learn -> q; pace -> q;
 }

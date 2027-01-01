@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB; nodesep=0.3; ranksep=0.35;
  input [label="Untrusted\ninput"];
  surf [label="Minimal attack surface\nsecure defaults"];
  bound [label="Boundary validation\nsize, syntax"];

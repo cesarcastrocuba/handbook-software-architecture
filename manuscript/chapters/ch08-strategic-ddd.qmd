@@ -144,7 +144,7 @@ Decide how each subdomain is implemented.
 A ubiquitous language is the shared vocabulary of a team and its domain experts, used in
 conversation, documents and code. Figure 8.2 shows how one language flows between those places.
 
-![Figure 8.2 — One ubiquitous language shared by experts, documents, tests and code](../../assets/diagrams/rendered/ch08-language.png){#fig-8-2 width="100%"}
+![Figure 8.2 — One word, three meanings in the checkout, and one term per context](../../assets/diagrams/rendered/ch08-language.png){#fig-8-2 width="100%"}
 
 ### 8.2.1 Building the Language
 

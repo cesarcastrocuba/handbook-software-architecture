@@ -1,14 +1,12 @@
-digraph G  {
- rankdir=TB; newrank=true;
- {rank=same; merge; nightly; release;}
- {rank=same; prod; base;}
- merge -> prod [style=invis, weight=50];
-
- 
- merge [label="Each merge\nshort load test,\nbudget thresholds"];
- nightly [class="focal", label="Nightly\npeak workload mix,\nsoak"];
- release [label="Before major events\nstress and spike tests"];
- prod [label="Production\ncanary comparison,\nshadow traffic,\nsynthetics"];
- base [label="Baselines\nand trends"];
- merge -> nightly; nightly -> release; release -> prod [constraint=false]; merge -> base [style=dashed]; nightly -> base [style=dashed]; prod -> base [style=dashed];
+digraph G {
+ rankdir=TB; nodesep=0.3; ranksep=0.4;
+ merge [class="titled", label="Each merge\nfive-minute load test of order placement;\nfails if p99 exceeds its budget by more\nthan ten percent of the baseline"];
+ nightly [class="focal titled", label="Nightly\nlast peak day's workload mix at\none and a half times its rate,\nfor two hours"];
+ release [class="titled", label="Before the annual sale\nstress test at three times peak"];
+ r1 [class="titled", label="Load shedding protected\norder placement"];
+ r2 [class="titled", label="Next bottleneck:\nthe stock database"];
+ prod [class="titled", label="In production\ncanary comparison,\nshadow traffic, synthetics"];
+ base [class="titled", label="Baselines\nand trends"];
+ merge -> nightly -> release; release -> r1; release -> r2;
+ merge -> base [style=dashed]; nightly -> base [style=dashed]; prod -> base [style=dashed];
 }

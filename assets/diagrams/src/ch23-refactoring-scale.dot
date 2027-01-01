@@ -1,14 +1,8 @@
-digraph G  {
- rankdir=TB; newrank=true;
- {rank=same; case; plan; exec;}
- {rank=same; tail; fin;}
- case -> tail [style=invis, weight=50];
-
- 
- case [label="Make the case\ncost, impact,\ntarget, metrics"];
- plan [label="Plan increments\nbranch by abstraction,\nmilestones"];
- exec [class="focal", label="Execute\nautomation, rules\nagainst old pattern,\nprogress tracking"];
- tail [label="Long tail\nhard cases"];
- fin [label="Finish\ndelete old code,\nretrospective"];
- case -> plan; plan -> exec; exec -> tail [constraint=false]; tail -> fin;
+digraph G {
+ rankdir=TB; nodesep=0.3; ranksep=0.35;
+ case [class="titled", label="Make the case\ncycle between pricing and promotions;\neleven features in the next two\nquarters touch pricing"];
+ plan [class="titled", label="Plan increments\npricing port owned by pricing,\nadapter over the old code"];
+ exec [class="focal titled", label="Execute\ntwenty-three call sites in five releases;\nrule: no new dependencies from\npromotions to pricing internals"];
+ fin [class="titled", label="Finish\nold interface removed;\npricing lead time fell by a third"];
+ case -> plan -> exec -> fin;
 }

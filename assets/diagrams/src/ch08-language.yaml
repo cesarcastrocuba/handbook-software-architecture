@@ -1,0 +1,17 @@
+type: before-after
+title: One word, three meanings in the checkout
+alt: Before, one Order class held fields for the sales purchase, the warehouse's parcels and finance's invoiceable transaction. After a modeling session, Order stayed in the ordering context, the warehouse concept became Shipment and the finance concept Invoice, each defined in its context's glossary, and defects from fields set for one purpose and read for another stopped.
+before:
+  label: "Before: one Order class"
+  items:
+    - {label: "Sales: the customer's purchase"}
+    - {label: "Warehouse: a set of parcels"}
+    - {label: "Finance: an invoiceable transaction"}
+    - {label: "Fields set for one purpose, read for another"}
+after:
+  label: "After: one term per context"
+  items:
+    - {label: Order, text: ordering context, highlight: true}
+    - {label: Shipment, text: warehouse context}
+    - {label: Invoice, text: finance context}
+    - {label: "Each in its context's glossary", text: "defects of that kind stopped"}

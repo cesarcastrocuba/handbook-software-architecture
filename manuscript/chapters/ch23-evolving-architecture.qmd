@@ -475,7 +475,7 @@ modules, a pattern applied in two thousand places, an ownership boundary drawn i
 undertakings as technical ones: they compete with features for capacity, touch code owned by other teams
 and succeed only if someone sees them through to the end. Figure 23.4 shows the phases of a large refactoring.
 
-![Figure 23.4 — Phases of a large-scale refactoring](../../assets/diagrams/rendered/ch23-refactoring-scale.png){#fig-23-4 width="100%"}
+![Figure 23.4 — Phases of a large-scale refactoring: the pricing and promotions cycle](../../assets/diagrams/rendered/ch23-refactoring-scale.png){#fig-23-4 width="100%"}
 
 ### 23.4.1 Making the Case
 

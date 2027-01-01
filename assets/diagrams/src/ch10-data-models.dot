@@ -1,6 +1,11 @@
 digraph G {
- rankdir=LR;
+ rankdir=LR; nodesep=0.15; ranksep=0.5;
  a1 [label="Structured data,\nrelationships, ad hoc queries"]; a2 [label="Aggregates read\nand written whole"]; a3 [label="High-volume\nlookups by key"]; a4 [label="Many-hop\nrelationships"]; a5 [label="Text and\nfaceted search"]; a6 [label="Append-heavy\nmeasurements"];
- m1 [class="focal", label="Relational"]; m2 [label="Document"]; m3 [label="Key–value or\nwide-column"]; m4 [label="Graph"]; m5 [label="Search index"]; m6 [label="Time series"];
- a1->m1; a2->m2; a3->m3; a4->m4; a5->m5; a6->m6;
+ m1 [class="focal titled", label="Relational\nOrder context: lines, constraints,\ntransactions, support queries"];
+ m2 [class="titled", label="Document\nCatalogue: each product read\nand written whole"];
+ m3 [label="Key–value or\nwide-column"]; m4 [label="Graph"];
+ m5 [class="titled", label="Search index\nderived from Catalogue,\nrebuildable"];
+ m6 [label="Time series"];
+ a6->m6; a5->m5; a4->m4; a3->m3; a2->m2; a1->m1;
+ m2 -> m5 [style=dashed, constraint=false, label=" derived"];
 }
