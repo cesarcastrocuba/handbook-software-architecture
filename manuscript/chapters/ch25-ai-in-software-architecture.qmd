@@ -21,10 +21,7 @@ governance and agentic systems, in its
 [Chapter 19](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch19-ai-and-machine-learning-architecture.html).
 This chapter covers what changes inside a component and inside a team's codebase.
 
-The AI trilogy develops the subject of this chapter in three books. The *Enterprise AI Governance
-Handbook* covers the enterprise level from {AIG:1.1}. The *AI Systems Architecture Handbook* covers
-the design of one AI system from {AIS:1.1}. The *AI Software Engineering Handbook* covers the
-software and the work with coding agents from {AIE:1.1}.
+The AI trilogy develops the subject of this chapter in three books. The *Enterprise AI Governance Handbook* covers the enterprise level from {AIG:1.1}. The *AI Systems Architecture Handbook* covers the design of one AI system from {AIS:1.1}. The *AI Software Engineering Handbook* covers the software and the work with coding agents from {AIE:1.1}.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - A feature will call a language model or another learned model, and the team must decide where that
@@ -470,8 +467,7 @@ plan into small, independently verifiable steps, each with its tests. The agent 
 at a time; people review the specification and plan before implementation and each task's change
 after it. When the code and the specification disagree, the specification is corrected first.
 Open-source toolkits and agent-based development environments implement this flow with commands for
-each step; GitHub's Spec Kit is a labelled example, and the *AI Software Engineering Handbook*
-compares such tools in {AIE:12.2}.
+each step; GitHub's Spec Kit is a labelled example, and the *AI Software Engineering Handbook* compares such tools in {AIE:12.2}.
 
 **Why it is needed.** Without a specification, an agent fills every gap in a request with its own
 assumptions, and reviewers discover them only in the code, where they are expensive to change. SDD
