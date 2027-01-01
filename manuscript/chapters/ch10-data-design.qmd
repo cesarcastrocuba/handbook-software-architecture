@@ -754,7 +754,7 @@ Decide how existing data reaches a new structure.
 *In practice:* The rebuild of the checkout needed a data design for the Ordering context and for the
 product search that the old system served with slow `LIKE` queries.
 
-**Access patterns.** The team listed the access patterns and their targets, summarized in Table 10.1.
+**Access patterns.** The team listed the access patterns and their targets, summarized in Table 10.3.
 
 | Access pattern | Volume and target | Model and store | Consistency |
 | :--- | :--- | :--- | :--- |

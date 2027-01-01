@@ -771,7 +771,7 @@ application, with a launch before the annual sale. The ordering team, four devel
 coding agents in a repository that already enforced module boundaries, owned the work, with the
 storefront team for the client and the platform team for model access.
 
-**Design.** Table 25.1 records the decisions the team took for the assistant and for the way it was
+**Design.** Table 25.2 records the decisions the team took for the assistant and for the way it was
 built.
 
 | Concern | Decision |

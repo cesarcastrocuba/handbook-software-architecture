@@ -585,7 +585,7 @@ and on every dependency error, and nobody could see pool usage or which customer
 on-call engineers received about forty alerts a week, most of which needed no action, and the team
 learned about two of the year's five significant incidents from the contact centre.
 
-**Design.** Table 20.1 records the observability design adopted for the Order service and its consumers.
+**Design.** Table 20.2 records the observability design adopted for the Order service and its consumers.
 
 | Concern | Decision |
 | :--- | :--- |

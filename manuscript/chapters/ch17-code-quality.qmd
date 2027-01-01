@@ -360,7 +360,7 @@ suggestion; questions instead of commands; automation of style and mechanical ch
 review what tools cannot; and a single approval from a qualified reviewer for most changes, with more for
 risky areas (Winters, Manshreck and Wright).
 
-A simple, shared labelling scheme for review comments is shown in Table 17.2.
+A simple, shared labelling scheme for review comments is shown in Table 17.3.
 
 | Label | Meaning | Effect on merge |
 | :--- | :--- | :--- |
@@ -478,7 +478,7 @@ target; hotspots, the combination of high complexity and frequent change, which 
 improvement pays most (Chapter 23); trends rather than absolute values; and awareness that any metric used
 as a target will be gamed. Section 17.5 describes the metrics in detail.
 
-Table 17.3 summarizes how common metrics are best used.
+Table 17.4 summarizes how common metrics are best used.
 
 | Metric | Useful as | Misused as |
 | :--- | :--- | :--- |
@@ -688,7 +688,7 @@ fitness functions for the metrics that protect architecture decisions (Section 3
 measures, such as lead time and change failure rate, as the outcome the code metrics should improve
 (Section 24.4); and composite indices, such as a maintainability index, treated with caution,
 because a single number hides which property changed. Static-analysis platforms and history-analysis
-tools compute most of these metrics and are labelled examples. Table 17.4 summarizes the metrics,
+tools compute most of these metrics and are labelled examples. Table 17.5 summarizes the metrics,
 their usual thresholds and the decision each informs.
 
 | Metric | What it measures | Usual starting threshold | Decision it informs |
@@ -848,7 +848,7 @@ change. Each had grown through shortcuts that were reasonable at the time, under
 unnoticed because no tool checked the boundaries and reviewers focused on the lines in each diff. The
 team agreed to treat quality as a set of explicit, measured practices rather than as good intentions.
 
-**Design.** Table 17.5 records the quality measures the team adopted.
+**Design.** Table 17.6 records the quality measures the team adopted.
 
 | Concern | Decision |
 | :--- | :--- |

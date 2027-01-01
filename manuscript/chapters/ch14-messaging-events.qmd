@@ -736,7 +736,7 @@ Decide how a consumer achieves idempotency.
 Notification, Loyalty and the warehouse system in turn. A slow warehouse response delayed confirmations,
 and a Loyalty failure rolled back the order. The rebuild redesigned the flow around events.
 
-**Design.** Table 14.1 records the decisions for the confirmation flow.
+**Design.** Table 14.3 records the decisions for the confirmation flow.
 
 | Concern | Decision |
 | :--- | :--- |
@@ -784,7 +784,7 @@ other.
 per second, each about two kilobytes, and the order topic has twenty-four partitions, which keeps
 each consumer within its measured throughput with room for a doubling of load. Consumer lag is
 monitored per consumer group, with an alert when the oldest unprocessed confirmation is more than
-two minutes old, which the Notification team chose because customers expect a confirmation email
+two minutes old, which the fulfilment team, owner of Notification, chose because customers expect a confirmation email
 within five.
 
 **Result.** Order confirmation no longer waits for any downstream component; its p99 fell from 1.8 to 0.4

@@ -718,7 +718,7 @@ profile and the need for Pricing to release independently of the monolith's mont
 was the hybrid of Section 4.8, with Pricing as a module in the new core rather than a separate service,
 because the release-cycle reason disappeared once the new core deployed daily.
 
-**Sequence.** Table 11.1 shows the migration sequence and its results.
+**Sequence.** Table 11.2 shows the migration sequence and its results.
 
 | Step | Capability | Patterns | Duration | Measured result |
 | :--- | :--- | :--- | :--- | :--- |

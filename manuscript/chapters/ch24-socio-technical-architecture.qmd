@@ -115,7 +115,7 @@ ignore the cost of communication look elegant on paper and stall in delivery.
 **Example.** The original checkout had a front-end team, a back-end team and a database team. Every feature,
 such as gift orders, needed work from all three, and the system had grown into three layers with a shared
 schema. The rebuild started with an ordering team and a catalogue team (Section 8.6.4) and grew, within eighteen
-months, into five stream-aligned teams for the storefront, Catalogue, Ordering, Payment and Fulfilment, each owning its bounded contexts end to end. Within a year, ninety percent of changes
+months, into five stream-aligned teams for the storefront, Catalogue, Ordering, Payment and Fulfilment, each owning its bounded contexts end to end. Within a year of the last team forming, ninety percent of changes
 touched only one team's repositories, against fifteen percent before.
 
 ### 24.1.5 Architecture Across Organizational Boundaries
@@ -473,7 +473,9 @@ the measures are used for learning, not for ranking teams (Section 17.4).
 teams can see whether a change in architecture actually helped delivery. DORA's 2024 research found that
 higher adoption of AI coding tools went with lower delivery stability
 ([Accelerate State of DevOps Report]{source=dora-2024-accelerate-state-devops}). Small batches and strong
-tests matter more, not less, when code is generated faster.
+tests matter more, not less, when code is generated faster. DORA's 2025 report found that AI adoption now
+also goes with higher throughput, but still with higher instability
+([State of AI-assisted Software Development]{source=dora-2025-state-ai-assisted}).
 
 ### 24.4.2 Loosely Coupled Architecture
 
@@ -505,7 +507,7 @@ coordinated.
 **What it includes.** Analysis of which components appear in most changes, and which changes span several
 teams; value-stream mapping of the path from idea to production, identifying waits and handoffs; lead time
 broken down by stage, such as review, testing and deployment; dependency analysis between teams'
-backlogs; and developer surveys about what slows them down (Section 23.2). Table 24.3 lists common
+backlogs; and developer surveys about what slows them down (Section 23.2). Table 24.4 lists common
 bottlenecks and responses.
 
 | Bottleneck | Symptom | Typical architectural response |
@@ -767,7 +769,7 @@ typical feature, from request to release, was six weeks. Developers described th
 the database team to change a schema, for the board to meet, for the joint release. Several experienced developers had left, citing the
 pace of change, and the remaining team members knew only their own layer of the system.
 
-**Design.** Table 24.4 records the socio-technical design adopted with the rebuild.
+**Design.** Table 24.7 records the socio-technical design adopted with the rebuild.
 
 | Concern | Decision |
 | :--- | :--- |

@@ -703,7 +703,7 @@ the order total before confirmation; a confirmed order may be cancelled only bef
 rejected order cannot be confirmed. It also found three eventual rules: loyalty points, stock
 reservation release and customer notification.
 
-**Model.** Table 9.1 records the resulting elements.
+**Model.** Table 9.2 records the resulting elements.
 
 | Element | Kind | Responsibility |
 | :--- | :--- | :--- |

@@ -675,7 +675,7 @@ history. It chose four modules for the core: Cart and Pricing, merged because th
 together; Ordering; Payment; and Customer. Notification and Loyalty were separate quanta reached by
 events.
 
-**Interfaces and data.** Table 6.2 records the interface and data decisions for each module.
+**Interfaces and data.** Table 6.3 records the interface and data decisions for each module.
 
 | Module | Public interface | Publishes | Owns |
 | :--- | :--- | :--- | :--- |

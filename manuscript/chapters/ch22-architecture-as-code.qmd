@@ -623,7 +623,7 @@ requirements, kept short and evergreen (Section 22.1); context, building block a
 rendered from the architecture model (Section 22.2); the decisions section linking to the decision records
 (Section 22.3); crosscutting concepts linking to guides on topics such as error handling, security and
 observability; risks and technical debt linking to the debt register (Chapter 23); and the glossary
-generated from domain types (Section 22.4). Table 22.4 shows a typical mapping.
+generated from domain types (Section 22.4). Table 22.5 shows a typical mapping.
 
 | Template section | Source |
 | :--- | :--- |
@@ -708,7 +708,7 @@ batch jobs, adapters and scripts, and the only accurate picture of them was in t
 questions about the architecture by asking the two people who had been on the team longest, both of whom
 were planning to move on.
 
-**Design.** Table 22.5 records the documentation approach adopted for the rebuilt checkout.
+**Design.** Table 22.6 records the documentation approach adopted for the rebuilt checkout.
 
 | Concern | Decision |
 | :--- | :--- |

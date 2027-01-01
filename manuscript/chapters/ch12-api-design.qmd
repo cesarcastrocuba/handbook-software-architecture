@@ -743,7 +743,7 @@ app and three logistics partners. The old API had grown endpoint by endpoint ove
 know its outcome", "show a customer's order history", "cancel before shipment" and "retrieve shipped
 orders since a time". Each goal was mapped to operations, with the number of calls it required.
 
-**Design.** Table 12.1 summarizes the main design decisions.
+**Design.** Table 12.3 summarizes the main design decisions.
 
 | Concern | Decision |
 | :--- | :--- |

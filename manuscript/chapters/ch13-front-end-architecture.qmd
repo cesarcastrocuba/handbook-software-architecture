@@ -340,7 +340,9 @@ backend for frontend with secure, HTTP-only cookies; protection against cross-si
 output encoding by the framework, avoidance of raw HTML insertion and a content security policy;
 protection against cross-site request forgery for cookie-based sessions; integrity checks for
 third-party scripts; and a review of every third-party tag, because each runs with the page's
-privileges. Chapter 18 develops secure design further.
+privileges. Server components and server functions in hybrid rendering (Section 13.1.3) are server
+endpoints: they are authorized per call, validate their input and are patched as fast as any server
+dependency. Chapter 18 develops secure design further.
 
 **Why it is needed.** Many breaches start in the client: a token stolen by an injected script, a key found
 in a bundle, a hidden button whose operation the server never checked. Clear boundaries make these
@@ -350,7 +352,9 @@ attacks fail.
 team (Section 24.6). The product page call composes Catalogue, Pricing and stock availability in parallel, with a
 300-millisecond budget for recommendations, which are omitted if late. The web backend for frontend
 keeps session tokens in a secure, HTTP-only cookie session, so that the browser never holds access
-tokens. Neither backend for frontend contains pricing logic; both call Pricing.
+tokens. Neither backend for frontend contains pricing logic; both call Pricing. The catalogue team owns
+the product-page routes in the web backend for frontend under a code-owner rule, so it changes its pages
+and their composition together.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 A single backend for frontend for all clients. One "BFF" serves web, mobile and partners, accumulates
@@ -788,7 +792,7 @@ Decide how front-end quality budgets are enforced.
 holding all data. First visits on mobile took over six seconds to show products, prices sometimes
 differed between pages, and two teams queued their releases behind each other.
 
-**Decisions.** Table 13.1 summarizes the architecture chosen for the rebuild.
+**Decisions.** Table 13.4 summarizes the architecture chosen for the rebuild.
 
 | Concern | Decision | Reason |
 | :--- | :--- | :--- |

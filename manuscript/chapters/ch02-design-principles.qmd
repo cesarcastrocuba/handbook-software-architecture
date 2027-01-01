@@ -389,7 +389,7 @@ Decide how much an interface reveals.
 
 The SOLID principles describe how to arrange functions and data into classes or modules so that the
 code tolerates change. They are best read as five applications of cohesion, coupling and information
-hiding at the smallest scale. Table 2.1 summarizes the question each principle asks.
+hiding at the smallest scale. Table 2.2 summarizes the question each principle asks.
 
 | Principle | Question it asks | Typical violation |
 | :--- | :--- | :--- |

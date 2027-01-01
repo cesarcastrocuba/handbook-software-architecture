@@ -789,7 +789,7 @@ that business partners subscribe to listed the issue, its rating and the fixed v
 day.
 
 **Mapping a contractual clause.** Business customers often state their application-security
-requirements as a contract clause, and suppliers must show where each obligation is met. Table 18.1
+requirements as a contract clause, and suppliers must show where each obligation is met. Table 18.2
 maps the obligations of a typical clause to the practices of this chapter and to the evidence that
 a team can provide for each.
 
@@ -829,7 +829,7 @@ system had stored partial card data in the order database, logged provider respo
 ownership only in the storefront; a penetration test found that any logged-in customer could list another
 customer's saved cards by changing an identifier.
 
-**Design.** Table 18.2 records the security design of the new feature.
+**Design.** Table 18.3 records the security design of the new feature.
 
 | Concern | Decision |
 | :--- | :--- |

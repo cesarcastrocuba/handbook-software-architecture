@@ -601,7 +601,7 @@ Decide how performance regressions are guarded.
 within ten minutes of opening, and errors reached twelve percent. Diagnosis took three hours because logs
 were unstructured, traces stopped at the message broker and nobody could see pool usage.
 
-**Design.** Table 19.1 records the performance and observability decisions for the next sale.
+**Design.** Table 19.2 records the performance and observability decisions for the next sale.
 
 | Concern | Decision |
 | :--- | :--- |

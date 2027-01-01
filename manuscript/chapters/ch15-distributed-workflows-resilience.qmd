@@ -795,7 +795,7 @@ database and the stock database, then called the payment provider synchronously 
 timeout. On a busy day the provider slowed down, threads filled, and the whole storefront became
 unavailable for forty minutes; afterwards, 212 orders had been charged but not recorded.
 
-**Design.** Table 15.1 records the resilience design of the rebuilt order placement.
+**Design.** Table 15.3 records the resilience design of the rebuilt order placement.
 
 | Concern | Decision |
 | :--- | :--- |
