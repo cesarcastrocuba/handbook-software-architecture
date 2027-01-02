@@ -900,13 +900,13 @@ unrecorded charges since the rebuild.
 <!-- library:further-reading ch15 -->
 - Richardson, C. *Microservices Patterns*. Manning, 2019. Sagas, transactional outbox, idempotent
   consumers and service communication patterns.
-- Burns, B. *Designing Distributed Systems*. O’Reilly, 2018. Sidecar, ambassador, adapter, sharding
-  and leader election patterns.
+- Burns, B. *Designing Distributed Systems*, 2nd ed. O'Reilly Media, 2024. Sidecar, ambassador,
+  adapter, sharding and leader election patterns.
 - Nygard, M. T. *Release It! Design and Deploy Production-Ready Software*. Pragmatic Bookshelf, 2nd
   edition, 2018. Stability patterns and antipatterns, including timeouts, circuit breakers and
   bulkheads.
-- Kleppmann, M. *Designing Data-Intensive Applications*. O’Reilly, 2017. Faults, unreliable clocks,
-  leases and fencing tokens.
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
+  2026. Faults, unreliable clocks, leases and fencing tokens.
 - Betsy Beyer, Chris Jones, Jennifer Petoff and Niall Richard Murphy (eds.). *Site Reliability
   Engineering: How Google Runs Production Systems*. O'Reilly Media, 2016. Handling overload and
   addressing cascading failures.

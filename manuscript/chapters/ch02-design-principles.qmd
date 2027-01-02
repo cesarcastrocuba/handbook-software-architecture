@@ -811,10 +811,11 @@ the composition root. The cycle check has since rejected two attempts to import 
   Manning, 2019. Composition roots, lifetimes and anti-patterns such as the service locator.
 - Farley, D. *Modern Software Engineering*. Addison-Wesley, 2022. Managing complexity through
   modularity, cohesion, separation of concerns, abstraction and coupling.
-- Richards, M. and Ford, N. *Fundamentals of Software Architecture*. O’Reilly, 2020. Connascence and
-  modularity metrics.
-- Khononov, V. *Balancing Coupling in Software Design*. Addison-Wesley, 2024. Coupling described by
-  its strength, distance and volatility, and how to balance them across modules and services.
+- Richards, M. and Ford, N. *Fundamentals of Software Architecture*, 2nd ed. O'Reilly Media, 2025.
+  Connascence and modularity metrics.
+- Khononov, V. *Balancing Coupling in Software Design: Universal Design Principles for Architecting
+  Modular Software Systems*. Addison-Wesley, 2025. Coupling described by its strength, distance and
+  volatility, and how to balance them across modules and services.
 - Beck, K. *Tidy First?* O’Reilly, 2023. Small structural changes before behaviour changes, and the
   economics of when to tidy.
 

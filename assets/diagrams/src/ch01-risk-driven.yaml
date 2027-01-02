@@ -2,8 +2,8 @@ type: cycle
 title: The risk-driven design loop
 alt: A loop of five steps. The risk list of characteristics and consequences leads to a proportionate technique (model, spike, prototype, load test or decision record), which produces evidence; the team then decides, mitigates or accepts, revisits as delivery progresses and updates the risk list.
 items:
-  - {label: Risk list, text: characteristic and consequence}
+  - {label: Risk list, text: characteristic and consequence, highlight: true}
   - {label: Proportionate technique, text: "model, spike, prototype, load test, decision record"}
-  - {label: Evidence, highlight: true}
+  - {label: Evidence}
   - {label: "Decide, mitigate or accept"}
   - {label: Revisit as delivery progresses, text: update the risk list}

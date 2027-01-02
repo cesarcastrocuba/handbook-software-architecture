@@ -53,8 +53,8 @@ teams are slower than changes inside one.
 **What it includes.** The observation that interfaces between components appear where communication between
 teams is formal or costly; the tendency of a single team to produce a tightly integrated component, and of
 several teams to produce several components; the effect of shared ownership, which produces shared,
-coupled code; and the effect of communication paths, so that teams that talk often produce components that
-are coupled often (Skelton and Pais). It applies to modules inside a monolith as much as to services.
+coupled code; and the effect of communication paths, so that teams that communicate closely tend to produce
+tightly coupled components (Skelton and Pais). It applies to modules inside a monolith as much as to services.
 
 **Why it is needed.** Architects who draw boundaries without regard to teams find that the code eventually
 follows the teams instead. Recognizing the force allows designs that work with it rather than against it.
@@ -369,7 +369,7 @@ applies open-source practices to contributions across teams inside an organizati
 **Purpose.** It lets teams reuse and improve common code without creating a bottleneck in its owning team.
 
 **What it includes.** A clear owner for each shared library; contribution guidelines, review by owners and
-documentation of the library's scope; versioning and compatibility rules (Section 6.4); restraint in what is
+documentation of the library's scope; versioning and compatibility rules (Sections 6.2.2 and 6.2.3); restraint in what is
 shared, since shared business logic couples teams more than duplication would (Section 2.2); and inner-source
 practices such as public backlogs, trusted committers and contributions from consuming teams.
 
@@ -534,18 +534,19 @@ improve.
 **What it includes.** Fast local builds and tests, aided by modular design (Chapter 6); fast, reliable
 pipelines (Chapter 21); clear documentation and ownership (Chapter 22 and Section 24.3); self-service
 environments and platforms; low cognitive load (Section 24.2); and regular measurement through surveys and
-system metrics. Developer experience across an organization is covered in the *Solutions Architecture
+system metrics, for example across the five dimensions of the [SPACE framework]{source=forsgren-2021-space-developer-productivity}:
+satisfaction and well-being, performance, activity, communication and collaboration, and efficiency and flow. Developer experience across an organization is covered in the *Solutions Architecture
 Handbook*, [Section 4.10](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch04-architecture-governance.html#sec_4_10).
 
 **Why it is needed.** Slow feedback and high friction compound across every change and every developer. An
 architecture that is easy to work in delivers faster and retains the people who know it.
 
-**Example.** Before the rebuild, the checkout deployed monthly, with a change failure rate near one in
+**Example.** Before the rebuild, the checkout deployed monthly, with a change fail rate near one in
 three. Change lead times, from commit to production, were three weeks. Value-stream mapping showed
 that changes spent most of their time waiting
 for a shared staging environment and a joint release. After the rebuild, with independent pipelines and
 contract tests, the Ordering team deploys about fifteen times a week with lead times under an hour and a
-change failure rate under one in twenty. The remaining bottleneck, a shared customer database, is the
+change fail rate under one in twenty. The remaining bottleneck, a shared customer database, is the
 subject of the current architecture roadmap.
 
 ### 24.4.5 Work Methods and Tracking Tools
@@ -893,8 +894,8 @@ than a hundred, most of them made within teams with advice from others.
 - Skelton, M. and Pais, M. *Team Topologies: Organizing Business and Technology Teams for Fast
   Flow*, 2nd ed. IT Revolution, 2025. The revised edition of team types, interaction modes and
   cognitive load.
-- Brooks, F. P., Jr. *The Mythical Man-Month: Essays on Software Engineering*. Addison-Wesley, 1975.
-  Communication overhead, conceptual integrity and the limits of adding people to a late project.
+- Brooks, F. P. *The Mythical Man-Month*, anniversary ed. Addison-Wesley, 1995. Communication
+  overhead, conceptual integrity and the limits of adding people to a late project.
 - Kaiser, S. *Architecture for Flow: Adaptive Systems with Domain-Driven Design, Wardley Mapping,
   and Team Topologies*. Addison-Wesley, 2025. Combining Wardley mapping, domain-driven design and
   Team Topologies to align architecture with the flow of change.

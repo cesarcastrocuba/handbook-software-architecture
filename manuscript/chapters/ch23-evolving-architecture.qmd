@@ -722,7 +722,7 @@ replaced incrementally
 behind the existing interface, with characterization tests and a parallel run, rather than rewritten
 (Section 23.3.5).
 
-**Verification.** The team tracked lead time, change failure rate, fitness-function results and the size of
+**Verification.** The team tracked lead time, change fail rate, fitness-function results and the size of
 the debt register each month. Fitness functions caught six regressions at the change that caused them.
 
 **The second provider.** The most visible change of the period was the second payment provider,
@@ -806,8 +806,8 @@ were delivered without a rewrite.
   Large-scale changes and deprecation.
 - Newman, S. *Monolith to Microservices*. O'Reilly Media, 2019. Incremental migration patterns and
   coexistence.
-- Richards, M. and Ford, N. *Fundamentals of Software Architecture*. O’Reilly, 2020. Architecture
-  characteristics and fitness functions.
+- Richards, M. and Ford, N. *Fundamentals of Software Architecture*, 2nd ed. O'Reilly Media, 2025.
+  Architecture characteristics and fitness functions.
 - Ford, N., Parsons, R., Kua, P. and Sadalage, P. *Building Evolutionary Architectures*. O'Reilly
   Media, 2nd edition, 2022. Guided incremental change and fitness functions.
 - Beck, K. *Tidy First?* O’Reilly, 2023. Small, safe structural changes and when they pay for

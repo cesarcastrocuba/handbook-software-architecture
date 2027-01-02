@@ -2,11 +2,11 @@ digraph G {
  rankdir=TB; nodesep=0.25; ranksep=0.4;
  det [class="titled", label="Detect early\nrelease coupling, call fan-out,\nshared dependencies,\nchange coupling"];
  a1 [class="titled", label="Distributed monolith\ncoordinated releases"];
- a2 [class="titled", label="Chatty services and\nnanoservices"];
+ a2 [class="titled", label="Chatty services\nincluding nanoservices"];
  a3 [class="titled", label="Hidden coupling\nshared domain libraries,\nshared database"];
- r1 [class="titled", label="Merge services that change\ntogether; split shared data"];
- r2 [class="titled", label="Coarser interfaces;\nlocal read models; merge"];
- r3 [class="titled", label="Module interfaces or\ncontracts instead of\ndomain libraries"];
+ r1 [class="titled", label="Merge and split\nmerge services that change\ntogether; split shared data"];
+ r2 [class="titled", label="Coarsen\ncoarser interfaces, local\nread models, or merge"];
+ r3 [class="titled", label="Replace shared libraries\nmodule interfaces or contracts\ninstead of domain libraries"];
  ex [class="focal titled", label="Returns system\nfour of six services shared ReturnsModel\nand deployed together: merged into one\nservice with modules; deployment\nfrequency for returns features doubled"];
  det -> a1; det -> a2; det -> a3;
  a1 -> r1; a2 -> r2; a3 -> r3;

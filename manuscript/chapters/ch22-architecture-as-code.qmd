@@ -814,12 +814,12 @@ reversed without a superseding record.
 <!-- library:further-reading ch22 -->
 - Martraire, C. *Living Documentation*. Addison-Wesley, 2019. Knowledge placement, evergreen
   content, knowledge augmentation and generated documentation.
-- Brown, S. *Software Architecture for Developers, Volume 2: Visualise, Document and Explore Your
-  Software Architecture*. Leanpub, 2019. The C4 model, diagram notation and the model–code gap.
+- Brown, S. *The C4 Model for Visualising Software Architecture*. Leanpub, 2025. The C4 model,
+  diagram notation and the model–code gap.
 - Starke, G., Lösch, H., Simons, M., Müller, R. D. and Zörner, S. *arc42 by Example*. Leanpub, 2023.
   The arc42 template applied to real systems.
-- Clements, P. et al. *Documenting Software Architectures: Views and Beyond*. Addison-Wesley, 2002.
-  View-based documentation and its structure.
+- Clements, P. et al. *Documenting Software Architectures: Views and Beyond*, 2nd ed.
+  Addison-Wesley, 2010. View-based documentation and its structure.
 - Ray, J. *Policy as Code: Improving Cloud Native Security*. O'Reilly, 2024. Rules expressed, tested
   and enforced as code, as architecture rules are in Section 22.4.
 

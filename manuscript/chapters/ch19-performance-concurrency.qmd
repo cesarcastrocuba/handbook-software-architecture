@@ -702,8 +702,8 @@ a trace identified it within four minutes, and the runbook's procedure resolved 
 ## 19.8 Further Reading
 
 <!-- library:further-reading ch19 -->
-- Kleppmann, M. *Designing Data-Intensive Applications*. O’Reilly, 2017. Latency percentiles, tail
-  latency, load parameters and encoding formats.
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
+  2026. Latency percentiles, tail latency, load parameters and encoding formats.
 - Schmidt, D. C., Stal, M., Rohnert, H. and Buschmann, F. *Pattern-Oriented Software Architecture,
   Volume 2: Patterns for Concurrent and Networked Objects*. Wiley, 2000. Reactor, proactor and other
   concurrency patterns.

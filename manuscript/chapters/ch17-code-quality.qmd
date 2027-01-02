@@ -685,7 +685,7 @@ hotspots for evolvability; thresholds applied as ratchets on new and changed cod
 with whole-codebase values tracked as trends; results shown where decisions are made, in pull
 requests for unit-level metrics and in a monthly review for structural and evolutionary ones;
 fitness functions for the metrics that protect architecture decisions (Section 3.7); delivery
-measures, such as lead time and change failure rate, as the outcome the code metrics should improve
+measures, such as lead time and change fail rate, as the outcome the code metrics should improve
 (Section 24.4); and composite indices, such as a maintainability index, treated with caution,
 because a single number hides which property changed. Static-analysis platforms and history-analysis
 tools compute most of these metrics and are labelled examples. Table 17.5 summarizes the metrics,
@@ -725,7 +725,7 @@ they were covered by characterization tests before it was split.
 Metric as target. Management sets a goal of reducing average cyclomatic complexity by twenty
 percent. Developers split functions mechanically into helpers with meaningless names, the average
 falls, and the code becomes harder to read. Use metrics to find where to look, judge the code
-itself, and measure success by delivery outcomes such as lead time and change failure rate.
+itself, and measure success by delivery outcomes such as lead time and change fail rate.
 :::
 
 ::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
@@ -954,10 +954,10 @@ first week, against three weeks before.
 ## 17.9 Further Reading
 
 <!-- library:further-reading ch17 -->
-- Fowler, M. *Refactoring: Improving the Design of Existing Code*. Addison-Wesley, 1999. The
-  refactoring catalogue and code smells. The second edition (2018) revises the catalogue.
-- Martin, R. C. *Clean Code: A Handbook of Agile Software Craftsmanship*. Prentice Hall, 2008.
-  Naming, functions, comments and formatting.
+- Fowler, M. *Refactoring*, 2nd ed. Addison-Wesley, 2018. The refactoring catalogue and code smells,
+  revised in the second edition.
+- Martin, R. C. *Clean Code: A Handbook of Agile Software Craftsmanship*, 2nd ed. Addison-Wesley,
+  2025. Naming, functions, comments and formatting.
 - Martin, R. C. *The Clean Coder: A Code of Conduct for Professional Programmers*. Prentice Hall,
   2011. Professional responsibility, estimation and saying no.
 - Thomas, D. and Hunt, A. *The Pragmatic Programmer*, 20th anniversary ed. Addison-Wesley, 2019.
@@ -966,8 +966,8 @@ first week, against three weeks before.
   Style guides, code review and static analysis at scale.
 - McCabe, T. J. “A Complexity Measure.” *IEEE Transactions on Software Engineering* SE-2(4), 1976,
   pp. 308–320. The definition of cyclomatic complexity.
-- Campbell, G. A. *Cognitive Complexity: A New Way of Measuring Understandability*. SonarSource
-  white paper, 2018. A readability-oriented complexity measure.
+- Campbell, G. A. *Cognitive Complexity: A New Way of Measuring Understandability*. Sonar white
+  paper, 2021. A readability-oriented complexity measure.
 - Savoia, A. and Evans, B. *CRAP metric and Crap4j*. 2007. Change risk from complexity and coverage.
 - Chidamber, S. R. and Kemerer, C. F. “A Metrics Suite for Object Oriented Design.” *IEEE
   Transactions on Software Engineering* 20(6), 1994, pp. 476–493. Coupling, cohesion and inheritance

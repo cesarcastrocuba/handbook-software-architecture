@@ -858,8 +858,6 @@ released with expand-and-contract without downtime.
 ## 10.10 Further Reading
 
 <!-- library:further-reading ch10 -->
-- Kleppmann, M. *Designing Data-Intensive Applications*. O’Reilly, 2017. Data models, storage
-  engines, transactions and isolation anomalies, replication, and derived data.
 - Fowler, M. *Patterns of Enterprise Application Architecture*. Addison-Wesley, 2002. Data mapper,
   unit of work, identity map, lazy load and offline concurrency.
 - Khononov, V. *Learning Domain-Driven Design*. O’Reilly, 2022. Event-sourced domain models and

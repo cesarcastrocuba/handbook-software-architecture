@@ -736,7 +736,7 @@ keeps the team's use of the tools based on evidence rather than enthusiasm.
 access to their own branch and no credentials beyond a test database. The pipeline runs eleven
 architecture rules, including module boundaries, the dependency allow list and event schema
 compatibility; their messages name the preferred alternative. A quarterly review compares
-duplication, dependency count and change failure rate with the previous quarter; in the first
+duplication, dependency count and change fail rate with the previous quarter; in the first
 review, duplication had risen by a third, and a clean-up task list and a new reference example for
 external calls brought it back below its earlier level.
 
