@@ -857,7 +857,7 @@ the API fell by two thirds.
   capability-based security for APIs.
 - OWASP Foundation. *OWASP API Security Top 10 2023*. OWASP, 2023. The most critical API security
   risks.
-- Jacobson, D., Brail, G. and Woods, D. *APIs: A Strategy Guide*. O’Reilly, 2012. APIs as products
+- Jacobson, D., Brail, G. and Woods, D. *APIs: A Strategy Guide*. O’Reilly, 2011. APIs as products
   and their business context.
 - IETF. RFC 9457, *Problem Details for HTTP APIs*, 2023. A standard error format.
 - Zimmermann, O., Stocker, M., Lübke, D., Zdun, U. and Pautasso, C. *Patterns for API Design:

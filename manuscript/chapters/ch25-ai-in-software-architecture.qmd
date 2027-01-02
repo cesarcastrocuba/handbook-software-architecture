@@ -891,8 +891,9 @@ reference for later changes, including the confirmed-action option the team is n
 - Caelen, O. and Blete, M.-A. *Developing Apps with GPT-4 and ChatGPT*. O'Reilly Media, 2023.
   Integrating model interfaces into applications, structured outputs and application-level
   safeguards; the products named are labelled examples.
-- Campesato, O. *Large Language Models for Developers: A Prompt-Based Exploration*. Mercury Learning
-  and Information, 2024. A prompt-based exploration of language models and their use by developers.
+- Campesato, O. *Large Language Models for Developers: A Prompt-based Exploration of LLMs*. Mercury
+  Learning and Information, 2024. A prompt-based exploration of language models and their use by
+  developers.
 - Huyen, C. *AI Engineering: Building Applications with Foundation Models*. O'Reilly Media, 2025.
   Evaluation, retrieval, agents and the engineering of applications built on foundation models.
 - GitHub. "Spec-driven development with AI: Get started with a new open source toolkit". 2025. The

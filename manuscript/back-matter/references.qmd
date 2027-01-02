@@ -51,7 +51,7 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
   2011.
 - McCabe, T. J. “A Complexity Measure.” *IEEE Transactions on Software Engineering* SE-2(4), 1976,
   pp. 308–320.
-- Orosz, G. *The Software Engineer’s Guidebook*. Pragmatic Engineer, 2024.
+- Orosz, G. *The Software Engineer’s Guidebook*. Pragmatic Engineer, 2023.
 - Ousterhout, J. *A Philosophy of Software Design*, 2nd ed. Yaknyam Press, 2021.
 - Parnas, D. L. "On the Criteria To Be Used in Decomposing Systems into Modules". *Communications of
   the ACM*, 1972.
@@ -128,7 +128,7 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - CloudEvents. *CloudEvents Specification*, version 1.0. Cloud Native Computing Foundation.
 - Hohpe, G. and Woolf, B. *Enterprise Integration Patterns*. Addison-Wesley, 2003.
 - IETF. RFC 9457, *Problem Details for HTTP APIs*, 2023.
-- Jacobson, D., Brail, G. and Woods, D. *APIs: A Strategy Guide*. O’Reilly, 2012.
+- Jacobson, D., Brail, G. and Woods, D. *APIs: A Strategy Guide*. O’Reilly, 2011.
 - Joshi, U. *Patterns of Distributed Systems*. Addison-Wesley, 2023.
 - Kreps, J. *I Heart Logs: Event Data, Stream Processing, and Data Integration*. O’Reilly, 2015.
 - Lauret, A. *The Design of Web APIs*, 2nd ed. Manning, 2025.
@@ -205,7 +205,8 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
   O'Reilly, 2020.
 - Shostack, A. *Threat Modeling: Designing for Security*. Wiley, 2014.
 - SPDX. *SPDX Specification 3.0*, AI and Dataset profiles. 2024.
-- Ecma International. *ECMA-424: CycloneDX Bill of Materials Specification*. 1st edition, 2024.
+- Ecma International. *ECMA-424: CycloneDX Bill of Materials Specification*. 2nd edition (CycloneDX
+  1.7), December 2025.
 
 <!-- /library -->
 
@@ -270,8 +271,8 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Barrett, D. J. *Responsible Software Engineering*. O'Reilly Media, 2025.
 - Berryman, J. and Ziegler, A. *Prompt Engineering for LLMs*. O'Reilly Media, 2025.
 - Caelen, O. and Blete, M.-A. *Developing Apps with GPT-4 and ChatGPT*. O'Reilly Media, 2023.
-- Campesato, O. *Large Language Models for Developers: A Prompt-Based Exploration*. Mercury Learning
-  and Information, 2024.
+- Campesato, O. *Large Language Models for Developers: A Prompt-based Exploration of LLMs*. Mercury
+  Learning and Information, 2024.
 - DORA. *State of AI-assisted Software Development*. Google Cloud, 2025.
 - ETSI EN 304 223 V2.1.1. *Securing Artificial Intelligence (SAI); Baseline Cyber Security
   Requirements for AI Models and Systems*. 2025.
