@@ -791,8 +791,9 @@ recorded in a decision record with the provider change as its motivating driver.
 ## 5.9 Further Reading
 
 <!-- library:further-reading ch05 -->
-- Cockburn, A. and Garrido de Paz, J. M. *Hexagonal Architecture Explained*. Self-published, 2025.
-  The pattern described by its originator, including driving and driven ports and the configurator.
+- Cockburn, A. and Garrido de Paz, J. M. *Hexagonal Architecture Explained*, updated 1st ed. Humans
+  and Technology, 2025. The pattern described by its originator, including driving and driven ports
+  and the configurator.
 - Hombergs, T. *Get Your Hands Dirty on Clean Architecture*, 2nd ed. Packt, 2023. An incremental,
   code-level implementation of ports and adapters with enforcement of the dependency rule.
 - Martin, R. C. *Clean Architecture*. Prentice Hall, 2017. The dependency rule and its relation to

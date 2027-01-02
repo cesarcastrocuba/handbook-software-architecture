@@ -836,18 +836,14 @@ backlog in twelve minutes after recovery.
 <!-- library:further-reading ch14 -->
 - Hohpe, G. and Woolf, B. *Enterprise Integration Patterns*. Addison-Wesley, 2003. Messaging
   channels, routing, transformation and endpoints.
-- Bellemare, A. *Building Event-Driven Microservices*. O’Reilly, 2020. Event streams, schemas, data
-  contracts and event-driven service design.
 - Bellemare, A. *Building Event-Driven Microservices*, 2nd ed. O’Reilly, 2025. The revised edition
   on event streams, data contracts and event-driven services.
 - Kreps, J. *I Heart Logs: Event Data, Stream Processing, and Data Integration*. O’Reilly, 2015. The
   log as the unifying abstraction for data integration and stream processing.
 - Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O’Reilly, 2018. Event time, windows,
   watermarks and exactly-once processing.
-- Narkhede, N., Shapira, G. and Palino, T. *Kafka: The Definitive Guide*. O’Reilly, 2017. A
-  log-based platform as a labelled example of partitions, consumer groups and retention.
-- Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O’Reilly, 2018. Event time, windows,
-  watermarks and the semantics of stream processing.
+- Shapira, G. et al. *Kafka: The Definitive Guide*, 2nd ed. O'Reilly Media, 2021. A log-based
+  platform as a labelled example of partitions, consumer groups and retention.
 - Bellemare, A. *Building an Event-Driven Data Mesh*. O’Reilly, 2023. Event streams as data
   products, with schemas, ownership and governance.
 - CloudEvents. *CloudEvents Specification*, version 1.0. Cloud Native Computing Foundation. A common

@@ -1,5 +1,5 @@
 {
-  "commit": "1a4361e425d9ea3b43fadd64d99cf8aa5e1c5e90",
+  "commit": "7e1cca6847cbbe286b23725a1812d372ecec8935",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "activemq-artemis": {
@@ -358,7 +358,8 @@
       "category": "local-first",
       "licence": "Apache-2.0",
       "name": "Realm",
-      "status": "archived",
+      "reviewed": "2026-12-14",
+      "status": "active",
       "url": "https://github.com/realm/realm-core"
     },
     "redmine": {
@@ -535,6 +536,7 @@
     "anderson-2010-kanban-successful-evolutionary": {
       "citation": "Anderson, D. J. *Kanban: Successful Evolutionary Change for Your Technology Business*. Blue Hole Press, 2010.",
       "kind": "book",
+      "reviewed": "2026-11-04",
       "title": "Kanban: Successful Evolutionary Change for Your Technology Business",
       "year": 2010
     },
@@ -545,6 +547,7 @@
       "citation": "OpenAPI Initiative. *Arazzo Specification 1.1.0*. 2026.",
       "kind": "standard",
       "label": "Arazzo 1.1",
+      "reviewed": "2027-01-02",
       "title": "Arazzo Specification 1.1.0",
       "year": 2026
     },
@@ -561,6 +564,7 @@
     "atchison-2020-architecting-scale": {
       "citation": "Atchison, L. *Architecting for Scale*, 2nd ed. O’Reilly, 2020.",
       "kind": "book",
+      "reviewed": "2026-12-18",
       "title": "Architecting for Scale",
       "year": 2020
     },
@@ -600,36 +604,35 @@
     "beck-2004-extreme-programming-explained": {
       "citation": "Beck, K. and Andres, C. *Extreme Programming Explained: Embrace Change*, 2nd ed. Addison-Wesley, 2004.",
       "kind": "book",
+      "reviewed": "2026-12-26",
       "title": "Extreme Programming Explained: Embrace Change",
       "year": 2004
     },
     "beck-2023-tidy-first": {
       "citation": "Beck, K. *Tidy First?* O’Reilly, 2023.",
       "kind": "book",
+      "reviewed": "2026-12-30",
       "title": "Tidy First?",
       "year": 2023
-    },
-    "bellemare-2020-building-event-driven": {
-      "citation": "Bellemare, A. *Building Event-Driven Microservices*. O’Reilly, 2020.",
-      "kind": "web",
-      "title": "Building Event-Driven Microservices",
-      "year": 2020
     },
     "bellemare-2023-building-event-driven": {
       "citation": "Bellemare, A. *Building an Event-Driven Data Mesh*. O’Reilly, 2023.",
       "kind": "book",
+      "reviewed": "2026-12-22",
       "title": "Building an Event-Driven Data Mesh",
       "year": 2023
     },
     "bellemare-2025-building-event-driven": {
       "citation": "Bellemare, A. *Building Event-Driven Microservices*, 2nd ed. O’Reilly, 2025.",
       "kind": "book",
+      "reviewed": "2026-12-30",
       "title": "Building Event-Driven Microservices",
       "year": 2025
     },
     "bernhardt-2012-boundaries": {
       "citation": "Bernhardt, G. “Boundaries.” Conference talk, RubyConf, 2012.",
       "kind": "web",
+      "reviewed": "2027-01-02",
       "year": 2012
     },
     "berryman-2025-prompt-engineering-llms": {
@@ -655,35 +658,50 @@
     "blank-edelman-2024-becoming-sre": {
       "citation": "Blank-Edelman, D. N. *Becoming SRE*. O’Reilly, 2024.",
       "kind": "web",
+      "reviewed": "2026-12-19",
       "title": "Becoming SRE",
       "year": 2024
     },
     "bogard-vertical-slice-architecture": {
       "citation": "Bogard, J. “Vertical Slice Architecture.” Blog article, jimmybogard.com.",
-      "kind": "article"
+      "kind": "article",
+      "reviewed": "2027-01-02"
     },
     "brandolini-introducing-eventstorming": {
       "citation": "Brandolini, A. *Introducing EventStorming*. Leanpub.",
       "kind": "web",
+      "reviewed": "2027-01-01",
       "title": "Introducing EventStorming"
     },
     "breshears-2009-art-concurrency": {
       "citation": "Breshears, C. *The Art of Concurrency*. O’Reilly, 2009.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "The Art of Concurrency",
       "year": 2009
     },
-    "brooks-1975-mythical-man-month": {
-      "citation": "Brooks, F. P., Jr. *The Mythical Man-Month: Essays on Software Engineering*. Addison-Wesley, 1975.",
+    "brooks-1995-mythical-man-month": {
+      "citation": "Brooks, F. P. *The Mythical Man-Month*, anniversary ed. Addison-Wesley, 1995.",
       "kind": "book",
-      "title": "The Mythical Man-Month: Essays on Software Engineering",
-      "year": 1975
+      "reviewed": "2027-01-01",
+      "title": "The Mythical Man-Month",
+      "year": 1995
     },
-    "brown-2019-software-architecture-developers": {
-      "citation": "Brown, S. *Software Architecture for Developers, Volume 2: Visualise, Document and Explore Your Software Architecture*. Leanpub, 2019.",
+    "brown-2022-software-architecture-developers": {
+      "citation": "Brown, S. *Software Architecture for Developers: Technical Leadership and the Balance with Agility*. Leanpub, 2022.",
       "kind": "book",
-      "title": "Software Architecture for Developers, Volume 2: Visualise, Document and Explore Your Software Architecture",
-      "year": 2019
+      "reviewed": "2027-01-02",
+      "title": "Software Architecture for Developers: Technical Leadership and the Balance with Agility",
+      "url": "https://leanpub.com/software-architecture-for-developers",
+      "year": 2022
+    },
+    "brown-2025-c4-model-visualising-book": {
+      "citation": "Brown, S. *The C4 Model for Visualising Software Architecture*. Leanpub, 2025.",
+      "kind": "book",
+      "reviewed": "2027-01-02",
+      "title": "The C4 Model for Visualising Software Architecture",
+      "url": "https://leanpub.com/visualising-software-architecture",
+      "year": 2025
     },
     "brown-c4-model-visualising": {
       "citation": "Brown, S. *The C4 Model for Visualising Software Architecture*. c4model.com.",
@@ -691,21 +709,25 @@
       "reviewed": "2027-01-01",
       "title": "The C4 Model for Visualising Software Architecture"
     },
-    "burns-2018-designing-distributed-systems": {
-      "citation": "Burns, B. *Designing Distributed Systems*. O’Reilly, 2018.",
+    "burns-2024-designing-distributed-systems": {
+      "citation": "Burns, B. *Designing Distributed Systems*, 2nd ed. O'Reilly Media, 2024.",
       "kind": "book",
+      "reviewed": "2026-12-29",
       "title": "Designing Distributed Systems",
-      "year": 2018
+      "url": "https://www.oreilly.com/library/view/designing-distributed-systems/9781098156343/",
+      "year": 2024
     },
     "buschmann-1996-pattern-oriented-software": {
       "citation": "Buschmann, F., Meunier, R., Rohnert, H., Sommerlad, P. and Stal, M. *Pattern-Oriented Software Architecture, Volume 1: A System of Patterns*. Wiley, 1996.",
       "kind": "book",
+      "reviewed": "2026-12-09",
       "title": "Pattern-Oriented Software Architecture, Volume 1: A System of Patterns",
       "year": 1996
     },
     "buschmann-2007-pattern-oriented-software": {
       "citation": "Buschmann, F., Henney, K. and Schmidt, D. C. *Pattern-Oriented Software Architecture, Volume 4: A Pattern Language for Distributed Computing*. Wiley, 2007.",
       "kind": "book",
+      "reviewed": "2026-12-05",
       "title": "Pattern-Oriented Software Architecture, Volume 4: A Pattern Language for Distributed Computing",
       "year": 2007
     },
@@ -717,10 +739,11 @@
       "year": 2023
     },
     "campbell-2018-cognitive-complexity-new": {
-      "citation": "Campbell, G. A. *Cognitive Complexity: A New Way of Measuring Understandability*. SonarSource white paper, 2018.",
+      "citation": "Campbell, G. A. *Cognitive Complexity: A New Way of Measuring Understandability*. Sonar white paper, 2021.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Cognitive Complexity: A New Way of Measuring Understandability",
-      "year": 2018
+      "year": 2021
     },
     "campesato-2024-large-language-models": {
       "citation": "Campesato, O. *Large Language Models for Developers: A Prompt-based Exploration of LLMs*. Mercury Learning and Information, 2024.",
@@ -732,20 +755,23 @@
     "chidamber-1994-ieee-transactions-software": {
       "citation": "Chidamber, S. R. and Kemerer, C. F. “A Metrics Suite for Object Oriented Design.” *IEEE Transactions on Software Engineering* 20(6), 1994, pp. 476–493.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "IEEE Transactions on Software Engineering",
       "year": 1994
     },
     "ciceri-2022-software-architecture-metrics": {
       "citation": "Ciceri, C., Farley, D., Ford, N., Harmel-Law, A., Keeling, M., Lilienthal, C., Rosa, J., von Zitzewitz, A., Weiss, R. and Woods, E. *Software Architecture Metrics*. O’Reilly, 2022.",
       "kind": "web",
+      "reviewed": "2026-12-23",
       "title": "Software Architecture Metrics",
       "year": 2022
     },
-    "clements-2002-documenting-software-architectures": {
-      "citation": "Clements, P. et al. *Documenting Software Architectures: Views and Beyond*. Addison-Wesley, 2002.",
+    "clements-2010-documenting-software-architectures": {
+      "citation": "Clements, P. et al. *Documenting Software Architectures: Views and Beyond*, 2nd ed. Addison-Wesley, 2010.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Documenting Software Architectures: Views and Beyond",
-      "year": 2002
+      "year": 2010
     },
     "cloudevents-cloudevents-specification": {
       "citation": "CloudEvents. *CloudEvents Specification*, version 1.0. Cloud Native Computing Foundation.",
@@ -755,8 +781,9 @@
       "title": "CloudEvents Specification"
     },
     "cockburn-2025-hexagonal-architecture-explained": {
-      "citation": "Cockburn, A. and Garrido de Paz, J. M. *Hexagonal Architecture Explained*. Self-published, 2025.",
+      "citation": "Cockburn, A. and Garrido de Paz, J. M. *Hexagonal Architecture Explained*, updated 1st ed. Humans and Technology, 2025.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Hexagonal Architecture Explained",
       "year": 2025
     },
@@ -770,6 +797,7 @@
     "crispin-2008-agile-testing": {
       "citation": "Crispin, L. and Gregory, J. *Agile Testing*. Addison-Wesley, 2008.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Agile Testing",
       "year": 2008
     },
@@ -788,6 +816,7 @@
     "davis-2019-cloud-native-patterns": {
       "citation": "Davis, C. *Cloud Native Patterns*. Manning, 2019.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Cloud Native Patterns",
       "year": 2019
     },
@@ -812,6 +841,7 @@
       "citation": "DORA. *DORA Research Program and Software Delivery Performance Metrics*. Consulted December 2026.",
       "kind": "web",
       "label": "DORA",
+      "reviewed": "2027-01-02",
       "title": "DORA Research Program and Software Delivery Performance Metrics",
       "url": "https://dora.dev/",
       "year": 2026
@@ -907,6 +937,7 @@
     "flanders-2025-mastering-opentelemetry-observability": {
       "citation": "Flanders, S. *Mastering OpenTelemetry and Observability*. Wiley, 2025.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Mastering OpenTelemetry and Observability",
       "year": 2025
     },
@@ -933,18 +964,19 @@
       "url": "https://www.oreilly.com/library/view/accelerate/9781457191435/",
       "year": 2018
     },
+    "forsgren-2021-space-developer-productivity": {
+      "citation": "Forsgren, N., Storey, M.-A., Maddila, C., Zimmermann, T., Houck, B. and Butler, J. \"The SPACE of Developer Productivity\". *ACM Queue*, 19(1), 2021.",
+      "kind": "article",
+      "reviewed": "2027-01-01",
+      "title": "The SPACE of Developer Productivity",
+      "year": 2021
+    },
     "forsgren-2025-frictionless-7-steps": {
       "citation": "Forsgren, N. and Noda, A. *Frictionless: 7 Steps to Remove Barriers, Unlock Value, and Outpace Your Competition in the AI Era*. Shift Key Press, 2025.",
       "kind": "book",
       "reviewed": "2027-01-01",
       "title": "Frictionless: 7 Steps to Remove Barriers, Unlock Value, and Outpace Your Competition in the AI Era",
       "year": 2025
-    },
-    "fowler-1999-refactoring-improving-design": {
-      "citation": "Fowler, M. *Refactoring: Improving the Design of Existing Code*. Addison-Wesley, 1999.",
-      "kind": "book",
-      "title": "Refactoring: Improving the Design of Existing Code",
-      "year": 1999
     },
     "fowler-2002-patterns-enterprise-application": {
       "citation": "Fowler, M. *Patterns of Enterprise Application Architecture*. Addison-Wesley, 2002.",
@@ -971,12 +1003,14 @@
     "gamma-1994-design-patterns-elements": {
       "citation": "Gamma, E., Helm, R., Johnson, R. and Vlissides, J. *Design Patterns: Elements of Reusable Object-Oriented Software*. Addison-Wesley, 1994.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
       "year": 1994
     },
     "gandhi-2023-head-first-software": {
       "citation": "Gandhi, R., Richards, M. and Ford, N. *Head First Software Architecture*. O’Reilly, 2024.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Head First Software Architecture",
       "year": 2024
     },
@@ -1005,12 +1039,14 @@
     "grigorik-2013-high-performance-browser": {
       "citation": "Grigorik, I. *High Performance Browser Networking*. O’Reilly, 2013.",
       "kind": "book",
+      "reviewed": "2026-12-23",
       "title": "High Performance Browser Networking",
       "year": 2013
     },
     "harmel-law-2024-facilitating-software-architecture": {
       "citation": "Harmel-Law, A. *Facilitating Software Architecture*. O’Reilly, 2024.",
       "kind": "web",
+      "reviewed": "2027-01-02",
       "title": "Facilitating Software Architecture",
       "year": 2024
     },
@@ -1039,6 +1075,7 @@
     "hombergs-2023-get-your-hands": {
       "citation": "Hombergs, T. *Get Your Hands Dirty on Clean Architecture*, 2nd ed. Packt, 2023.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Get Your Hands Dirty on Clean Architecture",
       "year": 2023
     },
@@ -1057,11 +1094,13 @@
       "title": "AI Engineering: Building Applications with Foundation Models",
       "year": 2025
     },
-    "ibryam-2019-kubernetes-patterns": {
-      "citation": "Ibryam, B. and Huß, R. *Kubernetes Patterns*. O’Reilly, 2019.",
+    "ibryam-2023-kubernetes-patterns": {
+      "citation": "Ibryam, B. and Huß, R. *Kubernetes Patterns*, 2nd ed. O'Reilly Media, 2023.",
       "kind": "book",
+      "reviewed": "2026-12-26",
       "title": "Kubernetes Patterns",
-      "year": 2019
+      "url": "https://www.oreilly.com/library/view/kubernetes-patterns-2nd/9781098131678/",
+      "year": 2023
     },
     "iso-iec-25010": {
       "aliases": [
@@ -1137,6 +1176,7 @@
     "joshi-2023-patterns-distributed-systems": {
       "citation": "Joshi, U. *Patterns of Distributed Systems*. Addison-Wesley, 2023.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Patterns of Distributed Systems",
       "year": 2023
     },
@@ -1151,6 +1191,7 @@
     "kaiser-2025-architecture-flow-adaptive": {
       "citation": "Kaiser, S. *Architecture for Flow: Adaptive Systems with Domain-Driven Design, Wardley Mapping, and Team Topologies*. Addison-Wesley, 2025.",
       "kind": "book",
+      "reviewed": "2026-12-24",
       "title": "Architecture for Flow: Adaptive Systems with Domain-Driven Design, Wardley Mapping, and Team Topologies",
       "year": 2025
     },
@@ -1162,10 +1203,11 @@
       "year": 2022
     },
     "khononov-2024-balancing-coupling-software": {
-      "citation": "Khononov, V. *Balancing Coupling in Software Design*. Addison-Wesley, 2024.",
+      "citation": "Khononov, V. *Balancing Coupling in Software Design: Universal Design Principles for Architecting Modular Software Systems*. Addison-Wesley, 2025.",
       "kind": "book",
-      "title": "Balancing Coupling in Software Design",
-      "year": 2024
+      "reviewed": "2027-01-02",
+      "title": "Balancing Coupling in Software Design: Universal Design Principles for Architecting Modular Software Systems",
+      "year": 2025
     },
     "khorikov-2020-unit-testing-principles": {
       "citation": "Khorikov, V. *Unit Testing Principles, Practices, and Patterns*. Manning, 2020.",
@@ -1177,18 +1219,14 @@
     "kircher-2004-pattern-oriented-software": {
       "citation": "Kircher, M. and Jain, P. *Pattern-Oriented Software Architecture, Volume 3: Patterns for Resource Management*. Wiley, 2004.",
       "kind": "book",
+      "reviewed": "2026-12-18",
       "title": "Pattern-Oriented Software Architecture, Volume 3: Patterns for Resource Management",
       "year": 2004
-    },
-    "kleppmann-2017-designing-data-intensive": {
-      "citation": "Kleppmann, M. *Designing Data-Intensive Applications*. O’Reilly, 2017.",
-      "kind": "book",
-      "title": "Designing Data-Intensive Applications",
-      "year": 2017
     },
     "kleppmann-2019-local-first-software": {
       "citation": "Kleppmann, M., Wiggins, A., van Hardenberg, P. and McGranaghan, M. \"Local-First Software: You Own Your Data, in Spite of the Cloud\". Onward! 2019.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Local-First Software: You Own Your Data, in Spite of the Cloud",
       "year": 2019
     },
@@ -1209,6 +1247,7 @@
     "lauret-2025-design-web-apis": {
       "citation": "Lauret, A. *The Design of Web APIs*, 2nd ed. Manning, 2025.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "The Design of Web APIs",
       "year": 2025
     },
@@ -1245,43 +1284,45 @@
     },
     "market-front-end-frameworks-sw": {
       "citation": "Front-end frameworks: Angular, Astro, Next.js, Nuxt, React, React Router, Solid and SolidStart, Svelte and SvelteKit, Vue.",
-      "kind": "documentation"
+      "kind": "documentation",
+      "reviewed": "2027-01-01"
     },
     "market-local-first-sw": {
       "citation": "Offline and local-first: Automerge, Couchbase Lite, ElectricSQL, PowerSync, Realm, SQLite, Yjs.",
-      "kind": "documentation"
+      "kind": "documentation",
+      "reviewed": "2027-01-02"
     },
     "market-messaging-sw": {
       "citation": "Messaging, from the projects' and providers' documentation: Apache Artemis, Amazon Kinesis Data Streams, Amazon MSK, Amazon SQS and SNS, Apache Kafka, Apache Pulsar, Azure Event Hubs, Azure Service Bus, Confluent Cloud, Google Cloud Managed Service for Apache Kafka, Google Cloud Pub/Sub, NATS and JetStream, RabbitMQ, Redpanda.",
-      "kind": "documentation"
+      "kind": "documentation",
+      "reviewed": "2026-10-16"
     },
     "market-specification-languages-sw": {
       "citation": "Specification languages: Smithy, TypeSpec.",
-      "kind": "documentation"
+      "kind": "documentation",
+      "reviewed": "2027-01-01"
     },
     "market-tracking-tools-sw": {
       "citation": "Tracking tools: Azure Boards, GitHub Issues and Projects, GitLab, Jira, Linear, OpenProject, Plane, Redmine, Taiga, YouTrack.",
-      "kind": "documentation"
+      "kind": "documentation",
+      "reviewed": "2026-10-26"
     },
     "market-workflow-engines-sw": {
       "citation": "Workflow engines: AWS Step Functions, Azure Durable Functions and the Durable Task framework, Cadence, Camunda, DBOS, Flowable, Google Cloud Workflows, Inngest, Restate, Temporal.",
-      "kind": "documentation"
+      "kind": "documentation",
+      "reviewed": "2026-11-30"
     },
     "martin-2002-agile-software-development": {
       "citation": "Martin, R. C. *Agile Software Development: Principles, Patterns, and Practices*. Pearson, first published 2002.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Agile Software Development: Principles, Patterns, and Practices",
       "year": 2002
-    },
-    "martin-2008-clean-code-handbook": {
-      "citation": "Martin, R. C. *Clean Code: A Handbook of Agile Software Craftsmanship*. Prentice Hall, 2008.",
-      "kind": "book",
-      "title": "Clean Code: A Handbook of Agile Software Craftsmanship",
-      "year": 2008
     },
     "martin-2011-clean-coder-code": {
       "citation": "Martin, R. C. *The Clean Coder: A Code of Conduct for Professional Programmers*. Prentice Hall, 2011.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "The Clean Coder: A Code of Conduct for Professional Programmers",
       "year": 2011
     },
@@ -1291,6 +1332,14 @@
       "reviewed": "2027-01-01",
       "title": "Clean Architecture",
       "year": 2017
+    },
+    "martin-2025-clean-code-handbook": {
+      "citation": "Martin, R. C. *Clean Code: A Handbook of Agile Software Craftsmanship*, 2nd ed. Addison-Wesley, 2025.",
+      "kind": "book",
+      "reviewed": "2026-12-23",
+      "title": "Clean Code: A Handbook of Agile Software Craftsmanship",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship-2nd-edition/P200000013239",
+      "year": 2025
     },
     "martraire-2019-living-documentation": {
       "citation": "Martraire, C. *Living Documentation*. Addison-Wesley, 2019.",
@@ -1302,23 +1351,28 @@
     "mccabe-1976-ieee-transactions-software": {
       "citation": "McCabe, T. J. “A Complexity Measure.” *IEEE Transactions on Software Engineering* SE-2(4), 1976, pp. 308–320.",
       "kind": "article",
+      "reviewed": "2026-10-09",
       "title": "IEEE Transactions on Software Engineering",
       "year": 1976
     },
-    "mezzalira-2021-building-micro-frontends": {
-      "citation": "Mezzalira, L. *Building Micro-Frontends*. O’Reilly, 2021.",
+    "mezzalira-2025-building-micro-frontends": {
+      "citation": "Mezzalira, L. *Building Micro-Frontends*, 2nd ed. O'Reilly Media, 2025.",
       "kind": "book",
+      "reviewed": "2026-12-29",
       "title": "Building Micro-Frontends",
-      "year": 2021
+      "url": "https://www.oreilly.com/library/view/building-micro-frontends-2nd/9781098170776/",
+      "year": 2025
     },
     "microsoft-durable-functions-overview": {
       "citation": "Microsoft. *Durable Functions Overview*. Microsoft Learn.",
       "kind": "web",
+      "reviewed": "2026-12-20",
       "title": "Durable Functions Overview"
     },
     "millett-2015-patterns-principles-practices": {
       "citation": "Millett, S. and Tune, N. *Patterns, Principles, and Practices of Domain-Driven Design*. Wiley, 2015.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Patterns, Principles, and Practices of Domain-Driven Design",
       "year": 2015
     },
@@ -1332,11 +1386,13 @@
       "reviewed": "2027-01-01",
       "title": "ATLAS: Adversarial Threat Landscape for Artificial-Intelligence Systems"
     },
-    "molyneaux-2009-art-application-performance": {
-      "citation": "Molyneaux, I. *The Art of Application Performance Testing*. O’Reilly, 2009.",
+    "molyneaux-2014-art-application-performance": {
+      "citation": "Molyneaux, I. *The Art of Application Performance Testing*, 2nd ed. O'Reilly Media, 2014.",
       "kind": "book",
+      "reviewed": "2026-12-17",
       "title": "The Art of Application Performance Testing",
-      "year": 2009
+      "url": "https://www.oreilly.com/library/view/the-art-of/9781491900536/",
+      "year": 2014
     },
     "morris-infrastructure-as-code": {
       "citation": "Kief Morris. *Infrastructure as Code: Designing and Delivering Dynamic Systems for the Cloud Age*, 3rd edition. O'Reilly Media, 2025.",
@@ -1346,12 +1402,6 @@
       "title": "Infrastructure as Code: Designing and Delivering Dynamic Systems for the Cloud Age",
       "url": "https://www.thoughtworks.com/insights/books/infrastructure-as-code-3rd-ed",
       "year": 2025
-    },
-    "narkhede-2017-kafka-definitive": {
-      "citation": "Narkhede, N., Shapira, G. and Palino, T. *Kafka: The Definitive Guide*. O’Reilly, 2017.",
-      "kind": "book",
-      "title": "Kafka: The Definitive Guide",
-      "year": 2017
     },
     "newman-2019-monolith-microservices": {
       "citation": "Newman, S. *Monolith to Microservices*. O'Reilly Media, 2019.",
@@ -1371,14 +1421,17 @@
     "nicieja-2018-writing-great-specifications": {
       "citation": "Nicieja, K. *Writing Great Specifications*. Manning, 2018.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Writing Great Specifications",
       "year": 2018
     },
-    "nickoloff-2016-docker-action": {
-      "citation": "Nickoloff, J. *Docker in Action*. Manning, 2016.",
+    "nickoloff-2019-docker-action": {
+      "citation": "Nickoloff, J. and Kuenzli, S. *Docker in Action*, 2nd ed. Manning, 2019.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Docker in Action",
-      "year": 2016
+      "url": "https://www.manning.com/books/docker-in-action-second-edition",
+      "year": 2019
     },
     "nist-2023-artificial-intelligence-risk": {
       "aliases": [
@@ -1550,12 +1603,14 @@
     "poltorak-2025-architectural-metapatterns-pattern": {
       "citation": "Poltorak, D. *Architectural Metapatterns: The Pattern Language of Software Architecture*. Self-published, 2025.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Architectural Metapatterns: The Pattern Language of Software Architecture",
       "year": 2025
     },
     "rajput-2018-hands-microservices-monitoring": {
       "citation": "Rajput, D. *Hands-On Microservices — Monitoring and Testing*. Packt, 2018.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Hands-On Microservices — Monitoring and Testing",
       "year": 2018
     },
@@ -1577,14 +1632,9 @@
     "richards-2016-microservices-antipatterns-pitfalls": {
       "citation": "Richards, M. *Microservices Antipatterns and Pitfalls*. O’Reilly, 2016.",
       "kind": "book",
+      "reviewed": "2026-12-27",
       "title": "Microservices Antipatterns and Pitfalls",
       "year": 2016
-    },
-    "richards-2020-fundamentals-software-architecture": {
-      "citation": "Richards, M. and Ford, N. *Fundamentals of Software Architecture*. O’Reilly, 2020.",
-      "kind": "book",
-      "title": "Fundamentals of Software Architecture",
-      "year": 2020
     },
     "richards-2025-fundamentals-software-architecture": {
       "citation": "Richards, M. and Ford, N. *Fundamentals of Software Architecture*, 2nd ed. O'Reilly Media, 2025.",
@@ -1612,6 +1662,7 @@
     "riedesel-2021-software-telemetry": {
       "citation": "Riedesel, J. *Software Telemetry*. Manning, 2021.",
       "kind": "book",
+      "reviewed": "2026-12-07",
       "title": "Software Telemetry",
       "year": 2021
     },
@@ -1625,6 +1676,7 @@
     "schmidt-2000-pattern-oriented-software": {
       "citation": "Schmidt, D. C., Stal, M., Rohnert, H. and Buschmann, F. *Pattern-Oriented Software Architecture, Volume 2: Patterns for Concurrent and Networked Objects*. Wiley, 2000.",
       "kind": "book",
+      "reviewed": "2026-10-05",
       "title": "Pattern-Oriented Software Architecture, Volume 2: Patterns for Concurrent and Networked Objects",
       "year": 2000
     },
@@ -1635,12 +1687,14 @@
       "citation": "Schwaber, K. and Sutherland, J. *The Scrum Guide*. 2020.",
       "kind": "guideline",
       "label": "Scrum Guide",
+      "reviewed": "2027-01-01",
       "title": "The Scrum Guide",
       "year": 2020
     },
     "seemann-2022-code-that-fits": {
       "citation": "Seemann, M. *Code That Fits in Your Head: Heuristics for Software Engineering*. Addison-Wesley, 2022.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Code That Fits in Your Head: Heuristics for Software Engineering",
       "year": 2022
     },
@@ -1651,6 +1705,13 @@
       "reviewed": "2027-01-01",
       "title": "SEI CERT C Coding Standard",
       "url": "https://sei.cmu.edu/library/sei-cert-coding-standards-wiki"
+    },
+    "shapira-2021-kafka-definitive": {
+      "citation": "Shapira, G. et al. *Kafka: The Definitive Guide*, 2nd ed. O'Reilly Media, 2021.",
+      "kind": "book",
+      "reviewed": "2027-01-02",
+      "title": "Kafka: The Definitive Guide",
+      "year": 2021
     },
     "shostack-2014-threat-modeling-designing": {
       "citation": "Shostack, A. *Threat Modeling: Designing for Security*. Wiley, 2014.",
@@ -1663,6 +1724,7 @@
     "singer-2019-shape-up-stop": {
       "citation": "Singer, R. *Shape Up: Stop Running in Circles and Ship Work that Matters*. Basecamp, 2019.",
       "kind": "documentation",
+      "reviewed": "2027-01-02",
       "title": "Shape Up: Stop Running in Circles and Ship Work that Matters",
       "year": 2019
     },
@@ -1704,11 +1766,13 @@
       "url": "https://slsa.dev/spec/v1.2/",
       "year": 2025
     },
-    "smart-2015-bdd-action": {
-      "citation": "Smart, J. F. *BDD in Action*. Manning, 2015.",
+    "smart-2023-bdd-action": {
+      "citation": "Smart, J. F. and Molak, J. *BDD in Action*, 2nd ed. Manning, 2023.",
       "kind": "book",
+      "reviewed": "2026-12-29",
       "title": "BDD in Action",
-      "year": 2015
+      "url": "https://www.manning.com/books/bdd-in-action-second-edition",
+      "year": 2023
     },
     "spdx-2024-spdx-specification-3": {
       "aliases": [
@@ -1731,12 +1795,14 @@
     "starke-2023-arc42-by-example": {
       "citation": "Starke, G., Lösch, H., Simons, M., Müller, R. D. and Zörner, S. *arc42 by Example*. Leanpub, 2023.",
       "kind": "documentation",
+      "reviewed": "2026-12-20",
       "title": "arc42 by Example",
       "year": 2023
     },
     "starke-arc42-architecture-documentation": {
       "citation": "Starke, G. and Hruschka, P. *arc42 Architecture Documentation Template*. arc42.org.",
       "kind": "web",
+      "reviewed": "2027-01-02",
       "title": "arc42 Architecture Documentation Template"
     },
     "tarandach-2020-threat-modeling-practical": {
@@ -1749,6 +1815,7 @@
     "temporal-technologies-temporal-documentation-workflows": {
       "citation": "Temporal Technologies. *Temporal Documentation: Workflows and Activities*. docs.temporal.io.",
       "kind": "web",
+      "reviewed": "2027-01-02",
       "title": "Temporal Documentation: Workflows and Activities"
     },
     "thomas-2019-pragmatic-programmer": {
@@ -1775,18 +1842,21 @@
     "tune-2024-architecture-modernization-socio": {
       "citation": "Tune, N. and Perrin, J.-G. *Architecture Modernization: Socio-Technical Alignment of Software, Strategy, and Structure*. Manning, 2024.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Architecture Modernization: Socio-Technical Alignment of Software, Strategy, and Structure",
       "year": 2024
     },
     "van-deursen-2019-dependency-injection-principles": {
       "citation": "van Deursen, S. and Seemann, M. *Dependency Injection: Principles, Practices, and Patterns*. Manning, 2019.",
       "kind": "book",
+      "reviewed": "2026-12-30",
       "title": "Dependency Injection: Principles, Practices, and Patterns",
       "year": 2019
     },
     "van-kelle-2024-collaborative-software-design": {
       "citation": "van Kelle, E., Verschatse, G. and Baas-Schwegler, K. *Collaborative Software Design: How to Facilitate Domain Modeling Decisions*. Manning, 2024.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Collaborative Software Design: How to Facilitate Domain Modeling Decisions",
       "year": 2024
     },
@@ -1800,6 +1870,7 @@
     "vernon-2016-domain-driven-design": {
       "citation": "Vernon, V. *Domain-Driven Design Distilled*. Addison-Wesley, 2016.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Domain-Driven Design Distilled",
       "year": 2016
     },
@@ -1819,6 +1890,7 @@
     "webassembly-community-group-2025-wasm-3-0": {
       "citation": "WebAssembly Community Group. \"Wasm 3.0 Completed\". webassembly.org, 17 September 2025.",
       "kind": "article",
+      "reviewed": "2027-01-01",
       "title": "Wasm 3.0 Completed",
       "year": 2025
     },
@@ -1832,17 +1904,20 @@
     "wlaschin-2018-domain-modeling-made": {
       "citation": "Wlaschin, S. *Domain Modeling Made Functional*. Pragmatic Bookshelf, 2018.",
       "kind": "book",
+      "reviewed": "2026-12-18",
       "title": "Domain Modeling Made Functional",
       "year": 2018
     },
     "young-versioning-event-sourced-system": {
       "citation": "Young, G. *Versioning in an Event Sourced System*. Leanpub.",
       "kind": "web",
+      "reviewed": "2027-01-02",
       "title": "Versioning in an Event Sourced System"
     },
     "zimmermann-2023-patterns-api-design": {
       "citation": "Zimmermann, O., Stocker, M., Lübke, D., Zdun, U. and Pautasso, C. *Patterns for API Design: Simplifying Integration with Loosely Coupled Message Exchanges*. Addison-Wesley, 2023.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Patterns for API Design: Simplifying Integration with Loosely Coupled Message Exchanges",
       "year": 2023
     }

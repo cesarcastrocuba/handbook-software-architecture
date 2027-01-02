@@ -8,5 +8,5 @@ digraph G {
   url [label="URL state\nroute, filters"];
   sess [label="Session state\nuser, preferences"];
  }
- server->qc [label="fetch, revalidate"]; form->server [label="submit"]; server->qc [style=dashed, label="invalidate\nafter mutation"];
+ server->qc [label="fetch, revalidate"]; form->server [label="submit"]; form->qc [style=dashed, label="invalidate or update\nafter mutation"];
 }

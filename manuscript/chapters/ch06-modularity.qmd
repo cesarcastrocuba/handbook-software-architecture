@@ -791,8 +791,8 @@ longer than code separation and should be planned from the start, not left for t
 - Ford, N., Richards, M., Sadalage, P. and Dehghani, Z. *Software Architecture: The Hard Parts*.
   O'Reilly Media, 2021. Granularity disintegrators and integrators, data ownership and
   decomposition.
-- Richards, M. and Ford, N. *Fundamentals of Software Architecture*. O’Reilly, 2020. Modularity,
-  cohesion, coupling and connascence measures, and the modular monolith.
+- Richards, M. and Ford, N. *Fundamentals of Software Architecture*, 2nd ed. O'Reilly Media, 2025.
+  Modularity, cohesion, coupling and connascence measures, and the modular monolith.
 - Martin, R. C. *Clean Architecture*. Prentice Hall, 2017. Component cohesion and coupling
   principles and the stable dependencies principle.
 - Parnas, D. L. "On the Criteria To Be Used in Decomposing Systems into Modules". *Communications of

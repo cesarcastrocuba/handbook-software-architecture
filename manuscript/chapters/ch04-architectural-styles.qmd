@@ -810,9 +810,6 @@ formed to own it.
 ## 4.10 Further Reading
 
 <!-- library:further-reading ch04 -->
-- Richards, M. and Ford, N. *Fundamentals of Software Architecture*. O’Reilly, 2020. The style
-  taxonomy, architecture quanta and the comparison of layered, pipeline, microkernel, service-based,
-  event-driven, space-based and microservices styles.
 - Ford, N., Richards, M., Sadalage, P. and Dehghani, Z. *Software Architecture: The Hard Parts*.
   O'Reilly Media, 2021. Service granularity, disintegrators and integrators, and distributed data.
 - Poltorak, D. *Architectural Metapatterns: The Pattern Language of Software Architecture*.

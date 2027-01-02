@@ -5,7 +5,7 @@
 | Title | Software Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 1.12.0 |
+| Version | 1.12.1 |
 | Status | Released |
 | Date | January 2027 |
 | Language | English |
@@ -22,6 +22,7 @@
 | :--- | :--- | :--- |
 | 1.11.2 | December 2026 | Shared library refreshed after the review of 2026-12-29: corrected source records (titles, editions, years and citations) and glossary definitions are taken into the references, the further reading and the glossary. |
 | 1.12.0 | January 2027 | Figures and study edition: the 148 figures share the library's book look (grey boxes, one blue key box, bold titles over grey detail, about 9 pt text, boxes fitted to their text), and wide figures are laid out again so text prints at about 8 pt or more; eleven figures that only repeated headings now carry the facts of their sections, and four are drawn as DiagramForge types. One full-page reference card per chapter. The 33 chapter tables are numbered and captioned, and market tables give their date in the caption. Appendix G links its standards to the library. Origin seal on every release file (toolkit 0.54.0). |
+| 1.12.1 | January 2027 | Corrections: cited works move to their current editions (among them Designing Data-Intensive Applications, Fundamentals of Software Architecture, Refactoring, Kubernetes Patterns and Clean Code 2nd editions, and Brown's C4 Model book), Chapter 1 gains the live-tracking trade-off table and corrected pointers, Chapter 24 uses DORA's change fail rate throughout, names the SPACE framework and fixes a section pointer. Figures 1.5, 3.3, 3.5, 10.1, 11.5, 11.6, 13.2, 13.4, 13.5 and 25.5 now match their text or no longer overlap labels. Shared library records reviewed again. |
 | 1.0.1 | December 2026 | GitHub edition: each final release also publishes the book on the repository's `read` branch, one Markdown file per chapter with its figures, readable on github.com (toolkit 0.23.0) |
 | 1.0.2 | December 2026 | Contents of the GitHub edition as a bulleted list, since chapter titles carry their own numbers (toolkit 0.23.1) |
 | 1.0.3 | December 2026 | Worked cases: each worked example developed as a case on the companion DocForge site ends with a link to it, Table A.6 links each case, and the cover and header link the site; all generated from `xrefs.lock.json` (toolkit 0.31.0) |

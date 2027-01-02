@@ -545,7 +545,7 @@ whether deployments can be independent.
 the commit stage in four minutes and the full set of stages in nineteen, then deploys automatically to
 production through a canary that receives five percent of traffic for ten minutes; if error rates or p99
 latency exceed the stable version's, the canary is rolled back automatically. The team deploys about
-fifteen times a week, and its change failure rate is under five percent. A change to the pricing module
+fifteen times a week, and its change fail rate is under five percent. A change to the pricing module
 that was still in progress was merged daily behind an abstraction for two weeks, invisible to customers,
 until the new implementation was complete and the old one was removed in a final small change.
 
@@ -860,7 +860,7 @@ with automated analysis give a small blast radius and need no extra capacity, at
 analysis that must be tuned; the team spent two weeks adjusting thresholds against recorded
 deployments before enabling automatic rollback.
 
-**Result.** Releases are no longer events. The monthly release window was retired, the change failure rate
+**Result.** Releases are no longer events. The monthly release window was retired, the change fail rate
 fell from about one in three to under one in twenty, and the median time to restore service after a failed
 change fell from hours to minutes, because rollback is redeployment of the previous image.
 
@@ -916,10 +916,10 @@ change fell from hours to minutes, because rollback is redeployment of the previ
   lifecycle and cloud-native design.
 - Forsgren, N., Humble, J. and Kim, G. *Accelerate: The Science of Lean Software and DevOps*. IT
   Revolution, 2018. Delivery performance measures and the practices associated with them.
-- Ibryam, B. and Huß, R. *Kubernetes Patterns*. O’Reilly, 2019. Workload, configuration and stateful
-  patterns on a container platform as a labelled example.
-- Nickoloff, J. *Docker in Action*. Manning, 2016. Container images and runtime isolation as a
-  labelled example.
+- Ibryam, B. and Huß, R. *Kubernetes Patterns*, 2nd ed. O'Reilly Media, 2023. Workload,
+  configuration and stateful patterns on a container platform as a labelled example.
+- Nickoloff, J. and Kuenzli, S. *Docker in Action*, 2nd ed. Manning, 2019. Container images and
+  runtime isolation as a labelled example.
 - Kief Morris. *Infrastructure as Code: Designing and Delivering Dynamic Systems for the Cloud Age*,
   3rd edition. O'Reilly Media, 2025. Environments, pipelines and infrastructure defined and tested
   as code.

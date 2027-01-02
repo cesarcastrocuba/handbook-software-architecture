@@ -494,7 +494,7 @@ Micro-frontends apply the ideas of services to the user interface: independent t
 parts of one experience. They solve an organizational problem and introduce technical costs.
 Figure 13.5 shows a composition of micro-frontends in a shell.
 
-![Figure 13.5 — Micro-frontends composed in an application shell](../../assets/diagrams/rendered/ch13-micro-frontends.png){#fig-13-5 width="100%"}
+![Figure 13.5 — Route-based micro-frontends of the back-office portal composed in an application shell](../../assets/diagrams/rendered/ch13-micro-frontends.png){#fig-13-5 width="100%"}
 
 ### 13.5.1 Micro-Frontend Principles
 
@@ -891,8 +891,8 @@ the shared bundle several times a day, so neither team queued behind the other.
 ## 13.10 Further Reading
 
 <!-- library:further-reading ch13 -->
-- Mezzalira, L. *Building Micro-Frontends*. O’Reilly, 2021. Principles, composition approaches and
-  organizational aspects of micro-frontends.
+- Mezzalira, L. *Building Micro-Frontends*, 2nd ed. O'Reilly Media, 2025. Principles, composition
+  approaches and organizational aspects of micro-frontends.
 - Grigorik, I. *High Performance Browser Networking*. O’Reilly, 2013. Networking fundamentals that
   determine web performance.
 - Tidwell, J., Brewer, C. and Valencia, A. *Designing Interfaces*, 3rd ed. O’Reilly, 2020.

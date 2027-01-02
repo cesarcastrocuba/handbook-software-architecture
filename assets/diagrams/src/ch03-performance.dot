@@ -1,5 +1,5 @@
 digraph G {
- rankdir=TB;
+ rankdir=TB; compound=true;
  ev [label="Arriving events\n500 orders/s peak"];
  subgraph cluster_demand { label="Control resource demand"; labeljust="l";
   eff [label="Increase efficiency"]; red [label="Reduce overhead"]; lim [label="Bound queues\nand rates"]; pri [label="Prioritize events"];
@@ -11,5 +11,6 @@ digraph G {
   stateless [class="focal", label="Stateless instances\nscale out"]; part [label="Partition data"];
  }
  resp [label="Response within\ntiming requirement"];
- ev->eff; ev->lim; ev->pri; eff->conc; red->cache; lim->pool; pri->pool; conc->stateless; cache->part; pool->stateless; stateless->resp; part->resp;
+ ev->red [lhead=cluster_demand]; ev->cache [lhead=cluster_res]; ev->stateless [lhead=cluster_scale];
+ red->resp [ltail=cluster_demand]; cache->resp [ltail=cluster_res]; stateless->resp [ltail=cluster_scale];
 }

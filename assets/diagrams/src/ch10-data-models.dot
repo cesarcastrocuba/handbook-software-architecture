@@ -7,5 +7,5 @@ digraph G {
  m5 [class="titled", label="Search index\nderived from Catalogue,\nrebuildable"];
  m6 [label="Time series"];
  a6->m6; a5->m5; a4->m4; a3->m3; a2->m2; a1->m1;
- m2 -> m5 [style=dashed, constraint=false, label=" derived"];
+ m2 -> m5 [style=dashed, constraint=false];
 }

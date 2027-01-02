@@ -7,6 +7,6 @@ digraph G {
  subgraph cluster_core { label="New core (modular monolith)"; labeljust="l";
   n2 [class="titled", label="Pricing module\nmoved second"]; n3 [class="titled", label="Ordering and Payment\nmoved last, with their data"]; }
  acl [label="Anti-corruption\nlayer and sync"];
- users->router; router->legacy [label="not yet moved"]; router->n1; router->n2; router->n3;
+ users->router; router->legacy [label="not yet moved"]; router->n1; legacy->n2 [style=dashed, label="branch by abstraction,\nparallel run"]; router->n3;
  n3->acl [dir=both, style=dashed]; acl->legacy [dir=both, style=dashed];
 }
