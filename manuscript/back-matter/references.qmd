@@ -205,7 +205,8 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
   O'Reilly, 2020.
 - Shostack, A. *Threat Modeling: Designing for Security*. Wiley, 2014.
 - SPDX. *SPDX Specification 3.0*, AI and Dataset profiles. 2024.
-- Ecma International. *ECMA-424: CycloneDX Bill of Materials Specification*. 1st edition, 2024.
+- Ecma International. *ECMA-424: CycloneDX Bill of Materials Specification*. 2nd edition (CycloneDX
+  1.7), December 2025.
 
 <!-- /library -->
 

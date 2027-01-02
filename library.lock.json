@@ -1,5 +1,5 @@
 {
-  "commit": "2970a185e3e39d4fcc920139b8305e7a3fd7b01f",
+  "commit": "1a4361e425d9ea3b43fadd64d99cf8aa5e1c5e90",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "activemq-artemis": {
@@ -505,7 +505,7 @@
       "citation": "Agentic AI Foundation. *Model Context Protocol Specification*, version 2026-07-28.",
       "kind": "specification",
       "label": "Model Context Protocol",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Model Context Protocol Specification",
       "year": 2026
     },
@@ -519,13 +519,17 @@
     "akidau-2018-streaming-systems": {
       "citation": "Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O’Reilly, 2018.",
       "kind": "web",
+      "reviewed": "2027-01-02",
       "title": "Streaming Systems",
+      "url": "https://www.oreilly.com/library/view/streaming-systems/9781491983867/",
       "year": 2018
     },
     "ambler-2006-refactoring-databases-evolutionary": {
       "citation": "Ambler, S. and Sadalage, P. *Refactoring Databases: Evolutionary Database Design*. Addison-Wesley, 2006.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Refactoring Databases: Evolutionary Database Design",
+      "url": "https://martinfowler.com/books/refactoringDatabases.html",
       "year": 2006
     },
     "anderson-2010-kanban-successful-evolutionary": {
@@ -580,15 +584,17 @@
     "bass-2021-software-architecture-practice": {
       "citation": "Bass, L., Clements, P. and Kazman, R. *Software Architecture in Practice*, 4th ed. Addison-Wesley, 2021.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Software Architecture in Practice",
+      "url": "https://www.sei.cmu.edu/library/software-architecture-in-practice-fourth-edition/",
       "year": 2021
     },
     "beck-2002-test-driven-development": {
       "citation": "Beck, K. *Test-Driven Development: By Example*. Addison-Wesley, 2002.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Test-Driven Development: By Example",
+      "url": "https://www.oreilly.com/library/view/test-driven-development/0321146530/",
       "year": 2002
     },
     "beck-2004-extreme-programming-explained": {
@@ -640,6 +646,8 @@
       "citation": "Betsy Beyer, Chris Jones, Jennifer Petoff and Niall Richard Murphy (eds.). *Site Reliability Engineering: How Google Runs Production Systems*. O'Reilly Media, 2016.",
       "kind": "book",
       "label": "Beyer et al.",
+      "notes": "O'Reilly lists a newer Site Reliability Engineering edition (ISBN 9798341607675); check at the next edition.",
+      "reviewed": "2027-01-02",
       "title": "Site Reliability Engineering: How Google Runs Production Systems",
       "url": "https://sre.google/sre-book/table-of-contents/",
       "year": 2016
@@ -773,6 +781,7 @@
       "citation": "FIRST. *Common Vulnerability Scoring System Version 4.0 Specification*. FIRST, 2023.",
       "kind": "specification",
       "label": "CVSS v4.0",
+      "reviewed": "2027-01-01",
       "title": "Common Vulnerability Scoring System Version 4.0 Specification",
       "year": 2023
     },
@@ -811,11 +820,12 @@
       "aliases": [
         "CycloneDX"
       ],
-      "citation": "Ecma International. *ECMA-424: CycloneDX Bill of Materials Specification*. 1st edition, 2024.",
+      "citation": "Ecma International. *ECMA-424: CycloneDX Bill of Materials Specification*. 2nd edition (CycloneDX 1.7), December 2025.",
       "kind": "standard",
       "label": "ECMA-424",
+      "reviewed": "2027-01-01",
       "title": "ECMA-424: CycloneDX Bill of Materials Specification",
-      "year": 2024
+      "year": 2025
     },
     "etsi-2026-en-301-549": {
       "aliases": [
@@ -890,7 +900,7 @@
     "feathers-2004-working-effectively-legacy": {
       "citation": "Feathers, M. *Working Effectively with Legacy Code*. Prentice Hall, 2004.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Working Effectively with Legacy Code",
       "year": 2004
     },
@@ -910,20 +920,23 @@
     "ford-2022-building-evolutionary-architectures": {
       "citation": "Ford, N., Parsons, R., Kua, P. and Sadalage, P. *Building Evolutionary Architectures*. O'Reilly Media, 2nd edition, 2022.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Building Evolutionary Architectures",
+      "url": "https://www.oreilly.com/library/view/building-evolutionary-architectures-2nd/9781492097532/",
       "year": 2022
     },
     "forsgren-2018-accelerate-science-lean": {
       "citation": "Forsgren, N., Humble, J. and Kim, G. *Accelerate: The Science of Lean Software and DevOps*. IT Revolution, 2018.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Accelerate: The Science of Lean Software and DevOps",
+      "url": "https://www.oreilly.com/library/view/accelerate/9781457191435/",
       "year": 2018
     },
     "forsgren-2025-frictionless-7-steps": {
       "citation": "Forsgren, N. and Noda, A. *Frictionless: 7 Steps to Remove Barriers, Unlock Value, and Outpace Your Competition in the AI Era*. Shift Key Press, 2025.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Frictionless: 7 Steps to Remove Barriers, Unlock Value, and Outpace Your Competition in the AI Era",
       "year": 2025
     },
@@ -936,7 +949,9 @@
     "fowler-2002-patterns-enterprise-application": {
       "citation": "Fowler, M. *Patterns of Enterprise Application Architecture*. Addison-Wesley, 2002.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Patterns of Enterprise Application Architecture",
+      "url": "https://martinfowler.com/books/eaa.html",
       "year": 2002
     },
     "fowler-2018-refactoring": {
@@ -975,12 +990,16 @@
     "google-protocol-buffers-documentation": {
       "citation": "Google. *Protocol Buffers Documentation: Language Guide (editions)*. protobuf.dev.",
       "kind": "documentation",
-      "title": "Protocol Buffers Documentation: Language Guide (editions)"
+      "reviewed": "2027-01-02",
+      "title": "Protocol Buffers Documentation: Language Guide (editions)",
+      "url": "https://protobuf.dev/programming-guides/editions/"
     },
     "gregg-2020-systems-performance-enterprise": {
       "citation": "Gregg, B. *Systems Performance: Enterprise and the Cloud*, 2nd ed. Addison-Wesley, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Systems Performance: Enterprise and the Cloud",
+      "url": "https://brendangregg.com/systems-performance-2nd-edition-book.html",
       "year": 2020
     },
     "grigorik-2013-high-performance-browser": {
@@ -998,14 +1017,16 @@
     "hidalgo-2020-implementing-service-level": {
       "citation": "Hidalgo, A. *Implementing Service Level Objectives*. O’Reilly, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Implementing Service Level Objectives",
       "year": 2020
     },
     "hohpe-2003-enterprise-integration-patterns": {
       "citation": "Hohpe, G. and Woolf, B. *Enterprise Integration Patterns*. Addison-Wesley, 2003.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Enterprise Integration Patterns",
+      "url": "https://martinfowler.com/books/eip.html",
       "year": 2003
     },
     "hohpe-2020-software-architect-elevator": {
@@ -1024,8 +1045,9 @@
     "humble-2010-continuous-delivery": {
       "citation": "Humble, J. and Farley, D. *Continuous Delivery*. Addison-Wesley, 2010.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Continuous Delivery",
+      "url": "https://martinfowler.com/books/continuousDelivery.html",
       "year": 2010
     },
     "huyen-2025-ai-engineering-building": {
@@ -1101,6 +1123,7 @@
     "janca-2020-alice-bob-learn": {
       "citation": "Janca, T. *Alice and Bob Learn Application Security*. Wiley, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Alice and Bob Learn Application Security",
       "year": 2020
     },
@@ -1172,7 +1195,7 @@
     "kleppmann-2026-designing-data-intensive": {
       "citation": "Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media, 2026.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Designing Data-Intensive Applications",
       "year": 2026
     },
@@ -1206,7 +1229,10 @@
     "majors-2022-observability-engineering": {
       "citation": "Majors, C., Fong-Jones, L. and Miranda, G. *Observability Engineering*. O'Reilly, 2022.",
       "kind": "web",
+      "notes": "A second edition is published by O'Reilly (ISBN 9781098179915).",
+      "reviewed": "2027-01-02",
       "title": "Observability Engineering",
+      "url": "https://www.oreilly.com/library/view/observability-engineering-2nd/9781098179915/",
       "year": 2022
     },
     "majors-2026-observability-engineering": {
@@ -1214,6 +1240,7 @@
       "kind": "book",
       "reviewed": "2027-01-01",
       "title": "Observability Engineering",
+      "url": "https://www.oreilly.com/library/view/observability-engineering-2nd/9781098179915/",
       "year": 2026
     },
     "market-front-end-frameworks-sw": {
@@ -1302,6 +1329,7 @@
       "citation": "MITRE. *ATLAS: Adversarial Threat Landscape for Artificial-Intelligence Systems*.",
       "kind": "framework",
       "label": "MITRE ATLAS",
+      "reviewed": "2027-01-01",
       "title": "ATLAS: Adversarial Threat Landscape for Artificial-Intelligence Systems"
     },
     "molyneaux-2009-art-application-performance": {
@@ -1328,8 +1356,9 @@
     "newman-2019-monolith-microservices": {
       "citation": "Newman, S. *Monolith to Microservices*. O'Reilly Media, 2019.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Monolith to Microservices",
+      "url": "https://www.oreilly.com/library/view/monolith-to-microservices/9781492047834/",
       "year": 2019
     },
     "newman-2021-building-microservices": {
@@ -1372,14 +1401,16 @@
       "citation": "National Institute of Standards and Technology. *Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile*, SP 800-218A. 2024.",
       "kind": "guideline",
       "label": "NIST SP 800-218A",
+      "reviewed": "2026-12-18",
       "title": "Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile",
       "year": 2024
     },
     "nygard-2011-documenting-architecture-decisions": {
       "citation": "Nygard, M. \"Documenting Architecture Decisions\". Cognitect blog, 2011.",
       "kind": "article",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Documenting Architecture Decisions",
+      "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
       "year": 2011
     },
     "nygard-2018-release-it-design": {
@@ -1497,6 +1528,7 @@
       "citation": "OWASP Foundation. *OWASP Web Security Testing Guide*, version 4.2. OWASP, 2020.",
       "kind": "guideline",
       "label": "OWASP Web Security Testing Guide",
+      "reviewed": "2026-10-27",
       "title": "OWASP Web Security Testing Guide",
       "year": 2020
     },
@@ -1510,7 +1542,9 @@
     "petrov-2019-database-internals": {
       "citation": "Petrov, A. *Database Internals*. O’Reilly, 2019.",
       "kind": "web",
+      "reviewed": "2027-01-02",
       "title": "Database Internals",
+      "url": "https://www.oreilly.com/library/view/database-internals/9781492040330/",
       "year": 2019
     },
     "poltorak-2025-architectural-metapatterns-pattern": {
@@ -1562,7 +1596,8 @@
     "richardson-2019-microservices-patterns": {
       "citation": "Richardson, C. *Microservices Patterns*. Manning, 2019.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "notes": "A second edition is in Manning early access (MEAP announced June 2025).",
+      "reviewed": "2027-01-02",
       "title": "Microservices Patterns",
       "year": 2019
     },
@@ -1613,7 +1648,9 @@
       "citation": "Software Engineering Institute. *SEI CERT C Coding Standard* and *SEI CERT Oracle Coding Standard for Java*. Carnegie Mellon University, current editions.",
       "kind": "standard",
       "label": "SEI CERT coding standards",
-      "title": "SEI CERT C Coding Standard"
+      "reviewed": "2027-01-01",
+      "title": "SEI CERT C Coding Standard",
+      "url": "https://sei.cmu.edu/library/sei-cert-coding-standards-wiki"
     },
     "shostack-2014-threat-modeling-designing": {
       "citation": "Shostack, A. *Threat Modeling: Designing for Security*. Wiley, 2014.",
@@ -1646,6 +1683,8 @@
     "skelton-2019-team-topologies": {
       "citation": "Skelton, M. and Pais, M. *Team Topologies*. IT Revolution, 2019.",
       "kind": "book",
+      "notes": "A second edition was published in September 2025 (IT Revolution).",
+      "reviewed": "2027-01-02",
       "title": "Team Topologies",
       "year": 2019
     },
@@ -1678,6 +1717,7 @@
       "citation": "SPDX. *SPDX Specification 3.0*, AI and Dataset profiles. 2024.",
       "kind": "specification",
       "label": "SPDX 3.0",
+      "reviewed": "2027-01-01",
       "title": "SPDX Specification 3.0",
       "year": 2024
     },
