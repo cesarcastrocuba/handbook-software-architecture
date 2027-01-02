@@ -1,5 +1,5 @@
 {
-  "commit": "ab7f23822aa7c31a468f4a3bca86b235f97f5118",
+  "commit": "2970a185e3e39d4fcc920139b8305e7a3fd7b01f",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "activemq-artemis": {
@@ -416,7 +416,7 @@
       "category": "spec-driven-tools",
       "licence": "MIT",
       "name": "Spec Kit",
-      "reviewed": "2026-12-09",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://github.com/github/spec-kit"
     },
@@ -505,6 +505,7 @@
       "citation": "Agentic AI Foundation. *Model Context Protocol Specification*, version 2026-07-28.",
       "kind": "specification",
       "label": "Model Context Protocol",
+      "reviewed": "2027-01-01",
       "title": "Model Context Protocol Specification",
       "year": 2026
     },
@@ -512,6 +513,7 @@
       "citation": "Agentic AI Foundation. *AGENTS.md*, open format. agents.md.",
       "kind": "specification",
       "label": "AGENTS.md",
+      "reviewed": "2027-01-01",
       "title": "AGENTS.md"
     },
     "akidau-2018-streaming-systems": {
@@ -549,6 +551,7 @@
       "citation": "AsyncAPI Initiative. *AsyncAPI Specification*. asyncapi.com.",
       "kind": "standard",
       "label": "AsyncAPI",
+      "reviewed": "2027-01-01",
       "title": "AsyncAPI Specification"
     },
     "atchison-2020-architecting-scale": {
@@ -564,23 +567,27 @@
       "citation": "Apache Software Foundation. *Apache Avro Specification*. avro.apache.org.",
       "kind": "standard",
       "label": "Apache Avro specification",
+      "reviewed": "2027-01-01",
       "title": "Apache Avro Specification"
     },
     "barrett-2025-responsible-software-engineering": {
       "citation": "Barrett, D. J. *Responsible Software Engineering*. O'Reilly Media, 2025.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Responsible Software Engineering",
       "year": 2025
     },
     "bass-2021-software-architecture-practice": {
       "citation": "Bass, L., Clements, P. and Kazman, R. *Software Architecture in Practice*, 4th ed. Addison-Wesley, 2021.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Software Architecture in Practice",
       "year": 2021
     },
     "beck-2002-test-driven-development": {
       "citation": "Beck, K. *Test-Driven Development: By Example*. Addison-Wesley, 2002.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Test-Driven Development: By Example",
       "year": 2002
     },
@@ -622,6 +629,7 @@
     "berryman-2025-prompt-engineering-llms": {
       "citation": "Berryman, J. and Ziegler, A. *Prompt Engineering for LLMs*. O'Reilly Media, 2025.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Prompt Engineering for LLMs",
       "year": 2025
     },
@@ -672,6 +680,7 @@
     "brown-c4-model-visualising": {
       "citation": "Brown, S. *The C4 Model for Visualising Software Architecture*. c4model.com.",
       "kind": "framework",
+      "reviewed": "2027-01-01",
       "title": "The C4 Model for Visualising Software Architecture"
     },
     "burns-2018-designing-distributed-systems": {
@@ -695,6 +704,7 @@
     "caelen-2023-developing-apps-gpt": {
       "citation": "Caelen, O. and Blete, M.-A. *Developing Apps with GPT-4 and ChatGPT*. O'Reilly Media, 2023.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Developing Apps with GPT-4 and ChatGPT",
       "year": 2023
     },
@@ -705,9 +715,10 @@
       "year": 2018
     },
     "campesato-2024-large-language-models": {
-      "citation": "Campesato, O. *Large Language Models for Developers: A Prompt-Based Exploration*. Mercury Learning and Information, 2024.",
+      "citation": "Campesato, O. *Large Language Models for Developers: A Prompt-based Exploration of LLMs*. Mercury Learning and Information, 2024.",
       "kind": "book",
-      "title": "Large Language Models for Developers: A Prompt-Based Exploration",
+      "reviewed": "2027-01-02",
+      "title": "Large Language Models for Developers: A Prompt-based Exploration of LLMs",
       "year": 2024
     },
     "chidamber-1994-ieee-transactions-software": {
@@ -732,6 +743,7 @@
       "citation": "CloudEvents. *CloudEvents Specification*, version 1.0. Cloud Native Computing Foundation.",
       "kind": "specification",
       "label": "CloudEvents",
+      "reviewed": "2027-01-01",
       "title": "CloudEvents Specification"
     },
     "cockburn-2025-hexagonal-architecture-explained": {
@@ -743,6 +755,7 @@
     "conway-1968-how-do-committees": {
       "citation": "Conway, M. \"How Do Committees Invent?\". *Datamation*, 14(4), 1968.",
       "kind": "article",
+      "reviewed": "2027-01-01",
       "title": "How Do Committees Invent?",
       "year": 1968
     },
@@ -772,12 +785,14 @@
     "dora-2024-accelerate-state-devops": {
       "citation": "DORA. *Accelerate State of DevOps Report*. Google Cloud, 2024.",
       "kind": "report",
+      "reviewed": "2027-01-01",
       "title": "Accelerate State of DevOps Report",
       "year": 2024
     },
     "dora-2025-state-ai-assisted": {
       "citation": "DORA. *State of AI-assisted Software Development*. Google Cloud, 2025.",
       "kind": "web",
+      "reviewed": "2027-01-01",
       "title": "State of AI-assisted Software Development",
       "year": 2025
     },
@@ -809,6 +824,7 @@
       "citation": "ETSI, CEN and CENELEC. *EN 301 549 V4.1.1: Accessibility Requirements for ICT Products and Services*. 2026.",
       "kind": "standard",
       "label": "EN 301 549",
+      "reviewed": "2027-01-01",
       "title": "EN 301 549 V4.1.1: Accessibility Requirements for ICT Products and Services",
       "year": 2026
     },
@@ -828,7 +844,7 @@
       "citation": "Directive (EU) 2019/882 on the accessibility requirements for products and services (European Accessibility Act).",
       "kind": "law",
       "label": "Directive (EU) 2019/882",
-      "reviewed": "2026-10-13",
+      "reviewed": "2027-01-01",
       "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
       "year": 2019
     },
@@ -860,18 +876,21 @@
     "evans-2003-domain-driven-design": {
       "citation": "Evans, E. *Domain-Driven Design: Tackling Complexity in the Heart of Software*. Addison-Wesley, 2003.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
       "year": 2003
     },
     "farley-2022-modern-software-engineering": {
       "citation": "Farley, D. *Modern Software Engineering*. Addison-Wesley, 2022.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Modern Software Engineering",
       "year": 2022
     },
     "feathers-2004-working-effectively-legacy": {
       "citation": "Feathers, M. *Working Effectively with Legacy Code*. Prentice Hall, 2004.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Working Effectively with Legacy Code",
       "year": 2004
     },
@@ -884,18 +903,21 @@
     "ford-2021-software-architecture-hard": {
       "citation": "Ford, N., Richards, M., Sadalage, P. and Dehghani, Z. *Software Architecture: The Hard Parts*. O'Reilly Media, 2021.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Software Architecture: The Hard Parts",
       "year": 2021
     },
     "ford-2022-building-evolutionary-architectures": {
       "citation": "Ford, N., Parsons, R., Kua, P. and Sadalage, P. *Building Evolutionary Architectures*. O'Reilly Media, 2nd edition, 2022.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Building Evolutionary Architectures",
       "year": 2022
     },
     "forsgren-2018-accelerate-science-lean": {
       "citation": "Forsgren, N., Humble, J. and Kim, G. *Accelerate: The Science of Lean Software and DevOps*. IT Revolution, 2018.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Accelerate: The Science of Lean Software and DevOps",
       "year": 2018
     },
@@ -920,12 +942,14 @@
     "fowler-2018-refactoring": {
       "citation": "Fowler, M. *Refactoring*, 2nd ed. Addison-Wesley, 2018.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Refactoring",
       "year": 2018
     },
     "freeman-2009-growing-object-oriented": {
       "citation": "Freeman, S. and Pryce, N. *Growing Object-Oriented Software, Guided by Tests*. Addison-Wesley, 2009.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Growing Object-Oriented Software, Guided by Tests",
       "year": 2009
     },
@@ -944,6 +968,7 @@
     "github-2025-spec-driven-development": {
       "citation": "GitHub. \"Spec-driven development with AI: Get started with a new open source toolkit\". 2025.",
       "kind": "article",
+      "reviewed": "2027-01-01",
       "title": "Spec-driven development with AI: Get started with a new open source toolkit",
       "year": 2025
     },
@@ -979,6 +1004,7 @@
     "hohpe-2003-enterprise-integration-patterns": {
       "citation": "Hohpe, G. and Woolf, B. *Enterprise Integration Patterns*. Addison-Wesley, 2003.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Enterprise Integration Patterns",
       "year": 2003
     },
@@ -998,6 +1024,7 @@
     "humble-2010-continuous-delivery": {
       "citation": "Humble, J. and Farley, D. *Continuous Delivery*. Addison-Wesley, 2010.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Continuous Delivery",
       "year": 2010
     },
@@ -1065,10 +1092,11 @@
       "year": 2022
     },
     "jacobson-2012-apis-strategy": {
-      "citation": "Jacobson, D., Brail, G. and Woods, D. *APIs: A Strategy Guide*. O’Reilly, 2012.",
+      "citation": "Jacobson, D., Brail, G. and Woods, D. *APIs: A Strategy Guide*. O’Reilly, 2011.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "APIs: A Strategy Guide",
-      "year": 2012
+      "year": 2011
     },
     "janca-2020-alice-bob-learn": {
       "citation": "Janca, T. *Alice and Bob Learn Application Security*. Wiley, 2020.",
@@ -1093,6 +1121,7 @@
       "citation": "JSON Schema. *JSON Schema Specification*, Draft 2020-12.",
       "kind": "specification",
       "label": "JSON Schema",
+      "reviewed": "2027-01-01",
       "title": "JSON Schema Specification",
       "year": 2020
     },
@@ -1105,6 +1134,7 @@
     "khononov-2022-learning-domain-driven": {
       "citation": "Khononov, V. *Learning Domain-Driven Design*. O’Reilly, 2022.",
       "kind": "book",
+      "reviewed": "2026-12-11",
       "title": "Learning Domain-Driven Design",
       "year": 2022
     },
@@ -1117,6 +1147,7 @@
     "khorikov-2020-unit-testing-principles": {
       "citation": "Khorikov, V. *Unit Testing Principles, Practices, and Patterns*. Manning, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Unit Testing Principles, Practices, and Patterns",
       "year": 2020
     },
@@ -1141,12 +1172,14 @@
     "kleppmann-2026-designing-data-intensive": {
       "citation": "Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media, 2026.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Designing Data-Intensive Applications",
       "year": 2026
     },
     "kreps-2015-i-heart-logs": {
       "citation": "Kreps, J. *I Heart Logs: Event Data, Stream Processing, and Data Integration*. O’Reilly, 2015.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "I Heart Logs: Event Data, Stream Processing, and Data Integration",
       "year": 2015
     },
@@ -1159,6 +1192,7 @@
     "lemaire-2021-refactoring-scale": {
       "citation": "Lemaire, M. *Refactoring at Scale*. O’Reilly, 2021.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Refactoring at Scale",
       "year": 2021
     },
@@ -1178,6 +1212,7 @@
     "majors-2026-observability-engineering": {
       "citation": "Majors, C. et al. *Observability Engineering*, 2nd ed. O'Reilly, 2026.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Observability Engineering",
       "year": 2026
     },
@@ -1226,12 +1261,14 @@
     "martin-2017-clean-architecture": {
       "citation": "Martin, R. C. *Clean Architecture*. Prentice Hall, 2017.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Clean Architecture",
       "year": 2017
     },
     "martraire-2019-living-documentation": {
       "citation": "Martraire, C. *Living Documentation*. Addison-Wesley, 2019.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Living Documentation",
       "year": 2019
     },
@@ -1291,12 +1328,14 @@
     "newman-2019-monolith-microservices": {
       "citation": "Newman, S. *Monolith to Microservices*. O'Reilly Media, 2019.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Monolith to Microservices",
       "year": 2019
     },
     "newman-2021-building-microservices": {
       "citation": "Newman, S. *Building Microservices*, 2nd ed. O'Reilly Media, 2021.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Building Microservices",
       "year": 2021
     },
@@ -1339,12 +1378,14 @@
     "nygard-2011-documenting-architecture-decisions": {
       "citation": "Nygard, M. \"Documenting Architecture Decisions\". Cognitect blog, 2011.",
       "kind": "article",
+      "reviewed": "2027-01-01",
       "title": "Documenting Architecture Decisions",
       "year": 2011
     },
     "nygard-2018-release-it-design": {
       "citation": "Nygard, M. T. *Release It! Design and Deploy Production-Ready Software*. Pragmatic Bookshelf, 2nd edition, 2018.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Release It! Design and Deploy Production-Ready Software",
       "year": 2018
     },
@@ -1377,6 +1418,7 @@
       "citation": "OpenAPI Initiative. *OpenAPI Specification 3.2.0*. September 2025.",
       "kind": "standard",
       "label": "OpenAPI 3.2",
+      "reviewed": "2027-01-01",
       "title": "OpenAPI Specification 3.2.0",
       "year": 2025
     },
@@ -1387,6 +1429,7 @@
       "citation": "OpenAPI Initiative. *OpenAPI Specification*, version 3.1.",
       "kind": "specification",
       "label": "OpenAPI Specification",
+      "reviewed": "2027-01-01",
       "title": "OpenAPI Specification"
     },
     "opentelemetry-specification": {
@@ -1401,14 +1444,16 @@
       "url": "https://opentelemetry.io/docs/specs/otel/"
     },
     "orosz-2024-software-engineer-s": {
-      "citation": "Orosz, G. *The Software Engineer’s Guidebook*. Pragmatic Engineer, 2024.",
+      "citation": "Orosz, G. *The Software Engineer’s Guidebook*. Pragmatic Engineer, 2023.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "The Software Engineer’s Guidebook",
-      "year": 2024
+      "year": 2023
     },
     "ousterhout-2021-philosophy-software-design": {
       "citation": "Ousterhout, J. *A Philosophy of Software Design*, 2nd ed. Yaknyam Press, 2021.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "A Philosophy of Software Design",
       "year": 2021
     },
@@ -1458,6 +1503,7 @@
     "parnas-1972-criteria-be-used": {
       "citation": "Parnas, D. L. \"On the Criteria To Be Used in Decomposing Systems into Modules\". *Communications of the ACM*, 1972.",
       "kind": "article",
+      "reviewed": "2027-01-01",
       "title": "On the Criteria To Be Used in Decomposing Systems into Modules",
       "year": 1972
     },
@@ -1509,12 +1555,14 @@
     "richards-2025-fundamentals-software-architecture": {
       "citation": "Richards, M. and Ford, N. *Fundamentals of Software Architecture*, 2nd ed. O'Reilly Media, 2025.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Fundamentals of Software Architecture",
       "year": 2025
     },
     "richardson-2019-microservices-patterns": {
       "citation": "Richardson, C. *Microservices Patterns*. Manning, 2019.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Microservices Patterns",
       "year": 2019
     },
@@ -1535,6 +1583,7 @@
     "savoia-2007-crap-metric-crap4j": {
       "citation": "Savoia, A. and Evans, B. *CRAP metric and Crap4j*. 2007.",
       "kind": "web",
+      "reviewed": "2027-01-01",
       "title": "CRAP metric and Crap4j",
       "year": 2007
     },
@@ -1665,18 +1714,21 @@
     "thomas-2019-pragmatic-programmer": {
       "citation": "Thomas, D. and Hunt, A. *The Pragmatic Programmer*, 20th anniversary ed. Addison-Wesley, 2019.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "The Pragmatic Programmer",
       "year": 2019
     },
     "tidwell-2020-designing-interfaces": {
       "citation": "Tidwell, J., Brewer, C. and Valencia, A. *Designing Interfaces*, 3rd ed. O’Reilly, 2020.",
       "kind": "book",
+      "reviewed": "2026-11-08",
       "title": "Designing Interfaces",
       "year": 2020
     },
     "tornhill-2024-your-code-as": {
       "citation": "Tornhill, A. *Your Code as a Crime Scene*, 2nd ed. Pragmatic Bookshelf, 2024.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Your Code as a Crime Scene",
       "year": 2024
     },
@@ -1701,6 +1753,7 @@
     "vernon-2013-implementing-domain-driven": {
       "citation": "Vernon, V. *Implementing Domain-Driven Design*. Addison-Wesley, 2013.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Implementing Domain-Driven Design",
       "year": 2013
     },
@@ -1732,6 +1785,7 @@
     "winters-2020-software-engineering-google": {
       "citation": "Winters, T., Manshreck, T. and Wright, H. *Software Engineering at Google*. O'Reilly Media, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Software Engineering at Google",
       "year": 2020
     },

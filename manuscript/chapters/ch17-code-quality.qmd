@@ -976,7 +976,7 @@ first week, against three weeks before.
   coupling and other metrics from version-control history.
 - Ousterhout, J. *A Philosophy of Software Design*, 2nd ed. Yaknyam Press, 2021. Deep modules,
   interface comments and complexity.
-- Orosz, G. *The Software Engineer’s Guidebook*. Pragmatic Engineer, 2024. Code review, ownership
+- Orosz, G. *The Software Engineer’s Guidebook*. Pragmatic Engineer, 2023. Code review, ownership
   and professional practice across career levels.
 - Ciceri, C., Farley, D., Ford, N., Harmel-Law, A., Keeling, M., Lilienthal, C., Rosa, J., von
   Zitzewitz, A., Weiss, R. and Woods, E. *Software Architecture Metrics*. O’Reilly, 2022. Metrics
