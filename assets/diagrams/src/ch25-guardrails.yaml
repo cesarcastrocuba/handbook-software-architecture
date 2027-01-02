@@ -1,0 +1,10 @@
+type: steps
+title: Layers that keep generated changes within the architecture
+alt: Context, instructions and examples, then specification and tests come before the generated change. The change then passes automated rules for boundaries, dependencies, contracts and quality gates, a risk-based human review, and production signals such as change failure rate and objectives.
+items:
+  - {label: Context, text: instructions and examples}
+  - {label: Specification and tests first}
+  - {label: Generated change}
+  - {label: Automated rules, text: "boundaries, dependencies, contracts, quality gates", highlight: true}
+  - {label: Human review, text: risk-based}
+  - {label: Production signals, text: "change failure rate, objectives"}

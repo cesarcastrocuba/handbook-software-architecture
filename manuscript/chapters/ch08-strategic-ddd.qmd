@@ -144,7 +144,7 @@ Decide how each subdomain is implemented.
 A ubiquitous language is the shared vocabulary of a team and its domain experts, used in
 conversation, documents and code. Figure 8.2 shows how one language flows between those places.
 
-![Figure 8.2 — One ubiquitous language shared by experts, documents, tests and code](../../assets/diagrams/rendered/ch08-language.png){#fig-8-2 width="100%"}
+![Figure 8.2 — One word, three meanings in the checkout, and one term per context](../../assets/diagrams/rendered/ch08-language.png){#fig-8-2 width="100%"}
 
 ### 8.2.1 Building the Language
 
@@ -445,6 +445,8 @@ The context-mapping patterns can be compared by how much the teams coordinate an
 | Open-host service and published language | Low, through a stable protocol | A documented shared language | Many consumers of one upstream |
 | Separate ways | None | None | Integration costs more than it brings |
 
+: Context-mapping patterns by coordination and model influence
+
 **Example.** In the checkout's context map, Ordering and Payment are partners, planning changes
 together. Pricing is a supplier to Ordering, which runs contract tests in Pricing's build. Ordering is
 a conformist to the identity service's user model, which is generic and stable. Ordering protects its
@@ -675,7 +677,7 @@ the mismatch.
 Payment, implemented as modules in one deployable unit because they are partners and share
 characteristics. The catalogue team owns Catalogue and Pricing; Catalogue is a separate service for
 read scaling, while Pricing is a module in the core unit, consumed by Ordering through a supplier
-interface. Fulfilment is a separate context owned by the logistics team and integrated through order
+interface. Fulfilment is a separate context owned by the fulfilment team and integrated through order
 events and an anti-corruption layer over the warehouse system.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
@@ -711,7 +713,7 @@ one meaning. The event-storming sessions then tested the hypothesis rather than 
 from scratch, and moved only one boundary: returns, first assumed to belong to Fulfilment, turned
 out to be driven by customer-service rules and became part of a separate Customer Care context.
 
-**Classification.** Table 8.1 records the resulting subdomains, their classification and the
+**Classification.** Table 8.2 records the resulting subdomains, their classification and the
 implementation decision.
 
 | Subdomain | Type | Bounded context(s) | Decision |
@@ -765,7 +767,7 @@ keeps together what one invariant binds.
 
 **Documents produced.** The exercise left four artefacts in the architecture repository, each with
 an owner: the event-storming boards, photographed and transcribed into a list of events and hot
-spots; the subdomain classification of Table 8.1 with the investment decision for each; the context
+spots; the subdomain classification of Table 8.2 with the investment decision for each; the context
 map as a diagram generated from a text model; and a glossary per context, with the terms that differ
 between contexts marked. These artefacts are the input to the later design of each context, and the
 team linked each context's glossary from its module documentation so that names in code could be

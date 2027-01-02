@@ -234,6 +234,8 @@ Orchestration and choreography differ mainly in where the knowledge of the whole
 | Adding a step | Change the orchestrator | Change publishers or consumers |
 | Fits | Many steps, compensations and timeouts | Few steps with simple reactions |
 
+: Orchestration and choreography compared
+
 **Example.** The checkout's order saga is orchestrated by Ordering. It reserves stock (compensatable:
 release), authorizes payment (compensatable: void), confirms the order (pivot), captures payment and
 requests fulfilment (retriable). Loyalty and Notification react to `OrderConfirmed` by choreography,
@@ -289,14 +291,14 @@ must still replay after the code changes; and visibility of each instance for su
 participants still need idempotent operations (Section 14.6.3), because an activity can run again
 after a timeout.
 
-**Market examples (as of December 2026).**
-
 | Kind | Open source or self-hosted | Cloud services |
 | :--- | :--- | :--- |
 | Code-first durable execution engines | [Cadence]{product=cadence-workflow}, [DBOS]{product=dbos}, [Restate]{product=restate}, [Temporal]{product=temporal} | [Restate Cloud]{product=restate-cloud}, [Temporal Cloud]{product=temporal-cloud} |
 | State machines defined as configuration | — | [AWS Step Functions]{product=aws-step-functions}, [Google Cloud Workflows]{product=google-cloud-workflows} |
 | Durable functions on a serverless platform | [Azure Durable Functions]{product=azure-durable-functions} (Durable Task framework), [Inngest]{product=inngest} | [Azure Durable Functions]{product=azure-durable-functions}, [hosted Inngest]{product=inngest} |
 | Business process engines with diagrams | [Camunda]{product=camunda} (BPMN), [Flowable]{product=flowable} | [Camunda SaaS]{product=camunda} |
+
+: Market examples of workflow engines (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -793,7 +795,7 @@ database and the stock database, then called the payment provider synchronously 
 timeout. On a busy day the provider slowed down, threads filled, and the whole storefront became
 unavailable for forty minutes; afterwards, 212 orders had been charged but not recorded.
 
-**Design.** Table 15.1 records the resilience design of the rebuilt order placement.
+**Design.** Table 15.3 records the resilience design of the rebuilt order placement.
 
 | Concern | Decision |
 | :--- | :--- |

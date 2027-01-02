@@ -463,6 +463,8 @@ The three kinds of test above unit level differ in scope, speed and what they re
 | Component | One deployable component | Its own infrastructure | Seconds to minutes | Behaviour through public interfaces |
 | End-to-end | Several deployed components | All of them | Minutes | A few critical user journeys |
 
+: Tests above unit level compared
+
 **Example.** The Order service has about 1,400 unit tests running in eight seconds, 60 adapter tests
 against a containerized database and broker, and 45 component tests that start the service with stub
 servers for Inventory and Payment and assert on API responses, stored orders and outbox messages. Component
@@ -835,7 +837,7 @@ addresses, the scope it covers, where it runs and who owns it.
 **Purpose.** It makes the test architecture explicit, so that gaps and duplications are visible and
 each kind of test is chosen for a reason.
 
-**What it includes.** Table 16.1 lists the test types used across this handbook, with the risk each
+**What it includes.** Table 16.2 lists the test types used across this handbook, with the risk each
 addresses and the section that covers it. A team selects from it by risk: a payment component needs
 fault-injection and security tests; a public web client needs accessibility and visual tests; a
 library with many consumers needs compatibility tests more than end-to-end ones.
@@ -948,7 +950,7 @@ where they reveal a rule.
 because of something outside the code. And automated tests only check what someone thought to check;
 the rest is found by exploring or by users.
 
-**Example.** The Order service's test catalogue lists all sixteen types of Table 16.1 with an owner
+**Example.** The Order service's test catalogue lists all sixteen types of Table 16.2 with an owner
 and a stage. Fault-injection tests run nightly in pre-production and cover each failure scenario of
 Section 15.7. Fuzz tests of the request parser run weekly and found two crashes on deeply nested
 input in their first month, fixed by the shared parsing limits of Section 18.3.4. Approval tests
@@ -1016,7 +1018,7 @@ confidence came from a nightly suite of 400 browser tests against a shared envir
 took three hours, failed on most nights for reasons unrelated to the change, and was rerun until green.
 Each monthly release waited for a shared test week in which all teams tested together.
 
-**Design.** Table 16.2 records the test architecture of the rebuilt Order service.
+**Design.** Table 16.3 records the test architecture of the rebuilt Order service.
 
 | Concern | Decision |
 | :--- | :--- |

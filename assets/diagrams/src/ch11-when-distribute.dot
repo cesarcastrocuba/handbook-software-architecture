@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  start [label="Candidate part\nof the system"];
  q1 [shape=diamond, label="Named reason\nto distribute?"];
  q2 [shape=diamond, label="Measurable\nbenefit?"];

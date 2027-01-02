@@ -1,9 +1,12 @@
 digraph G {
- rankdir=LR;
- id [label="Identify\nregister, hotspots,\nsurveys, metrics"];
- cl [label="Classify\nkind, cause,\nscale"];
- pr [class="focal", label="Prioritize\ninterest x change\nfrequency, risk"];
- pay [label="Pay down\nwithin features,\nreserved capacity,\ninitiatives"];
- prev [label="Prevent\ngates, recorded\nshortcuts"];
- id->cl->pr->pay->prev; prev->id [style=dashed];
+ rankdir=TB; newrank=true; nodesep=0.3; ranksep=0.45;
+ id [class="titled", label="Identify\nregister: twenty-six items;\nhotspot analysis of commits"];
+ cl [class="titled", label="Classify\nkind, cause,\nscale, interest"];
+ pr [class="focal titled", label="Prioritize\ninterest x change\nfrequency, risk"];
+ {rank=same; id; cl; pr;}
+ id -> cl -> pr;
+ p1 [class="titled", label="Pay down first, within features\npricing module and\norder-history queries:\nforty percent of changes"];
+ p2 [class="titled", label="Leave for now\ndeprecated date library\nin a stable module: low interest,\nnext platform upgrade"];
+ prev [class="titled", label="Prevent\ngates, recorded\nshortcuts"];
+ pr -> p1; pr -> p2; p1 -> prev; prev -> id [style=dashed, constraint=false];
 }

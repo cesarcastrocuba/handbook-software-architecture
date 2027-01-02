@@ -388,6 +388,8 @@ The scope of a characteristic and the way it is measured go together, as the tab
 | Modifiability | Structural | Number of modules touched by a typical change | Whole codebase |
 | Security | Cross-cutting | Verification requirements met at the chosen level | System and each component |
 
+: Scope and measures of four common architecture characteristics
+
 **Example.** The Order service's ranked characteristics are: integrity (no duplicate charge per
 `payment_attempt_id`, checked by an idempotency test suite), availability (99.9% of valid requests
 acknowledged within 2 seconds over 28 days, checked in production), modifiability (a payment

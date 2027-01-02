@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  src [label="Source and stimulus\nPayments unavailable"];
  env [label="Environment\npeak load"];
  resp [label="Response and measure\naccept within p99 2 s"];

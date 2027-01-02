@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  need [label="Significant\ndecision needed"];
  prop [label="Proposed\nrecord as\npull request"];
  disc [label="Discussion\nwith affected\nteams"];

@@ -501,6 +501,8 @@ Modules can communicate in several ways, each with a different strength of coupl
 | Shared read-only view | Schema of the view | As fresh as the view | Reporting and lookups across modules |
 | Shared tables | Full schema | Immediate | Avoid: it dissolves the boundary |
 
+: Communication mechanisms between modules
+
 **Example.** In the checkout, Ordering calls Pricing synchronously through `quotePrice` because it
 needs the price to place an order. Ordering publishes `OrderConfirmed`, to which Notification and
 Loyalty subscribe after commit through the outbox. Customer service screens need order history with
@@ -673,7 +675,7 @@ history. It chose four modules for the core: Cart and Pricing, merged because th
 together; Ordering; Payment; and Customer. Notification and Loyalty were separate quanta reached by
 events.
 
-**Interfaces and data.** Table 6.2 records the interface and data decisions for each module.
+**Interfaces and data.** Table 6.3 records the interface and data decisions for each module.
 
 | Module | Public interface | Publishes | Owns |
 | :--- | :--- | :--- | :--- |

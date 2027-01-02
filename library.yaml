@@ -17,6 +17,8 @@ references:
     - poltorak-2025-architectural-metapatterns-pattern
     - richards-2025-fundamentals-software-architecture
     - richards-2020-fundamentals-software-architecture
+    - brown-c4-model-visualising
+    - starke-arc42-architecture-documentation
     design-principles-and-code-quality:
     - beck-2023-tidy-first
     - campbell-2018-cognitive-complexity-new
@@ -92,6 +94,9 @@ references:
     - richardson-2019-microservices-patterns
     - tune-2024-architecture-modernization-socio
     - zimmermann-2023-patterns-api-design
+    - json-schema-2020-json-schema-specification
+    - avro-spec
+    - google-protocol-buffers-documentation
     client-and-front-end-architecture:
     - etsi-2026-en-301-549
     - eu-directive-2019-882
@@ -126,6 +131,9 @@ references:
     - sei-cert-coding-standards
     - stallings-2023-cryptography-network-security
     - tarandach-2020-threat-modeling-practical
+    - shostack-2014-threat-modeling-designing
+    - spdx-2024-spdx-specification-3
+    - ecma-424
     performance-observability-and-deployment:
     - beyer-2016-site-reliability-engineering
     - blank-edelman-2024-becoming-sre
@@ -162,6 +170,7 @@ references:
     - skelton-2019-team-topologies
     - skelton-2025-team-topologies-organizing
     - starke-2023-arc42-by-example
+    - nygard-2011-documenting-architecture-decisions
     ai-in-software-architecture:
     - barrett-2025-responsible-software-engineering
     - berryman-2025-prompt-engineering-llms
@@ -180,6 +189,7 @@ references:
     - ogsp-2025-owasp-top-10
     - ogsp-2026-owasp-top-10
     - eu-regulation-2024-1689
+    - agentic-ai-foundation-agents-md
     documentation-for-the-market-examples:
     - market-messaging-sw
     - market-workflow-engines-sw

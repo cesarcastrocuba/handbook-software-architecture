@@ -1,6 +1,6 @@
 digraph G {
- rankdir=LR;
- app [label="Ordering\nrequest deadline 3 s"];
+ rankdir=TB;
+ app [label="Ordering\ndeadline propagated\nfrom the order request"];
  br [class="focal", label="Circuit breaker\nclosed / open / half-open"];
  rt [label="Retry\nmax 2, jittered backoff,\nidempotency key"];
  to [label="Timeout\n500 ms per attempt"];

@@ -409,6 +409,8 @@ The techniques for adding features to untested code differ in how much of the ol
 | Wrap method or class | Surrounds an old method with new behaviour before or after it | The method's callers or one delegation | Behaviour must be added around existing behaviour |
 | Characterize, then change | Pins current behaviour with tests, then edits in place | The changed area | The change must go inside the old logic |
 
+: Techniques for adding features to untested code
+
 **Example.** The legacy returns module, 6,000 lines without tests, needed a new rule for partial refunds. The
 team identified two change points, broke the dependency on a static database helper by wrapping it in an
 instance method, and wrote forty characterization tests using anonymized returns from production. Two
@@ -473,7 +475,7 @@ modules, a pattern applied in two thousand places, an ownership boundary drawn i
 undertakings as technical ones: they compete with features for capacity, touch code owned by other teams
 and succeed only if someone sees them through to the end. Figure 23.4 shows the phases of a large refactoring.
 
-![Figure 23.4 — Phases of a large-scale refactoring](../../assets/diagrams/rendered/ch23-refactoring-scale.png){#fig-23-4 width="100%"}
+![Figure 23.4 — Phases of a large-scale refactoring: the pricing and promotions cycle](../../assets/diagrams/rendered/ch23-refactoring-scale.png){#fig-23-4 width="100%"}
 
 ### 23.4.1 Making the Case
 
@@ -610,7 +612,7 @@ deprecation, which sets deadlines and eventually blocks use (Winters, Manshreck 
 finds remaining users; migration help, including automated changes where possible; and removal of the
 deprecated code, its documentation and its infrastructure.
 
-Table 23.3 shows the typical stages of a deprecation.
+Table 23.4 shows the typical stages of a deprecation.
 
 | Stage | Actions | Signal to users |
 | :--- | :--- | :--- |
@@ -697,7 +699,7 @@ sellers and a second payment provider. Lead time had crept up from one to three 
 held forty items, the returns module was still legacy code, and an internal HTTP client and an old event
 version were overdue for retirement.
 
-**Design.** Table 23.4 records the evolution programme the team adopted.
+**Design.** Table 23.5 records the evolution programme the team adopted.
 
 | Concern | Decision |
 | :--- | :--- |

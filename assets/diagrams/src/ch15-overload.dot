@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  clients [label="Clients"];
  gw [label="Gateway\nrate limit per client"];
  adm [class="focal", label="Admission control\nshed low priority first"];

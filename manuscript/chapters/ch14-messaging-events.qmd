@@ -357,6 +357,8 @@ The three forms of event differ in what they carry and in the coupling they crea
 | Event-carried state transfer | The data consumers need | No | Higher on schema | Large events and stale copies |
 | Event sourcing | Every change, as the system of record | Not applicable: internal to one context | Internal only | Leaking internal events as integration events |
 
+: Forms of event compared
+
 **Example.** Ordering publishes `order.confirmed.v1` as event-carried state transfer, with lines,
 totals and delivery address, because Fulfilment, Notification and Loyalty each need those details and
 must keep working if Ordering is briefly unavailable. Catalogue publishes `product.changed.v1` as a
@@ -405,13 +407,13 @@ parallelism; retention by time or size, or compaction that keeps the latest even
 groups that divide partitions among instances; and offset management, committed after processing to
 avoid loss.
 
-**Market examples (as of December 2026).** Message brokers and event streaming platforms by kind:
-
 | Kind | Open source | Cloud services |
 | :--- | :--- | :--- |
-| Queue brokers | [ActiveMQ Artemis]{product=activemq-artemis}, [RabbitMQ]{product=rabbitmq} | [Amazon SQS]{product=amazon-sqs} and [SNS]{product=amazon-sns}, [Azure Service Bus]{product=azure-service-bus}, [Google Cloud Pub/Sub]{product=google-pub-sub} |
+| Queue brokers | [Apache Artemis]{product=activemq-artemis}, [RabbitMQ]{product=rabbitmq} | [Amazon SQS]{product=amazon-sqs} and [SNS]{product=amazon-sns}, [Azure Service Bus]{product=azure-service-bus}, [Google Cloud Pub/Sub]{product=google-pub-sub} |
 | Log-based event streaming | [Apache Kafka]{product=apache-kafka}, [Apache Pulsar]{product=apache-pulsar}, [Redpanda]{product=redpanda} (source-available) | [Amazon Kinesis Data Streams]{product=amazon-kinesis}, [Amazon MSK]{product=amazon-msk}, [Azure Event Hubs]{product=azure-event-hubs}, [Confluent Cloud]{product=confluent-cloud}, [Google Cloud Managed Service for Apache Kafka]{product=google-managed-kafka} |
 | Lightweight messaging with optional persistence | [NATS with JetStream]{product=nats} | Hosted NATS offerings |
+
+: Market examples of message brokers and event streaming platforms (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -734,7 +736,7 @@ Decide how a consumer achieves idempotency.
 Notification, Loyalty and the warehouse system in turn. A slow warehouse response delayed confirmations,
 and a Loyalty failure rolled back the order. The rebuild redesigned the flow around events.
 
-**Design.** Table 14.1 records the decisions for the confirmation flow.
+**Design.** Table 14.3 records the decisions for the confirmation flow.
 
 | Concern | Decision |
 | :--- | :--- |
@@ -782,7 +784,7 @@ other.
 per second, each about two kilobytes, and the order topic has twenty-four partitions, which keeps
 each consumer within its measured throughput with room for a doubling of load. Consumer lag is
 monitored per consumer group, with an alert when the oldest unprocessed confirmation is more than
-two minutes old, which the Notification team chose because customers expect a confirmation email
+two minutes old, which the fulfilment team, owner of Notification, chose because customers expect a confirmation email
 within five.
 
 **Result.** Order confirmation no longer waits for any downstream component; its p99 fell from 1.8 to 0.4

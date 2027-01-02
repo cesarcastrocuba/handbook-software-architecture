@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  chars [label="Ranked\ncharacteristics"];
  cons [label="Constraints\nteams, skills, platform"];
  quanta [label="Identify\narchitecture quanta"];

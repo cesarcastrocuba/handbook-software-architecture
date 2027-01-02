@@ -1,8 +1,14 @@
 digraph G {
- rankdir=LR;
- big [label="Big picture\nwhole flow, all experts\nevents, hot spots,\ncandidate contexts"];
- proc [label="Process level\none process\ncommands, policies,\nread models"];
- design [class="focal", label="Design level\none context\naggregates and\ninvariants"];
- out [label="Context map, glossary,\ndecision records, code"];
- big->proc->design->out;
+ rankdir=LR; newrank=true; nodesep=0.2; ranksep=0.5;
+ big [class="titled", label="Big picture\nwhole flow, all experts:\nevents, hot spots"];
+ proc [class="titled", label="Process level\none process: commands,\npolicies, read models"];
+ design [class="focal titled", label="Design level\none context: aggregates\nand invariants"];
+ out [class="titled", label="Outputs\ncontext map, glossary,\ndecision records, code"];
+ {rank=same; big; proc; design; out;}
+ big -> proc -> design -> out;
+ e1 [class="titled", label="Checkout, one day\nsales, finance, warehouse, customer service;\nhot spot: payment failed after stock reserved"];
+ e2 [class="titled", label="Found\nfive candidate contexts; policy: whenever\npayment is rejected, release the reservation\nwithin fifteen minutes"];
+ e3 [class="titled", label="The following week\nOrder and PaymentAttempt\naggregates"];
+ big -> e1 [style=dashed, arrowhead=none]; e1 -> e2; design -> e3 [style=dashed, arrowhead=none];
+ {rank=same; e1; e2; e3;}
 }

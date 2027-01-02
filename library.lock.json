@@ -1,16 +1,18 @@
 {
-  "commit": "9468ad211aaad7e2451ce6bd080dac7d683b9a6b",
+  "commit": "ab7f23822aa7c31a468f4a3bca86b235f97f5118",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "activemq-artemis": {
       "aliases": [
-        "Apache ActiveMQ Artemis"
+        "Apache ActiveMQ Artemis",
+        "ActiveMQ Artemis"
       ],
       "category": "message-queues",
       "licence": "Apache-2.0",
-      "name": "ActiveMQ Artemis",
+      "name": "Apache Artemis",
+      "reviewed": "2026-12-07",
       "status": "active",
-      "url": "https://activemq.apache.org/components/artemis/"
+      "url": "https://artemis.apache.org/components/artemis/"
     },
     "amazon-kinesis": {
       "aliases": [
@@ -19,6 +21,7 @@
       "category": "event-streaming",
       "licence": "proprietary service",
       "name": "Amazon Kinesis",
+      "reviewed": "2026-11-16",
       "status": "active",
       "url": "https://aws.amazon.com/kinesis/"
     },
@@ -26,6 +29,7 @@
       "category": "event-streaming",
       "licence": "proprietary service",
       "name": "Amazon MSK",
+      "reviewed": "2026-11-28",
       "status": "active",
       "url": "https://aws.amazon.com/msk/"
     },
@@ -36,6 +40,7 @@
       "category": "message-queues",
       "licence": "proprietary service",
       "name": "Amazon SNS",
+      "reviewed": "2026-11-20",
       "status": "active",
       "url": "https://aws.amazon.com/sns/"
     },
@@ -43,6 +48,7 @@
       "category": "message-queues",
       "licence": "proprietary service",
       "name": "Amazon SQS",
+      "reviewed": "2026-12-12",
       "status": "active",
       "url": "https://aws.amazon.com/sqs/"
     },
@@ -50,6 +56,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "Angular",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://angular.dev/"
     },
@@ -57,6 +64,7 @@
       "category": "event-streaming",
       "licence": "Apache-2.0",
       "name": "Apache Kafka",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://kafka.apache.org/"
     },
@@ -64,6 +72,7 @@
       "category": "event-streaming",
       "licence": "Apache-2.0",
       "name": "Apache Pulsar",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://pulsar.apache.org/"
     },
@@ -71,6 +80,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "Astro",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://astro.build/"
     },
@@ -78,6 +88,7 @@
       "category": "local-first",
       "licence": "MIT",
       "name": "Automerge",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://automerge.org/"
     },
@@ -85,6 +96,7 @@
       "category": "integration-platforms",
       "licence": "proprietary service",
       "name": "AWS Step Functions",
+      "reviewed": "2026-11-30",
       "status": "active",
       "url": "https://aws.amazon.com/step-functions/"
     },
@@ -92,6 +104,7 @@
       "category": "work-tracking",
       "licence": "proprietary service",
       "name": "Azure Boards",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://azure.microsoft.com/en-us/products/devops/boards"
     },
@@ -103,6 +116,7 @@
       "category": "workflow-engines",
       "licence": "MIT (extension); Durable Task framework Apache-2.0; hosted service commercial",
       "name": "Azure Durable Functions",
+      "reviewed": "2026-12-20",
       "status": "active",
       "url": "https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview"
     },
@@ -110,6 +124,7 @@
       "category": "event-streaming",
       "licence": "proprietary service",
       "name": "Azure Event Hubs",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://azure.microsoft.com/en-us/products/event-hubs"
     },
@@ -120,6 +135,7 @@
       "category": "message-queues",
       "licence": "proprietary service",
       "name": "Azure Service Bus",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://azure.microsoft.com/en-us/products/service-bus"
     },
@@ -127,6 +143,7 @@
       "category": "workflow-engines",
       "licence": "Apache-2.0",
       "name": "Cadence",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://cadenceworkflow.io/"
     },
@@ -137,6 +154,7 @@
       "category": "workflow-engines",
       "licence": "Camunda License 1.0 (source-available); hosted service commercial",
       "name": "Camunda",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://camunda.com/"
     },
@@ -144,6 +162,7 @@
       "category": "event-streaming",
       "licence": "proprietary service",
       "name": "Confluent Cloud",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.confluent.io/confluent-cloud/"
     },
@@ -151,6 +170,7 @@
       "category": "local-first",
       "licence": "Business Source License 1.1 and other licences (source-available); commercial editions",
       "name": "Couchbase Lite",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.couchbase.com/products/lite/"
     },
@@ -158,6 +178,7 @@
       "category": "workflow-engines",
       "licence": "MIT",
       "name": "DBOS",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.dbos.dev/"
     },
@@ -165,6 +186,7 @@
       "category": "local-first",
       "licence": "Apache-2.0",
       "name": "ElectricSQL",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://electric-sql.com/"
     },
@@ -172,6 +194,7 @@
       "category": "workflow-engines",
       "licence": "Apache-2.0",
       "name": "Flowable",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.flowable.com/"
     },
@@ -183,6 +206,7 @@
       "category": "work-tracking",
       "licence": "proprietary service",
       "name": "GitHub Issues",
+      "reviewed": "2026-10-26",
       "status": "active",
       "url": "https://github.com/features/issues"
     },
@@ -190,6 +214,7 @@
       "category": "delivery-platforms",
       "licence": "MIT (Community Edition); enterprise editions are commercial",
       "name": "GitLab",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://about.gitlab.com/"
     },
@@ -197,6 +222,7 @@
       "category": "workflow-engines",
       "licence": "proprietary service",
       "name": "Google Cloud Workflows",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://cloud.google.com/workflows"
     },
@@ -207,6 +233,7 @@
       "category": "event-streaming",
       "licence": "proprietary service",
       "name": "Managed Service for Apache Kafka",
+      "reviewed": "2026-10-26",
       "status": "active",
       "url": "https://cloud.google.com/products/managed-service-for-apache-kafka"
     },
@@ -217,6 +244,7 @@
       "category": "event-streaming",
       "licence": "proprietary service",
       "name": "Pub/Sub",
+      "reviewed": "2026-10-16",
       "status": "active",
       "url": "https://cloud.google.com/pubsub"
     },
@@ -227,6 +255,7 @@
       "category": "workflow-engines",
       "licence": "Server Side Public License 1.0 with delayed Apache-2.0; hosted service commercial",
       "name": "Inngest",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.inngest.com/"
     },
@@ -234,6 +263,7 @@
       "category": "work-tracking",
       "licence": "proprietary",
       "name": "Jira",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.atlassian.com/software/jira"
     },
@@ -241,6 +271,7 @@
       "category": "work-tracking",
       "licence": "proprietary service",
       "name": "Linear",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://linear.app/"
     },
@@ -252,6 +283,7 @@
       "category": "message-queues",
       "licence": "Apache-2.0",
       "name": "NATS",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://nats.io/"
     },
@@ -259,6 +291,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "Next.js",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://nextjs.org/"
     },
@@ -266,6 +299,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "Nuxt",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://nuxt.com/"
     },
@@ -273,6 +307,7 @@
       "category": "work-tracking",
       "licence": "GPL-3.0",
       "name": "OpenProject",
+      "reviewed": "2026-12-31",
       "status": "active",
       "url": "https://www.openproject.org/"
     },
@@ -280,6 +315,7 @@
       "category": "work-tracking",
       "licence": "AGPL-3.0",
       "name": "Plane",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://plane.so/"
     },
@@ -287,6 +323,7 @@
       "category": "local-first",
       "licence": "Apache-2.0 (service); hosted service commercial",
       "name": "PowerSync",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.powersync.com/"
     },
@@ -294,6 +331,7 @@
       "category": "message-queues",
       "licence": "MPL-2.0",
       "name": "RabbitMQ",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.rabbitmq.com/"
     },
@@ -301,6 +339,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "React",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://react.dev/"
     },
@@ -311,6 +350,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "React Router",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://reactrouter.com/"
     },
@@ -325,6 +365,7 @@
       "category": "work-tracking",
       "licence": "GPL-2.0",
       "name": "Redmine",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.redmine.org/"
     },
@@ -332,6 +373,7 @@
       "category": "event-streaming",
       "licence": "Business Source License 1.1 and Redpanda Community License (source-available); commercial enterprise features",
       "name": "Redpanda",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.redpanda.com/"
     },
@@ -339,6 +381,7 @@
       "category": "workflow-engines",
       "licence": "Business Source License 1.1",
       "name": "Restate",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://restate.dev/"
     },
@@ -346,6 +389,7 @@
       "category": "workflow-engines",
       "licence": "proprietary service",
       "name": "Restate Cloud",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://restate.dev/cloud/"
     },
@@ -356,6 +400,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "Solid",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.solidjs.com/"
     },
@@ -363,13 +408,23 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "SolidStart",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://start.solidjs.com/"
+    },
+    "spec-kit": {
+      "category": "spec-driven-tools",
+      "licence": "MIT",
+      "name": "Spec Kit",
+      "reviewed": "2026-12-09",
+      "status": "active",
+      "url": "https://github.com/github/spec-kit"
     },
     "sqlite": {
       "category": "databases",
       "licence": "public domain",
       "name": "SQLite",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://sqlite.org/"
     },
@@ -377,6 +432,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "Svelte",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://svelte.dev/"
     },
@@ -384,6 +440,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "SvelteKit",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://svelte.dev/docs/kit"
     },
@@ -391,6 +448,7 @@
       "category": "work-tracking",
       "licence": "MPL-2.0",
       "name": "Taiga",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://taiga.io/"
     },
@@ -398,6 +456,7 @@
       "category": "workflow-engines",
       "licence": "MIT",
       "name": "Temporal",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://temporal.io/"
     },
@@ -405,6 +464,7 @@
       "category": "workflow-engines",
       "licence": "proprietary service",
       "name": "Temporal Cloud",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://temporal.io/cloud"
     },
@@ -415,6 +475,7 @@
       "category": "front-end-frameworks",
       "licence": "MIT",
       "name": "Vue",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://vuejs.org/"
     },
@@ -422,6 +483,7 @@
       "category": "local-first",
       "licence": "MIT",
       "name": "Yjs",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://yjs.dev/"
     },
@@ -429,6 +491,7 @@
       "category": "work-tracking",
       "licence": "proprietary",
       "name": "YouTrack",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.jetbrains.com/youtrack/"
     }
@@ -444,6 +507,12 @@
       "label": "Model Context Protocol",
       "title": "Model Context Protocol Specification",
       "year": 2026
+    },
+    "agentic-ai-foundation-agents-md": {
+      "citation": "Agentic AI Foundation. *AGENTS.md*, open format. agents.md.",
+      "kind": "specification",
+      "label": "AGENTS.md",
+      "title": "AGENTS.md"
     },
     "akidau-2018-streaming-systems": {
       "citation": "Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O’Reilly, 2018.",
@@ -487,6 +556,15 @@
       "kind": "book",
       "title": "Architecting for Scale",
       "year": 2020
+    },
+    "avro-spec": {
+      "aliases": [
+        "Apache Avro"
+      ],
+      "citation": "Apache Software Foundation. *Apache Avro Specification*. avro.apache.org.",
+      "kind": "standard",
+      "label": "Apache Avro specification",
+      "title": "Apache Avro Specification"
     },
     "barrett-2025-responsible-software-engineering": {
       "citation": "Barrett, D. J. *Responsible Software Engineering*. O'Reilly Media, 2025.",
@@ -590,6 +668,11 @@
       "kind": "book",
       "title": "Software Architecture for Developers, Volume 2: Visualise, Document and Explore Your Software Architecture",
       "year": 2019
+    },
+    "brown-c4-model-visualising": {
+      "citation": "Brown, S. *The C4 Model for Visualising Software Architecture*. c4model.com.",
+      "kind": "framework",
+      "title": "The C4 Model for Visualising Software Architecture"
     },
     "burns-2018-designing-distributed-systems": {
       "citation": "Burns, B. *Designing Distributed Systems*. O’Reilly, 2018.",
@@ -699,12 +782,25 @@
       "year": 2025
     },
     "dora-research-program": {
+      "aliases": [
+        "DORA research programme"
+      ],
       "citation": "DORA. *DORA Research Program and Software Delivery Performance Metrics*. Consulted December 2026.",
       "kind": "web",
       "label": "DORA",
       "title": "DORA Research Program and Software Delivery Performance Metrics",
       "url": "https://dora.dev/",
       "year": 2026
+    },
+    "ecma-424": {
+      "aliases": [
+        "CycloneDX"
+      ],
+      "citation": "Ecma International. *ECMA-424: CycloneDX Bill of Materials Specification*. 1st edition, 2024.",
+      "kind": "standard",
+      "label": "ECMA-424",
+      "title": "ECMA-424: CycloneDX Bill of Materials Specification",
+      "year": 2024
     },
     "etsi-2026-en-301-549": {
       "aliases": [
@@ -720,6 +816,7 @@
       "citation": "ETSI EN 304 223 V2.1.1. *Securing Artificial Intelligence (SAI); Baseline Cyber Security Requirements for AI Models and Systems*. 2025.",
       "kind": "standard",
       "label": "ETSI EN 304 223",
+      "reviewed": "2027-01-01",
       "title": "Securing Artificial Intelligence (SAI); Baseline Cyber Security Requirements for AI Models and Systems",
       "url": "https://www.etsi.org/deliver/etsi_en/304200_304299/304223/02.01.01_60/en_304223v020101p.pdf",
       "year": 2025
@@ -731,6 +828,7 @@
       "citation": "Directive (EU) 2019/882 on the accessibility requirements for products and services (European Accessibility Act).",
       "kind": "law",
       "label": "Directive (EU) 2019/882",
+      "reviewed": "2026-10-13",
       "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
       "year": 2019
     },
@@ -743,6 +841,7 @@
       "citation": "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).",
       "kind": "law",
       "label": "AI Act",
+      "reviewed": "2027-01-01",
       "status": "current",
       "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
       "year": 2026
@@ -754,6 +853,7 @@
       "citation": "Regulation (EU) 2024/2847 on horizontal cybersecurity requirements for products with digital elements (Cyber Resilience Act).",
       "kind": "law",
       "label": "Regulation (EU) 2024/2847",
+      "reviewed": "2026-10-19",
       "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
       "year": 2024
     },
@@ -847,6 +947,11 @@
       "title": "Spec-driven development with AI: Get started with a new open source toolkit",
       "year": 2025
     },
+    "google-protocol-buffers-documentation": {
+      "citation": "Google. *Protocol Buffers Documentation: Language Guide (editions)*. protobuf.dev.",
+      "kind": "documentation",
+      "title": "Protocol Buffers Documentation: Language Guide (editions)"
+    },
     "gregg-2020-systems-performance-enterprise": {
       "citation": "Gregg, B. *Systems Performance: Enterprise and the Cloud*, 2nd ed. Addison-Wesley, 2020.",
       "kind": "book",
@@ -880,6 +985,7 @@
     "hohpe-2020-software-architect-elevator": {
       "citation": "Hohpe, G. *The Software Architect Elevator*. O'Reilly Media, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "The Software Architect Elevator",
       "year": 2020
     },
@@ -898,6 +1004,7 @@
     "huyen-2025-ai-engineering-building": {
       "citation": "Huyen, C. *AI Engineering: Building Applications with Foundation Models*. O'Reilly Media, 2025.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "AI Engineering: Building Applications with Foundation Models",
       "year": 2025
     },
@@ -914,6 +1021,7 @@
       "citation": "ISO/IEC 25010:2023. *Systems and Software Engineering — Systems and Software Quality Requirements and Evaluation (SQuaRE) — Product Quality Model*.",
       "kind": "standard",
       "label": "ISO/IEC 25010:2023",
+      "reviewed": "2027-01-01",
       "title": "Systems and Software Engineering — Systems and Software Quality Requirements and Evaluation (SQuaRE) — Product Quality Model",
       "url": "https://www.iso.org/standard/78176.html",
       "year": 2023
@@ -926,6 +1034,7 @@
       "edition": "2023",
       "kind": "standard",
       "label": "ISO/IEC 42001:2023",
+      "reviewed": "2026-12-31",
       "title": "Information Technology — Artificial Intelligence — Management System",
       "url": "https://www.iso.org/standard/42001",
       "year": 2023
@@ -938,6 +1047,7 @@
       "edition": "2025",
       "kind": "standard",
       "label": "ISO/IEC 42005:2025",
+      "reviewed": "2026-12-31",
       "title": "Information Technology — Artificial Intelligence — AI System Impact Assessment",
       "url": "https://www.iso.org/standard/42005",
       "year": 2025
@@ -949,6 +1059,7 @@
       "citation": "ISO/IEC/IEEE 42010:2022. *Software, Systems and Enterprise — Architecture Description*.",
       "kind": "standard",
       "label": "ISO/IEC/IEEE 42010",
+      "reviewed": "2027-01-01",
       "title": "Software, Systems and Enterprise — Architecture Description",
       "url": "https://www.iso.org/standard/74393.html",
       "year": 2022
@@ -968,6 +1079,7 @@
     "johnsson-2019-secure-design": {
       "citation": "Johnsson, D. B., Deogun, D. and Sawano, D. *Secure by Design*. Manning, 2019.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Secure by Design",
       "year": 2019
     },
@@ -976,6 +1088,13 @@
       "kind": "book",
       "title": "Patterns of Distributed Systems",
       "year": 2023
+    },
+    "json-schema-2020-json-schema-specification": {
+      "citation": "JSON Schema. *JSON Schema Specification*, Draft 2020-12.",
+      "kind": "specification",
+      "label": "JSON Schema",
+      "title": "JSON Schema Specification",
+      "year": 2020
     },
     "kaiser-2025-architecture-flow-adaptive": {
       "citation": "Kaiser, S. *Architecture for Flow: Adaptive Systems with Domain-Driven Design, Wardley Mapping, and Team Topologies*. Addison-Wesley, 2025.",
@@ -1046,6 +1165,7 @@
     "madden-2020-api-security-action": {
       "citation": "Madden, N. *API Security in Action*. Manning, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "API Security in Action",
       "year": 2020
     },
@@ -1070,7 +1190,7 @@
       "kind": "documentation"
     },
     "market-messaging-sw": {
-      "citation": "Messaging, from the projects' and providers' documentation: ActiveMQ Artemis, Amazon Kinesis Data Streams, Amazon MSK, Amazon SQS and SNS, Apache Kafka, Apache Pulsar, Azure Event Hubs, Azure Service Bus, Confluent Cloud, Google Cloud Managed Service for Apache Kafka, Google Cloud Pub/Sub, NATS and JetStream, RabbitMQ, Redpanda.",
+      "citation": "Messaging, from the projects' and providers' documentation: Apache Artemis, Amazon Kinesis Data Streams, Amazon MSK, Amazon SQS and SNS, Apache Kafka, Apache Pulsar, Azure Event Hubs, Azure Service Bus, Confluent Cloud, Google Cloud Managed Service for Apache Kafka, Google Cloud Pub/Sub, NATS and JetStream, RabbitMQ, Redpanda.",
       "kind": "documentation"
     },
     "market-specification-languages-sw": {
@@ -1157,6 +1277,7 @@
       "citation": "Kief Morris. *Infrastructure as Code: Designing and Delivering Dynamic Systems for the Cloud Age*, 3rd edition. O'Reilly Media, 2025.",
       "kind": "book",
       "label": "Kief Morris",
+      "reviewed": "2027-01-01",
       "title": "Infrastructure as Code: Designing and Delivering Dynamic Systems for the Cloud Age",
       "url": "https://www.thoughtworks.com/insights/books/infrastructure-as-code-3rd-ed",
       "year": 2025
@@ -1200,6 +1321,7 @@
       "citation": "National Institute of Standards and Technology. *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*. NIST AI 100-1, 2023.",
       "kind": "framework",
       "label": "NIST AI RMF",
+      "reviewed": "2026-12-31",
       "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
       "url": "https://www.nist.gov/itl/ai-risk-management-framework",
       "year": 2023
@@ -1214,6 +1336,12 @@
       "title": "Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile",
       "year": 2024
     },
+    "nygard-2011-documenting-architecture-decisions": {
+      "citation": "Nygard, M. \"Documenting Architecture Decisions\". Cognitect blog, 2011.",
+      "kind": "article",
+      "title": "Documenting Architecture Decisions",
+      "year": 2011
+    },
     "nygard-2018-release-it-design": {
       "citation": "Nygard, M. T. *Release It! Design and Deploy Production-Ready Software*. Pragmatic Bookshelf, 2nd edition, 2018.",
       "kind": "book",
@@ -1227,6 +1355,7 @@
       "citation": "OWASP GenAI Security Project. *OWASP Top 10 for Agentic Applications for 2026*. 2025.",
       "kind": "guideline",
       "label": "OWASP Top 10 for Agentic Applications",
+      "reviewed": "2027-01-01",
       "title": "OWASP Top 10 for Agentic Applications for 2026",
       "year": 2025
     },
@@ -1237,6 +1366,7 @@
       "citation": "OWASP GenAI Security Project. *OWASP Top 10 for LLM Applications 2026*. 2026.",
       "kind": "guideline",
       "label": "OWASP Top 10 for LLM Applications",
+      "reviewed": "2027-01-01",
       "title": "OWASP Top 10 for LLM Applications 2026",
       "year": 2026
     },
@@ -1266,6 +1396,7 @@
       "citation": "OpenTelemetry Authors. *OpenTelemetry Specification*. Cloud Native Computing Foundation.",
       "kind": "standard",
       "label": "OpenTelemetry Authors",
+      "reviewed": "2027-01-01",
       "title": "OpenTelemetry Specification",
       "url": "https://opentelemetry.io/docs/specs/otel/"
     },
@@ -1288,6 +1419,7 @@
       "citation": "OWASP. *Application Security Verification Standard*, version 5.0. 2025.",
       "kind": "standard",
       "label": "Application Security Verification Standard",
+      "reviewed": "2027-01-01",
       "title": "Application Security Verification Standard",
       "year": 2025
     },
@@ -1298,6 +1430,7 @@
       "citation": "OWASP Foundation. *OWASP API Security Top 10 2023*. OWASP, 2023.",
       "kind": "guideline",
       "label": "OWASP API Security Top 10",
+      "reviewed": "2027-01-01",
       "title": "OWASP API Security Top 10 2023",
       "year": 2023
     },
@@ -1308,6 +1441,7 @@
       "citation": "OWASP Foundation. *OWASP Top 10:2025*. OWASP, 2025.",
       "kind": "guideline",
       "label": "OWASP Top 10:2025",
+      "reviewed": "2027-01-01",
       "title": "OWASP Top 10:2025",
       "year": 2025
     },
@@ -1348,6 +1482,7 @@
     "ray-2024-policy-as-code": {
       "citation": "Ray, J. *Policy as Code: Improving Cloud Native Security*. O'Reilly, 2024.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Policy as Code: Improving Cloud Native Security",
       "year": 2024
     },
@@ -1355,6 +1490,7 @@
       "citation": "IETF. RFC 9457, *Problem Details for HTTP APIs*, 2023.",
       "kind": "standard",
       "label": "RFC 9457",
+      "reviewed": "2027-01-01",
       "title": "Problem Details for HTTP APIs",
       "year": 2023
     },
@@ -1385,6 +1521,8 @@
     "richer-2017-oauth-2-action": {
       "citation": "Richer, J. and Sanso, A. *OAuth 2 in Action*. Manning, 2017.",
       "kind": "book",
+      "review_every": 3,
+      "reviewed": "2027-01-01",
       "title": "OAuth 2 in Action",
       "year": 2017
     },
@@ -1428,6 +1566,14 @@
       "label": "SEI CERT coding standards",
       "title": "SEI CERT C Coding Standard"
     },
+    "shostack-2014-threat-modeling-designing": {
+      "citation": "Shostack, A. *Threat Modeling: Designing for Security*. Wiley, 2014.",
+      "kind": "book",
+      "review_every": 2,
+      "reviewed": "2027-01-01",
+      "title": "Threat Modeling: Designing for Security",
+      "year": 2014
+    },
     "singer-2019-shape-up-stop": {
       "citation": "Singer, R. *Shape Up: Stop Running in Circles and Ship Work that Matters*. Basecamp, 2019.",
       "kind": "documentation",
@@ -1437,12 +1583,14 @@
     "siriwardena-2020-microservices-security-action": {
       "citation": "Siriwardena, P. and Dias, N. *Microservices Security in Action*. Manning, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Microservices Security in Action",
       "year": 2020
     },
     "siriwardena-2023-openid-connect-action": {
       "citation": "Siriwardena, P. *OpenID Connect in Action*. Manning, 2023.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "OpenID Connect in Action",
       "year": 2023
     },
@@ -1455,6 +1603,7 @@
     "skelton-2025-team-topologies-organizing": {
       "citation": "Skelton, M. and Pais, M. *Team Topologies: Organizing Business and Technology Teams for Fast Flow*, 2nd ed. IT Revolution, 2025.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Team Topologies: Organizing Business and Technology Teams for Fast Flow",
       "year": 2025
     },
@@ -1462,6 +1611,7 @@
       "citation": "OpenSSF. *Supply-chain Levels for Software Artifacts (SLSA) Specification*, version 1.2. 2025.",
       "kind": "framework",
       "label": "SLSA",
+      "reviewed": "2027-01-01",
       "title": "Supply-chain Levels for Software Artifacts (SLSA) Specification",
       "url": "https://slsa.dev/spec/v1.2/",
       "year": 2025
@@ -1472,9 +1622,20 @@
       "title": "BDD in Action",
       "year": 2015
     },
+    "spdx-2024-spdx-specification-3": {
+      "aliases": [
+        "SPDX"
+      ],
+      "citation": "SPDX. *SPDX Specification 3.0*, AI and Dataset profiles. 2024.",
+      "kind": "specification",
+      "label": "SPDX 3.0",
+      "title": "SPDX Specification 3.0",
+      "year": 2024
+    },
     "stallings-2023-cryptography-network-security": {
       "citation": "Stallings, W. *Cryptography and Network Security: Principles and Practice*, 8th ed. Pearson, 2023.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Cryptography and Network Security: Principles and Practice",
       "year": 2023
     },
@@ -1484,9 +1645,15 @@
       "title": "arc42 by Example",
       "year": 2023
     },
+    "starke-arc42-architecture-documentation": {
+      "citation": "Starke, G. and Hruschka, P. *arc42 Architecture Documentation Template*. arc42.org.",
+      "kind": "web",
+      "title": "arc42 Architecture Documentation Template"
+    },
     "tarandach-2020-threat-modeling-practical": {
       "citation": "Tarandach, I. and Coles, M. J. *Threat Modeling: A Practical Guide for Development Teams*. O'Reilly, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Threat Modeling: A Practical Guide for Development Teams",
       "year": 2020
     },
@@ -1551,6 +1718,7 @@
       "citation": "W3C. *Web Content Accessibility Guidelines (WCAG) 2.2*. 2023.",
       "kind": "guideline",
       "label": "WCAG 2.2",
+      "reviewed": "2027-01-01",
       "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
       "url": "https://www.w3.org/TR/WCAG22/",
       "year": 2023
@@ -1684,6 +1852,7 @@
       },
       "definition": "Architecture decision record",
       "full_name": "Architecture decision record",
+      "reviewed": "2027-01-01",
       "term": "ADR"
     },
     "advice-process": {
@@ -1828,6 +1997,7 @@
       },
       "definition": "Application programming interface",
       "full_name": "Application programming interface",
+      "reviewed": "2027-01-01",
       "term": "API"
     },
     "api-composition": {
@@ -1973,6 +2143,7 @@
       },
       "definition": "Application Security Verification Standard",
       "full_name": "Application Security Verification Standard",
+      "reviewed": "2027-01-01",
       "term": "ASVS"
     },
     "at-least-once-delivery": {
@@ -2656,6 +2827,7 @@
         "ssvc"
       ],
       "note": "Rates technical severity, not risk in the organization's context.",
+      "reviewed": "2027-01-01",
       "source": "book:SSD:20.2.1",
       "term": "CVSS"
     },
@@ -3064,6 +3236,7 @@
         "SW": "A short-lived, complete environment created on demand, for example per pull request, and destroyed after use."
       },
       "definition": "A short-lived environment created from code for one test or change and destroyed afterwards.",
+      "reviewed": "2027-01-01",
       "source": "book:INE:8.4.2",
       "term": "Ephemeral environment"
     },
@@ -3082,6 +3255,7 @@
       "not_confused_with": [
         "service-level"
       ],
+      "reviewed": "2027-01-01",
       "source": "book:CNA:15.5.5",
       "term": "Error budget"
     },
@@ -3356,6 +3530,7 @@
       },
       "definition": "A run-time switch that enables or disables functionality for all or selected users.",
       "note": "Also a security control, since a flag can switch off a vulnerable feature in minutes.",
+      "reviewed": "2027-01-01",
       "source": "book:SSD:19.2.4",
       "term": "Feature flag"
     },
@@ -4166,6 +4341,7 @@
       },
       "definition": "Open Worldwide Application Security Project",
       "full_name": "Open Worldwide Application Security Project",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:19.4.5",
       "term": "OWASP"
     },
@@ -4321,6 +4497,7 @@
         "SW": "Releasing a change gradually to growing audiences, with automated checks and rollback."
       },
       "definition": "Releasing a change to a small share of users or capacity first and widening it as checks pass.",
+      "reviewed": "2027-01-01",
       "source": "book:INE:9.3.4",
       "term": "Progressive delivery"
     },
@@ -4489,7 +4666,8 @@
       },
       "definition": "Retrieval-augmented generation: a model answers with passages that a search has supplied",
       "full_name": "Retrieval-augmented generation",
-      "source": "book:AIG:15.1.2",
+      "reviewed": "2027-01-01",
+      "source": "book:SEC:20.2.4",
       "term": "RAG"
     },
     "rate-limiting": {
@@ -4501,6 +4679,7 @@
         "SW": "Restricting the number of requests a caller may make in a period."
       },
       "definition": "The restriction of the number of requests a client, consumer or source can make in a period.",
+      "reviewed": "2027-01-01",
       "source": "book:CNA:12.5.1",
       "term": "Rate limiting"
     },
@@ -4603,6 +4782,7 @@
         "SW": "A documented procedure for diagnosing and responding to a specific alert or operational situation."
       },
       "definition": "A documented procedure for an operational task or failure, with steps, decisions and commands.",
+      "reviewed": "2027-01-01",
       "source": "book:CNA:22.4.1",
       "term": "Runbook"
     },
@@ -4632,7 +4812,8 @@
       },
       "definition": "Software bill of materials: an inventory of the components in a software product.",
       "note": "Requested from suppliers so that a new vulnerability can be traced to the products that contain it.",
-      "source": "book:SEC:19.1.5",
+      "reviewed": "2027-01-01",
+      "source": "book:SEC:18.4.1",
       "term": "SBOM"
     },
     "schema-registry": {
@@ -5335,6 +5516,7 @@
       },
       "definition": "Web Content Accessibility Guidelines",
       "full_name": "Web Content Accessibility Guidelines",
+      "reviewed": "2027-01-01",
       "term": "WCAG"
     },
     "yagni": {

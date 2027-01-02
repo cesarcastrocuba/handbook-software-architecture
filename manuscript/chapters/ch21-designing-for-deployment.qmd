@@ -123,6 +123,8 @@ Each cloud-native principle asks something of the application and gives somethin
 | Explicit backing services | Take addresses and credentials from configuration | Swap or move services without code changes |
 | Elasticity | Scale by adding identical instances | Add and remove capacity with load |
 
+: Cloud-native principles: what the application gives and gets
+
 **Example.** The Order service keeps no session state: the BFF holds a signed session token and all order
 state lives in Ordering's database. Invoice PDFs are written to object storage. Instances start in four
 seconds and report readiness after connection pools are warm. On termination, an instance stops
@@ -226,7 +228,7 @@ rollback is needed; separate accounts for migrations and for the application (Se
 migrations run as background jobs where volumes are large. [Section 15.6](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch15-deployment-and-operations.html#sec_15_6) of the *Solutions Architecture Handbook* walks through a
 breaking schema change without downtime.
 
-Table 21.1 shows the typical sequence for renaming a column without downtime.
+Table 21.2 shows the typical sequence for renaming a column without downtime.
 
 | Step | Database | Application |
 | :--- | :--- | :--- |
@@ -506,7 +508,7 @@ approval integrated into the pipeline as evidence rather than meetings, where re
 *Solutions Architecture Handbook*, [Section 15.4](https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch15-deployment-and-operations.html#sec_15_4)); and measures such as deployment frequency, change lead time,
 change fail rate, failed deployment recovery time and deployment rework rate (DORA; Section 24.4.1).
 
-The deployment strategies compared in Table 21.2 differ in how they expose a new version and how quickly
+The deployment strategies compared in Table 21.3 differ in how they expose a new version and how quickly
 they can reverse it.
 
 | Strategy | How it works | Rollback |
@@ -615,7 +617,7 @@ releases, to trunk-based development with feature branches that live less than a
 review. The mobile app keeps release branches cut from the trunk, because each version waits for
 store review and the previous version must be patchable while the next one is in review; fixes are
 made on the trunk first and cherry-picked to the release branch. The decision record states the
-release model of each component and the strategy that follows from it. Table 21.3 summarizes the
+release model of each component and the strategy that follows from it. Table 21.4 summarizes the
 strategies.
 
 | Strategy | Long-lived branches | Integration frequency | Fits | Main risk |
@@ -667,7 +669,7 @@ disabling expensive or failing features (Section 20.2); and permission flags for
 customers. It also includes evaluation through a flag service or library with targeting rules, defaults
 that are safe if the flag service is unavailable, and audit of flag changes.
 
-Table 21.4 summarizes the kinds of flag and how long each should live.
+Table 21.5 summarizes the kinds of flag and how long each should live.
 
 | Kind | Purpose | Expected lifetime | Owner |
 | :--- | :--- | :--- | :--- |
@@ -806,7 +808,7 @@ itself took hours. Because releases were painful, teams pushed more changes into
 next release more painful still. Developers waited an average of three weeks to see their work in
 production, and product managers had stopped asking for small experiments.
 
-**Design.** Table 21.5 records the deployment design of the rebuilt Order service.
+**Design.** Table 21.6 records the deployment design of the rebuilt Order service.
 
 | Concern | Decision |
 | :--- | :--- |

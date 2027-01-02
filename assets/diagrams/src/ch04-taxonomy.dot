@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  subgraph cluster_mono { label="Monolithic deployment"; labeljust="l";
   layered [label="Layered\n(technical)"]; pipeline [label="Pipeline\n(technical)"]; micro [label="Microkernel\n(technical or domain)"]; modmono [class="focal", label="Modular monolith\n(domain)"];
  }

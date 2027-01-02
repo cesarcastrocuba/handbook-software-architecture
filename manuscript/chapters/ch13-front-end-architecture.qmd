@@ -88,8 +88,6 @@ components or islands of interactivity that ship client code only for interactiv
 slow sections; and edge rendering for latency-sensitive personalized content. Each model's caching and
 data-fetching rules are documented so that developers know which applies where.
 
-**Market examples (as of December 2026).** Front-end frameworks and their meta-frameworks:
-
 | Library | Meta-frameworks with server rendering | Notes |
 | :--- | :--- | :--- |
 | [Angular]{product=angular} | [Angular]{product=angular} with server-side rendering | Complete framework with routing, forms and dependency injection |
@@ -98,6 +96,8 @@ data-fetching rules are documented so that developers know which applies where.
 | [Svelte]{product=svelte} | [SvelteKit]{product=sveltekit} | Compiler-based |
 | [Vue]{product=vue} | [Nuxt]{product=nuxt} | Progressive adoption from single components |
 | Several libraries | [Astro]{product=astro} | Static pages with islands of interactivity |
+
+: Market examples of front-end frameworks and meta-frameworks (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -121,6 +121,8 @@ The rendering models trade time to first content, interactivity and hosting cost
 | Server-side | Fast, per request | After hydration | Per request | Personalized, indexable pages |
 | Client-side | After the bundle loads | Highest once loaded | Low, but heavier clients | Application-like screens behind sign-in |
 | Hybrid | Chosen per route | Chosen per route | Mixed | Sites with both kinds of page |
+
+: Rendering models compared
 
 **Example.** The checkout's storefront uses static rendering for content pages, regenerated when the
 content changes; server rendering with edge caching for product pages, whose prices are inserted by a
@@ -338,7 +340,9 @@ backend for frontend with secure, HTTP-only cookies; protection against cross-si
 output encoding by the framework, avoidance of raw HTML insertion and a content security policy;
 protection against cross-site request forgery for cookie-based sessions; integrity checks for
 third-party scripts; and a review of every third-party tag, because each runs with the page's
-privileges. Chapter 18 develops secure design further.
+privileges. Server components and server functions in hybrid rendering (Section 13.1.3) are server
+endpoints: they are authorized per call, validate their input and are patched as fast as any server
+dependency. Chapter 18 develops secure design further.
 
 **Why it is needed.** Many breaches start in the client: a token stolen by an injected script, a key found
 in a bundle, a hidden button whose operation the server never checked. Clear boundaries make these
@@ -348,7 +352,9 @@ attacks fail.
 team (Section 24.6). The product page call composes Catalogue, Pricing and stock availability in parallel, with a
 300-millisecond budget for recommendations, which are omitted if late. The web backend for frontend
 keeps session tokens in a secure, HTTP-only cookie session, so that the browser never holds access
-tokens. Neither backend for frontend contains pricing logic; both call Pricing.
+tokens. Neither backend for frontend contains pricing logic; both call Pricing. The catalogue team owns
+the product-page routes in the web backend for frontend under a code-owner rule, so it changes its pages
+and their composition together.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 A single backend for frontend for all clients. One "BFF" serves web, mobile and partners, accumulates
@@ -610,13 +616,13 @@ queued mutations with client-generated identifiers and idempotency keys, so that
 field-level merge or user resolution, chosen per data type; background synchronization; visible sync
 status; and, for collaborative data, conflict-free replicated data types where the domain allows.
 
-**Market examples (as of December 2026).** Building blocks for offline and local-first clients:
-
 | Kind | Examples |
 | :--- | :--- |
 | Libraries of conflict-free replicated data types | [Automerge]{product=automerge}, [Yjs]{product=yjs} |
 | Sync engines between a local and a server database | [ElectricSQL]{product=electricsql}, [PowerSync]{product=powersync} |
 | Local databases with synchronization on mobile | [Couchbase Lite]{product=couchbase-lite}, [SQLite]{product=sqlite} with a sync layer |
+
+: Market examples of offline and local-first building blocks (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 [Realm]{product=realm}'s hosted sync ended in September 2025; the local database remains open source.
@@ -786,7 +792,7 @@ Decide how front-end quality budgets are enforced.
 holding all data. First visits on mobile took over six seconds to show products, prices sometimes
 differed between pages, and two teams queued their releases behind each other.
 
-**Decisions.** Table 13.1 summarizes the architecture chosen for the rebuild.
+**Decisions.** Table 13.4 summarizes the architecture chosen for the rebuild.
 
 | Concern | Decision | Reason |
 | :--- | :--- | :--- |

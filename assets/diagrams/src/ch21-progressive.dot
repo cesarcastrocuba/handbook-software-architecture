@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  dep [label="Deployed dark\nflag off"];
  emp [label="Employees"];
  one [class="focal", label="5 % of one market\nautomated comparison"];

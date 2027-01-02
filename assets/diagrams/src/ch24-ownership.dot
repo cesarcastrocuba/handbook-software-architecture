@@ -1,5 +1,5 @@
 digraph G {
- rankdir=TB;
+ rankdir=LR;
  subgraph cluster_mono { label="Monorepo"; labeljust="l";
   m [label="One repository"]; m1 [label="/ordering\nowner: Ordering"]; m2 [label="/payment\nowner: Payment"]; m3 [label="/platform\nowner: Platform"];
   m->m1; m->m2; m->m3;

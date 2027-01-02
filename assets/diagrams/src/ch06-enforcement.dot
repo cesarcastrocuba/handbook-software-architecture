@@ -1,5 +1,8 @@
-digraph G {
- rankdir=LR;
- c [label="Naming and\nfolder conventions"]; v [label="Visibility\nmodifiers"]; m [label="Language\nmodule system"]; b [label="Separate\nbuild units"]; t [class="focal", label="Architecture tests\nwith shrinking\nallow-list"]; d [label="Separate\ndeployment"];
- c->v->m->b->t->d [label="stronger"];
+digraph G  {
+ rankdir=TB;
+ c [label="Naming and\nfolder conventions"]; v [label="Visibility\nmodifiers"]; m [label="Language\nmodule system"]; b [label="Separate\nbuild units"]; d [label="Separate\ndeployment"];
+ t [class="focal", label="Architecture tests\nwith shrinking\nallow-list"];
+ c -> v [label="stronger"]; v -> m [label="stronger"]; m -> b [label="stronger"]; b -> d [label="stronger"];
+ t -> v [style=dashed, label="detects any\nstated rule"];
+ {rank=same; v; t;}
 }

@@ -427,6 +427,8 @@ Both styles avoid a central bottleneck, but they do so for different reasons and
 | Consistency | Eventual, through events | Eventual between grid and database |
 | Main risk | Hard-to-follow flows and error handling | Data collisions and the cost of the in-memory grid |
 
+: Event-driven and space-based styles compared
+
 **Example.** In the checkout, the Order service publishes `OrderConfirmed`, and Notification,
 Loyalty and Fulfilment subscribe through a broker; none of them is known to the Order service. The
 payment workflow, by contrast, uses a mediator: an orchestrator in the Order service drives reserve
@@ -597,7 +599,7 @@ side.
 disagree with one rating instead of with the whole conclusion.
 
 **What it includes.** The ranked characteristics from Chapter 1; indicative strengths of each style,
-such as those in Table 4.1; the constraints that eliminate options, such as team size, skills,
+such as those in Table 4.2; the constraints that eliminate options, such as team size, skills,
 budget and operating platform; and a short written argument for the shortlisted styles. Ratings are
 starting points: an excellent team can make a weak style work for a characteristic, and a poor
 implementation can waste a style's strength.
@@ -703,7 +705,7 @@ peak (99.9%), modifiability for new markets and payment providers, and scalabili
 second with p99 below two seconds. Constraints were two teams, an existing relational database
 skill set and a container platform already operated by a platform team.
 
-**Candidates.** The team shortlisted three styles and summarized them in Table 4.2.
+**Candidates.** The team shortlisted three styles and summarized them in Table 4.3.
 
 | Candidate | Strength for this system | Weakness for this system | Verdict |
 | :--- | :--- | :--- | :--- |

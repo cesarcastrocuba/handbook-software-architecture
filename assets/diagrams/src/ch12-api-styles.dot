@@ -1,6 +1,9 @@
 digraph G {
- rankdir=LR;
+ rankdir=LR; nodesep=0.2; ranksep=0.5;
  i1 [label="CRUD and lifecycle of\nbusiness entities,\npublic consumers"]; i2 [label="Commands between\nservices, low latency"]; i3 [label="Varied client views\nof related data"]; i4 [label="Notifications and\nlong-running work"];
- s1 [class="focal", label="Resource-oriented\n(HTTP)"]; s2 [label="RPC\n(typed, generated)"]; s3 [label="Query\n(typed graph)"]; s4 [label="Asynchronous\n(events, callbacks)"];
- i1->s1; i2->s2; i3->s3; i4->s4;
+ s1 [class="focal titled", label="Resource-oriented (HTTP)\nstorefront and partners: POST /orders,\nGET /orders/{id}, cancellation"];
+ s2 [class="titled", label="RPC (typed, generated)\nOrdering calls Pricing"];
+ s3 [class="titled", label="Query (typed graph)\nthe mobile app's\naccount screens"];
+ s4 [class="titled", label="Asynchronous\norder events with schemas;\npayment: 202 Accepted + link"];
+ i4->s4; i3->s3; i2->s2; i1->s1;
 }

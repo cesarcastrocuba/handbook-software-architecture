@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  need [label="Feature or fix\nneeded"];
  prep [class="focal", label="Preparatory refactoring\nmake the change easy"];
  step [label="Small step\nautomated where possible"];

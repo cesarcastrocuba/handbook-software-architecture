@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  start [label="Bounded context"];
  q1 [shape=diamond, label="Complex\nrules?"];
  q2 [shape=diamond, label="History is a\nbusiness need?"];

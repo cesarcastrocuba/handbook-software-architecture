@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  subgraph cluster_b { label="Build stage"; labeljust="l";
   src [label="Source and\npinned dependencies"]; comp [label="Compile\nand test"]; src->comp;
  }

@@ -486,7 +486,7 @@ Few teams decompose a system from scratch. Most decompose a running system that 
 business. Incremental migration patterns make that possible in small, reversible steps. Figure 11.5
 shows the strangler fig pattern.
 
-![Figure 11.5 — Strangler fig: routing capabilities from the legacy system to new services](../../assets/diagrams/rendered/ch11-strangler.png){#fig-11-5 width="100%"}
+![Figure 11.5 — Strangler fig: routing capabilities from the legacy system to a new service and a new core](../../assets/diagrams/rendered/ch11-strangler.png){#fig-11-5 width="100%"}
 
 Incremental migration inside one system produces intermediate states that also appear in the enterprise roadmap, where they are planned as transition architectures. The *Enterprise Architecture Handbook* covers transition architectures in [Section 16.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch16-gap-analysis-roadmaps-and-transition-architectures.html#sec-transition-architectures).
 
@@ -574,6 +574,8 @@ The migration patterns work at different levels and offer different safety nets.
 | Branch by abstraction | Inside the codebase | Switch the abstraction back | An abstraction that may outlive its use |
 | Parallel run | Both implementations on the same input | Compare results before switching | Double processing and result comparison |
 | Change data capture | At the data layer | Legacy stays the source until the switch | Synchronization and ownership rules |
+
+: Migration patterns compared
 
 **Example.** The checkout's migration placed a routing gateway in front of the old system. Catalogue
 browsing moved first: it was read-only, high-traffic and easy to verify. Pricing moved next, behind a
@@ -716,7 +718,7 @@ profile and the need for Pricing to release independently of the monolith's mont
 was the hybrid of Section 4.8, with Pricing as a module in the new core rather than a separate service,
 because the release-cycle reason disappeared once the new core deployed daily.
 
-**Sequence.** Table 11.1 shows the migration sequence and its results.
+**Sequence.** Table 11.2 shows the migration sequence and its results.
 
 | Step | Capability | Patterns | Duration | Measured result |
 | :--- | :--- | :--- | :--- | :--- |

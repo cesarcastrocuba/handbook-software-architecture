@@ -160,7 +160,7 @@ tests, that the system behaves as intended. They share many tactics, because bot
 the code is separated. Integrability, the cost of connecting to other components, rests on the same
 separation and is covered here too. Figure 3.2 groups the tactics.
 
-![Figure 3.2 — Modifiability and testability tactics grouped by what they act on](../../assets/diagrams/rendered/ch03-modifiability.png){#fig-3-2 width="100%"}
+![Figure 3.2 — Modifiability, testability and integrability tactics grouped by what they act on](../../assets/diagrams/rendered/ch03-modifiability.png){#fig-3-2 width="100%"}
 
 ### 3.2.1 Modifiability Tactics
 
@@ -404,6 +404,8 @@ The three families of tactics act at different moments of a fault's life.
 | Detect | As the fault appears | Heartbeats, health checks, timeouts, monitoring of error rates | Probes and alerting that must themselves be reliable |
 | Recover | After the fault | Redundant instances, retries, failover, restart and reintroduction | Spare capacity and tested recovery paths |
 | Prevent | Before the fault | Removal from service, transactions, predictive replacement | Lower utilization and more operational work |
+
+: Families of availability tactics by moment of a fault
 
 **Example.** For the Payments dependency, the Order service uses a 1.5-second timeout (detection), a
 circuit breaker that opens after a burst of failures, and degraded acceptance with orders held in
@@ -718,7 +720,7 @@ characteristics against the tactics actually in the code.
 request does not charge twice), availability (Payments unavailable at peak), modifiability (a new
 payment provider), and performance (five times normal load).
 
-**Selection.** Table 3.1 records the tactics chosen per scenario, their cost and the fitness function
+**Selection.** Table 3.2 records the tactics chosen per scenario, their cost and the fitness function
 that protects each.
 
 | Scenario | Tactics chosen | Cost accepted | Protected by |

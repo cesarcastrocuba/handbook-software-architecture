@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  caller [label="Other module"];
  subgraph cluster_mod { label="Ordering module"; labeljust="l";
   api [class="focal", label="Public interface\ncommands, queries,\nevents, view types"];

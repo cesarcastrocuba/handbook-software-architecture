@@ -1,11 +1,11 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  src [label="Untrusted source\nuser, message,\nfile, partner"];
  canon [label="Canonicalize"];
  val [class="focal", label="Validate\norigin, size, lexical,\nsyntax, semantics"];
  dom [label="Domain\nprimitives"];
  subgraph cluster_sinks { label="Interpreters"; labeljust="l";
-  sql [label="Database\nparameterized queries"]; html [label="Browser\ncontext-aware encoding"]; shell [label="Shell and parsers\nno shell, safe parsers"]; net [label="Outbound requests\ndestination allow-list"];
+  sql [label="Database\nparameterized\nqueries"]; html [label="Browser\ncontext-aware\nencoding"]; shell [label="Shell and parsers\nno shell,\nsafe parsers"]; net [label="Outbound requests\ndestination\nallow-list"];
  }
- src->canon->val->dom; dom->sql; dom->html; dom->shell; dom->net;
+ src->canon->val->dom; dom->sql; dom->html; sql->shell [style=invis]; html->net [style=invis]; dom->shell; dom->net;
 }

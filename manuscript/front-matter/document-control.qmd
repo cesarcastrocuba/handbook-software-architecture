@@ -5,9 +5,9 @@
 | Title | Software Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 1.11.2 |
+| Version | 1.12.0 |
 | Status | Released |
-| Date | December 2026 |
+| Date | January 2027 |
 | Language | English |
 | License | Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) |
 | Scope | The Software Architect Role, Chapters 1–25, Conclusions, Appendices A–J and References |
@@ -21,6 +21,7 @@
 | Version | Date | Summary of changes |
 | :--- | :--- | :--- |
 | 1.11.2 | December 2026 | Shared library refreshed after the review of 2026-12-29: corrected source records (titles, editions, years and citations) and glossary definitions are taken into the references, the further reading and the glossary. |
+| 1.12.0 | January 2027 | Figures and study edition: the 148 figures share the library's book look (grey boxes, one blue key box, bold titles over grey detail, about 9 pt text, boxes fitted to their text), and wide figures are laid out again so text prints at about 8 pt or more; eleven figures that only repeated headings now carry the facts of their sections, and four are drawn as DiagramForge types. One full-page reference card per chapter. The 33 chapter tables are numbered and captioned, and market tables give their date in the caption. Appendix G links its standards to the library. Origin seal on every release file (toolkit 0.54.0). |
 | 1.0.1 | December 2026 | GitHub edition: each final release also publishes the book on the repository's `read` branch, one Markdown file per chapter with its figures, readable on github.com (toolkit 0.23.0) |
 | 1.0.2 | December 2026 | Contents of the GitHub edition as a bulleted list, since chapter titles carry their own numbers (toolkit 0.23.1) |
 | 1.0.3 | December 2026 | Worked cases: each worked example developed as a case on the companion DocForge site ends with a link to it, Table A.6 links each case, and the cover and header link the site; all generated from `xrefs.lock.json` (toolkit 0.31.0) |
@@ -64,6 +65,10 @@ The handbook follows a single-maintainer model: the maintainer is the author and
 - **Contributions** from other architects and engineers are welcome as proposals with a short rationale and supporting sources. Contributions are accepted under the same CC BY-SA 4.0 license.
 
 Each release is recorded in the version history. A minor version adds or corrects content without changing the structure; a major version changes the structure or the reference scenario. Statements that depend on an external standard name that standard and its version, so that they can be rechecked when the standard changes.
+
+#### Authenticity of This Edition
+
+Every file of a released edition (PDF, Word, EPUB, Markdown, the HTML and source archives and their checksums) carries an origin seal: a build-provenance attestation that GitHub records when the release workflow builds the file from the repository's commit. The seal shows that the file came from the book's repository and has not been changed since. To check a downloaded file, run `gh attestation verify book.pdf --repo cesarcastrocuba/handbook-software-architecture` with the GitHub CLI; the checksums in `SHA256SUMS.txt` check the bytes without it. The seal proves origin and integrity; it is not a legal signature and does not restrict copying, which the licence below allows.
 
 #### License and Usage Notice
 

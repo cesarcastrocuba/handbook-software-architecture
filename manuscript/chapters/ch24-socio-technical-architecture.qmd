@@ -115,7 +115,7 @@ ignore the cost of communication look elegant on paper and stall in delivery.
 **Example.** The original checkout had a front-end team, a back-end team and a database team. Every feature,
 such as gift orders, needed work from all three, and the system had grown into three layers with a shared
 schema. The rebuild started with an ordering team and a catalogue team (Section 8.6.4) and grew, within eighteen
-months, into five stream-aligned teams for the storefront, Catalogue, Ordering, Payment and Fulfilment, each owning its bounded contexts end to end. Within a year, ninety percent of changes
+months, into five stream-aligned teams for the storefront, Catalogue, Ordering, Payment and Fulfilment, each owning its bounded contexts end to end. Within a year of the last team forming, ninety percent of changes
 touched only one team's repositories, against fifteen percent before.
 
 ### 24.1.5 Architecture Across Organizational Boundaries
@@ -384,6 +384,8 @@ The ownership models differ in who may change the code and who answers for it.
 | Weak ownership | Anyone, with the owner's review | Owning team | Most product components |
 | Collective ownership | Anyone in the group | Shared | Small groups with a common context |
 
+: Code ownership models compared
+
 **Example.** The checkout uses one repository per bounded context, plus a platform repository and a shared
 architecture repository. Code-owner files require review by the owning team for every path, and the
 developer portal lists each component's owner, on-call rotation and runbooks. The shared money and logging
@@ -471,7 +473,9 @@ the measures are used for learning, not for ranking teams (Section 17.4).
 teams can see whether a change in architecture actually helped delivery. DORA's 2024 research found that
 higher adoption of AI coding tools went with lower delivery stability
 ([Accelerate State of DevOps Report]{source=dora-2024-accelerate-state-devops}). Small batches and strong
-tests matter more, not less, when code is generated faster.
+tests matter more, not less, when code is generated faster. DORA's 2025 report found that AI adoption now
+also goes with higher throughput, but still with higher instability
+([State of AI-assisted Software Development]{source=dora-2025-state-ai-assisted}).
 
 ### 24.4.2 Loosely Coupled Architecture
 
@@ -503,7 +507,7 @@ coordinated.
 **What it includes.** Analysis of which components appear in most changes, and which changes span several
 teams; value-stream mapping of the path from idea to production, identifying waits and handoffs; lead time
 broken down by stage, such as review, testing and deployment; dependency analysis between teams'
-backlogs; and developer surveys about what slows them down (Section 23.2). Table 24.3 lists common
+backlogs; and developer surveys about what slows them down (Section 23.2). Table 24.4 lists common
 bottlenecks and responses.
 
 | Bottleneck | Symptom | Typical architectural response |
@@ -565,13 +569,15 @@ and the measures of Section 24.4.1 taken from the same data.
 | Shape Up | Six-week cycles of shaped work, a cool-down and a betting table | A small product organization that shapes problems before building |
 | Scaled frameworks (LeSS, SAFe) | Coordination of many teams on one product | Many teams must plan together; they add roles and events |
 
-**Market examples (as of December 2026).** Tracking tools:
+: Work management methods compared
 
 | Kind | Examples |
 | :--- | :--- |
 | Built into code hosting | [Azure Boards]{product=azure-boards} (Azure DevOps), [GitHub Issues]{product=github-issues} and Projects, [GitLab]{product=gitlab} issues and boards |
 | Standalone, commercial | [Jira]{product=jira}, [Linear]{product=linear}, [YouTrack]{product=youtrack} |
 | Open source | [OpenProject]{product=openproject}, [Plane]{product=plane}, [Redmine]{product=redmine}, [Taiga]{product=taiga} |
+
+: Market examples of work tracking tools (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -763,7 +769,7 @@ typical feature, from request to release, was six weeks. Developers described th
 the database team to change a schema, for the board to meet, for the joint release. Several experienced developers had left, citing the
 pace of change, and the remaining team members knew only their own layer of the system.
 
-**Design.** Table 24.4 records the socio-technical design adopted with the rebuild.
+**Design.** Table 24.7 records the socio-technical design adopted with the rebuild.
 
 | Concern | Decision |
 | :--- | :--- |
@@ -814,8 +820,9 @@ events or the saga in the long term, and because each team would have needed to 
 A single large team of about thirty people was rejected because coordination within it would have
 recreated the meetings the rebuild was meant to remove.
 
-**The transition plan.** The change was made in three steps over eighteen months, aligned with the
-decomposition of Section 11.7. The ordering and catalogue teams were formed first, from the back-end
+**The transition plan.** The change was made in four steps over eighteen months. The first three
+followed the eight-month decomposition of Section 11.7; the fourth came with the extraction of Payment
+eighteen months after the modular core was built (Appendix A.5). The ordering and catalogue teams were formed first, from the back-end
 and database teams, together with the platform team. The storefront team followed when the new
 client was started, and the fulfilment team when the warehouse integration moved behind its
 anti-corruption layer. The payment team was formed last, when the regulatory audit made Payment's

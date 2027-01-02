@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  subgraph cluster_src { label="Sources"; labeljust="l";
   req [label="Explicit requirements\nand service objectives"];
   dom [label="Domain concerns\n\"never charge twice\""];

@@ -26,6 +26,8 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
   Self-published, 2025.
 - Richards, M. and Ford, N. *Fundamentals of Software Architecture*, 2nd ed. O'Reilly Media, 2025.
 - Richards, M. and Ford, N. *Fundamentals of Software Architecture*. O’Reilly, 2020.
+- Brown, S. *The C4 Model for Visualising Software Architecture*. c4model.com.
+- Starke, G. and Hruschka, P. *arc42 Architecture Documentation Template*. arc42.org.
 
 <!-- /library -->
 
@@ -142,6 +144,9 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
   Strategy, and Structure*. Manning, 2024.
 - Zimmermann, O., Stocker, M., Lübke, D., Zdun, U. and Pautasso, C. *Patterns for API Design:
   Simplifying Integration with Loosely Coupled Message Exchanges*. Addison-Wesley, 2023.
+- JSON Schema. *JSON Schema Specification*, Draft 2020-12.
+- Apache Software Foundation. *Apache Avro Specification*. avro.apache.org.
+- Google. *Protocol Buffers Documentation: Language Guide (editions)*. protobuf.dev.
 
 <!-- /library -->
 
@@ -198,6 +203,9 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Stallings, W. *Cryptography and Network Security: Principles and Practice*, 8th ed. Pearson, 2023.
 - Tarandach, I. and Coles, M. J. *Threat Modeling: A Practical Guide for Development Teams*.
   O'Reilly, 2020.
+- Shostack, A. *Threat Modeling: Designing for Security*. Wiley, 2014.
+- SPDX. *SPDX Specification 3.0*, AI and Dataset profiles. 2024.
+- Ecma International. *ECMA-424: CycloneDX Bill of Materials Specification*. 1st edition, 2024.
 
 <!-- /library -->
 
@@ -252,6 +260,7 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - Skelton, M. and Pais, M. *Team Topologies: Organizing Business and Technology Teams for Fast
   Flow*, 2nd ed. IT Revolution, 2025.
 - Starke, G., Lösch, H., Simons, M., Müller, R. D. and Zörner, S. *arc42 by Example*. Leanpub, 2023.
+- Nygard, M. "Documenting Architecture Decisions". Cognitect blog, 2011.
 
 <!-- /library -->
 
@@ -281,16 +290,17 @@ Sources are grouped by topic, in the order of the parts of the handbook. They ar
 - OWASP GenAI Security Project. *OWASP Top 10 for LLM Applications 2026*. 2026.
 - Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial
   Intelligence Act), as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
+- Agentic AI Foundation. *AGENTS.md*, open format. agents.md.
 
 <!-- /library -->
 
 ## Documentation for the Market Examples
 
-The tables marked "Market examples (as of December 2026)" name products as examples, not as
+The tables captioned "Market examples of … (December 2026)" name products as examples, not as
 recommendations. Their documentation is updated continuously and is cited without a date.
 
 <!-- library:references documentation-for-the-market-examples -->
-- Messaging, from the projects' and providers' documentation: ActiveMQ Artemis, Amazon Kinesis Data
+- Messaging, from the projects' and providers' documentation: Apache Artemis, Amazon Kinesis Data
   Streams, Amazon MSK, Amazon SQS and SNS, Apache Kafka, Apache Pulsar, Azure Event Hubs, Azure
   Service Bus, Confluent Cloud, Google Cloud Managed Service for Apache Kafka, Google Cloud Pub/Sub,
   NATS and JetStream, RabbitMQ, Redpanda.

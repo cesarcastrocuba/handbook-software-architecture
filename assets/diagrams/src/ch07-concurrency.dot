@@ -1,10 +1,15 @@
-digraph G {
- rankdir=LR;
+digraph G  {
+ rankdir=TB; newrank=true;
+ {rank=same; conns; loop; q;}
+ {rank=same; pool; db;}
+ conns -> pool [style=invis, weight=50];
+
+ 
  conns [label="Many client\nconnections"];
  loop [label="Event loop\n(reactor)\nnon-blocking I/O"];
  q [label="Bounded queue\nreject when full"];
  pool [class="focal", label="Worker pool\nsynchronous\nbusiness logic"];
  db [shape=cylinder, label="Database\nversioned aggregates"];
- conns->loop->q->pool;
- pool->db [label="optimistic\nlock check"];
+ conns -> loop; loop -> q; q -> pool [constraint=false];
+ pool -> db [label="optimistic\nlock check"];
 }

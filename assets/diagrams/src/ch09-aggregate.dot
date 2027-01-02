@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  subgraph cluster_agg { label="Order aggregate (one transaction)"; labeljust="l";
   root [class="focal", label="Order\n(root)\nstate, version"];
   lines [label="OrderLines\n(values)"]; atts [label="PaymentAttempts\n(entities)"]; addr [label="DeliveryAddress\n(value)"];

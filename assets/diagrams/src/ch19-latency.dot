@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  low [label="Low utilization\nlatency = service time\nqueues empty"];
  mid [label="Moderate utilization\nshort queues\np99 starts to rise"];
  high [class="focal", label="Near capacity\nqueues grow steeply\np99 far above p50"];

@@ -1,0 +1,16 @@
+type: before-after
+title: "From a consumer goal to resources: shipped orders for partners"
+alt: The partner team's goal was to retrieve orders shipped since a given time with lines and tracking numbers. The first draft exposed orders, order lines and shipments separately, three calls per order. The redesign offers one shipped-orders resource with lines and tracking in one representation, paged by cursor, after the style guide's linter caught two snake-case field names and one date in local time.
+before:
+  label: "First draft: the data model"
+  items:
+    - {label: "/orders"}
+    - {label: "/order-lines"}
+    - {label: "/shipments"}
+    - {label: Three calls per order}
+after:
+  label: "Redesign: the consumer's goal"
+  items:
+    - {label: "GET /shipped-orders", text: "since a given time; orders with lines and tracking in one representation", highlight: true}
+    - {label: Paged by cursor}
+    - {label: Style guide linter, text: "two snake-case names and one local-time date fixed"}

@@ -1,10 +1,10 @@
 digraph G {
- rankdir=LR;
- msg [label="Message arrives\n(messageId m-42)"];
- check [class="focal", label="Inbox: m-42\nalready processed?"];
+ rankdir=TB;
+ msg [label="Message arrives\n(with its messageId)"];
+ check [class="focal", label="Inbox: messageId\nalready processed?"];
  skip [label="Acknowledge\nwithout side effects"];
  subgraph cluster_tx { label="One local transaction"; labeljust="l";
-  work [label="Apply business change\n(add loyalty points)"]; rec [label="Record m-42\nin inbox table"];
+  work [label="Apply business change\n(add loyalty points)"]; rec [label="Record messageId\nin inbox table"];
   work->rec;
  }
  ack [label="Acknowledge\nto broker"];

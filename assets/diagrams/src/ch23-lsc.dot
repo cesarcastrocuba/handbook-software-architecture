@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  own [label="Central owner\nreplacement ready"];
  ann [label="Announce\nreasons, guide,\ndates"];
  gen [class="focal", label="Automated changes\nsplit per owner"];

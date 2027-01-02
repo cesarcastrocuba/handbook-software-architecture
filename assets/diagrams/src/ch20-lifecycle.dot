@@ -1,9 +1,14 @@
-digraph G {
- rankdir=LR;
+digraph G  {
+ rankdir=TB; newrank=true;
+ {rank=same; design; code; review;}
+ {rank=same; test; release;}
+ design -> test [style=invis, weight=50];
+
+ 
  design [label="Design\nhow will we\nknow it works?"];
  code [label="Code\nattributes, spans,\nindicators"];
  review [label="Review\ntelemetry in the\nsame change"];
  test [class="focal", label="Test\ntelemetry contract,\nredaction"];
  release [label="Release\nreadiness checklist,\nwatch the change"];
- design->code->review->test->release; release->design [style=dashed, label="learn"];
+ design -> code; code -> review; review -> test [constraint=false]; test -> release; release -> design [style=dashed, label="learn"];
 }

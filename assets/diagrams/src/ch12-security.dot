@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  req [label="Request"];
  gw [label="Gateway\nTLS, rate limits,\ntoken validation"];
  ad [label="Adapter\nschema validation,\nallowed fields"];

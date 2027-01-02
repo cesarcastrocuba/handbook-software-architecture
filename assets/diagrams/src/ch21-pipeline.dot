@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  br [label="Short-lived branch\nhours, reviewed"];
  trunk [class="focal", label="Trunk\nalways releasable"];
  cs [label="Commit stage\nbuild, unit tests,\nstatic checks"];

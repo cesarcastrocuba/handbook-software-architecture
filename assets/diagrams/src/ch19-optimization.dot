@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  obj [label="Objective\nor budget missed"];
  meas [label="Measure\nrepresentative load"];
  loc [class="focal", label="Locate\ntraces, profiles"];

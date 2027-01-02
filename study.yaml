@@ -5,6 +5,10 @@
 cards:
   book: true
   chapters: all
+  # Each chapter card fills its printed page in the book look of the figures (owner choice
+  # 2027-01-01, sheet A): Key Takeaway, the card's drawing when it has one, Remember, decisions,
+  # pitfalls, review checklist, measures of the worked example, standards, cases and other books.
+  layout: sheet
 
 # Learning inside the book (HandbookForge HF-DEC-018): a "Practice this chapter" box after each
 # chapter's Review Questions (with a QR code in the PDF, Word and EPUB editions), a "Study this book"

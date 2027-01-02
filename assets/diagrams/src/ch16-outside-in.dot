@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  story [label="Feature or\nuser story"];
  acc [class="focal", label="Failing acceptance test\nat the system boundary"];
  subgraph cluster_inner { label="Inner loop (repeat)"; labeljust="l";

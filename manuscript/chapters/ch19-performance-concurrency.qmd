@@ -271,6 +271,8 @@ The concurrency models suit different kinds of work.
 | Actors | Actor processing one message at a time | Independent stateful entities | Mailbox growth and message ordering |
 | Data parallelism | Partition of a large dataset | Large computations on independent data | Skewed partitions and merge cost |
 
+: Concurrency models compared
+
 **Example.** Ordering's API uses a thread-per-request model with lightweight threads, because its
 code is
 mostly sequential business logic with a few dependency calls. The web BFF, which fans out to six
@@ -599,7 +601,7 @@ Decide how performance regressions are guarded.
 within ten minutes of opening, and errors reached twelve percent. Diagnosis took three hours because logs
 were unstructured, traces stopped at the message broker and nobody could see pool usage.
 
-**Design.** Table 19.1 records the performance and observability decisions for the next sale.
+**Design.** Table 19.2 records the performance and observability decisions for the next sale.
 
 | Concern | Decision |
 | :--- | :--- |

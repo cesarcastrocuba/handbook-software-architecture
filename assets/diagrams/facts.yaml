@@ -1,0 +1,4 @@
+# Figures that draw on sections other than the one they sit in (HandbookForge `check`, step `figures`).
+# Figure 3.3 sits in 3.3; its peak of 500 orders per second is the scenario worked in 3.8.
+ch03-performance:
+  sections: ["3.8"]

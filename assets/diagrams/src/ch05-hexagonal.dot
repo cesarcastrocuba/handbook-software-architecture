@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  subgraph cluster_driving { label="Driving adapters"; labeljust="l";
   rest [label="REST controller\n(storefront)"];
   cons [label="Message consumer\n(partner channel)"];

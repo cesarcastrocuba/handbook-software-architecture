@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  subgraph cluster_ctx { label="Fulfilment context"; labeljust="l";
   model [label="Shipment model"]; port [label="Port\nShipmentRequests"];
   model->port;

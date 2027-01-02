@@ -471,6 +471,8 @@ The data source patterns differ in how much they separate domain objects from th
 | Active record | Domain object carries its own persistence | Domain logic close to the table structure | Domain tied to the schema |
 | Data mapper with repository | Fully separate; mapper moves data | Rich domain models | More code and mapping effort |
 
+: Data source patterns compared
+
 **Example.** The Order module uses repositories over a data mapper, with `OrderRepository` defined in
 the domain and implemented in the persistence adapter. Each application service runs in one unit of
 work. The order-history page originally loaded orders and then each order's lines lazily, producing
@@ -706,7 +708,7 @@ Decide how a component handles concurrent requests.
 the code. The team used the request to review whether each pattern still balanced a real force.
 
 **Inventory.** The team listed the patterns in use, the force each balanced and whether that force was
-still present. Table 7.1 shows the result.
+still present. Table 7.2 shows the result.
 
 | Pattern | Where | Force balanced | Verdict |
 | :--- | :--- | :--- | :--- |

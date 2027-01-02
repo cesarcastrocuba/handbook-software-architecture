@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  sym [label="Symptom\nobjective burning"];
  wide [class="focal", label="Wide events\ncompare slow\nand healthy"];
  trace [label="Exemplar traces\nwhere time goes"];

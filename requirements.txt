@@ -1,4 +1,4 @@
 # Pinned shared toolkit. Direct VCS install from the public HandbookForge repository.
 # No parent checkout, no editable install, no copied toolkit code or schemas.
-# HandbookForge v0.53.0 (45f55e3): the shared library of sources, terms and products (HF-DEC-022).
-handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@45f55e3d488f994d3f902cb2dade37274634a0d2
+# HandbookForge v0.54.1 (7788d3f): video card parts, cross-book book names, table number checks; on top of 0.54.0 book figures, chapter sheets, origin seal (HF-DEC-017, HF-DEC-023).
+handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@7788d3f2c19db8f717c8bcc900dd7b4a323a7d27

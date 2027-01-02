@@ -1,5 +1,5 @@
 digraph G {
- rankdir=LR;
+ rankdir=TB;
  cmd [label="Command"];
  agg [class="focal", label="Payment aggregate\nrehydrated from events"];
  es [shape=cylinder, label="Event store\none stream per payment\nappend with expected version"];

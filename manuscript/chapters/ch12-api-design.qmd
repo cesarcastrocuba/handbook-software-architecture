@@ -123,6 +123,8 @@ The four API styles suit different consumers and interactions.
 | Query | Synchronous, consumer-shaped queries | Typed schema | Front ends that need varied views of a graph of data |
 | Asynchronous | Messages and events through a broker | [AsyncAPI]{source=asyncapi-spec} description | Reactions to business events and long-running work |
 
+: API styles compared
+
 **Example.** The Order service offers a resource-oriented API to the storefront and partners:
 `POST /orders` to place, `GET /orders/{id}` to read, `POST /orders/{id}/cancellation` to cancel. Payment
 authorization, which may take several seconds, returns `202 Accepted` with a link to the payment
@@ -151,7 +153,7 @@ Decide the style of a component's main API.
 The structure of an API should reflect what consumers want to achieve, expressed in the domain's
 language. Figure 12.2 shows how consumer goals become resources and operations.
 
-![Figure 12.2 — From consumer goals to resources and operations](../../assets/diagrams/rendered/ch12-modeling.png){#fig-12-2 width="100%"}
+![Figure 12.2 — From a consumer goal to resources: shipped orders for partners](../../assets/diagrams/rendered/ch12-modeling.png){#fig-12-2 width="100%"}
 
 ### 12.2.1 Designing from Consumer Goals
 
@@ -549,17 +551,17 @@ example), are then generated from or checked against the same specification rath
 hand, and the authorization of each call stays in the API, never in the description (Sections 12.6.1
 and 25.1.4).
 
-**Specification formats (as of December 2026).**
-
 | Format | Describes | Current version |
 | :--- | :--- | :--- |
-| OpenAPI | HTTP APIs | 3.2, published in September 2025 |
-| AsyncAPI | Message-driven and event APIs | 3.1 |
+| [OpenAPI]{source=openapi-initiative-openapi-specification} | HTTP APIs | 3.2, published in September 2025 |
+| [AsyncAPI]{source=asyncapi-spec} | Message-driven and event APIs | 3.1 |
 | [Arazzo]{source=arazzo-1-1} | Sequences of calls across OpenAPI and AsyncAPI descriptions | 1.1, published in May 2026 |
 | GraphQL schema definition language | Query APIs | Part of the GraphQL specification |
 | Protocol Buffers with gRPC service definitions | RPC APIs and messages | Editions in recent versions |
 | JSON Schema | Data structures, used inside OpenAPI and AsyncAPI | Draft 2020-12 |
 | TypeSpec, Smithy | Higher-level languages that generate OpenAPI and other formats | Open source |
+
+: API specification formats and current versions (December 2026)
 
 The formats are standards, not products, and most organizations use several. OpenAPI covers
 request-response APIs over HTTP; AsyncAPI does the same for channels and messages (Chapter 14).
@@ -741,7 +743,7 @@ app and three logistics partners. The old API had grown endpoint by endpoint ove
 know its outcome", "show a customer's order history", "cancel before shipment" and "retrieve shipped
 orders since a time". Each goal was mapped to operations, with the number of calls it required.
 
-**Design.** Table 12.1 summarizes the main design decisions.
+**Design.** Table 12.3 summarizes the main design decisions.
 
 | Concern | Decision |
 | :--- | :--- |

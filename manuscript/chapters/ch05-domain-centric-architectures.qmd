@@ -348,6 +348,8 @@ The domain-centric structures share one dependency rule and differ in where they
 | Vertical slices | One feature end to end | Between features | Many independent features, simple shared rules |
 | Functional core, imperative shell | Pure functions inside, effects outside | Between decisions and side effects | Decision-heavy logic that must be easy to test |
 
+: Domain-centric structures compared
+
 **Example.** In the Order service, the `PlaceOrder` handler receives a `PlaceOrderCommand` with a
 customer identifier, lines and an idempotency key, and returns a `PlaceOrderResult` with the order
 identifier and state. The REST adapter maps its JSON request into the command and the result into a
